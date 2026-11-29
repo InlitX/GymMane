@@ -77,7 +77,7 @@ class RecoveryScreen extends StatelessWidget {
             children: [
               ScreenHeader(title: t.recoveryTitle, onBack: fit.popRoute, titleSize: 22),
               const SizedBox(height: 18),
-              const Rise(index: 0, child: _WeekCard()),
+              Rise(index: 0, child: _WeekCard()),
               const SizedBox(height: 26),
               Rise(index: 1, child: SectionLabel(t.recoveryLog)),
               const SizedBox(height: 12),
