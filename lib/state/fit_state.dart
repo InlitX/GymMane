@@ -315,6 +315,7 @@ class FitState extends FitCore
     levelHints = data['levelHints'] as bool? ?? true;
     toastSound = data['toastSound'] as bool? ?? true;
     restGlow = data['restGlow'] == true;
+    streakByGoal = data['streakGoal'] == true;
     final auto = data['autoProgress'] as String? ?? 'off';
     autoProgress = SettingsState.autoProgressModes.contains(auto) ? auto : 'off';
     Beeper.instance.chimeOn = toastSound;
@@ -617,6 +618,7 @@ class FitState extends FitCore
         'levelHints': levelHints,
         'toastSound': toastSound,
         if (restGlow) 'restGlow': true,
+        if (streakByGoal) 'streakGoal': true,
         if (autoProgress != 'off') 'autoProgress': autoProgress,
         'heatLabels': heatmapLabels,
         if (hideShots) 'hideShots': true,
@@ -878,6 +880,7 @@ class FitState extends FitCore
     levelHints = true;
     toastSound = true;
     restGlow = false;
+    streakByGoal = false;
     autoProgress = 'off';
     Beeper.instance.chimeOn = true;
     heatmapLabels = true;

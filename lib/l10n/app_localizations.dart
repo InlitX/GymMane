@@ -5648,6 +5648,18 @@ abstract class AppLocalizations {
   /// **'Week starts on'**
   String get weekStartSetting;
 
+  /// No description provided for @streakByGoalSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak by weekly goal'**
+  String get streakByGoalSetting;
+
+  /// No description provided for @streakByGoalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Any days count, as long as each week reaches your goal. A week can only break it once it\'s over'**
+  String get streakByGoalHint;
+
   /// No description provided for @stepOutOfWorkout.
   ///
   /// In en, this message translates to:
@@ -14299,6 +14311,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings › {section} › {perf} › {lite}. It turns off blur, the heaviest part.'**
   String helpSlowA(String section, String perf, String lite);
+
+  /// No description provided for @helpStreakQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Why did my streak break?'**
+  String get helpStreakQ;
+
+  /// No description provided for @helpStreakA.
+  ///
+  /// In en, this message translates to:
+  /// **'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › {section} › {row} so only your weekly goal counts.'**
+  String helpStreakA(String section, String row);
 
   /// No description provided for @helpPlatesQ.
   ///

@@ -50,6 +50,8 @@ List<HelpTopic> helpTopics() {
     HelpTopic('phone', t.helpPhoneQ, t.helpPhoneA(s('data'), t.importBackup), section: 'data', row: t.exportBackup),
     HelpTopic('slow', t.helpSlowQ, t.helpSlowA(s('general'), t.perfSetting, t.perfLite),
         section: 'general', row: t.perfSetting),
+    HelpTopic('streak', t.helpStreakQ, t.helpStreakA(s('general'), t.streakByGoalSetting),
+        section: 'general', row: t.streakByGoalSetting),
     HelpTopic('rest', t.helpRestQ, t.helpRestA(t.exerciseSettings, titleCase(t.restForExercise), s('training')),
         section: 'training', row: t.restTimer),
     HelpTopic('sides', t.helpSidesQ, t.helpSidesA(t.exerciseSettings, t.eachSide), go: fit.goExercises),
