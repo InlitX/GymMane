@@ -8494,6 +8494,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get recoveryJustLog => 'ثبت بدون تایمر';
 
   @override
+  String get recoveryWhen => 'When';
+
+  @override
+  String get recoveryWhenHelp => 'When was the session?';
+
+  @override
+  String get recoveryErrFuture => 'That time hasn\'t come yet';
+
+  @override
   String recoveryRoundOf(int n, int total) {
     return 'دور $n از $total';
   }

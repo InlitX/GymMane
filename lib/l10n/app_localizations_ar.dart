@@ -8686,6 +8686,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recoveryJustLog => 'سجّل بدون مؤقت';
 
   @override
+  String get recoveryWhen => 'When';
+
+  @override
+  String get recoveryWhenHelp => 'When was the session?';
+
+  @override
+  String get recoveryErrFuture => 'That time hasn\'t come yet';
+
+  @override
   String recoveryRoundOf(int n, int total) {
     return 'الجولة $n من $total';
   }

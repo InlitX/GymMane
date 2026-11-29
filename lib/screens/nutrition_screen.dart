@@ -30,6 +30,7 @@ import '../widgets/rolling_text.dart';
 import '../widgets/cutout_editor.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/when_row.dart';
 import '../services/file_share.dart';
 import '../services/community_apps.dart';
 import 'plan_import_sheet.dart' show pickTextFile;

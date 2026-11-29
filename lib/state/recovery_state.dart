@@ -55,10 +55,12 @@ mixin RecoveryState on FitCore, StatsState {
     int restSec = 0,
     int? feel,
     List<int> holds = const [],
+    RecoveryEntry? replacing,
   }) {
     final when = date ?? DateTime.now();
+    if (replacing != null) recovery.removeWhere((e) => e.id == replacing.id);
     final entry = RecoveryEntry(
-      id: 'r${when.microsecondsSinceEpoch}-${_recoverySeq++}',
+      id: replacing?.id ?? 'r${when.microsecondsSinceEpoch}-${_recoverySeq++}',
       kind: kind,
       date: when,
       sec: sec.clamp(1, 24 * 3600),
@@ -79,6 +81,8 @@ mixin RecoveryState on FitCore, StatsState {
     notifyListeners();
     return entry;
   }
+
+  bool recoveryInFuture(DateTime at) => at.isAfter(DateTime.now().add(const Duration(minutes: 1)));
 
   void setRecoveryFeel(String id, int? feel) {
     final i = recovery.indexWhere((e) => e.id == id);

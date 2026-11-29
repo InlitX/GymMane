@@ -15074,6 +15074,24 @@ abstract class AppLocalizations {
   /// **'Log without the timer'**
   String get recoveryJustLog;
 
+  /// No description provided for @recoveryWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get recoveryWhen;
+
+  /// No description provided for @recoveryWhenHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When was the session?'**
+  String get recoveryWhenHelp;
+
+  /// No description provided for @recoveryErrFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'That time hasn\'t come yet'**
+  String get recoveryErrFuture;
+
   /// No description provided for @recoveryRoundOf.
   ///
   /// In en, this message translates to:

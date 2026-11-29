@@ -8620,6 +8620,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recoveryJustLog => 'Registra senza timer';
 
   @override
+  String get recoveryWhen => 'When';
+
+  @override
+  String get recoveryWhenHelp => 'When was the session?';
+
+  @override
+  String get recoveryErrFuture => 'That time hasn\'t come yet';
+
+  @override
   String recoveryRoundOf(int n, int total) {
     return 'Giro $n di $total';
   }
