@@ -1085,7 +1085,6 @@
   "prBestSet": "Best set",
   "weekStartSetting": "Week starts on",
   "streakByGoalSetting": "Streak by weekly goal",
-  "streakByGoalHint": "Any days count, as long as each week reaches your goal. A week can only break it once it's over",
   "stepOutOfWorkout": "Pause and leave",
   "saveToRoutine": "SAVE CHANGES TO ROUTINE",
   "routineUpdated": "Routine updated",
@@ -3199,5 +3198,66 @@
   "scannerKicker": "Community app · not part of GymMane",
   "scannerBody": "Scan a barcode and it sends you the food, ready to check.",
   "scannerBody2": "It looks products up online, so it lives in its own app.",
-  "scannerGet": "Get GymMane Scanner"
+  "scannerGet": "Get GymMane Scanner",
+
+  "routeDistanceCaps": "DISTANCE",
+  "routeSplits": "Splits",
+  "routePaceCaps": "PACE",
+  "routeLabel": "Route",
+
+  "routeMoving": "Moving time",
+  "routeClimb": "Elevation gain",
+  "routeHeart": "Avg heart rate",
+  "routeSpeed": "Avg speed",
+  "routeEnergy": "Calories",
+
+  "routeBpm": "bpm",
+
+  "routeLook": "Route style",
+  "routeLookNormal": "Normal",
+  "routeLook3d": "3D",
+  "routeLookLed": "LED",
+  "routeLineColor": "Line color",
+  "importRoute": "Import a route",
+  "importRouteHint": "GPX or FIT · Strava, Garmin, Komoot",
+  "routeNoneFound": "No route in that file",
+  "routeAlreadyHere": "Those routes were already here",
+  "routesAdded": "{n, plural, =1{Route added} other{{n} routes added}}",
+  "routeAdd": "Add the route",
+  "routeAddHint": "GPX or FIT from your watch, Strava or Komoot",
+  "@routesAdded": {"placeholders": {"n": {"type": "int"}}},
+
+  "useRuler": "Use the ruler",
+
+  "aiSetting": "Features with AI",
+  "aiSettingHint": "Shows the options to ask your own assistant for a routine or a meal. GymMane never talks to an AI: you copy and paste.",
+  "importPasteHintNoAi": "Paste a routine here: one shared from GymMane, JSON or CSV.",
+
+  "momentAddNote": "Add a note",
+  "momentNoteTitle": "Photo note",
+  "momentNoteHint": "Pump, lighting, time of day…",
+
+  "saveChangesPickBody": "Pick the changes to keep. Next time you start the routine, it will have them.",
+
+  "stretchStartNow": "Start now",
+  "stretchStartHint": "A session with just this stretch, to log it",
+  "stretchAddToSession": "Add to the workout",
+  "stretchAddHint": "It goes into the workout you have open",
+
+  "hevyPasteRow": "Paste a workout from Hevy",
+  "hevyPasteHint": "In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.",
+  "hevyPasteNothing": "No sets in this text yet.",
+  "hevyImport": "Add to history",
+
+  "routesBeta": "Routes",
+  "routesBetaHint": "Runs, rides and hikes from GPX or FIT files",
+
+  "routeBestsCaps": "BESTS",
+  "routeRecord": "Record",
+  "routeLongest": "Longest",
+  "routeYourBest": "Your best {time}",
+  "@routeYourBest": {"placeholders": {"time": {"type": "String"}}},
+
+  "widgetGlassSetting": "See-through background",
+  "widgetGlassHint": "Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred."
 }

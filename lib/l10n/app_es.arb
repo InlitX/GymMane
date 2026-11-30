@@ -916,6 +916,7 @@
   "repCount": "{n, plural, =1{{n} rep} other{{n} reps}}",
   "prBestSet": "Mejor serie",
   "weekStartSetting": "La semana empieza el",
+  "streakByGoalSetting": "Racha por objetivo semanal",
   "stepOutOfWorkout": "Pausar y salir",
   "saveToRoutine": "GUARDAR CAMBIOS EN LA RUTINA",
   "routineUpdated": "Rutina actualizada",
@@ -2473,6 +2474,8 @@
   "helpPhoneA": "Exporta una copia en Ajustes › {section} y ábrela en el móvil nuevo con «{import}».",
   "helpSlowQ": "La app va lenta en mi móvil",
   "helpSlowA": "Ajustes › {section} › {perf} › {lite}. Quita el desenfoque, que es lo que más pesa.",
+  "helpStreakQ": "¿Por qué se ha roto mi racha?",
+  "helpStreakA": "Con un plan semanal, un día planeado sin entreno la rompe. Marca el día como libre con una pulsación larga en Inicio, o activa Ajustes › {section} › {row} para que solo cuente tu objetivo semanal.",
   "helpPlatesQ": "¿Cuántos discos pongo en la barra?",
   "helpPlatesA": "Usa «{tool}» en Herramientas. Los discos y la barra de tu gimnasio se configuran en «{places}».",
   "helpRaceQ": "¿Cómo me comparo con mi último entreno?",
@@ -2615,6 +2618,9 @@
   "recoveryRest": "Descanso",
   "recoveryStart": "Empezar temporizador",
   "recoveryJustLog": "Apuntar sin temporizador",
+  "recoveryWhen": "Cuándo",
+  "recoveryWhenHelp": "¿Cuándo fue la sesión?",
+  "recoveryErrFuture": "Esa hora aún no ha llegado",
   "recoveryRoundOf": "Ronda {n} de {total}",
   "recoveryPause": "Pausa",
   "recoveryResume": "Seguir",
@@ -2800,5 +2806,65 @@
   "scannerKicker": "App de la comunidad · no es parte de GymMane",
   "scannerBody": "Escaneas el código y te manda el alimento listo para revisar.",
   "scannerBody2": "Busca los productos en Internet, por eso va en su propia app.",
-  "scannerGet": "Descargar GymMane Scanner"
+  "scannerGet": "Descargar GymMane Scanner",
+
+  "routeDistanceCaps": "DISTANCIA",
+  "routeSplits": "Parciales",
+  "routePaceCaps": "RITMO",
+  "routeLabel": "Ruta",
+
+  "routeMoving": "Tiempo en movimiento",
+  "routeClimb": "Desnivel",
+  "routeHeart": "Pulso medio",
+  "routeSpeed": "Velocidad media",
+  "routeEnergy": "Calorías",
+
+  "routeBpm": "ppm",
+
+  "routeLook": "Estilo de la ruta",
+  "routeLookNormal": "Normal",
+  "routeLook3d": "3D",
+  "routeLookLed": "LED",
+  "routeLineColor": "Color de la línea",
+  "importRoute": "Importar ruta",
+  "importRouteHint": "GPX o FIT · Strava, Garmin, Komoot",
+  "routeNoneFound": "Ese archivo no trae ninguna ruta",
+  "routeAlreadyHere": "Esas rutas ya estaban",
+  "routesAdded": "{n, plural, =1{Ruta añadida} other{{n} rutas añadidas}}",
+  "routeAdd": "Añadir la ruta",
+  "routeAddHint": "GPX o FIT de tu reloj, Strava o Komoot",
+
+  "useRuler": "Usar la regla",
+
+  "aiSetting": "Funciones con IA",
+  "aiSettingHint": "Muestra las opciones de pedirle una rutina o una comida a tu propio asistente. GymMane nunca habla con una IA: tú copias y pegas.",
+  "importPasteHintNoAi": "Pega aquí una rutina: una compartida desde GymMane, JSON o CSV.",
+
+  "momentAddNote": "Añadir nota",
+  "momentNoteTitle": "Nota de la foto",
+  "momentNoteHint": "Bombeo, luz, hora del día…",
+
+  "saveChangesPickBody": "Elige qué cambios guardar. La próxima vez que empieces la rutina, los tendrá.",
+
+  "stretchStartNow": "Empezar ahora",
+  "stretchStartHint": "Un entreno solo con este estiramiento, para registrarlo",
+  "stretchAddToSession": "Añadir al entreno",
+  "stretchAddHint": "Se suma al entreno que tienes abierto",
+
+  "hevyPasteRow": "Pegar un entreno de Hevy",
+  "hevyPasteHint": "En Hevy, comparte el entreno como texto, cópialo y pégalo aquí. Los ejercicios se buscan en la biblioteca por su nombre.",
+  "hevyPasteNothing": "Todavía no hay series en este texto.",
+  "hevyImport": "Añadir al historial",
+
+  "routesBeta": "Rutas",
+  "routesBetaHint": "Carreras, bici y rutas desde archivos GPX o FIT",
+
+  "routeBestsCaps": "MARCAS",
+  "routeRecord": "Récord",
+  "routeLongest": "Más larga",
+  "routeYourBest": "Tu mejor: {time}",
+  "@routeYourBest": {"placeholders": {"time": {"type": "String"}}},
+
+  "widgetGlassSetting": "Fondo translúcido",
+  "widgetGlassHint": "Deja ver el fondo de pantalla detrás de los widgets. En Samsung con One UI 7 o posterior se ve desenfocado."
 }

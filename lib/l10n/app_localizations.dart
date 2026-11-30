@@ -5654,12 +5654,6 @@ abstract class AppLocalizations {
   /// **'Streak by weekly goal'**
   String get streakByGoalSetting;
 
-  /// No description provided for @streakByGoalHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Any days count, as long as each week reaches your goal. A week can only break it once it\'s over'**
-  String get streakByGoalHint;
-
   /// No description provided for @stepOutOfWorkout.
   ///
   /// In en, this message translates to:
@@ -16087,6 +16081,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get GymMane Scanner'**
   String get scannerGet;
+
+  /// No description provided for @routeDistanceCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'DISTANCE'**
+  String get routeDistanceCaps;
+
+  /// No description provided for @routeSplits.
+  ///
+  /// In en, this message translates to:
+  /// **'Splits'**
+  String get routeSplits;
+
+  /// No description provided for @routePaceCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'PACE'**
+  String get routePaceCaps;
+
+  /// No description provided for @routeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get routeLabel;
+
+  /// No description provided for @routeMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving time'**
+  String get routeMoving;
+
+  /// No description provided for @routeClimb.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevation gain'**
+  String get routeClimb;
+
+  /// No description provided for @routeHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg heart rate'**
+  String get routeHeart;
+
+  /// No description provided for @routeSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg speed'**
+  String get routeSpeed;
+
+  /// No description provided for @routeEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get routeEnergy;
+
+  /// No description provided for @routeBpm.
+  ///
+  /// In en, this message translates to:
+  /// **'bpm'**
+  String get routeBpm;
+
+  /// No description provided for @routeLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Route style'**
+  String get routeLook;
+
+  /// No description provided for @routeLookNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get routeLookNormal;
+
+  /// No description provided for @routeLook3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D'**
+  String get routeLook3d;
+
+  /// No description provided for @routeLookLed.
+  ///
+  /// In en, this message translates to:
+  /// **'LED'**
+  String get routeLookLed;
+
+  /// No description provided for @routeLineColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Line color'**
+  String get routeLineColor;
+
+  /// No description provided for @importRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a route'**
+  String get importRoute;
+
+  /// No description provided for @importRouteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'GPX or FIT · Strava, Garmin, Komoot'**
+  String get importRouteHint;
+
+  /// No description provided for @routeNoneFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No route in that file'**
+  String get routeNoneFound;
+
+  /// No description provided for @routeAlreadyHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Those routes were already here'**
+  String get routeAlreadyHere;
+
+  /// No description provided for @routesAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Route added} other{{n} routes added}}'**
+  String routesAdded(int n);
+
+  /// No description provided for @routeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the route'**
+  String get routeAdd;
+
+  /// No description provided for @routeAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'GPX or FIT from your watch, Strava or Komoot'**
+  String get routeAddHint;
+
+  /// No description provided for @useRuler.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the ruler'**
+  String get useRuler;
+
+  /// No description provided for @aiSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Features with AI'**
+  String get aiSetting;
+
+  /// No description provided for @aiSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the options to ask your own assistant for a routine or a meal. GymMane never talks to an AI: you copy and paste.'**
+  String get aiSettingHint;
+
+  /// No description provided for @importPasteHintNoAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a routine here: one shared from GymMane, JSON or CSV.'**
+  String get importPasteHintNoAi;
+
+  /// No description provided for @momentAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get momentAddNote;
+
+  /// No description provided for @momentNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo note'**
+  String get momentNoteTitle;
+
+  /// No description provided for @momentNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pump, lighting, time of day…'**
+  String get momentNoteHint;
+
+  /// No description provided for @saveChangesPickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the changes to keep. Next time you start the routine, it will have them.'**
+  String get saveChangesPickBody;
+
+  /// No description provided for @stretchStartNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Start now'**
+  String get stretchStartNow;
+
+  /// No description provided for @stretchStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A session with just this stretch, to log it'**
+  String get stretchStartHint;
+
+  /// No description provided for @stretchAddToSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the workout'**
+  String get stretchAddToSession;
+
+  /// No description provided for @stretchAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes into the workout you have open'**
+  String get stretchAddHint;
+
+  /// No description provided for @hevyPasteRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a workout from Hevy'**
+  String get hevyPasteRow;
+
+  /// No description provided for @hevyPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.'**
+  String get hevyPasteHint;
+
+  /// No description provided for @hevyPasteNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No sets in this text yet.'**
+  String get hevyPasteNothing;
+
+  /// No description provided for @hevyImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to history'**
+  String get hevyImport;
+
+  /// No description provided for @routesBeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Routes'**
+  String get routesBeta;
+
+  /// No description provided for @routesBetaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs, rides and hikes from GPX or FIT files'**
+  String get routesBetaHint;
+
+  /// No description provided for @routeBestsCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'BESTS'**
+  String get routeBestsCaps;
+
+  /// No description provided for @routeRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get routeRecord;
+
+  /// No description provided for @routeLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get routeLongest;
+
+  /// No description provided for @routeYourBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best {time}'**
+  String routeYourBest(String time);
+
+  /// No description provided for @widgetGlassSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'See-through background'**
+  String get widgetGlassSetting;
+
+  /// No description provided for @widgetGlassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.'**
+  String get widgetGlassHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
