@@ -3118,6 +3118,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get weekStartSetting => 'Tydzień zaczyna się w';
 
   @override
+  String get streakByGoalSetting => 'Streak by weekly goal';
+
+  @override
+  String get streakByGoalHint =>
+      'Any days count, as long as each week reaches your goal. A week can only break it once it\'s over';
+
+  @override
   String get stepOutOfWorkout => 'Wstrzymaj i wyjdź';
 
   @override
@@ -8364,6 +8371,14 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String helpSlowA(String section, String perf, String lite) {
     return 'Ustawienia › $section › $perf › $lite. Wyłącza rozmycie, najcięższą część.';
+  }
+
+  @override
+  String get helpStreakQ => 'Why did my streak break?';
+
+  @override
+  String helpStreakA(String section, String row) {
+    return 'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › $section › $row so only your weekly goal counts.';
   }
 
   @override

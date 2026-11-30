@@ -1,3 +1,7 @@
 recoveryWhen
 recoveryWhenHelp
 recoveryErrFuture
+streakByGoalSetting
+streakByGoalHint
+helpStreakQ
+helpStreakA
