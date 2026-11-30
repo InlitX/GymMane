@@ -394,6 +394,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     if (named != null && named.trim().isNotEmpty) return named;
     final count = <String, int>{};
     final lifts = s.exercises.where((e) => countsForMuscles(e.id));
+    if (lifts.isEmpty && s.exercises.length == 1) return t.catalogName(s.exercises.single.id, s.exercises.single.name);
     for (final e in lifts.isEmpty ? s.exercises : lifts) {
       final g = muscleGroup(e.primary);
       count[g] = (count[g] ?? 0) + e.workingSets.length;
@@ -1199,6 +1200,33 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     if (next == recoverySpeed) return;
     recoverySpeed = next;
     _persist();
+    notifyListeners();
+  }
+
+  void setRouteLook({int? style, int? color, bool themeColor = false}) {
+    if (style != null) routeStyle = style.clamp(0, 2);
+    if (themeColor) {
+      routeColor = null;
+    } else if (color != null) {
+      routeColor = color;
+    }
+    _persist();
+    notifyListeners();
+  }
+
+  void attachRoute(LoggedSession s, ParsedSession from) {
+    if (!sessions.contains(s) || from.route == null) return;
+    s.route = from.route;
+    s.hrAvg ??= from.hrAvg;
+    s.hrMax ??= from.hrMax;
+    final km = from.exercises.expand((e) => e.sets).map((x) => x.km ?? 0).fold(0.0, math.max);
+    final e = s.exercises.where(loggedDistance).firstOrNull;
+    if (e != null && km > 0 && e.sets.isNotEmpty && e.sets.every((x) => (x.km ?? 0) <= 0)) {
+      final x = e.sets.first;
+      e.sets[0] = LoggedSet(x.reps, x.weight, kind: x.kind, rpe: x.rpe, sec: x.sec, km: km, note: x.note, left: x.left, right: x.right);
+    }
+    healthSave(s);
+    persistNow();
     notifyListeners();
   }
 

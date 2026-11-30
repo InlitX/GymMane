@@ -1,3 +1,5 @@
+import 'route_track.dart';
+
 enum SetKind { normal, warmup, drop, failure, restPause, cluster }
 
 SetKind setKindFrom(Object? raw) {
@@ -136,7 +138,7 @@ class LoggedExercise {
 }
 
 class LoggedSession {
-  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.deload = false}) {
+  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.deload = false, this.route}) {
     for (final e in exercises) {
       e.on ??= date;
     }
@@ -151,6 +153,7 @@ class LoggedSession {
   int? sleep;
   int? energy;
   final bool deload;
+  RouteTrack? route;
 
   DateTime get day => date.subtract(Duration(seconds: durationSec));
   double get volume => exercises.fold(0.0, (s, e) => s + (e..on ??= date).volume);
@@ -167,6 +170,7 @@ class LoggedSession {
         if (sleep != null) 'sl': sleep,
         if (energy != null) 'en': energy,
         if (deload) 'dl': true,
+        if (route != null) 'rt': route!.toJson(),
       };
   factory LoggedSession.fromJson(Map<String, dynamic> j) => LoggedSession(
         DateTime.parse(j['d'] as String),
@@ -179,6 +183,7 @@ class LoggedSession {
         sleep: (j['sl'] as num?)?.toInt().clamp(1, 5),
         energy: (j['en'] as num?)?.toInt().clamp(1, 5),
         deload: j['dl'] == true,
+        route: RouteTrack.fromJson(j['rt']),
       );
 }
 

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 
 import '../catalog/garmin_exercises.dart';
+import '../models/route_track.dart';
 import 'workout_import.dart';
 
 const _fitEpoch = 631065600;
@@ -65,13 +66,26 @@ class _Def {
 }
 
 class _FitSession {
-  _FitSession(this.start, this.elapsed, this.timer, this.sport, this.subSport, this.meters);
+  _FitSession(this.start, this.elapsed, this.timer, this.sport, this.subSport, this.meters,
+      {this.hrAvg, this.hrMax, this.ascent});
   final int? start;
   final int? elapsed;
   final int? timer;
   final int? sport;
   final int? subSport;
   final int? meters;
+  final int? hrAvg;
+  final int? hrMax;
+  final int? ascent;
+}
+
+class _FitRecord {
+  _FitRecord(this.time, this.lat, this.lon, this.ele, this.hr);
+  final int? time;
+  final int? lat;
+  final int? lon;
+  final double? ele;
+  final int? hr;
 }
 
 class _FitSet {
@@ -92,6 +106,7 @@ class _FitReader {
   final ByteData data;
   final _sessions = <_FitSession>[];
   final _sets = <_FitSet>[];
+  final _points = <_FitRecord>[];
   final _titles = <int, String>{};
   int? _created;
   int? _fileType;
@@ -176,7 +191,11 @@ class _FitReader {
         _fileType = n(0);
         _created = n(4);
       case 18:
-        _sessions.add(_FitSession(n(2) ?? n(253) ?? time, n(7), n(8), n(5), n(6), n(9)));
+        _sessions.add(_FitSession(n(2) ?? n(253) ?? time, n(7), n(8), n(5), n(6), n(9),
+            hrAvg: n(16), hrMax: n(17), ascent: n(22)));
+      case 20:
+        final alt = n(78) ?? n(2);
+        _points.add(_FitRecord(n(253) ?? time, n(0), n(1), alt == null ? null : alt / 5 - 500, n(3)));
       case 225:
         if (n(5) == 1) _sets.add(_FitSet(n(6) ?? n(254), n(0), n(3), n(4), n(7), n(8)));
       case 264:
@@ -278,9 +297,30 @@ class _FitReader {
             ..sets.add(ParsedSet(0, 0, sec: timer, km: km > 0 ? double.parse(km.toStringAsFixed(3)) : null)));
         }
       }
-      if (session.exercises.isNotEmpty) out.add(session);
+      if (session.exercises.isEmpty) continue;
+      session.hrAvg = info.hrAvg;
+      session.hrMax = info.hrMax;
+      final route = _route(info, infos.length == 1);
+      if (route != null) {
+        session.route = route.track;
+        session.hrAvg ??= route.hrAvg;
+        session.hrMax ??= route.hrMax;
+      }
+      out.add(session);
     }
     return out;
+  }
+
+  RouteBuild? _route(_FitSession info, bool only) {
+    final from = info.start;
+    final to = from == null ? null : from + ((info.elapsed ?? info.timer ?? 0) / 1000).round();
+    const k = 180 / 2147483648;
+    final samples = [
+      for (final r in _points)
+        if (r.lat != null && r.lon != null && (only || (r.time != null && from != null && r.time! >= from && r.time! <= to!)))
+          RouteSample(r.lat! * k, r.lon! * k, time: r.time == null ? null : _date(r.time!), ele: r.ele, hr: r.hr),
+    ];
+    return RouteTrack.fromSamples(samples, climb: info.ascent);
   }
 
   int _owner(_FitSet s, List<_FitSession> infos) {

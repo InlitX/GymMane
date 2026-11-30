@@ -112,6 +112,8 @@ abstract class FitCore extends ChangeNotifier {
 
   int muscleGoalAll = 12;
   int recoverySpeed = 1;
+  int routeStyle = 0;
+  int? routeColor;
 
   final Map<String, Map<int, int>> videoMarks = {};
 
