@@ -409,7 +409,11 @@ class ProgressScreen extends StatelessWidget {
     for (final session in fit.sessions) {
       final day = DateTime(session.day.year, session.day.month, session.day.day);
       final i = day.difference(start).inDays;
-      if (i >= 0 && i < 7) sets[i] += session.setCount;
+      if (i < 0 || i >= 7) continue;
+      for (final e in session.exercises) {
+        final ex = fit.exerciseById(e.id);
+        if (ex == null || fit.kindOf(ex) != 'stretch') sets[i] += e.workingSets.length;
+      }
     }
     final top = sets.fold(0, (m, v) => v > m ? v : m);
     final todayIndex = fit.todayIndex;
@@ -2933,9 +2937,12 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
     child: Row(
       children: [
-        SizedBox(
-          width: 22,
-          child: Text('${i + 1}', style: AppTheme.d(15, weight: FontWeight.w700, color: gc.text)),
+        Padding(
+          padding: const EdgeInsets.only(top: 15),
+          child: SizedBox(
+            width: 22,
+            child: Text('${i + 1}', style: AppTheme.d(15, weight: FontWeight.w700, color: gc.text)),
+          ),
         ),
         if (distance) ...[
           cell(t.distanceCol(fit.distanceUnitFor(e.id)).replaceAll(RegExp(r'\s*\(.*\)'), ''), fit.distanceValueFor(e.id, set.km ?? 0),

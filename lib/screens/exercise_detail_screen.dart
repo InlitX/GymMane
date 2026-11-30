@@ -190,6 +190,10 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         ],
       ),
       const SizedBox(height: 18),
+      if (fit.kindOf(ex) == 'stretch') ...[
+        _startNowRow(gc, ex),
+        const SizedBox(height: 10),
+      ],
       _addToRoutineRow(context, gc, ex),
       if (!desktop) ...[
         const SizedBox(height: 10),
@@ -822,6 +826,55 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 ),
               ),
               Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _startNowRow(GymColors gc, Exercise ex) {
+    final open = fit.sessionOpen;
+    return Semantics(
+      button: true,
+      child: Pressable(
+        onTap: () {
+          HapticFeedback.selectionClick();
+          fit.startWithExercise(ex.id);
+        },
+        scale: 0.98,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            children: [
+              _rowIcon(gc, PhosphorIconsRegular.personSimpleTaiChi, true),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(open ? t.stretchAddToSession : t.stretchStartNow,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
+                    const SizedBox(height: 3),
+                    Text(open ? t.stretchAddHint : t.stretchStartHint,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(color: gc.accent, shape: BoxShape.circle),
+                child: Icon(open ? PhosphorIconsBold.plus : PhosphorIconsFill.play, size: 14, color: gc.onEmber),
+              ),
             ],
           ),
         ),
