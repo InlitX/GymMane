@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:archive/archive.dart';
 
 import '../catalog/opengym_ids.dart';
+import '../models/route_track.dart';
 
 const double _lbPerKg = 2.2046226218;
 
@@ -19,6 +20,7 @@ enum ImportFormat {
   gymmane,
   openGym,
   garmin,
+  gpx,
   generic,
   hevyWeights,
   strongWeights,
@@ -58,10 +60,14 @@ class ParsedExercise {
 }
 
 class ParsedSession {
-  ParsedSession(this.date, this.durationSec);
-  final DateTime date;
+  ParsedSession(this.date, this.durationSec, {this.route, this.hrAvg, this.hrMax, this.name});
+  DateTime date;
+  String? name;
   final int durationSec;
   final List<ParsedExercise> exercises = [];
+  RouteTrack? route;
+  int? hrAvg;
+  int? hrMax;
 }
 
 class ImportResult {
@@ -862,3 +868,111 @@ List<List<String>> _rows(String text, String delim) {
   if (field.isNotEmpty || row.isNotEmpty) endRow();
   return rows;
 }
+
+final _hevySet = RegExp(r'^(?:set|serie|série|satz)?\s*(?:\d+|w\d*|d\d*|f\d*)\s*:\s*(.+)$', caseSensitive: false);
+final _hevyLoad = RegExp(r'(\d+(?:[.,]\d+)?)\s*(kgs?|lbs?)\s*[x×]\s*(\d+)', caseSensitive: false);
+final _hevyReps = RegExp(r'^(\d+)\s*(?:reps?)?\b', caseSensitive: false);
+final _hevyTime = RegExp(r'(?:(\d+)\s*h\b\s*)?(?:(\d+)\s*min\s*)?(?:(\d+)\s*s\b)?', caseSensitive: false);
+final _hevyKm = RegExp(r'(\d+(?:[.,]\d+)?)\s*(km|mi)\b', caseSensitive: false);
+final _hevyRpe = RegExp(r'@\s*(\d+(?:[.,]\d+)?)\s*rpe', caseSensitive: false);
+final _hevyDate = RegExp(
+    r'(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})(?:\D+(\d{1,2}):(\d{2})\s*([ap]\.?m\.?)?)?',
+    caseSensitive: false);
+const _hevyMonths = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+DateTime? _hevyWhen(String line) {
+  final m = _hevyDate.firstMatch(line);
+  if (m == null) return null;
+  final month = _hevyMonths.indexOf(m.group(1)!.toLowerCase()) + 1;
+  var hour = int.tryParse(m.group(4) ?? '') ?? 12;
+  final minute = int.tryParse(m.group(5) ?? '') ?? 0;
+  final half = (m.group(6) ?? '').toLowerCase();
+  if (half.startsWith('p') && hour < 12) hour += 12;
+  if (half.startsWith('a') && hour == 12) hour = 0;
+  return DateTime(int.parse(m.group(3)!), month, int.parse(m.group(2)!), hour.clamp(0, 23), minute.clamp(0, 59));
+}
+
+ParsedSet? _hevySetOf(String v) {
+  final rpe = _number(_hevyRpe.firstMatch(v)?.group(1) ?? '');
+  final load = _hevyLoad.firstMatch(v);
+  if (load != null) {
+    final w = _number(load.group(1)!) ?? 0;
+    final lb = load.group(2)!.toLowerCase().startsWith('lb');
+    return ParsedSet(int.parse(load.group(3)!), lb ? w / _lbPerKg : w, rpe: rpe);
+  }
+  final km = _hevyKm.firstMatch(v);
+  final time = _hevyTime.allMatches(v).where((m) => m.group(0)!.trim().isNotEmpty).firstOrNull;
+  var sec = 0;
+  if (time != null) {
+    sec = (int.tryParse(time.group(1) ?? '') ?? 0) * 3600 +
+        (int.tryParse(time.group(2) ?? '') ?? 0) * 60 +
+        (int.tryParse(time.group(3) ?? '') ?? 0);
+  }
+  if (km != null) {
+    final d = _number(km.group(1)!) ?? 0;
+    final miles = km.group(2)!.toLowerCase() == 'mi';
+    return ParsedSet(0, 0, km: miles ? d * 1.609344 : d, sec: sec > 0 ? sec : null, rpe: rpe);
+  }
+  final reps = _hevyReps.firstMatch(v.trim());
+  if (reps != null && !RegExp(r'^\d+\s*(?:h|min|s)\b', caseSensitive: false).hasMatch(v.trim())) {
+    return ParsedSet(int.parse(reps.group(1)!), 0, rpe: rpe);
+  }
+  if (sec > 0) return ParsedSet(0, 0, sec: sec, rpe: rpe);
+  return null;
+}
+
+ParsedSession? parseHevyText(String text, {DateTime? fallbackDate}) {
+  String? title;
+  DateTime? when;
+  final exercises = <ParsedExercise>[];
+  ParsedExercise? current;
+  final pending = <String>[];
+  for (final raw in const LineSplitter().convert(text)) {
+    final line = raw.trim();
+    if (line.contains('hevy.com') || line.startsWith('@')) continue;
+    if (line.isEmpty) {
+      if (current == null && title == null && exercises.isEmpty && pending.isNotEmpty) title = pending.first;
+      pending.clear();
+      current = null;
+      continue;
+    }
+    final set = _hevySet.firstMatch(line);
+    final parsed = set == null ? null : _hevySetOf(set.group(1)!);
+    if (parsed != null) {
+      if (current == null) {
+        if (pending.isEmpty) continue;
+        var name = pending.first;
+        if (title == null && exercises.isEmpty && pending.length >= 2) {
+          title = pending.first;
+          name = pending[1];
+        }
+        current = ParsedExercise(name, null);
+        exercises.add(current);
+        pending.clear();
+      }
+      current.sets.add(parsed);
+      continue;
+    }
+    if (when == null) {
+      final d = _hevyWhen(line);
+      if (d != null) {
+        when = d;
+        continue;
+      }
+    }
+    if (current != null) {
+      current = null;
+      pending
+        ..clear()
+        ..add(line);
+    } else {
+      pending.add(line);
+    }
+  }
+  exercises.removeWhere((e) => e.sets.isEmpty);
+  if (exercises.isEmpty) return null;
+  final session = ParsedSession(when ?? fallbackDate ?? DateTime.now(), 0, name: title);
+  session.exercises.addAll(exercises);
+  return session;
+}
+

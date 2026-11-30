@@ -399,4 +399,69 @@ void main() {
       expect(soccer.sets.single.sec, 5400);
     });
   });
+
+  group('#483 pegar un entreno de Hevy', () {
+    const text = '''🍗 DAY "THU": LEG ROASTER & THE S-CORE
+Thursday, Nov 19, 2026 at 8:08 PM
+
+Warm Up
+Set 1: 4min 48s
+
+Goblet Squat
+Set 1: 6 kg x 20 @ 8 rpe
+Set 2: 6 kg x 20 @ 8.5 rpe
+
+Bulgarian Split Squat (Dumbbell)
+Set 1: 6 kg x 15 @ 8.5 rpe
+Set 2: 6 kg x 15 @ 9.5 rpe
+
+Sissy Squat (Weighted)
+Set 1: 0 kg x 25
+
+Bench Press (Barbell)
+Set 1: 135 lbs x 8
+
+Reverse Crunch
+Set 1: 20 reps @ 9 rpe
+Set 2: 20 reps @ 9.5 rpe
+
+Running
+Set 1: 1.5 km - 9min 30s
+
+@hevyapp
+https://hevy.com/workout/abc''';
+
+    test('lee nombre, fecha y todas las series', () {
+      final s = parseHevyText(text)!;
+      expect(s.name, '🍗 DAY "THU": LEG ROASTER & THE S-CORE');
+      expect(s.date, DateTime(2026, 11, 19, 20, 8));
+      expect(s.exercises.map((e) => e.name), [
+        'Warm Up',
+        'Goblet Squat',
+        'Bulgarian Split Squat (Dumbbell)',
+        'Sissy Squat (Weighted)',
+        'Bench Press (Barbell)',
+        'Reverse Crunch',
+        'Running',
+      ]);
+      expect(s.exercises[0].sets.single.sec, 288);
+      final goblet = s.exercises[1].sets;
+      expect([for (final x in goblet) (x.weightKg, x.reps, x.rpe)], [(6.0, 20, 8.0), (6.0, 20, 8.5)]);
+      expect(s.exercises[3].sets.single.reps, 25);
+      expect(s.exercises[4].sets.single.weightKg, closeTo(61.2, 0.1));
+      expect(s.exercises[5].sets.map((x) => x.reps), [20, 20]);
+      final run = s.exercises[6].sets.single;
+      expect(run.km, 1.5);
+      expect(run.sec, 570);
+    });
+
+    test('sin series no hay entreno y sin fecha usa la de respaldo', () {
+      expect(parseHevyText('Hola\nqué tal'), isNull);
+      final day = DateTime(2026, 11, 2, 18);
+      final s = parseHevyText('Push\n\nBench Press\nSet 1: 60 kg x 8', fallbackDate: day)!;
+      expect(s.date, day);
+      expect(s.name, 'Push');
+      expect(s.exercises.single.sets.single.weightKg, 60);
+    });
+  });
 }
