@@ -8,6 +8,7 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/route_view.dart';
 import '../widgets/entrance.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/set_kind.dart';
@@ -314,10 +315,16 @@ class WorkoutHistoryCard extends StatelessWidget {
               ),
             ],
           ]),
-          const SizedBox(height: 12),
-          Container(height: 1, color: gc.border),
-          const SizedBox(height: 10),
-          for (final e in shown) _line(gc, e),
+          if (fit.routesOn && s.route != null) ...[
+            const SizedBox(height: 12),
+            RouteThumb(session: s),
+          ],
+          if (!fit.routesOn || s.route == null || shown.length > 1) ...[
+            const SizedBox(height: 12),
+            Container(height: 1, color: gc.border),
+            const SizedBox(height: 10),
+            for (final e in shown) _line(gc, e),
+          ],
           if (s.exercises.length > shown.length)
             Padding(
               padding: const EdgeInsets.only(top: 2),

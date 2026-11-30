@@ -1,11 +1,17 @@
+import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/models/route_track.dart';
+import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/fit_file.dart';
+import 'package:gymmane/services/gpx_file.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/workout_import.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/route_view.dart' show routeBestOver;
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _epoch = 631065600;
@@ -97,8 +103,152 @@ Uint8List _run(DateTime start) {
   return f.bytes();
 }
 
+const _semi = 2147483648 / 180;
+
+List<(double, double, double)> _loop(int n) => [
+      for (var i = 0; i < n; i++)
+        (
+          41.3870 + 0.0080 * math.sin(i / n * 2 * math.pi),
+          2.1700 + 0.0105 * (1 - math.cos(i / n * 2 * math.pi)),
+          20 + 18 * math.sin(i / n * math.pi),
+        ),
+    ];
+
+Uint8List _gpsRun(DateTime start) {
+  final f = _Fit();
+  final t = _at(start);
+  f.define(0, 0, [(0, 1, 0x00)]);
+  f.data(0, [4]);
+  f.define(1, 20, [(253, 4, 0x86), (0, 4, 0x85), (1, 4, 0x85), (2, 2, 0x84), (3, 1, 0x02)]);
+  final pts = _loop(400);
+  for (final (i, (lat, lon, ele)) in pts.indexed) {
+    f.data(1, [t + i * 5, (lat * _semi).round(), (lon * _semi).round(), ((ele + 500) * 5).round(), 140 + i % 20]);
+  }
+  f.define(2, 18, [(2, 4, 0x86), (7, 4, 0x86), (8, 4, 0x86), (5, 1, 0x00), (6, 1, 0x00), (9, 4, 0x86), (16, 1, 0x02), (17, 1, 0x02), (22, 2, 0x84)]);
+  f.data(2, [t, 2000000, 1995000, 1, 0, 520000, 151, 178, 37]);
+  return f.bytes();
+}
+
+String _gpx(DateTime start, {String type = 'running'}) {
+  final pts = _loop(600);
+  final b = StringBuffer('<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="OpenTracks" '
+      'xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v2">'
+      '<trk><name>Morning</name><type>$type</type>');
+  var clock = start.toUtc();
+  for (final seg in [pts.sublist(0, 300), pts.sublist(300)]) {
+    b.write('<trkseg>');
+    for (final (lat, lon, ele) in seg) {
+      b.write('<trkpt lat="$lat" lon="$lon"><ele>${ele.toStringAsFixed(1)}</ele>'
+          '<time>${clock.toIso8601String()}</time><extensions><gpxtpx:TrackPointExtension>'
+          '<gpxtpx:hr>150</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions></trkpt>');
+      clock = clock.add(const Duration(seconds: 3));
+    }
+    b.write('</trkseg>');
+    clock = clock.add(const Duration(minutes: 4));
+  }
+  b.write('</trk></gpx>');
+  return b.toString();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('routes', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.setUnits('kg');
+    });
+
+    final day = DateTime(2026, 11, 21, 8, 0);
+
+    test('a route added to a run logged by hand fills the map, heart rate and an empty distance', () {
+      final run = LoggedSession(day, 1800, [
+        LoggedExercise('running', 'Running', 'cardio', [LoggedSet(0, 0, sec: 1800)]),
+      ]);
+      fit.sessions.add(run);
+      fit.attachRoute(run, parseGpxFiles([_gpx(day)]).sessions.single);
+      expect(run.route, isNotNull);
+      expect(run.hrAvg, 150);
+      expect(run.exercises.single.sets.single.km!, closeTo(5.1, 0.6));
+      expect(run.exercises.single.sets.single.sec, 1800);
+    });
+
+    test('a FIT run with GPS records keeps its route, heart rate and climb', () {
+      final s = parseFitFiles([_gpsRun(day)]).sessions.single;
+      expect(s.exercises.single.name, 'Outdoor Run');
+      expect(s.hrAvg, 151);
+      expect(s.hrMax, 178);
+      final r = s.route!;
+      expect(r.climb, 37);
+      expect(r.hasTime, isTrue);
+      expect(r.hasEle, isTrue);
+      expect(r.points.length, inInclusiveRange(20, RouteTrack.maxPoints));
+      expect(r.isLoop, isTrue);
+      expect(r.length / 1000, closeTo(5.1, 0.6));
+      expect(r.kmSplits.length, 5);
+    });
+
+    test('a GPX from OpenTracks becomes a run with moving time, splits and its route', () {
+      final text = _gpx(day);
+      expect(looksLikeGpx(text.codeUnits), isTrue);
+      final result = parseGpxFiles([text]);
+      expect(result.format, ImportFormat.gpx);
+      final s = result.sessions.single;
+      final set = s.exercises.single.sets.single;
+      expect(s.exercises.single.name, 'Outdoor Run');
+      expect(set.km!, closeTo(5.1, 0.6));
+      expect(set.sec, 599 * 3 - 3);
+      expect(s.durationSec, 599 * 3 + 240);
+      expect(s.date, day.add(Duration(seconds: s.durationSec)));
+      expect(s.hrAvg, 150);
+      final r = s.route!;
+      expect(r.climb, inInclusiveRange(15, 20));
+      expect(r.kmSplits.length, set.km!.floor());
+      expect(r.kmSplits.every((x) => x > 200 && x < 500), isTrue);
+      expect(r.miSplits.length, (set.km! / kKmPerMile).floor());
+    });
+
+    test('the activity comes from the GPX type, or from the speed when there is none', () {
+      expect(gpxActivity('cycling', 20, 3600), 'Outdoor Cycling');
+      expect(gpxActivity('Laufen', 10, 3600), 'Outdoor Run');
+      expect(gpxActivity('9', 10, 3600), 'Outdoor Run');
+      expect(gpxActivity('Senderismo', 10, 3600 * 3), 'Hiking');
+      expect(gpxActivity(null, 30, 3600), 'Outdoor Cycling');
+      expect(gpxActivity(null, 4, 3600), 'Walking');
+      expect(gpxActivity(null, 10, 3600), 'Outdoor Run');
+    });
+
+    test('the route survives saving, and a zip of GPX files is read', () {
+      final zip = Archive()
+        ..addFile(ArchiveFile('tracks/a.gpx', 0, _gpx(day).codeUnits))
+        ..addFile(ArchiveFile('tracks/b.gpx', 0, _gpx(day.add(const Duration(days: 1)), type: 'cycling').codeUnits))
+        ..addFile(ArchiveFile('readme.txt', 2, 'hi'.codeUnits));
+      final files = gpxFilesFromZip(ZipEncoder().encode(zip));
+      expect(files, hasLength(2));
+      expect(fit.importParsedSessions(parseGpxFiles(files).sessions), 2);
+      expect(fit.importParsedSessions(parseGpxFiles(files).sessions), 0);
+      final saved = fit.sessions.first;
+      final back = LoggedSession.fromJson(jsonDecode(jsonEncode(saved.toJson())) as Map<String, dynamic>);
+      final a = saved.route!, b = back.route!;
+      expect(b.points.length, a.points.length);
+      expect(b.points.last.lat, closeTo(a.points.last.lat, 1e-5));
+      expect(b.points.last.t, a.points.last.t);
+      expect(b.points.last.ele, a.points.last.ele!.roundToDouble());
+      expect(b.kmSplits, a.kmSplits);
+      expect(b.climb, a.climb);
+      expect(back.hrAvg, 150);
+      expect(fit.sessions.last.exercises.single.id, 'outdoor-cycling');
+    });
+
+    test('a GPX without times or with garbage is skipped', () {
+      expect(parseGpxFiles(['<gpx><trk><trkseg><trkpt lat="1" lon="1"/><trkpt lat="1.01" lon="1"/></trkseg></trk></gpx>']).sessions,
+          isEmpty);
+      expect(parseGpxFiles(['not a gpx']).sessions, isEmpty);
+      expect(looksLikeGpx('date,exercise'.codeUnits), isFalse);
+    });
+  });
 
   group('garmin', () {
     setUp(() async {
@@ -171,6 +321,26 @@ void main() {
         ..data(1, [_at(day), 1000000, 1]);
       expect(parseFitFiles([course.bytes()]).sessions, isEmpty);
       expect(looksLikeFit('date,exercise'.codeUnits), isFalse);
+    });
+  });
+
+  group('rutas beta', () {
+    test('la mejor marca sale de los parciales seguidos más rápidos', () {
+      const splits = [300, 290, 310, 280, 295, 305];
+      expect(routeBestOver(splits, 1), 280);
+      expect(routeBestOver(splits, 5), 1475);
+      expect(routeBestOver(splits, 7), isNull);
+    });
+
+    test('el interruptor de rutas viene encendido y se guarda apagado', () async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      expect(fit.routesOn, isTrue);
+      fit.setRoutesOn(false);
+      expect(fit.toJson()['routes'], false);
+      fit.setRoutesOn(true);
+      expect(fit.toJson().containsKey('routes'), isFalse);
     });
   });
 }

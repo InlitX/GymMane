@@ -1,15 +1,19 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
+import '../services/route_import.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/route_view.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/ui_kit.dart';
@@ -34,6 +38,7 @@ class WorkoutViewScreen extends StatelessWidget {
       child: SheetPage(
         title: fit.sessionHeading(s),
         eyebrow: t.longDate(s.day),
+        badge: fit.routesOn && s.route != null ? BetaTag(t.sectionBeta, small: true) : null,
         onBack: fit.popRoute,
         actions: [
           RoundAction(
@@ -56,10 +61,25 @@ class WorkoutViewScreen extends StatelessWidget {
           ),
         ],
         children: [
-          Rise(index: 0, child: _Totals(session: s, records: broke)),
-          for (final (i, e) in s.exercises.indexed) ...[
+          Rise(
+            index: 0,
+            child: fit.routesOn && s.route != null ? RouteHeroCard(session: s, records: broke) : _Totals(session: s, records: broke),
+          ),
+          if (canAddRoute(s)) ...[
             const SizedBox(height: 12),
-            Rise(index: i + 1, child: _ExerciseCard(session: s, exercise: e, records: records)),
+            Rise(index: 1, child: RouteAddCard(onTap: () => addRouteTo(context, s))),
+          ],
+          if (RouteSplitsCard.shows(s)) ...[
+            const SizedBox(height: 12),
+            Rise(index: 1, child: RouteSplitsCard(session: s)),
+          ],
+          if (RouteBestsCard.shows(s)) ...[
+            const SizedBox(height: 12),
+            Rise(index: 2, child: RouteBestsCard(session: s)),
+          ],
+          for (final (i, e) in (fit.routesOn && s.route != null && s.exercises.length == 1 ? const <LoggedExercise>[] : s.exercises).indexed) ...[
+            const SizedBox(height: 12),
+            Rise(index: math.min(i + 2, 6), child: _ExerciseCard(session: s, exercise: e, records: records)),
           ],
         ],
       ),

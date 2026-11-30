@@ -17,6 +17,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/route_view.dart';
 import '../widgets/ui_kit.dart';
 
 Future<void> showStickerEditor(BuildContext context, LoggedSession session, {int prs = 0}) =>
@@ -397,7 +398,7 @@ class _Sticker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: _widths[layout.clamp(0, 5)],
+      width: (fit.routesOn && session.route != null && !streak ? _routeWidths : _widths)[layout.clamp(0, 5)],
       child: streak ? _streakBody() : _workoutBody(),
     );
   }
@@ -451,7 +452,116 @@ class _Sticker extends StatelessWidget {
   Widget _prs({TextAlign align = TextAlign.left}) =>
       Text(t.prCount(prs), textAlign: align, style: _s(12, FontWeight.w800, alpha: 0.9));
 
+  static const _routeWidths = [330.0, 280.0, 260.0, 220.0, 250.0, 330.0];
+
+  Widget _route(double width, {double? maxHeight, double stroke = 2.4}) {
+    final shape = RouteShape.of(session.route!);
+    final style = width < 80 && fit.routeStyle == 1 ? 0 : fit.routeStyle;
+    return SizedBox(
+      width: width,
+      height: routeStickerHeight(shape, style, width, maxHeight ?? width * 1.1),
+      child: CustomPaint(painter: routeStickerPainter(shape, style, color, stroke: stroke, light: _light)),
+    );
+  }
+
+  Widget _cell(String label, String value, {double size = 18, CrossAxisAlignment align = CrossAxisAlignment.start}) =>
+      Column(crossAxisAlignment: align, mainAxisSize: MainAxisSize.min, children: [
+        Text(label, maxLines: 1, style: _s(10.5, FontWeight.w600, alpha: 0.82, height: 1.15)),
+        const SizedBox(height: 2),
+        Ltr(child: Text(value, maxLines: 1, style: _s(size, FontWeight.w700, height: 1.1))),
+      ]);
+
+  Widget _grid(List<(String, String)> items, {double size = 18, double gap = 12}) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var row = 0; row < items.length; row += 2) ...[
+            if (row > 0) SizedBox(height: gap),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              for (var i = row; i < row + 2; i++)
+                Expanded(child: i < items.length ? _cell(items[i].$1, items[i].$2, size: size) : const SizedBox.shrink()),
+            ]),
+          ],
+        ],
+      );
+
+  Widget _routeBody() {
+    final stats = RouteStats.of(session);
+    final distance = '${stats.distance} ${stats.unit}';
+    final all = [for (final c in stats.grid()) c.$1 == t.routeMoving ? (sentenceCase(t.timeCaps), c.$2) : c];
+    final width = _routeWidths[layout.clamp(0, 5)];
+    final dateLine = showDate ? [const SizedBox(height: 10), _date()] : const <Widget>[];
+    switch (layout) {
+      case 1:
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          _route(width, maxHeight: 180),
+          const SizedBox(height: 16),
+          _grid(all.take(4).toList()),
+          ...dateLine,
+          const SizedBox(height: 12),
+          _mark(size: 11),
+        ]);
+      case 2:
+        return Column(mainAxisSize: MainAxisSize.min, children: [
+          _route(width * 0.72, maxHeight: 170),
+          const SizedBox(height: 14),
+          Ltr(child: FittedBox(child: Text(distance, style: _s(54, FontWeight.w800, height: 1, spacing: -1)))),
+          const SizedBox(height: 6),
+          Ltr(child: Text('${stats.time}   ${stats.pace}', style: _s(14, FontWeight.w600, alpha: 0.85))),
+          if (showDate) ...[const SizedBox(height: 8), _date(align: TextAlign.center)],
+          const SizedBox(height: 12),
+          _mark(size: 11),
+        ]);
+      case 3:
+        return Column(mainAxisSize: MainAxisSize.min, children: [
+          for (final (i, (label, value)) in [all.first, (stats.paceLabel, stats.pace), (sentenceCase(t.timeCaps), stats.time)].indexed) ...[
+            if (i > 0) const SizedBox(height: 14),
+            _cell(label, value, size: 30, align: CrossAxisAlignment.center),
+          ],
+          if (showDate) ...[const SizedBox(height: 14), _date(align: TextAlign.center)],
+          const SizedBox(height: 14),
+          _mark(size: 11),
+        ]);
+      case 4:
+        return Column(mainAxisSize: MainAxisSize.min, children: [
+          _route(width, maxHeight: 290, stroke: 2.8),
+          const SizedBox(height: 12),
+          _mark(size: 11),
+        ]);
+      case 5:
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Row(children: [
+            _route(58, maxHeight: 58, stroke: 1.8),
+            const SizedBox(width: 14),
+            Expanded(child: _cell(all.first.$1, all.first.$2, size: 17)),
+            Expanded(child: _cell(stats.paceLabel, stats.pace.split(' ').first, size: 17)),
+            Expanded(child: _cell(sentenceCase(t.timeCaps), stats.time, size: 17)),
+          ]),
+          const SizedBox(height: 10),
+          Row(children: [
+            _mark(size: 10),
+            if (showDate) ...[
+              const SizedBox(width: 10),
+              Flexible(child: Text(_dateLine, maxLines: 1, overflow: TextOverflow.ellipsis, style: _s(10.5, FontWeight.w600, alpha: 0.7))),
+            ],
+          ]),
+        ]);
+      default:
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            Expanded(child: _grid(all.take(6).toList(), size: 17, gap: 14)),
+            const SizedBox(width: 14),
+            _route(width * 0.5, maxHeight: 200),
+          ]),
+          ...dateLine,
+          const SizedBox(height: 12),
+          _mark(size: 11),
+        ]);
+    }
+  }
+
   Widget _workoutBody() {
+    if (fit.routesOn && session.route != null) return _routeBody();
     switch (layout) {
       case 1:
         return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
