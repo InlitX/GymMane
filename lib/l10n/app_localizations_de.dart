@@ -439,10 +439,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notifAlertChannelWhy => 'Zeigt sofort einen Hinweis, wenn deine Pause vorbei ist';
 
   @override
-  String get restOverTitle => 'Paue vorbei';
+  String get restOverTitle => 'Pause vorbei';
 
   @override
-  String get restOverBody => 'Weiter gehts, der nächse Satz wartet.';
+  String get restOverBody => 'Weiter gehts, der nächste Satz wartet.';
 
   @override
   String get allTimeSessions => 'TRAININGS';
@@ -1665,7 +1665,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bmiOverweight => 'Übergewichtig';
 
   @override
-  String get bmiObese => 'Stark Übergewichtig';
+  String get bmiObese => 'Stark übergewichtig';
 
   @override
   String get actSedentary => 'Sitzend';
@@ -2270,7 +2270,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get awardFirstStepName => 'Erster Schritt';
 
   @override
-  String get awardFirstStepLine => 'Willkommen bei GymMane. Das hier geht aufs haus.';
+  String get awardFirstStepLine => 'Willkommen bei GymMane. Das hier geht aufs Haus.';
 
   @override
   String get awardFirstWorkoutName => 'Erstes Training';
@@ -2873,7 +2873,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name: öffne die Datei mit GymMane, um sie hinzuzufügen.';
+    return '$name: Öffne die Datei mit GymMane, um sie hinzuzufügen.';
   }
 
   @override
@@ -3067,7 +3067,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Schick ihn deinem Partner, einem Freund oder deiner Familie. Sie bekommen eine kleine Datei, die sich in GymMane öffnet und ihn mit einem Tipp hinzufügt, samt Sätzen und Gewichten.';
+      'Schick ihn deinem Partner, einem Freund oder deiner Familie. Sie bekommen eine kleine Datei, die sich in GymMane öffnet und ihn mit einem Fingertipp hinzufügt, samt Sätzen und Gewichten.';
 
   @override
   String get removedFromRoutine => 'Aus dem Plan entfernt';
@@ -3380,7 +3380,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tapToPause => 'Tippen zum Pausieren';
 
   @override
-  String get holdPausedHint => 'Pausiert · tippen zum Fortsetzen';
+  String get holdPausedHint => 'Pausiert · Tippen zum Fortsetzen';
 
   @override
   String get finishHoldNow => 'Satz jetzt beenden';
@@ -3392,7 +3392,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get barWeightHint => 'Wird vom Scheibenrechner genutzt';
 
   @override
-  String get barWeightCustom => 'Eigenes · tippen zum Zurücksetzen';
+  String get barWeightCustom => 'Eigenes · Tippen zum Zurücksetzen';
 
   @override
   String get groupRename => 'Gruppe umbenennen';
@@ -3535,7 +3535,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get restInRoutineHint => 'Wie bei der Übung';
 
   @override
-  String get restInRoutineReset => 'Nur hier · tippen zum Zurücksetzen';
+  String get restInRoutineReset => 'Nur hier · Tippen zum Zurücksetzen';
 
   @override
   String get swapExercise => 'Übung tauschen';
