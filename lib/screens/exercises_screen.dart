@@ -613,8 +613,9 @@ void showCreateExerciseSheet(BuildContext context,
     isScrollControlled: true,
     backgroundColor: gc.bgRaised,
     shape: sheetShape(gc),
+    useSafeArea: true,
     builder: (sheetCtx) => Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(sheetCtx).viewInsets.bottom),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(sheetCtx).bottom),
       child: StatefulBuilder(
         builder: (sheetCtx, setSheet) {
           final mediaIsVideo = mediaPath != null && MediaStore.isVideo(mediaPath!);
