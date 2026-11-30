@@ -201,6 +201,44 @@ void main() {
       expect(r.exerciseIds, hasLength(3), reason: 'nada cambia hasta aceptar');
     });
 
+    test('#474 las reps fijas que cambias se proponen y se guardan', () {
+      final r = routineOf(['Barbell Bench Press']);
+      final bench = idOf('Barbell Bench Press');
+      fit.setPlannedSets(r.id, bench, const [PlannedSet(reps: 10), PlannedSet(reps: 10), PlannedSet(reps: 10)]);
+      fit.startRoutine(r);
+      for (var j = 0; j < 3; j++) {
+        fit.setSessionReps(0, j, 12);
+      }
+      expect(fit.sessionEditedRoutine, isTrue);
+      final edit = fit.sessionRoutineEdits.single;
+      expect(edit.key, 'reps:$bench');
+      expect(edit.detail, '10 → 12');
+      expect(edit.down, isFalse);
+      fit.saveSessionIntoRoutine();
+      expect(fit.plannedSets(r, bench).map((p) => p.reps), [12, 12, 12]);
+      expect(fit.sessionEditedRoutine, isFalse);
+    });
+
+    test('#474 bajar reps sale desmarcado y lo desmarcado no se guarda', () {
+      final r = routineOf(['Barbell Bench Press', 'Barbell Squat', 'Barbell Deadlift']);
+      final bench = idOf('Barbell Bench Press');
+      final dead = idOf('Barbell Deadlift');
+      fit.setPlannedSets(r.id, bench, const [PlannedSet(reps: 10), PlannedSet(reps: 10)]);
+      fit.startRoutine(r);
+      fit.setSessionReps(0, 0, 8);
+      fit.setSessionReps(0, 1, 8);
+      fit.removeSessionExercise(2);
+      fit.addExerciseToSession(idOf('Barbell Curl'));
+      final edits = {for (final e in fit.sessionRoutineEdits) e.key: e};
+      expect(edits['reps:$bench']!.down, isTrue);
+      final added = edits.values.singleWhere((e) => e.kind == 'add');
+      expect(added.ex.id, idOf('Barbell Curl'));
+      expect(edits.keys, contains('remove:$dead'));
+      fit.saveSessionIntoRoutine(skip: {'reps:$bench', 'remove:$dead', added.key});
+      expect(r.exerciseIds, [bench, idOf('Barbell Squat'), dead]);
+      expect(fit.plannedSets(r, bench).map((p) => p.reps), [10, 10]);
+    });
+
     test('una sesión suelta se guarda con el nombre elegido', () {
       fit.startRoutine(routineOf(['Barbell Bench Press']));
       fit.session!.routineId = null;

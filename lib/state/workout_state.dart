@@ -1860,6 +1860,21 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     notifyListeners();
   }
 
+  bool get sessionOpen => session != null && !session!.complete;
+
+  void startWithExercise(String id) {
+    if (sessionOpen) {
+      addExerciseToSession(id);
+      resumeSession();
+      return;
+    }
+    sessionPicks
+      ..clear()
+      ..add(id);
+    logDay = null;
+    startSession();
+  }
+
   void addExerciseToSession(String id) {
     final s = session;
     final ex = exerciseById(id);
@@ -2014,6 +2029,12 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         }
       }
       final entry = LoggedSession(s.loggedAt ?? DateTime.now(), s.summaryDuration ?? 0, logged, routineId: s.routineId, name: s.name, deload: s.deload);
+      final rated = _checkInBefore;
+      if (rated != null) {
+        entry.sleep = rated.sleep;
+        entry.energy = rated.energy;
+      }
+      _checkInBefore = null;
       sessions.add(entry);
       sessions.sort((a, b) => a.date.compareTo(b.date));
       _rotationBefore = (rotationNextId, rotationRestDay);
@@ -2111,7 +2132,121 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (r == null) return false;
     final now = [for (final l in _routineLayout) l.keep ? l.slot! : '+${l.e.id}'];
     final before = [for (final x in routineSlots(r)) x.slot];
-    return now.join('|') != before.join('|') || _sessionSetChanges.isNotEmpty;
+    return now.join('|') != before.join('|') || _sessionSetChanges.isNotEmpty || _sessionValueChanges.isNotEmpty;
+  }
+
+  static String _valuesLabel(List<String> v) => v.toSet().length == 1 ? v.first : v.join(' · ');
+
+  List<({Exercise ex, String slot, bool reps, String from, String to, bool down})> get _sessionValueChanges {
+    final r = sessionRoutine;
+    final s = session;
+    if (r == null || s == null || s.deload) return const [];
+    final out = <({Exercise ex, String slot, bool reps, String from, String to, bool down})>[];
+    final tuned = {for (final v in _votes.values) v.exId};
+    for (final l in _routineLayout) {
+      final slot = l.slot;
+      if (!l.keep || slot == null || slotExercise(slot) != l.e.id || tuned.contains(slot)) continue;
+      if (modeOf(l.e.id).isNotEmpty || _drivesReps(l.e.id)) continue;
+      final ex = exerciseById(l.e.id);
+      if (ex == null) continue;
+      final planned = [for (final p in plannedSets(r, slot)) if (p.kind != SetKind.warmup) p];
+      final sets = [for (final st in l.e.sets) if (st.kind != SetKind.warmup) st];
+      final n = math.min(planned.length, sets.length);
+      final repsFrom = <String>[], repsTo = <String>[], kgFrom = <String>[], kgTo = <String>[];
+      var repsMoved = false, kgMoved = false;
+      var repsDelta = 0;
+      var kgDelta = 0.0;
+      for (var i = 0; i < n; i++) {
+        final p = planned[i];
+        final st = sets[i];
+        final reps = p.reps;
+        if (reps != null && (p.repsMax == null || p.repsMax! <= reps)) {
+          repsFrom.add('$reps');
+          repsTo.add('${st.weakReps}');
+          if (reps != st.weakReps) repsMoved = true;
+          repsDelta += st.weakReps - reps;
+        }
+        final kg = p.weightKg;
+        if (kg != null && st.weight > 0) {
+          kgFrom.add(weightValueFor(l.e.id, kg));
+          kgTo.add(weightValueFor(l.e.id, st.weight));
+          if ((kg - st.weight).abs() > 0.01) kgMoved = true;
+          kgDelta += st.weight - kg;
+        }
+      }
+      if (repsMoved) {
+        out.add((ex: ex, slot: slot, reps: true, from: _valuesLabel(repsFrom), to: _valuesLabel(repsTo), down: repsDelta < 0));
+      }
+      if (kgMoved) {
+        out.add((
+          ex: ex,
+          slot: slot,
+          reps: false,
+          from: '${_valuesLabel(kgFrom)} ${unitsFor(l.e.id)}',
+          to: '${_valuesLabel(kgTo)} ${unitsFor(l.e.id)}',
+          down: kgDelta < 0,
+        ));
+      }
+    }
+    return out;
+  }
+
+  List<({String key, String kind, Exercise ex, Exercise? was, String? slot, String detail, bool down})> get sessionRoutineEdits {
+    final r = sessionRoutine;
+    if (r == null) return const [];
+    final layout = _routineLayout;
+    final kept = [for (final l in layout) if (l.keep) l.slot!];
+    final keptSet = kept.toSet();
+    final swapped = {for (final l in layout) if (!l.keep && l.slot != null) l.slot!};
+    final before = routineSlots(r);
+    final out = <({String key, String kind, Exercise ex, Exercise? was, String? slot, String detail, bool down})>[];
+    for (var i = 0; i < layout.length; i++) {
+      final l = layout[i];
+      if (l.keep) continue;
+      final ex = exerciseById(l.e.id);
+      if (ex == null) continue;
+      final slot = l.slot;
+      if (slot == null) {
+        out.add((key: 'add:$i', kind: 'add', ex: ex, was: null, slot: null, detail: '', down: false));
+      } else {
+        final was = before.where((x) => x.slot == slot).firstOrNull?.ex;
+        out.add((key: 'swap:$slot', kind: 'swap', ex: ex, was: was, slot: slot, detail: '', down: false));
+      }
+    }
+    for (final x in before) {
+      if (!keptSet.contains(x.slot) && !swapped.contains(x.slot)) {
+        out.add((key: 'remove:${x.slot}', kind: 'remove', ex: x.ex, was: null, slot: x.slot, detail: '', down: false));
+      }
+    }
+    if (before.isNotEmpty && [for (final x in before) if (keptSet.contains(x.slot)) x.slot].join('|') != kept.join('|')) {
+      out.add((key: 'order', kind: 'order', ex: before.first.ex, was: null, slot: null, detail: '', down: false));
+    }
+    for (final c in _sessionSetChanges) {
+      out.add((key: 'sets:${c.slot}', kind: 'sets', ex: c.ex, was: null, slot: c.slot, detail: '${c.from} → ${c.to}', down: false));
+    }
+    for (final c in _sessionValueChanges) {
+      final kind = c.reps ? 'reps' : 'weight';
+      out.add((key: '$kind:${c.slot}', kind: kind, ex: c.ex, was: null, slot: c.slot, detail: '${c.from} → ${c.to}', down: c.down));
+    }
+    return out;
+  }
+
+  void _saveValues(Routine r, String slot, SessionExercise e, {required bool reps}) {
+    final planned = [...plannedSets(r, slot)];
+    final sets = [for (final st in e.sets) if (st.kind != SetKind.warmup) st];
+    var w = 0;
+    for (var i = 0; i < planned.length && w < sets.length; i++) {
+      final p = planned[i];
+      if (p.kind == SetKind.warmup) continue;
+      final st = sets[w++];
+      if (reps) {
+        final fixed = p.reps;
+        if (fixed != null && (p.repsMax == null || p.repsMax! <= fixed)) planned[i] = p.copyWith(reps: st.weakReps);
+      } else if (p.weightKg != null && st.weight > 0) {
+        planned[i] = p.copyWith(weightKg: st.weight);
+      }
+    }
+    setPlannedSets(r.id, slot, planned);
   }
 
   List<({Exercise ex, String slot, int from, int to})> get _sessionSetChanges {
@@ -2162,27 +2297,60 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return id;
   }
 
-  void saveSessionIntoRoutine() {
+  void saveSessionIntoRoutine({Set<String> skip = const {}}) {
     final r = sessionRoutine;
     if (r == null) return;
     final layout = _routineLayout;
     final counts = _sessionSetChanges;
+    final values = _sessionValueChanges;
+    final before = [...r.exerciseIds];
+    for (final c in values) {
+      if (skip.contains('${c.reps ? 'reps' : 'weight'}:${c.slot}')) continue;
+      final l = layout.where((x) => x.keep && x.slot == c.slot).firstOrNull;
+      if (l != null) _saveValues(r, c.slot, l.e, reps: c.reps);
+    }
     final order = <String>[];
-    for (final l in layout) {
+    for (var i = 0; i < layout.length; i++) {
+      final l = layout[i];
       final slot = l.slot;
       if (l.keep) {
         order.add(slot!);
       } else if (slot != null) {
+        if (skip.contains('swap:$slot')) {
+          order.add(slot);
+          continue;
+        }
         final made = replaceRoutineExercise(r.id, slot, l.e.id, beside: true);
         if (made == null) continue;
         l.e.slot = made;
         order.add(made);
       } else {
+        if (skip.contains('add:$i')) continue;
         final made = r.freeSlot(l.e.id);
         r.exerciseIds.add(made);
         _planFromSession(r.id, made, l.e);
         l.e.slot = made;
         order.add(made);
+      }
+    }
+    for (var b = 0; b < before.length; b++) {
+      final slot = before[b];
+      if (order.contains(slot) || !skip.contains('remove:$slot')) continue;
+      var at = 0;
+      for (var p = b - 1; p >= 0; p--) {
+        final i = order.indexOf(before[p]);
+        if (i >= 0) {
+          at = i + 1;
+          break;
+        }
+      }
+      order.insert(at, slot);
+    }
+    if (skip.contains('order')) {
+      final spots = [for (var i = 0; i < order.length; i++) if (before.contains(order[i])) i];
+      final original = [for (final i in spots) order[i]]..sort((a, b) => before.indexOf(a).compareTo(before.indexOf(b)));
+      for (var k = 0; k < spots.length; k++) {
+        order[spots[k]] = original[k];
       }
     }
     for (final slot in [...r.exerciseIds]) {
@@ -2192,6 +2360,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       ..clear()
       ..addAll(order);
     for (final c in counts) {
+      if (skip.contains('sets:${c.slot}')) continue;
       bumpRoutineSets(r.id, c.slot, c.to - c.from);
     }
     persistNow();
@@ -2412,6 +2581,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   LoggedSession? _filed;
   DateTime? _photosFrom;
   (String, DateTime?)? _rotationBefore;
+  ({int? sleep, int? energy})? _checkInBefore;
 
   LoggedSession? get filedSession => _filed;
 
@@ -2492,6 +2662,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     }
     final filed = _filed;
     if (filed != null) {
+      if (filed.sleep != null || filed.energy != null) _checkInBefore = (sleep: filed.sleep, energy: filed.energy);
       sessions.remove(filed);
       _photosFrom = filed.date;
       final back = _rotationBefore;
@@ -2589,6 +2760,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     sessionLocked = false;
     session = null;
     _filed = null;
+    _checkInBefore = null;
     _votes.clear();
     selectedMuscles.clear();
     sessionPicks.clear();

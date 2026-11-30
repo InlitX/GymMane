@@ -1423,6 +1423,7 @@ class SessionScreen extends StatelessWidget {
             max: 100,
             step: 1,
             majorEvery: 5,
+            typeFirst: true,
             onSave: (v) => fit.setSessionReps(exIdx, j, v.round()),
           ),
         );
@@ -1450,6 +1451,7 @@ class SessionScreen extends StatelessWidget {
             max: 100,
             step: 1,
             majorEvery: 5,
+            typeFirst: true,
             onSave: (v) => fit.setSessionReps(exIdx, j, v.round()),
           ),
         );
@@ -1466,6 +1468,7 @@ class SessionScreen extends StatelessWidget {
             max: 100,
             step: 1,
             majorEvery: 5,
+            typeFirst: true,
             onSave: (v) => fit.setSessionRepsRight(exIdx, j, v.round()),
           ),
         );
@@ -1483,6 +1486,8 @@ class SessionScreen extends StatelessWidget {
             step: fit.rulerStepFor(exId),
             majorEvery: 10,
             unit: fit.unitsFor(exId),
+            typedDecimals: true,
+            typeFirst: true,
             onSave: (v) => fit.setSessionWeightShown(exIdx, j, v),
           ),
         );
@@ -1995,6 +2000,8 @@ class SessionScreen extends StatelessWidget {
     int majorEvery = 10,
     String unit = '',
     String Function(double)? format,
+    bool typedDecimals = false,
+    bool typeFirst = false,
   }) async {
     final v = await askRuler(context,
         title: title,
@@ -2005,7 +2012,9 @@ class SessionScreen extends StatelessWidget {
         unit: unit,
         majorEvery: majorEvery,
         format: format,
-        tickLabel: format);
+        tickLabel: format,
+        typedDecimals: typedDecimals,
+        typeFirst: typeFirst);
     if (v != null) onSave(v);
   }
 
@@ -2338,8 +2347,9 @@ class SessionScreen extends StatelessWidget {
     final accent = context.gc.sage;
     final routine = fit.sessionRoutine;
     if (routine != null) {
-      if (!await _confirmRoutineChanges(context, routine) || !context.mounted) return;
-      fit.saveSessionIntoRoutine();
+      final skip = await _confirmRoutineChanges(context, routine);
+      if (skip == null || !context.mounted) return;
+      fit.saveSessionIntoRoutine(skip: skip);
       showNotchToast(context, t.routineUpdated, icon: PhosphorIconsFill.listChecks, accent: accent);
       return;
     }
@@ -2348,65 +2358,131 @@ class SessionScreen extends StatelessWidget {
     showNotchToast(context, t.savedAsRoutine, icon: PhosphorIconsFill.listChecks, accent: accent);
   }
 
-  Future<bool> _confirmRoutineChanges(BuildContext context, Routine routine) async {
+  Future<Set<String>?> _confirmRoutineChanges(BuildContext context, Routine routine) async {
     final gc = context.gc;
-    final changes = fit.sessionRoutineChanges;
-    Widget row(IconData icon, Color color, String text) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Row(children: [
-            Container(
-              width: 26,
-              height: 26,
-              decoration: BoxDecoration(color: color.withValues(alpha: 0.16), shape: BoxShape.circle),
-              child: Icon(icon, size: 13, color: color),
+    final edits = fit.sessionRoutineEdits;
+    final skip = {for (final e in edits) if (e.down) e.key};
+    String named(Exercise ex, String? slot) {
+      if (slot == null) return exerciseName(ex);
+      final repeat = fit.routineRepeat(routine, slot);
+      return repeat.of > 1
+          ? '${exerciseName(ex)} (${t.routineRepeatTag(repeat.n, repeat.of).toLowerCase()})'
+          : exerciseName(ex);
+    }
+
+    (IconData, Color, String) look(({String key, String kind, Exercise ex, Exercise? was, String? slot, String detail, bool down}) e) =>
+        switch (e.kind) {
+          'add' => (PhosphorIconsBold.plus, gc.sage, exerciseName(e.ex)),
+          'remove' => (PhosphorIconsBold.minus, gc.danger, exerciseName(e.ex)),
+          'swap' => (
+              PhosphorIconsBold.arrowsLeftRight,
+              gc.brass,
+              e.was == null ? exerciseName(e.ex) : '${exerciseName(e.was!)} → ${exerciseName(e.ex)}'
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(text,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+          'order' => (PhosphorIconsBold.arrowsDownUp, gc.brass, t.routineOrderChanged),
+          'sets' => (
+              PhosphorIconsBold.stack,
+              gc.brass,
+              '${named(e.ex, e.slot)} · ${e.detail} ${t.statSets.toLowerCase()}'
             ),
-          ]),
-        );
+          'reps' => (
+              PhosphorIconsBold.repeat,
+              gc.brass,
+              '${named(e.ex, e.slot)} · ${t.repsTitle.toLowerCase()} ${e.detail}'
+            ),
+          _ => (
+              PhosphorIconsBold.barbell,
+              gc.brass,
+              '${named(e.ex, e.slot)} · ${t.weightLabel.toLowerCase()} ${e.detail}'
+            ),
+        };
+
     final ok = await showAppDialog<bool>(
       context: context,
-      builder: (dctx) => appDialog(
-        gc,
-        title: Text(t.saveChangesTitle(fit.routineTitle(routine)),
-            style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
-        content: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(dctx).height * 0.45),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(t.saveChangesBody,
-                    style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
-                const SizedBox(height: 12),
-                for (final e in changes.added) row(PhosphorIconsBold.plus, gc.sage, exerciseName(e)),
-                for (final e in changes.removed) row(PhosphorIconsBold.minus, gc.danger, exerciseName(e)),
-                if (changes.reordered) row(PhosphorIconsBold.arrowsDownUp, gc.brass, t.routineOrderChanged),
-                for (final c in changes.sets)
-                  row(c.to > c.from ? PhosphorIconsBold.plus : PhosphorIconsBold.minus, gc.brass, () {
-                    final repeat = fit.routineRepeat(routine, c.slot);
-                    final name = repeat.of > 1
-                        ? '${exerciseName(c.ex)} (${t.routineRepeatTag(repeat.n, repeat.of).toLowerCase()})'
-                        : exerciseName(c.ex);
-                    return '$name · ${c.from} → ${c.to} ${t.statSets.toLowerCase()}';
-                  }()),
-              ],
+      builder: (dctx) => StatefulBuilder(
+        builder: (dctx, setDialog) {
+          Widget row(({String key, String kind, Exercise ex, Exercise? was, String? slot, String detail, bool down}) e) {
+            final (icon, color, text) = look(e);
+            final on = !skip.contains(e.key);
+            return Semantics(
+              checked: on,
+              label: text,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  setDialog(() => on ? skip.add(e.key) : skip.remove(e.key));
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(children: [
+                    AnimatedOpacity(
+                      duration: const Duration(milliseconds: 180),
+                      opacity: on ? 1 : 0.4,
+                      child: Container(
+                        width: 26,
+                        height: 26,
+                        decoration: BoxDecoration(color: color.withValues(alpha: 0.16), shape: BoxShape.circle),
+                        child: Icon(icon, size: 13, color: color),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: AnimatedDefaultTextStyle(
+                        duration: const Duration(milliseconds: 180),
+                        style: AppTheme.f(14, weight: FontWeight.w600, color: on ? gc.text : gc.textTertiary),
+                        child: Text(text, maxLines: 2, overflow: TextOverflow.ellipsis),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      width: 22,
+                      height: 22,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: on ? gc.accent : Colors.transparent,
+                        border: Border.all(color: on ? gc.accent : gc.textTertiary, width: 1.5),
+                      ),
+                      child: on ? Icon(PhosphorIconsBold.check, size: 12, color: gc.onEmber) : null,
+                    ),
+                  ]),
+                ),
+              ),
+            );
+          }
+
+          final any = edits.any((e) => !skip.contains(e.key));
+          return appDialog(
+            gc,
+            title: Text(t.saveChangesTitle(fit.routineTitle(routine)),
+                style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
+            content: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(dctx).height * 0.45),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(edits.length > 1 ? t.saveChangesPickBody : t.saveChangesBody,
+                        style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+                    const SizedBox(height: 12),
+                    for (final e in edits) row(e),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
-        actions: [
-          dialogAction(t.cancel, gc.textSecondary, () => Navigator.of(dctx).pop(false), strong: false),
-          dialogAction(t.save, gc.accent, () => Navigator.of(dctx).pop(true)),
-        ],
+            actions: [
+              dialogAction(t.cancel, gc.textSecondary, () => Navigator.of(dctx).pop(false), strong: false),
+              dialogAction(t.save, any ? gc.accent : gc.textTertiary, () {
+                if (any) Navigator.of(dctx).pop(true);
+              }),
+            ],
+          );
+        },
       ),
     );
-    return ok ?? false;
+    return ok == true ? skip : null;
   }
 
   Widget _countUp(double to, Widget Function(double v) builder) => TweenAnimationBuilder<double>(
