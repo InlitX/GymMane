@@ -548,78 +548,6 @@ class _FastEditSheetState extends State<_FastEditSheet> {
     return DateTime(n.year, n.month, n.day, n.hour, n.minute);
   }
 
-  String _dayName(DateTime d) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final day = DateTime(d.year, d.month, d.day);
-    if (day == today) return t.nutritionToday;
-    if (day == shiftDays(today, -1)) return t.nutritionYesterday;
-    return t.shortDate(d);
-  }
-
-  Future<DateTime?> _pickDay(DateTime at) async {
-    final now = DateTime.now();
-    final floor = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 90));
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: at,
-      firstDate: at.isBefore(floor) ? at : floor,
-      lastDate: now,
-    );
-    if (picked == null) return null;
-    return DateTime(picked.year, picked.month, picked.day, at.hour, at.minute);
-  }
-
-  Future<DateTime?> _pickTime(DateTime at, String help) async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(at),
-      initialEntryMode: TimePickerEntryMode.inputOnly,
-      helpText: help,
-    );
-    if (picked == null) return null;
-    return DateTime(at.year, at.month, at.day, picked.hour, picked.minute);
-  }
-
-  Widget _when(GymColors gc, DateTime at, String help, ValueChanged<DateTime> set) {
-    Widget part(String text, IconData icon, Future<DateTime?> Function() pick) => GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () async {
-            HapticFeedback.selectionClick();
-            final v = await pick();
-            if (v != null && mounted) setState(() => set(v));
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Text(text, style: AppTheme.f(14, weight: FontWeight.w800, color: gc.accent)),
-              const SizedBox(width: 6),
-              Icon(icon, size: 15, color: gc.accent),
-            ]),
-          ),
-        );
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      part(_dayName(at), PhosphorIconsBold.calendarBlank, () => _pickDay(at)),
-      Ltr(child: part(t.clockTime(at), PhosphorIconsBold.clock, () => _pickTime(at, help))),
-    ]);
-  }
-
-  Widget _row(GymColors gc, String label, Widget control) => Container(
-        constraints: const BoxConstraints(minHeight: 56),
-        padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(22)),
-        child: Row(children: [
-          Expanded(
-            child: Text(label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
-          ),
-          const SizedBox(width: 8),
-          control,
-        ]),
-      );
-
   String? _problemText(String? p) => switch (p) {
         'future' => t.fastErrFuture,
         'order' => t.fastErrOrder,
@@ -638,9 +566,19 @@ class _FastEditSheetState extends State<_FastEditSheet> {
     return _sheetFrame(context, [
       SheetTitle(widget.record == null ? t.fastAddTitle : t.fastEditTitle),
       const SizedBox(height: 16),
-      _row(gc, t.fastStartRow, _when(gc, _start, t.fastStartedAt, (v) => _start = v)),
+      WhenRow(
+        label: t.fastStartRow,
+        at: _start,
+        help: t.fastStartedAt,
+        onChanged: (v) => setState(() => _start = v),
+      ),
       const SizedBox(height: 8),
-      _row(gc, t.fastEndRow, _when(gc, _end, t.fastEndedAt, (v) => _end = v)),
+      WhenRow(
+        label: t.fastEndRow,
+        at: _end,
+        help: t.fastEndedAt,
+        onChanged: (v) => setState(() => _end = v),
+      ),
       const SizedBox(height: 14),
       AnimatedSwitcher(
         duration: const Duration(milliseconds: 180),

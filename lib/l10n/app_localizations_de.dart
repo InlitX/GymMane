@@ -363,7 +363,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String finishBodyStreak(int streak) {
-    return '$streak Tage am Stück. Der schwierige Teil is nicht aufzuhören.';
+    return '$streak Tage am Stück. Der schwierige Teil ist nicht aufzuhören.';
   }
 
   @override
@@ -4723,7 +4723,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get useValue => 'Übernehmen';
 
   @override
-  String get suppRowHint => 'Tippen zum Abhaken · halten für Details';
+  String get suppRowHint => 'Tippen zum Abhaken · Halten für Details';
 
   @override
   String get suppPhoto => 'Foto';
@@ -8664,6 +8664,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recoveryJustLog => 'Ohne Timer eintragen';
+
+  @override
+  String get recoveryWhen => 'Wann';
+
+  @override
+  String get recoveryWhenHelp => 'Wann war die Einheit?';
+
+  @override
+  String get recoveryErrFuture => 'Diese Zeit liegt noch in der Zukunft';
 
   @override
   String recoveryRoundOf(int n, int total) {

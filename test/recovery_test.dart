@@ -131,4 +131,71 @@ void main() {
     expect(fit.recovery.firstWhere((x) => x.kind == 'breath').holds, [62, 95, 80]);
     expect(fit.recovery.firstWhere((x) => x.kind == 'sauna').restSec, 600);
   });
+
+  group('#491 sesiones en otro día', () {
+    DateTime on(int week, int day, [int hour = 0]) {
+      final w = fit.weekStartDate;
+      return DateTime(w.year, w.month, w.day + 7 * week + day, hour);
+    }
+
+    test('una sesión pasada cuenta en su día y su semana', () {
+      fit.addRecovery(kind: 'sauna', sec: 600, date: on(0, 0));
+      fit.addRecovery(kind: 'cold', sec: 120, date: on(-1, 3, 19));
+      expect(fit.recoveryWeekDays[0], 600);
+      expect(fit.recoveryWeek.sessions, 1);
+      expect(fit.recoveryWeek.cold, 0);
+      expect(fit.recoveryStreakWeeks, 2);
+    });
+
+    test('editar mantiene el id, cambia la fecha y reordena sin duplicar', () {
+      final a = fit.addRecovery(kind: 'sauna', sec: 600, date: on(-1, 2));
+      final b = fit.addRecovery(kind: 'cold', sec: 120, date: on(-1, 4));
+      fit.addRecovery(kind: 'cold', sec: 150, date: on(-1, 1, 8), feel: 4, note: 'Lago', replacing: b);
+      expect(fit.recovery.length, 2);
+      expect(fit.recovery.first.id, b.id);
+      expect(fit.recovery.last.id, a.id);
+      final edited = fit.recovery.first;
+      expect(edited.date, on(-1, 1, 8));
+      expect(edited.sec, 150);
+      expect(edited.feel, 4);
+      expect(edited.note, 'Lago');
+    });
+
+    test('pasar una sesión a esta semana la suma a esta semana', () {
+      final e = fit.addRecovery(kind: 'sauna', sec: 900, date: on(-1, 5));
+      expect(fit.recoveryWeek.sessions, 0);
+      fit.addRecovery(kind: 'sauna', sec: 900, date: on(0, 0), replacing: e);
+      expect(fit.recoveryWeek.sessions, 1);
+      expect(fit.recoveryWeek.heat, 900);
+    });
+
+    test('lo editado va en la copia de seguridad', () {
+      final e = fit.addRecovery(kind: 'breath', sec: 300, pattern: 'box', holds: [40]);
+      fit.addRecovery(
+        kind: 'breath',
+        sec: e.sec,
+        pattern: e.pattern,
+        holds: e.holds,
+        date: on(-1, 6, 21),
+        feel: 5,
+        replacing: e,
+      );
+      final saved = fit.toJson();
+      fit.resetAllData();
+      fit.applyBackup(saved);
+      final back = fit.recovery.single;
+      expect(back.id, e.id);
+      expect(back.date, on(-1, 6, 21));
+      expect(back.pattern, 'box');
+      expect(back.holds, [40]);
+      expect(back.feel, 5);
+    });
+
+    test('una hora que aún no llegó no vale', () {
+      final now = DateTime.now();
+      expect(fit.recoveryInFuture(now), isFalse);
+      expect(fit.recoveryInFuture(now.subtract(const Duration(hours: 3))), isFalse);
+      expect(fit.recoveryInFuture(now.add(const Duration(minutes: 5))), isTrue);
+    });
+  });
 }
