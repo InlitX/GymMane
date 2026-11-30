@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/program_templates.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/note.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/watch_link.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -18,6 +19,7 @@ void _reset() {
   fit.saveAndExit();
   fit.sessions.clear();
   fit.routines.clear();
+  fit.notes.clear();
   fit.weeklyPlan.clear();
   fit.setUnits('kg');
   fit.setRestSeconds(90);
@@ -117,6 +119,20 @@ void main() {
     expect(fit.session, isNull);
     expect(fit.sessions.length, 1);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the routine note and the pinned note show under the exercise name', (tester) async {
+    final id = _push();
+    fit.setRoutineExerciseNote(id, 'EIeI8Vf', 'Asiento en 4');
+    fit.saveNote(
+        exerciseId: 'EIeI8Vf', date: DateTime.now(), kind: NoteKind.note, text: 'Agarre ancho', pinned: true);
+    await _pump(tester);
+    await _openSession(tester);
+    expect(find.textContaining('Asiento en 4', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Agarre ancho', findRichText: true), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    fit.saveAndExit();
+    await _settle(tester);
   });
 
   testWidgets('a mistaken finish can be undone from the summary', (tester) async {
@@ -236,7 +252,7 @@ void main() {
           ],
         };
 
-    test('el reloj copia lo del móvil, guarda sus entrenos y no carga con fotos ni notas', () {
+    test('el reloj copia lo del móvil, guarda sus entrenos y no carga con fotos ni notas sueltas', () {
       final watch = {
         'units': 'lb',
         'keepAwake': false,
@@ -255,6 +271,10 @@ void main() {
         'sessions': [session('2026-11-10T10:00:00.000'), session('2026-11-11T10:00:00.000')],
         'notes': [
           {'id': 'n1'},
+          {'id': 'n2', 'x': 'bench', 'k': 0, 't': 'Asiento en 4', 'p': true, 'm': ['a.jpg'], 'f': 'gym'},
+          {'id': 'n3', 'x': 'bench', 'k': 1, 't': 'Subir a 82,5'},
+          {'id': 'n4', 'x': 'bench', 'k': 0, 't': 'Molestia leve'},
+          {'id': 'n5', 'x': '', 'k': 0, 't': 'Nota suelta', 'p': true},
         ],
         'nutrition': {'x': 1},
         'noteMedia': {'a.jpg': 'media/notes/a.jpg'},
@@ -266,7 +286,10 @@ void main() {
       expect((out['sessions'] as List).map(sessionKey),
           ['2026-11-10T10:00:00.000', '2026-11-11T10:00:00.000', '2026-11-12T10:00:00.000']);
       expect(out['profile'], {'name': 'Ana', 'goal': 4});
-      expect(out.containsKey('notes'), isFalse);
+      expect(out['notes'], [
+        {'id': 'n2', 'x': 'bench', 'k': 0, 't': 'Asiento en 4', 'p': true},
+        {'id': 'n3', 'x': 'bench', 'k': 1, 't': 'Subir a 82,5'},
+      ], reason: 'al reloj solo van las notas fijadas y las de la próxima vez, sin fotos');
       expect(out.containsKey('nutrition'), isFalse);
       expect(out.containsKey('noteMedia'), isFalse);
       expect(out['onboarded'], true);
@@ -316,7 +339,7 @@ void main() {
       expect(fit.onboarded, isTrue);
     });
 
-    test('lo que viaja por Bluetooth va comprimido, sin fotos ni notas, y llega igual', () {
+    test('lo que viaja por Bluetooth va comprimido, sin fotos ni notas sueltas, y llega igual', () {
       final phone = {
         'units': 'kg',
         'profile': {'name': 'Ana', 'photo': 'AAAA'},
@@ -337,7 +360,7 @@ void main() {
       expect(back['role'], 'phone');
       final state = back['state'] as Map<String, dynamic>;
       expect(state['profile'], {'name': 'Ana'});
-      expect(state.containsKey('notes'), isFalse);
+      expect(state['notes'], isEmpty);
       expect(state.containsKey('noteMedia'), isFalse);
       expect(state.containsKey('live'), isFalse);
       expect((state['sessions'] as List).length, 9);

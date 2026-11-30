@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sync/sync.dart';
 
+import '../models/note.dart';
 import '../services/backup_zip.dart';
 import '../services/local_store.dart';
 import '../services/watch_link.dart';
@@ -63,6 +64,14 @@ Map<String, dynamic> slimForWatch(Map<String, dynamic> phone) {
   }
   final profile = out['profile'];
   if (profile is Map) out['profile'] = {...profile}..remove('photo')..remove('banner');
+  out['notes'] = [
+    for (final n in (phone['notes'] as List? ?? const []))
+      if (n is Map &&
+          '${n['x'] ?? ''}'.isNotEmpty &&
+          '${n['t'] ?? ''}'.trim().isNotEmpty &&
+          (n['p'] == true || n['k'] == NoteKind.plan.index))
+        {for (final k in const ['id', 'x', 'd', 'k', 't', 'c', 'p']) if (n.containsKey(k)) k: n[k]},
+  ];
   return out;
 }
 

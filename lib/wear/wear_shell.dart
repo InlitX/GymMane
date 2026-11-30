@@ -1018,6 +1018,7 @@ class WearSession extends StatelessWidget {
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text, height: 1.15)),
+            if (ex != null) _WearNotes(key: ValueKey(exIdx), notes: _notesFor(s, ex)),
           ],
         ),
       ),
@@ -1066,6 +1067,14 @@ class WearSession extends StatelessWidget {
       _textAction(gc, t.finishSession, fit.finishSession),
     ]);
   }
+
+  List<String> _notesFor(WorkoutSession s, SessionExercise ex) => [
+        for (final text in [
+          fit.routineExerciseNote(s.routineId, ex.routineSlot),
+          for (final n in fit.workoutNotesFor(ex.id)) n.text,
+        ])
+          if (text != null && text.trim().isNotEmpty) text.trim(),
+      ];
 
   String _pendingLabel(SessionSet set, String mode, bool repsOnly) {
     if (mode == 'cardio' || mode == 'time') return fit.loggedSetLabel(set.logged);
@@ -1367,6 +1376,63 @@ class WearDim extends StatelessWidget {
             ),
           ),
         ]),
+      ),
+    );
+  }
+}
+
+class _WearNotes extends StatefulWidget {
+  const _WearNotes({super.key, required this.notes});
+
+  final List<String> notes;
+
+  @override
+  State<_WearNotes> createState() => _WearNotesState();
+}
+
+class _WearNotesState extends State<_WearNotes> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.notes.isEmpty) return const SizedBox.shrink();
+    final gc = context.gc;
+    final style = AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary, height: 1.25);
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          setState(() => _open = !_open);
+        },
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+          child: AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (final note in widget.notes)
+                Text.rich(
+                  TextSpan(children: [
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 4),
+                        child: Icon(PhosphorIconsFill.pushPin, size: 11, color: gc.brass),
+                      ),
+                    ),
+                    TextSpan(text: note),
+                  ]),
+                  maxLines: _open ? null : (widget.notes.length == 1 ? 2 : 1),
+                  overflow: _open ? TextOverflow.visible : TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: style,
+                ),
+            ]),
+          ),
+        ),
       ),
     );
   }
