@@ -1357,6 +1357,7 @@ void showRoutineMenu(BuildContext context, Routine r) {
   showAppSheet<void>(
     context: context,
     backgroundColor: Colors.transparent,
+    isScrollControlled: true,
     builder: (sheet) => Container(
       padding: sheetPad(sheet),
       decoration: sheetDecoration(gc),
