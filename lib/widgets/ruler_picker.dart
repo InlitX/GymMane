@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'dialogs.dart';
@@ -262,7 +263,11 @@ Future<double?> askRuler(
   bool vertical = false,
   String? hint,
   String? clearLabel,
-}) {
+  bool typedDecimals = false,
+  bool typeFirst = false,
+}) async {
+  final typedIsDecimal = typedDecimals || step != step.roundToDouble();
+  double fit2(double typed) => (typed.clamp(min, max) * 100).round() / 100;
   var current = value.clamp(min, max).toDouble();
   final decimals = step == step.roundToDouble() ? 0 : (step < 0.1 || step * 10 != (step * 10).roundToDouble() ? 2 : 1);
   String show(double v) {
@@ -274,6 +279,21 @@ Future<double?> askRuler(
     if (text.endsWith('0')) text = text.substring(0, text.length - 1);
     return decimalText(text);
   }
+  if (typeFirst && fit.typeNumbers) {
+    final typed = await askNumberOr(context,
+        title: title,
+        initial: show(current),
+        decimal: typedIsDecimal,
+        switchIcon: PhosphorIconsRegular.ruler,
+        switchLabel: t.useRuler);
+    if (!typed.switched) {
+      final v = typed.value;
+      return v == null ? null : fit2(v);
+    }
+    fit.setTypeNumbers(false);
+    if (!context.mounted) return null;
+  }
+  if (!context.mounted) return null;
   return showAppSheet<double>(
     context: context,
     isScrollControlled: true,
@@ -323,10 +343,10 @@ Future<double?> askRuler(
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () async {
-                      final typed = await askNumber(sheet,
-                          title: title, initial: show(current), decimal: step != step.roundToDouble());
-                      if (typed == null) return;
-                      setSheet(() => current = (typed.clamp(min, max) * 100).round() / 100);
+                      final typed = await askNumber(sheet, title: title, initial: show(current), decimal: typedIsDecimal);
+                      if (typed == null || !sheet.mounted) return;
+                      if (typeFirst) fit.setTypeNumbers(true);
+                      Navigator.of(sheet).pop(fit2(typed));
                     },
                     child: Padding(
                       padding: const EdgeInsets.all(8),

@@ -1261,7 +1261,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         );
     Future<void> ask(String title, double value, double max, double step, int major, String unit,
         void Function(double) apply,
-        {String Function(double)? format}) async {
+        {String Function(double)? format, bool typedDecimals = false}) async {
       final v = await askRuler(sheet,
           title: title,
           value: value,
@@ -1271,7 +1271,9 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           unit: unit,
           majorEvery: major,
           format: format,
-          tickLabel: format);
+          tickLabel: format,
+          typedDecimals: typedDecimals,
+          typeFirst: typedDecimals);
       if (v != null) apply(v);
     }
 
@@ -1292,7 +1294,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           fit.rulerStep,
           10,
           fit.units,
-          (v) => edit(i, v <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(v)))),
+          (v) => edit(i, v <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(v))),
+          typedDecimals: true),
     );
     void shiftReps(int by) {
       final from = p.reps ?? 10;
@@ -1313,7 +1316,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             max: 100,
             step: 1,
             majorEvery: 5,
-            hint: t.repsRangeHint);
+            hint: t.repsRangeHint,
+            typeFirst: true);
         if (v == null) return;
         final next = v.round().clamp(1, 999);
         final max = p.repsMax;
@@ -1589,13 +1593,17 @@ class _GroupCard extends StatelessWidget {
 
     return Expanded(child: Row(
       children: [
+        Text(t.routineGroup,
+            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
+        const SizedBox(width: 12),
         Expanded(
-          child: Text(t.routineGroup,
-              style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
+          child: Text(group,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.end,
+              style: AppTheme.f(
+                  12.5, weight: FontWeight.w500, color: gc.textSecondary)),
         ),
-        Text(group,
-            style: AppTheme.f(
-                12.5, weight: FontWeight.w500, color: gc.textSecondary)),
       ],
     ));
   }

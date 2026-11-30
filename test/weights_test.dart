@@ -252,8 +252,7 @@ void main() {
     await tester.enterText(find.byType(TextField), '37.4');
     await tester.tap(find.text(t.set).last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text(t.set).first);
-    await tester.pumpAndSettle();
-    expect(picked, 37.4);
+    expect(picked, 37.4, reason: '#493 escribir cierra la regla sin otro toque');
+    await tester.pump(const Duration(seconds: 1));
   });
 }
