@@ -511,6 +511,8 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     return (_fromShown(temp.value) * 10).round() / 10;
   }
 
+  String _label(_Field f) => f.id == 'min' && _kind == 'cold' && _form ? t.recoveryMinutes : f.label;
+
   String _show(_Field f) => f.step < 1 ? clockOf((f.value * 60).round()) : '${f.value.round()}';
 
   String _unit(_Field f) => switch (f.id) {
@@ -584,7 +586,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     return Semantics(
       button: true,
       selected: on,
-      label: f.label,
+      label: _label(f),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
@@ -603,7 +605,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
             border: Border.all(color: on ? gc.accent.withValues(alpha: 0.5) : gc.border.withValues(alpha: 0.6)),
           ),
           child: Column(children: [
-            FitText(f.label.toUpperCase(),
+            FitText(_label(f).toUpperCase(),
                 style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
             const SizedBox(height: 4),
             SizedBox(
