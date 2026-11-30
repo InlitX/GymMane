@@ -185,12 +185,14 @@ class RoutinesScreen extends StatelessWidget {
         icon: PhosphorIconsRegular.downloadSimple,
         onTap: () => showPlanImportSheet(context),
       ),
-      const SizedBox(height: 10),
-      GhostButton(
-        label: t.aiRoutine,
-        icon: PhosphorIconsRegular.sparkle,
-        onTap: fit.goAiPlan,
-      ),
+      if (fit.aiOn) ...[
+        const SizedBox(height: 10),
+        GhostButton(
+          label: t.aiRoutine,
+          icon: PhosphorIconsRegular.sparkle,
+          onTap: fit.goAiPlan,
+        ),
+      ],
       const SizedBox(height: 30),
       const SizedBox(height: 30),
       const CircuitSection(),
@@ -1095,19 +1097,12 @@ class RoutinesScreen extends StatelessWidget {
   }
 
   void _groupMenu(BuildContext context, String name, int count) {
-    final gc = context.gc;
     showAppSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (sheet) => Container(
-        padding: sheetPad(sheet),
-        decoration: sheetDecoration(gc),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+      builder: (sheet) => AppSheet(
           children: [
-            const SheetHandle(),
-            const SizedBox(height: 16),
             SheetTitle(name, subtitle: t.routineCount(count)),
             const SizedBox(height: 14),
             OptionGroup([
@@ -1148,7 +1143,6 @@ class RoutinesScreen extends StatelessWidget {
               }),
             ]),
           ],
-        ),
       ),
     );
   }
@@ -1356,17 +1350,10 @@ void showRoutineMenu(BuildContext context, Routine r) {
   final gc = context.gc;
   showAppSheet<void>(
     context: context,
-    backgroundColor: Colors.transparent,
     isScrollControlled: true,
-    builder: (sheet) => Container(
-      padding: sheetPad(sheet),
-      decoration: sheetDecoration(gc),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    backgroundColor: Colors.transparent,
+    builder: (sheet) => AppSheet(
         children: [
-          const SheetHandle(),
-          const SizedBox(height: 16),
           SheetTitle(fit.routineTitle(r), subtitle: t.exerciseCount(r.exerciseIds.length)),
           const SizedBox(height: 14),
           OptionGroup([
@@ -1425,7 +1412,6 @@ void showRoutineMenu(BuildContext context, Routine r) {
             }),
           ]),
         ],
-      ),
     ),
   );
 }

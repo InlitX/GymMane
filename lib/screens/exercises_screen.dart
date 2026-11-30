@@ -652,7 +652,9 @@ void showCreateExerciseSheet(BuildContext context,
 
           final nameLine = BorderSide(color: nameMissing ? gc.danger : gc.border, width: nameMissing ? 1.5 : 1);
           final nameFocusLine = BorderSide(color: nameMissing ? gc.danger : gc.accent, width: nameMissing ? 1.5 : 1);
-          return SafeArea(
+          return ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheetCtx).height * 0.88),
+            child: SafeArea(
             child: SingleChildScrollView(
               controller: scroll,
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
@@ -1108,7 +1110,7 @@ void showCreateExerciseSheet(BuildContext context,
                 ],
               ),
             ),
-          );
+          ));
         },
       ),
     ),

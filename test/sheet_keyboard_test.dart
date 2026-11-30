@@ -116,4 +116,25 @@ void main() {
     expect(tester.getSize(find.byKey(_body)).height, height);
     expect(_bottom(tester), _screen - _keyboard);
   });
+
+  testWidgets('a tall sheet never climbs under the status bar, with or without keyboard', (tester) async {
+    final ctx = await _host(tester);
+    tester.view.padding = const FakeViewPadding(top: 40 * 3);
+    for (final scroll in [true, false]) {
+      showAppSheet<void>(
+        context: ctx,
+        isScrollControlled: scroll,
+        builder: (_) => const SingleChildScrollView(child: SizedBox(key: _body, height: 2000)),
+      );
+      await tester.pumpAndSettle();
+      final scrollable = find.byType(SingleChildScrollView);
+      expect(tester.getTopLeft(scrollable).dy, greaterThanOrEqualTo(48));
+      await _openKeyboard(tester);
+      expect(tester.getTopLeft(scrollable).dy, greaterThanOrEqualTo(48));
+      expect(tester.getBottomLeft(scrollable).dy, _screen - _keyboard);
+      await _closeKeyboard(tester);
+      Navigator.of(ctx).pop();
+      await tester.pumpAndSettle();
+    }
+  });
 }
