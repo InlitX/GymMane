@@ -16,11 +16,14 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/profile.dart';
+import '../services/route_import.dart';
+import '../widgets/hevy_paste_sheet.dart';
 import '../services/graphics_mode.dart';
 import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
 import '../services/backup_zip.dart';
 import '../services/fit_file.dart';
+import '../services/gpx_file.dart';
 import '../services/fitnotes_backup.dart';
 import '../services/home_widget_bridge.dart';
 import '../services/notif_sound.dart';
@@ -196,7 +199,7 @@ class SettingsScreen extends StatelessWidget {
                     behavior: HitTestBehavior.opaque,
                     onTap: fit.toggleStreakByGoal,
                     child: _prefRow(gc, PhosphorIconsRegular.flame, t.streakByGoalSetting,
-                        TinySwitch(on: fit.streakByGoal), hint: t.streakByGoalHint),
+                        TinySwitch(on: fit.streakByGoal)),
                   ),
                   _choiceRow(
                     context,
@@ -285,6 +288,11 @@ class SettingsScreen extends StatelessWidget {
               () => fit.textSize,
               fit.setTextSize,
               hint: t.textSizeHint,
+            ),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: fit.toggleAi,
+              child: _prefRow(gc, PhosphorIconsRegular.sparkle, t.aiSetting, TinySwitch(on: fit.aiOn), hint: t.aiSettingHint),
             ),
           ]),
           const SizedBox(height: 22),
@@ -778,6 +786,14 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
+                    onTap: () => fit.setRoutesOn(!fit.routesOn),
+                    child: _prefRow(gc, PhosphorIconsRegular.path, t.routesBeta,
+                        TinySwitch(on: fit.routesOn),
+                        hint: t.routesBetaHint,
+                        badge: BetaTag(t.sectionBeta, small: true)),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: () => fit.setRecoveryOn(!fit.recoveryOn),
                     child: _prefRow(gc, PhosphorIconsRegular.thermometerSimple, t.recoveryTitle,
                         TinySwitch(on: fit.recoveryOn),
@@ -842,6 +858,20 @@ class SettingsScreen extends StatelessWidget {
             t.widgetHintWeek,
             if (!kIsWeb && Platform.isAndroid) t.widgetHintMuscles,
           ]),
+          if (!kIsWeb && Platform.isAndroid) ...[
+            const SizedBox(height: 12),
+            _card(gc, [
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  fit.toggleWidgetGlass();
+                  fit.refreshWidgets();
+                },
+                child: _prefRow(gc, PhosphorIconsRegular.drop, t.widgetGlassSetting, TinySwitch(on: fit.widgetGlass),
+                    hint: t.widgetGlassHint),
+              ),
+            ]),
+          ],
           const SizedBox(height: 22),
           const WidgetShowcase(),
         ];
@@ -854,6 +884,7 @@ class SettingsScreen extends StatelessWidget {
           ImportCard(onTap: () => _openImportApps(context)),
           const SizedBox(height: 12),
           _linkGroup(gc, [
+              if (fit.routesOn) (PhosphorIconsRegular.mapTrifold, t.importRoute, () => importRoutes(context)),
               (PhosphorIconsRegular.fileCsv, t.exportCsv, () => _exportCsv(context)),
               (PhosphorIconsRegular.fileText, t.reportTitle, () => showReportSheet(context)),
               (PhosphorIconsRegular.fileZip, t.exportBackup, () => _exportBackup(context)),
@@ -864,7 +895,7 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.export, t.stravaRow, () => showStravaSheet(context)),
               (PhosphorIconsRegular.barbell, t.clearWorkouts, () => _clearWorkouts(context)),
               (PhosphorIconsRegular.trash, t.resetData, () => _resetAll(context)),
-          ], danger: (AutoBackup.instance.supported ? 6 : 5) + (WatchLink.instance.available ? 1 : 0)),
+          ], danger: (AutoBackup.instance.supported ? 6 : 5) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0)),
         ];
       default:
         return [
@@ -946,6 +977,7 @@ class SettingsScreen extends StatelessWidget {
         if (AppIcon.available) (t.appIcon, PhosphorIconsRegular.appWindow),
         (t.perfSetting, PhosphorIconsRegular.lightning),
         (t.textSizeSetting, PhosphorIconsRegular.textAa),
+        (t.aiSetting, PhosphorIconsRegular.sparkle),
       ]),
       _Category('training', PhosphorIconsRegular.barbell, _sectionTitle('training'), [
         (t.restTimer, PhosphorIconsRegular.timer),
@@ -998,10 +1030,12 @@ class SettingsScreen extends StatelessWidget {
           (t.addBodyWidget, PhosphorIconsRegular.person),
           (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
+          (t.widgetGlassSetting, PhosphorIconsRegular.drop),
         ]),
       _Category('beta', PhosphorIconsRegular.flask, _sectionTitle('beta'), [
         (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
         (t.recoveryTitle, PhosphorIconsRegular.thermometerSimple),
+        (t.routesBeta, PhosphorIconsRegular.path),
       ]),
       _Category('data', PhosphorIconsRegular.database, _sectionTitle('data'), [
         (t.exportCsv, PhosphorIconsRegular.fileCsv),
@@ -1011,6 +1045,7 @@ class SettingsScreen extends StatelessWidget {
         (t.autoBackup, PhosphorIconsRegular.clockCounterClockwise),
         if (WatchLink.instance.available) (t.watchRow, PhosphorIconsRegular.watch),
         (t.importFromApp, PhosphorIconsRegular.arrowSquareIn),
+        (t.importRoute, PhosphorIconsRegular.mapTrifold),
         (t.stravaRow, PhosphorIconsRegular.export),
         (t.clearWorkouts, PhosphorIconsRegular.barbell),
         (t.resetData, PhosphorIconsRegular.trash),
@@ -1467,7 +1502,7 @@ class SettingsScreen extends StatelessWidget {
                 child: ColoredBox(
                   color: gc.bgRaised2,
                   child: Column(children: [
-                    for (final (i, (name, what)) in const [
+                    for (final (i, (name, what)) in [
                       ('Hevy', 'workout_data.csv'),
                       ('Strong', 'strong.csv'),
                       ('Lyfta', 'LyftaExport.csv'),
@@ -1477,6 +1512,7 @@ class SettingsScreen extends StatelessWidget {
                       ('FitNotes', '.fitnotes'),
                       ('openGym', '.json · .zip'),
                       ('Garmin', '.fit · .zip'),
+                      if (fit.routesOn) ('GPX', 'OpenTracks · Strava · Komoot'),
                       ('CSV', ''),
                     ].indexed) ...[
                       if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
@@ -1493,6 +1529,15 @@ class SettingsScreen extends StatelessWidget {
                 onTap: () {
                   Navigator.pop(sheet);
                   _importFromApp(context);
+                },
+              ),
+              const SizedBox(height: 10),
+              GhostButton(
+                label: t.hevyPasteRow,
+                icon: PhosphorIconsRegular.clipboardText,
+                onTap: () {
+                  Navigator.pop(sheet);
+                  showHevyPasteSheet(context, onImport: (r) => _applyImport(context, r));
                 },
               ),
               const SizedBox(height: 6),
@@ -1547,6 +1592,7 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _importFromApp(BuildContext context) async {
     Uint8List? bytes;
     final fits = <Uint8List>[];
+    final gpxs = <String>[];
     try {
       final result = await FilePicker.platform.pickFiles(withData: true, allowMultiple: true);
       if (result == null || result.files.isEmpty) return;
@@ -1555,6 +1601,8 @@ class SettingsScreen extends StatelessWidget {
         if (read == null) continue;
         if (looksLikeFit(read)) {
           fits.add(read);
+        } else if (looksLikeGpx(read)) {
+          gpxs.add(utf8.decode(read, allowMalformed: true));
         } else {
           bytes ??= read;
         }
@@ -1563,11 +1611,16 @@ class SettingsScreen extends StatelessWidget {
       bytes = null;
     }
     if (!context.mounted) return;
-    if (bytes != null && fits.isEmpty && bytes.length > 2 && bytes[0] == 0x50 && bytes[1] == 0x4B) {
+    if (bytes != null && fits.isEmpty && gpxs.isEmpty && bytes.length > 2 && bytes[0] == 0x50 && bytes[1] == 0x4B) {
       fits.addAll(fitFilesFromZip(bytes));
+      gpxs.addAll(gpxFilesFromZip(bytes));
     }
-    if (fits.isNotEmpty) {
-      _applyImport(context, parseFitFiles(fits, unknownName: t.recapCardLift));
+    if (fits.isNotEmpty || gpxs.isNotEmpty) {
+      final parsed = [
+        ...parseFitFiles(fits, unknownName: t.recapCardLift).sessions,
+        ...parseGpxFiles(gpxs).sessions,
+      ];
+      _applyImport(context, ImportResult(ImportFormat.gpx, parsed));
       return;
     }
     if (bytes == null) {

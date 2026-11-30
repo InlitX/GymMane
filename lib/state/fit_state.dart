@@ -270,6 +270,8 @@ class FitState extends FitCore
       }));
     muscleGoalAll = ((data['muscleGoal'] as num?)?.toInt() ?? 12).clamp(1, StatsState.muscleGoalMax);
     recoverySpeed = ((data['recoverySpeed'] as num?)?.toInt() ?? 1).clamp(0, 2);
+    routeStyle = ((data['routeStyle'] as num?)?.toInt() ?? 0).clamp(0, 2);
+    routeColor = (data['routeColor'] as num?)?.toInt();
     muscleGoals
       ..clear()
       ..addAll({
@@ -343,6 +345,10 @@ class FitState extends FitCore
     if (highRefresh) DeviceKind.setHighRefresh(true);
     showMiniBody = data['miniBody'] as bool? ?? true;
     askCheckIn = data['checkIn'] as bool? ?? true;
+    typeNumbers = data['typeNum'] as bool? ?? false;
+    aiOn = data['ai'] as bool? ?? true;
+    routesOn = data['routes'] as bool? ?? true;
+    widgetGlass = data['wGlass'] as bool? ?? false;
     muscleTune = data['mTune'] as bool? ?? true;
     voiceCoach = data['voice'] as bool? ?? false;
     nfcTag = data['nfc'] as bool? ?? false;
@@ -633,6 +639,10 @@ class FitState extends FitCore
         'hz': highRefresh,
         if (!showMiniBody) 'miniBody': false,
         if (!askCheckIn) 'checkIn': false,
+        if (typeNumbers) 'typeNum': true,
+        if (!aiOn) 'ai': false,
+        if (!routesOn) 'routes': false,
+        if (widgetGlass) 'wGlass': true,
         if (!muscleTune) 'mTune': false,
         if (voiceCoach) 'voice': true,
         if (nfcTag) 'nfc': true,
@@ -659,6 +669,8 @@ class FitState extends FitCore
         'goals': exerciseGoals.map((k, g) => MapEntry(k, {'t': g.target, if (g.due != null) 'd': g.due!.millisecondsSinceEpoch})),
         if (muscleGoalAll != 12) 'muscleGoal': muscleGoalAll,
         if (recoverySpeed != 1) 'recoverySpeed': recoverySpeed,
+        if (routeStyle != 0) 'routeStyle': routeStyle,
+        if (routeColor != null) 'routeColor': routeColor,
         if (muscleGoals.isNotEmpty) 'muscleGoals': Map.of(muscleGoals),
         'barKg': exerciseBar,
         if (weightStacks.isNotEmpty) 'stacks': weightStacks,
@@ -849,6 +861,8 @@ class FitState extends FitCore
     muscleGoals.clear();
     muscleGoalAll = 12;
     recoverySpeed = 1;
+    routeStyle = 0;
+    routeColor = null;
     videoMarks.clear();
     exerciseBar.clear();
     weightStacks.clear();
@@ -1464,7 +1478,7 @@ class FitState extends FitCore
             [for (final s in pe.sets) LoggedSet(s.reps, s.weightKg, rpe: s.rpe, note: s.note, sec: s.sec, km: s.km)]));
       }
       if (exs.isEmpty) continue;
-      final ls = LoggedSession(ps.date, ps.durationSec, exs);
+      final ls = LoggedSession(ps.date, ps.durationSec, exs, hrAvg: ps.hrAvg, hrMax: ps.hrMax, route: ps.route, name: ps.name);
       final key = _sessionKey(ls);
       if (seen.contains(key)) continue;
       sessions.add(ls);

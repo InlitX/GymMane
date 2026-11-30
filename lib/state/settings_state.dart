@@ -119,6 +119,36 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  bool typeNumbers = false;
+  bool aiOn = true;
+  bool routesOn = true;
+  bool widgetGlass = false;
+
+  void toggleWidgetGlass() {
+    widgetGlass = !widgetGlass;
+    _persist();
+    notifyListeners();
+  }
+
+  void setRoutesOn(bool on) {
+    if (routesOn == on) return;
+    routesOn = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void toggleAi() {
+    aiOn = !aiOn;
+    _persist();
+    notifyListeners();
+  }
+
+  void setTypeNumbers(bool on) {
+    if (typeNumbers == on) return;
+    typeNumbers = on;
+    _persist();
+  }
+
   void toggleAskCheckIn() {
     askCheckIn = !askCheckIn;
     _persist();
