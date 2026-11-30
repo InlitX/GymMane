@@ -47,6 +47,23 @@ mixin MomentsState on FitCore {
     }
   }
 
+  String noteOf(String file) {
+    for (final m in moments) {
+      if (m.file == file) return m.note;
+    }
+    return '';
+  }
+
+  void setMomentNote(String file, String note) {
+    final i = moments.indexWhere((m) => m.file == file);
+    if (i < 0) return;
+    final clean = note.trim();
+    if (moments[i].note == clean) return;
+    moments[i] = Moment(moments[i].date, file, note: clean);
+    _persist();
+    notifyListeners();
+  }
+
   void deleteMoment(Moment moment) {
     moments.removeWhere((m) => m.file == moment.file);
     MediaStore.delete(moment.file);
