@@ -107,7 +107,7 @@ void main() {
       final stretch = kStretchIds.first;
       final ex = fit.exerciseById(stretch)!;
       fit.sessions.add(
-        LoggedSession(DateTime.now(), 1200, [
+        LoggedSession(DateTime.now().copyWith(hour: 12), 1200, [
           LoggedExercise(stretch, ex.name, ex.primary, [LoggedSet(1, 0, sec: 60), LoggedSet(1, 0, sec: 60)]),
           LoggedExercise(bench(), 'Bench Press', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
         ]),

@@ -36,7 +36,7 @@ void main() {
     }
 
     LoggedSession done(String routineId, int ago) => LoggedSession(
-          DateTime.now().subtract(Duration(days: ago)),
+          DateTime.now().copyWith(hour: 12).subtract(Duration(days: ago)),
           1800,
           [LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60)])],
           routineId: routineId,
@@ -413,7 +413,7 @@ void main() {
       test('el foco de hoy sigue siendo uno de los tres días', () {
         final today = DateTime.now();
         for (var week = 1; week <= 3; week++) {
-          fit.sessions.add(LoggedSession(today.subtract(Duration(days: 7 * week)), 3600,
+          fit.sessions.add(LoggedSession(today.copyWith(hour: 12).subtract(Duration(days: 7 * week)), 3600,
               [LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)])]));
         }
         expect(fit.familyOnWeekday(today.weekday), 'push');

@@ -283,7 +283,7 @@ void main() {
       final today = DateTime.now().weekday;
       fit.togglePlanDay(today, a.id);
       fit.togglePlanDay(today, b.id);
-      LoggedSession done(String id) => LoggedSession(DateTime.now(), 1800, const [], routineId: id);
+      LoggedSession done(String id) => LoggedSession(DateTime.now().copyWith(hour: 12), 1800, const [], routineId: id);
 
       fit.sessions.add(done(a.id));
       fit.sessions.add(done(a.id));
