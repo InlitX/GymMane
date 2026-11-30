@@ -1,0 +1,12 @@
+GymMane 2.6.0
+
+• Routes (beta): import runs and rides from GPX or FIT, with map, splits and bests
+• Log recovery for an earlier day and edit it
+• Streak by weekly goal, if you prefer
+• Pick which changes to save into your routine
+• Paste a workout from Hevy
+• Notes on progress photos, and your notes on the watch
+• Faster number input, and an option to hide AI features
+• 13 new exercises
+
+And a lot more. Install it and find out.

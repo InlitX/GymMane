@@ -1,0 +1,12 @@
+GymMane 2.6.0
+
+• Rutas (beta): importa carreras y salidas en bici desde GPX o FIT, con mapa, parciales y marcas
+• Apunta la recuperación en un día anterior y edítala
+• Racha por objetivo semanal, si lo prefieres
+• Elige qué cambios guardar en tu rutina
+• Pega un entreno de Hevy
+• Notas en las fotos de progreso, y tus notas en el reloj
+• Números más rápidos de escribir, y opción para ocultar la IA
+• 13 ejercicios nuevos
+
+Y mucho más. Instálala y descúbrelo.
