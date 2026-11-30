@@ -21,7 +21,7 @@ Color _heat(int level, GymColors gc) => level < 0
         : heatLevelColor(gc, level);
 
 BoxDecoration _card(GymColors gc, bool framed, double radius) => BoxDecoration(
-      color: gc.bgRaised,
+      color: fit.widgetGlass ? gc.bgRaised.withValues(alpha: 0.62) : gc.bgRaised,
       borderRadius: framed ? BorderRadius.circular(radius) : null,
       border: framed ? Border.all(color: gc.border, width: _kBorder) : null,
     );
