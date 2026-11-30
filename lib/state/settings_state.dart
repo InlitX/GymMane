@@ -44,6 +44,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool levelHints = true;
   bool toastSound = true;
   bool restGlow = false;
+  bool streakByGoal = false;
   String autoProgress = 'off';
   static const autoProgressModes = ['off', 'weight', 'reps'];
   bool heatmapLabels = true;
@@ -746,6 +747,14 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     weekStartDay = weekday;
     _persist();
     _refreshWidgets();
+    notifyListeners();
+  }
+
+  void toggleStreakByGoal() {
+    streakByGoal = !streakByGoal;
+    _persist();
+    _refreshWidgets();
+    refreshAwards();
     notifyListeners();
   }
 

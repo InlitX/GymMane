@@ -283,6 +283,98 @@ void main() {
         expect(fit.currentStreak, 2);
       });
     });
+
+    group('#488 racha por objetivo semanal', () {
+      DateTime on(int week, int day) {
+        final w = fit.weekStartDate;
+        return DateTime(w.year, w.month, w.day + 7 * week + day, 18);
+      }
+
+      void train(int week, List<int> days) {
+        for (final d in days) {
+          fit.sessions.add(logged(on(week, d), [LoggedSet(5, 60)]));
+        }
+      }
+
+      void goal(int n) => fit.updateProfile(weeklyGoalDelta: n - fit.profile.weeklyGoal);
+
+      setUp(() => goal(3));
+
+      test('entrenar otros días que los del plan no rompe la racha si se llega al objetivo', () {
+        final r = routineOf(['Barbell Bench Press']);
+        for (final i in [4, 5, 6]) {
+          fit.assignRoutineToDay(fit.weekdayAt(i), r.id);
+        }
+        train(-1, [0, 1, 2]);
+        train(-2, [0, 1, 2]);
+        expect(fit.currentStreak, 0);
+        fit.toggleStreakByGoal();
+        expect(fit.currentStreak, 6);
+      });
+
+      test('una semana acabada por debajo del objetivo rompe la racha', () {
+        fit.toggleStreakByGoal();
+        train(-1, [1, 3, 5]);
+        train(-2, [0, 6]);
+        train(-3, [0, 1, 2]);
+        expect(fit.currentStreak, 3);
+      });
+
+      test('la semana en curso no rompe la racha y suma lo que lleva', () {
+        fit.toggleStreakByGoal();
+        train(-1, [0, 2, 4]);
+        train(-2, [1, 3, 5]);
+        expect(fit.currentStreak, 6);
+        fit.sessions.add(logged(DateTime.now(), [LoggedSet(5, 60)]));
+        expect(fit.currentStreak, 7);
+      });
+
+      test('cada día libre baja el objetivo de esa semana', () {
+        fit.toggleStreakByGoal();
+        train(-1, [0, 2]);
+        train(-2, [0, 1, 2]);
+        expect(fit.currentStreak, 0);
+        fit.setDayOff(on(-1, 4), 'sick');
+        expect(fit.currentStreak, 5);
+      });
+
+      test('la primera semana, aunque sea corta, no rompe la racha', () {
+        fit.toggleStreakByGoal();
+        train(-1, [0, 1, 2]);
+        train(-2, [6]);
+        expect(fit.currentStreak, 4);
+      });
+
+      test('un objetivo de más de siete días pide la semana entera', () {
+        fit.toggleStreakByGoal();
+        goal(10);
+        train(-1, [0, 1, 2, 3, 4, 5, 6]);
+        train(-2, [0, 1, 2, 3, 4, 5]);
+        train(-3, [0]);
+        expect(fit.currentStreak, 7);
+      });
+
+      test('con rotación cuenta solo el objetivo semanal', () {
+        fit.setRotation(true);
+        fit.toggleRotationRoutine(routineOf(['Barbell Bench Press']).id);
+        fit.toggleStreakByGoal();
+        train(-1, [0, 1, 2]);
+        train(-2, [0, 1, 2]);
+        expect(fit.currentStreak, 6);
+      });
+
+      test('las semanas empiezan el día elegido en ajustes', () {
+        fit.toggleStreakByGoal();
+        goal(2);
+        fit.setWeekStart(DateTime.monday);
+        train(-1, [5, 6]);
+        train(-2, [0, 1]);
+        train(-3, [0]);
+        expect(fit.currentStreak, 5);
+        fit.setWeekStart(DateTime.sunday);
+        expect(fit.currentStreak, lessThan(5));
+      });
+    });
   });
 
   group('hábitos y ajustes de inicio', () {

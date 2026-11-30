@@ -192,6 +192,12 @@ class SettingsScreen extends StatelessWidget {
                     () => '${fit.weekStartDay}',
                     (v) => fit.setWeekStart(int.parse(v)),
                   ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: fit.toggleStreakByGoal,
+                    child: _prefRow(gc, PhosphorIconsRegular.flame, t.streakByGoalSetting,
+                        TinySwitch(on: fit.streakByGoal), hint: t.streakByGoalHint),
+                  ),
                   _choiceRow(
                     context,
                     gc,
@@ -933,6 +939,7 @@ class SettingsScreen extends StatelessWidget {
         (t.languageLabel, PhosphorIconsRegular.translate),
         (t.unitsLabel, PhosphorIconsRegular.scales),
         (t.weekStartSetting, PhosphorIconsRegular.calendarBlank),
+        (t.streakByGoalSetting, PhosphorIconsRegular.flame),
         (t.heatRangeSetting, PhosphorIconsRegular.calendarDots),
         (t.heatmapLabelsSetting, PhosphorIconsRegular.gridNine),
         (t.background, PhosphorIconsRegular.image),

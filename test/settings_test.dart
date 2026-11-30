@@ -30,6 +30,17 @@ void main() {
       expect(fit.restGlow, isFalse);
     });
 
+    test('la racha por objetivo semanal viene apagada y se recuerda', () {
+      expect(fit.streakByGoal, isFalse);
+      fit.toggleStreakByGoal();
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.streakByGoal, isTrue);
+      expect(fit.toJson()['streakGoal'], isTrue);
+      fit.resetAllData();
+      expect(fit.streakByGoal, isFalse);
+    });
+
     test('es un tema oscuro aparte y se recuerda', () {
       fit.setThemePref('amoled');
       expect(fit.dark, isTrue);
