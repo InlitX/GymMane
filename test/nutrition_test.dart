@@ -135,6 +135,30 @@ void main() {
       expect(fit.takenOn(DateTime.now()), isEmpty);
     });
 
+    test('#477 cambiar los días no reescribe los días pasados', () {
+      const tueThuSat = (1 << 2) | (1 << 4) | (1 << 6);
+      final s = fit.addSupplement('EAA')!;
+      fit.updateSupplement(s.id, days: tueThuSat);
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final yesterday = DateTime(today.year, today.month, today.day - 1);
+      var due = 0;
+      for (var i = 14; i >= 1; i--) {
+        final d = DateTime(today.year, today.month, today.day - i);
+        if (tueThuSat & (1 << d.weekday) == 0) continue;
+        fit.takeSupplementsOn(d, [s.id]);
+        due++;
+      }
+      final edited = fit.supplements.firstWhere((x) => x.id == s.id);
+      fit.supplements[fit.supplements.indexOf(edited)] = edited.copyWith(past: const []);
+      fit.updateSupplement(s.id, days: tueThuSat | (1 << 1));
+      final after = fit.supplements.firstWhere((x) => x.id == s.id);
+      expect(after.past.single.until, yesterday);
+      expect(fit.suppAdherence(id: s.id, days: 15, today: yesterday), (due: due, taken: due));
+      final back = Supplement.fromJson(after.toJson());
+      expect(back.past.single, (until: yesterday, days: tueThuSat, every: 1));
+    });
+
     test('#439 racha, mes y constancia de los suplementos', () {
       final a = fit.addSupplement('Creatina')!;
       final b = fit.addSupplement('Omega 3')!;

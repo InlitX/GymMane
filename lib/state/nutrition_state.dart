@@ -1544,6 +1544,12 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       clearUntil: clearUntil,
     );
     if (next.every > 1 && next.from == null) next = next.copyWith(from: _dayKey(DateTime.now()));
+    if (next.days != old.days || next.every != old.every) {
+      final yesterday = shiftDays(_dayKey(DateTime.now()), -1);
+      if (old.past.isEmpty || old.past.last.until.isBefore(yesterday)) {
+        next = next.copyWith(past: [...old.past, (until: yesterday, days: old.days, every: old.every)]);
+      }
+    }
     if (old.photo.isNotEmpty && old.photo != next.photo && !isAssetPhoto(old.photo)) MediaStore.delete(old.photo);
     supplements[i] = next;
     syncSupplementReminder();
