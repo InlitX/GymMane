@@ -177,7 +177,9 @@ void main() {
     });
 
     test('the heatmap lights the days that were trained and nothing else', () {
-      fit.sessions.add(LoggedSession(DateTime.now(), 1800, [
+      // `day` is the session start (date - duration); midday keeps it today
+      // even when the suite runs just after midnight.
+      fit.sessions.add(LoggedSession(DateTime.now().copyWith(hour: 12), 1800, [
         LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50)]),
       ]));
 
@@ -238,7 +240,9 @@ void main() {
   group('#369 par de mancuernas', () {
     test('el volumen cuenta las dos, también en lo ya hecho, y se puede quitar', () {
       final fly = fit.matchExerciseByName('Dumbbell Fly')!.id;
-      fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(hours: 2)), 1800,
+      // `day` is the session start (date - duration); midday keeps the volume
+      // in this week even when the suite runs just after midnight.
+      fit.sessions.add(LoggedSession(DateTime.now().copyWith(hour: 12), 1800,
           [LoggedExercise(fly, 'Fly', 'chest', [LoggedSet(10, 24), LoggedSet(5, 30, kind: SetKind.warmup)])]));
       expect(fit.canPair(fly), isTrue);
       expect(fit.totalVolumeKg, 240);
