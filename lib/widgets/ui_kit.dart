@@ -135,15 +135,25 @@ class SoftCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return Container(
-      padding: padding,
-      clipBehavior: clip ? Clip.antiAlias : Clip.none,
-      decoration: BoxDecoration(
-        color: color ?? gc.bgRaised,
-        border: Border.all(color: borderColor ?? gc.border),
-        borderRadius: BorderRadius.circular(radius),
+    final shape = BorderRadius.circular(radius);
+    final edge = Border.all(color: borderColor ?? gc.border);
+    if (!clip) {
+      return Container(
+        padding: padding,
+        decoration: BoxDecoration(color: color ?? gc.bgRaised, border: edge, borderRadius: shape),
+        child: child,
+      );
+    }
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(border: edge, borderRadius: shape),
+      child: ClipRRect(
+        borderRadius: shape,
+        child: ColoredBox(
+          color: color ?? gc.bgRaised,
+          child: Padding(padding: padding, child: child),
+        ),
       ),
-      child: child,
     );
   }
 }
