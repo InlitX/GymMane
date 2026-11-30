@@ -63,6 +63,22 @@ It works on every watch, 32 or 64 bit.
 
 </details>
 
+<details>
+<summary>Installing from the phone, without a computer</summary>
+
+1. On the phone, download `GymMane-WearOS.apk` from the
+   [latest release](https://github.com/InlitX/GymMane/releases/latest).
+2. Install an app that sends APKs to the watch over wireless debugging, such as **Wear Installer 2**
+   or **Bugjaeger**.
+3. Get the watch ready as in step 1, with the phone on the same Wi-Fi.
+4. In that app, enter the watch's **IP address and port** from **Developer options › Wireless
+   debugging**. The first time, pair it with the code from **Pair new device**.
+5. Pick `GymMane-WearOS.apk` and install it. Turn Wireless debugging off when it's done.
+
+To update, repeat steps 1 and 5. Your data stays.
+
+</details>
+
 ## 3. Sync with the phone
 
 The phone and the watch sync over the Bluetooth link they already share. No internet, no account and
