@@ -367,7 +367,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
       ]),
       const SizedBox(height: 14),
       _cats(gc),
-      if (q.isEmpty && _cat == null && !grouped && !_dishes) ...[
+      if (fit.aiOn && q.isEmpty && _cat == null && !grouped && !_dishes) ...[
         const SizedBox(height: 14),
         _FoodRow(
           leading: Container(
@@ -2328,21 +2328,22 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
               : t.newFood,
           subtitle: widget.from != null ? t.editLibraryHint : null),
       const SizedBox(height: 16),
-      if (widget.food == null && widget.from == null) ...[
-        _FoodRow(
-          leading: Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(color: gc.accent.withValues(alpha: 0.14), shape: BoxShape.circle),
-            child: Icon(PhosphorIconsRegular.sparkle, size: 17, color: gc.accent),
+      if (widget.food == null && widget.from == null && (fit.aiOn || CommunityApps.canScan)) ...[
+        if (fit.aiOn)
+          _FoodRow(
+            leading: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(color: gc.accent.withValues(alpha: 0.14), shape: BoxShape.circle),
+              child: Icon(PhosphorIconsRegular.sparkle, size: 17, color: gc.accent),
+            ),
+            title: t.foodAiRow,
+            detail: t.foodAiRowHint,
+            badge: BetaTag(t.sectionBeta, small: true),
+            onTap: _fromAi,
           ),
-          title: t.foodAiRow,
-          detail: t.foodAiRowHint,
-          badge: BetaTag(t.sectionBeta, small: true),
-          onTap: _fromAi,
-        ),
         if (CommunityApps.canScan) ...[
-          const SizedBox(height: 8),
+          if (fit.aiOn) const SizedBox(height: 8),
           _FoodRow(
             leading: Container(
               width: 38,

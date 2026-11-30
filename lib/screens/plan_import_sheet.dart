@@ -147,7 +147,7 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
             const SizedBox(height: 18),
             Text(titleCase(t.importRoutines), style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
             const SizedBox(height: 6),
-            Text(t.importPasteHint,
+            Text(fit.aiOn ? t.importPasteHint : t.importPasteHintNoAi,
                 style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
             const SizedBox(height: 14),
             if (_field) ...[
