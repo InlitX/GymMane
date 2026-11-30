@@ -55,12 +55,11 @@ With [platform-tools](https://developer.android.com/tools/releases/platform-tool
 ```sh
 adb pair <pairing address:port> <code>
 adb connect <IP address:port>
-adb shell getprop ro.product.cpu.abilist
-adb install -r GymMane-<abi>.apk
+adb install -r GymMane-WearOS.apk
 ```
 
-Take the APK from the [latest release](https://github.com/InlitX/GymMane/releases/latest) that matches
-the first value the third command prints: `arm64-v8a` or `armeabi-v7a`.
+Take `GymMane-WearOS.apk` from the [latest release](https://github.com/InlitX/GymMane/releases/latest).
+It works on every watch, 32 or 64 bit.
 
 </details>
 

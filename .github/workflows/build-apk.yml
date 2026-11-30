@@ -143,6 +143,17 @@ jobs:
           mv app-armeabi-v7a-release.apk   GymMane-armeabi-v7a.apk
           mv app-x86_64-release.apk        GymMane-x86_64.apk
 
+      # Wear OS runs the same app. One APK with both ARM ABIs installs on any
+      # watch, 32 or 64 bit, so nobody has to guess which split to sideload.
+      # Built after the split APKs so it doesn't touch the reproducible ones.
+      # Its version code ends in 9 (split ones end in 1-3) so it always
+      # updates over any GymMane already on the watch.
+      - name: Build Wear OS APK
+        run: |
+          BUILD=$(grep '^version:' pubspec.yaml | sed 's/.*+//')
+          flutter build apk --release --target-platform android-arm,android-arm64 --build-number=$((BUILD * 10 + 9)) --split-debug-info=build/symbols-wear
+          cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/GymMane-WearOS.apk
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -152,3 +163,4 @@ jobs:
             build/app/outputs/flutter-apk/GymMane-arm64-v8a.apk
             build/app/outputs/flutter-apk/GymMane-armeabi-v7a.apk
             build/app/outputs/flutter-apk/GymMane-x86_64.apk
+            build/app/outputs/flutter-apk/GymMane-WearOS.apk
