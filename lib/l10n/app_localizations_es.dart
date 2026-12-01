@@ -9413,4 +9413,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get colorPickUse => 'Usar este color';
+
+  @override
+  String get tplCalisPush => 'Progresión de 5 niveles desde flexiones negativas hasta flexiones a un brazo';
+
+  @override
+  String get tplCalisPull => 'Calentamiento y 5 niveles desde remos y cuelgues hasta dominadas estrictas';
+
+  @override
+  String get tplCalisSquat => 'Calentamiento y 5 niveles desde sentadillas profundas hasta sentadilla pistol';
+
+  @override
+  String progLevelReadyTitle(String nextLevel) {
+    return 'Listo para $nextLevel';
+  }
+
+  @override
+  String progLevelReadyBody(String currentLevel) {
+    return 'Cumpliste los objetivos de $currentLevel. Prueba a subir de nivel en la próxima sesión.';
+  }
+
+  @override
+  String progLevelMasteredTitle(String level) {
+    return '$level completado';
+  }
+
+  @override
+  String get progLevelMasteredBody =>
+      'Objetivos del último nivel alcanzados. Sigue sumando repeticiones limpias o añade lastre.';
 }

@@ -2895,5 +2895,16 @@
   "nextTough": "mismo peso: la última vez pasaste de {cap}",
 
   "colorPickTitle": "Tu color",
-  "colorPickUse": "Usar este color"
+  "colorPickUse": "Usar este color",
+
+  "tplCalisPush": "Progresión de 5 niveles desde flexiones negativas hasta flexiones a un brazo",
+  "tplCalisPull": "Calentamiento y 5 niveles desde remos y cuelgues hasta dominadas estrictas",
+  "tplCalisSquat": "Calentamiento y 5 niveles desde sentadillas profundas hasta sentadilla pistol",
+  "progLevelReadyTitle": "Listo para {nextLevel}",
+  "@progLevelReadyTitle": {"placeholders": {"nextLevel": {"type": "String"}}},
+  "progLevelReadyBody": "Cumpliste los objetivos de {currentLevel}. Prueba a subir de nivel en la próxima sesión.",
+  "@progLevelReadyBody": {"placeholders": {"currentLevel": {"type": "String"}}},
+  "progLevelMasteredTitle": "{level} completado",
+  "@progLevelMasteredTitle": {"placeholders": {"level": {"type": "String"}}},
+  "progLevelMasteredBody": "Objetivos del último nivel alcanzados. Sigue sumando repeticiones limpias o añade lastre."
 }

@@ -2768,6 +2768,91 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return '${d ~/ 60}:${(d % 60).toString().padLeft(2, '0')}';
   }
 
+  ({String title, String body})? progressionLevelUpHint() {
+    final r = sessionRoutine;
+    final ls = _filed;
+    if (r == null || ls == null) return null;
+    final byId = {for (final ex in ls.exercises) ex.id: ex.workingSets};
+    bool hit(String id, int sets, {int minReps = 0, int minSec = 0, double minKg = 0}) {
+      final list = byId[id];
+      if (list == null || list.length < sets) return false;
+      return list.take(sets).every((s) => s.reps >= minReps && (s.sec ?? 0) >= minSec && s.weight >= minKg);
+    }
+
+    ({String title, String body}) ready(String current, String next) =>
+        (title: t.progLevelReadyTitle(next), body: t.progLevelReadyBody(current));
+
+    ({String title, String body}) mastered(String level) =>
+        (title: t.progLevelMasteredTitle(level), body: t.progLevelMasteredBody);
+
+    final n = r.name.trim();
+    switch (n) {
+      case 'Push-ups · Level 1':
+        if (hit('negative-push-up', 3, minReps: 8)) return ready(n, 'Push-ups · Level 2');
+      case 'Push-ups · Level 2':
+        if (hit('I4hDWkc', 3, minReps: 12)) return ready(n, 'Push-ups · Level 3');
+      case 'Push-ups · Level 3':
+        if (hit('bodyweight-tricep-extension', 3, minReps: 8) &&
+            hit('x6KpKpq', 3, minReps: 12) &&
+            hit('wide-push-up', 3, minReps: 6) &&
+            hit('I4hDWkc', 3, minReps: 8) &&
+            hit('negative-push-up', 3, minReps: 4)) {
+          return ready(n, 'Push-ups · Level 4');
+        }
+      case 'Push-ups · Level 4':
+        if (hit('A9qxk2F', 5, minReps: 2) &&
+            hit('wigSg76', 3, minReps: 6) &&
+            hit('x6KpKpq', 3, minReps: 10) &&
+            hit('I4hDWkc', 5, minReps: 10) &&
+            hit('plank-hold', 5, minSec: 60)) {
+          return ready(n, 'Push-ups · Level 5');
+        }
+      case 'Push-ups · Level 5':
+        if (hit('one-arm-push-up', 3, minReps: 1)) return mastered(n);
+      case 'Pull-ups · Level 1':
+        if (hit('eZyBC3j', 3, minReps: 12, minKg: 30) && hit('dead-hang-hold', 3, minSec: 60)) {
+          return ready(n, 'Pull-ups · Level 2');
+        }
+      case 'Pull-ups · Level 2':
+        if (hit('incline-row', 3, minReps: 10) && hit('uTBt1HV', 3, minReps: 10)) {
+          return ready(n, 'Pull-ups · Level 3');
+        }
+      case 'Pull-ups · Level 3':
+        if (hit('kiJ4Z2K', 3, minReps: 4) &&
+            hit('incline-row', 4, minReps: 10) &&
+            hit('uTBt1HV', 4, minReps: 10)) {
+          return ready(n, 'Pull-ups · Level 4');
+        }
+      case 'Pull-ups · Level 4':
+        if (hit('negative-pull-up', 5, minReps: 1) && hit('kiJ4Z2K', 3, minReps: 4)) {
+          return ready(n, 'Pull-ups · Level 5');
+        }
+      case 'Pull-ups · Level 5':
+        if (hit('lBDjFxJ', 5, minReps: 2)) return mastered(n);
+      case 'Pistol Squats · Level 1':
+        if (hit('deep-squat', 3, minReps: 10) &&
+            hit('narrow-stance-squat', 3, minReps: 10) &&
+            hit('6YUfHPL', 3, minReps: 12)) {
+          return ready(n, 'Pistol Squats · Level 2');
+        }
+      case 'Pistol Squats · Level 2':
+        if (hit('bulgarian-split-squat', 3, minReps: 6)) return ready(n, 'Pistol Squats · Level 3');
+      case 'Pistol Squats · Level 3':
+        if (hit('cossack-squat', 3, minReps: 6) && hit('bulgarian-split-squat', 3, minReps: 6)) {
+          return ready(n, 'Pistol Squats · Level 4');
+        }
+      case 'Pistol Squats · Level 4':
+        if (hit('single-leg-box-squat', 3, minReps: 10) ||
+            hit('assisted-pistol-squat', 3, minReps: 10) ||
+            hit('eccentric-pistol-squat', 3, minReps: 4)) {
+          return ready(n, 'Pistol Squats · Level 5');
+        }
+      case 'Pistol Squats · Level 5':
+        if (hit('pistol-squat', 5, minReps: 2)) return mastered(n);
+    }
+    return null;
+  }
+
   void saveAndExit() {
     _holdTimer?.cancel();
     holdEndsAt = null;

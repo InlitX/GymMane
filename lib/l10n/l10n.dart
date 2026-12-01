@@ -152,6 +152,9 @@ extension GymL10n on AppLocalizations {
         'stronglifts' => tplStronglifts,
         'startingstrength' => tplStartingstrength,
         'rr' => tplRr,
+        'calis-push' => tplCalisPush,
+        'calis-pull' => tplCalisPull,
+        'calis-squat' => tplCalisSquat,
         _ => tplHome,
       };
 

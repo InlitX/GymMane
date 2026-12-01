@@ -9244,4 +9244,32 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get colorPickUse => 'Use this colour';
+
+  @override
+  String get tplCalisPush => 'Lộ trình 5 cấp độ từ hít đất hạ chậm đến hít đất một tay';
+
+  @override
+  String get tplCalisPull => 'Khởi động và 5 cấp độ từ kéo lưng, treo xà đến kéo xà đơn chuẩn';
+
+  @override
+  String get tplCalisSquat => 'Khởi động và 5 cấp độ từ squat sâu đến pistol squat một chân';
+
+  @override
+  String progLevelReadyTitle(String nextLevel) {
+    return 'Sẵn sàng lên $nextLevel';
+  }
+
+  @override
+  String progLevelReadyBody(String currentLevel) {
+    return 'Bạn đã đạt đủ mục tiêu của $currentLevel. Hãy thử nâng cấp ở buổi tập tiếp theo.';
+  }
+
+  @override
+  String progLevelMasteredTitle(String level) {
+    return 'Hoàn thành $level';
+  }
+
+  @override
+  String get progLevelMasteredBody =>
+      'Bạn đã chạm mốc cấp cao nhất. Tiếp tục tăng số lần lặp chuẩn hoặc thêm tạ.';
 }
