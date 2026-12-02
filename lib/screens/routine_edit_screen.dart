@@ -1592,7 +1592,7 @@ class _BodyMapState extends State<_BodyMap> {
           duration: const Duration(milliseconds: 250),
           transitionBuilder: (child, animation) => SizeTransition(
             sizeFactor: animation,
-            alignment: .topCenter,
+            axisAlignment: -1,
             child: FadeTransition(
               opacity: animation,
               child: ScaleTransition(
