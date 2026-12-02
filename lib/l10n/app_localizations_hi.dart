@@ -490,6 +490,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get muscleMap => 'मसल मैप';
 
   @override
+  String get bodyMap => 'शरीर का नक्शा';
+
+  @override
   String get days7 => '7दि';
 
   @override

@@ -475,6 +475,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get muscleMap => 'پٹھوں کا نقشہ';
 
   @override
+  String get bodyMap => 'جسم کا نقشہ';
+
+  @override
   String get days7 => '7 دن';
 
   @override

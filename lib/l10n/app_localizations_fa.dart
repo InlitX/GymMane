@@ -480,6 +480,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get muscleMap => 'نقشه عضلات';
 
   @override
+  String get bodyMap => 'نقشه بدن';
+
+  @override
   String get days7 => '۷ر';
 
   @override

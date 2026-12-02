@@ -470,6 +470,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get muscleMap => '근육 지도';
 
   @override
+  String get bodyMap => '신체 지도';
+
+  @override
   String get days7 => '7일';
 
   @override

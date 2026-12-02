@@ -480,6 +480,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get muscleMap => 'خريطة العضلات';
 
   @override
+  String get bodyMap => 'خريطة الجسم';
+
+  @override
   String get days7 => '7 أيام';
 
   @override

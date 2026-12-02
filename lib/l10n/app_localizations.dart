@@ -986,6 +986,12 @@ abstract class AppLocalizations {
   /// **'MUSCLE MAP'**
   String get muscleMap;
 
+  /// No description provided for @bodyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Body Map'**
+  String get bodyMap;
+
   /// No description provided for @days7.
   ///
   /// In en, this message translates to:

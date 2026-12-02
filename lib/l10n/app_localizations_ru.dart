@@ -505,6 +505,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get muscleMap => 'КАРТА МЫШЦ';
 
   @override
+  String get bodyMap => 'Карта тела';
+
+  @override
   String get days7 => '7Д';
 
   @override

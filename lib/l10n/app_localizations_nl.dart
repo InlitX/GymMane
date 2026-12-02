@@ -485,6 +485,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get muscleMap => 'SPIERKAART';
 
   @override
+  String get bodyMap => 'Lichaamskaart';
+
+  @override
   String get days7 => '7 D';
 
   @override

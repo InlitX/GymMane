@@ -485,6 +485,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get muscleMap => 'MUSCLE MAP';
 
   @override
+  String get bodyMap => 'Body Map';
+
+  @override
   String get days7 => '7D';
 
   @override

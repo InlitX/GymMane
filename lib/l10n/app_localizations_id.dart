@@ -476,6 +476,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get muscleMap => 'PETA OTOT';
 
   @override
+  String get bodyMap => 'Peta tubuh';
+
+  @override
   String get days7 => '7H';
 
   @override

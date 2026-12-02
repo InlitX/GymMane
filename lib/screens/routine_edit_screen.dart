@@ -1570,7 +1570,7 @@ class _BodyMapState extends State<_BodyMap> {
                     spacing: 2,
                     children: [
                       Text(
-                        'Body Map',
+                        t.bodyMap,
                         style: AppTheme.f(
                             13, weight: FontWeight.w600, color: gc.text),
                       ),

@@ -470,6 +470,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get muscleMap => '肌肉受训热力图';
 
   @override
+  String get bodyMap => '身体图';
+
+  @override
   String get days7 => '7天';
 
   @override
@@ -9434,6 +9437,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get muscleMap => '肌肉地圖';
+
+  @override
+  String get bodyMap => '身體圖';
 
   @override
   String get days7 => '7 天';
