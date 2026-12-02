@@ -93,21 +93,50 @@ String heatToken(Map<String, double> intensity) {
 }
 
 class BodyMap extends StatelessWidget {
-  const BodyMap({super.key, required this.selected, required this.onToggle});
+  const BodyMap(
+      {super.key, required this.selected, required this.onToggle, this.done, this.sets});
 
   final Set<String> selected;
   final ValueChanged<String> onToggle;
+  final Map<String, double>? done;
+  final Map<String, double>? sets;
+
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final muscle = idleMuscle(gc);
+
+    final top = sets?.values.fold(0.0, (a, b) => b > a ? b : a) ?? 0.0;
+
+    final idle = idleMuscle(gc);
+    final ramp = heatRamp(gc, fit.heatTone);
+    final faint = Color.lerp(idle, ramp[1], 0.55)!;
+    final ticked = done;
+
+    Color colorOf(String id) {
+      if (sets == null) return idle;
+      final n = sets![id] ?? 0;
+      if (n <= 0 || top <= 0) return idle;
+      if (ticked == null) {
+        return ramp[((n / top) * (heatLevels - 1)).round().clamp(
+            0, heatLevels - 1)];
+      }
+      final d = ticked[id] ?? 0;
+      if (d <= 0) return faint;
+      return Color.lerp(faint, ramp[heatLevels - 1], (d / n).clamp(0.0, 1.0))!;
+    }
+
     return _BodyCanvas(
       onTap: onToggle,
       painter: BodyPainter(
         gc: gc,
-        token: (selected.toList()..sort()).join(','),
-        color: (id) => selected.contains(id) ? gc.ember : muscle,
+        token: (selected.toList()
+          ..sort()).join(','),
+        color: (id) =>
+        selected.contains(id) ? gc.ember : sets != null
+            ? colorOf(id)
+            : muscle,
       ),
     );
   }
@@ -197,16 +226,19 @@ class _BodyCanvas extends StatelessWidget {
     return LayoutBuilder(builder: (context, c) {
       final w = c.maxWidth;
       final scale = w / bodyViewW;
-      return GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapUp: onTap == null
-            ? null
-            : (d) {
-                final p = Offset(d.localPosition.dx / scale, d.localPosition.dy / scale);
-                final id = muscleAt(p);
-                if (id != null) onTap!(id);
-              },
-        child: CustomPaint(size: Size(w, w * kBodyAspect), painter: painter),
+      return TapRegion(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapUp: onTap == null
+              ? null
+              : (d) {
+            final p = Offset(
+                d.localPosition.dx / scale, d.localPosition.dy / scale);
+            final id = muscleAt(p);
+            if (id != null) onTap!(id);
+          },
+          child: CustomPaint(size: Size(w, w * kBodyAspect), painter: painter),
+        ),
       );
     });
   }
