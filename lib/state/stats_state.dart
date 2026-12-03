@@ -1420,9 +1420,9 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final d = id == null ? distanceLabel(km) : distanceLabelFor(id, km);
     if (km > 0) return sec == null ? d : '$d · ${durationLabel(sec)}';
     if (sec != null && s.reps <= 0) {
-      return s.weight > 0 ? '$w × ${durationLabel(sec)}' : durationLabel(sec);
+      return s.weight > 0 ? '${durationLabel(sec)} x $w' : durationLabel(sec);
     }
-    return s.sided ? '$w×${t.sidesReps(s.left!, s.right!)}' : '$w×${s.reps}';
+    return s.sided ? '${t.sidesReps(s.left!, s.right!)}x$w' : '${s.reps}x$w';
   }
 
   String? strengthExerciseId;
