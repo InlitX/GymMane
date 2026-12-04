@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -13,11 +15,15 @@ import 'package:share_plus/share_plus.dart';
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../services/gallery.dart';
+import '../services/video_export.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_icon_sheet.dart' show FadedStrip;
+import '../widgets/color_pick_sheet.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart';
+import '../widgets/share_looks.dart';
 import '../widgets/ui_kit.dart';
 
 Future<void> showStickerEditor(BuildContext context, LoggedSession session, {int prs = 0}) =>
@@ -47,21 +53,144 @@ class StickerEditor extends StatefulWidget {
   State<StickerEditor> createState() => _StickerEditorState();
 }
 
-class _StickerEditorState extends State<StickerEditor> {
+class _StickerEditorState extends State<StickerEditor> with SingleTickerProviderStateMixin {
   static const _base = 360.0;
+  static const _fps = 30;
+
+  late final _motion = AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: (kShareMotionSeconds * 1000).round()),
+    value: 1,
+  );
+  bool _animated = false;
+  RouteMotion _routeMotion = RouteMotion.draw;
+  double? _progress;
 
   final _canvas = GlobalKey();
+  final _close = GlobalKey();
   File? _photo;
   bool _streak = false;
   bool _date = true;
-  int _layout = 0;
+  static const _maxLayers = 3;
+  static const _snap = 0.022;
+  final _layers = [_Layer(0, const Offset(0.5, 0.68))];
+  int _on = 0;
   int _swatch = 0;
-  Offset _pos = const Offset(0.5, 0.68);
-  double _scale = 1;
-  double _turn = 0;
+  Color? _custom;
   double _startScale = 1;
   double _startTurn = 0;
+  Offset _drag = Offset.zero;
+  bool _snapX = false;
+  bool _snapY = false;
+  bool _ring = false;
+  Timer? _ringOff;
   bool _busy = false;
+  bool _glide = false;
+  Timer? _glideOff;
+
+  _Layer get _layer => _layers[_on];
+  int get _layout => _layer.look;
+
+  void _showRing() {
+    _ringOff?.cancel();
+    _ring = true;
+    _ringOff = Timer(const Duration(milliseconds: 1400), () {
+      if (mounted) setState(() => _ring = false);
+    });
+  }
+
+  int? _hit(Offset global) {
+    for (var i = _layers.length - 1; i >= 0; i--) {
+      final box = _layers[i].key.currentContext?.findRenderObject() as RenderBox?;
+      if (box == null || !box.hasSize) continue;
+      if ((Offset.zero & box.size).inflate(14).contains(box.globalToLocal(global))) return i;
+    }
+    return null;
+  }
+
+  void _select(int i) {
+    if (i == _on) return;
+    HapticFeedback.selectionClick();
+    _on = i;
+  }
+
+  void _glideNow() {
+    _glideOff?.cancel();
+    _glide = true;
+    _glideOff = Timer(const Duration(milliseconds: 520), () {
+      if (mounted) setState(() => _glide = false);
+    });
+  }
+
+  void _arrange() {
+    final order = [..._layers]..sort((a, b) => a.pos.dy.compareTo(b.pos.dy));
+    final slots = switch (order.length) {
+      1 => const [0.68],
+      2 => const [0.3, 0.72],
+      _ => const [0.2, 0.5, 0.8],
+    };
+    final size = switch (order.length) {
+      1 => 1.0,
+      2 => 0.72,
+      _ => 0.52,
+    };
+    for (final (k, l) in order.indexed) {
+      l.pos = Offset(0.5, slots[k]);
+      l.scale = size;
+    }
+  }
+
+  void _addLayer() {
+    if (_layers.length >= _maxLayers) return;
+    HapticFeedback.selectionClick();
+    final count = _streak ? kShareClassic : shareLookCount(widget.session);
+    final used = {for (final l in _layers) l.look};
+    final look = [for (var i = 0; i < count; i++) i].firstWhere((i) => !used.contains(i), orElse: () => 0);
+    final top = _layers.any((l) => l.pos.dy > 0.5);
+    final fresh = _Layer(look, Offset(0.5, top ? 0 : 1));
+    setState(() {
+      _glideNow();
+      _layers.add(fresh);
+      _arrange();
+      _on = _layers.length - 1;
+    });
+    final size = fresh.scale;
+    fresh.scale = 0.12;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() {
+        fresh.scale = size;
+        _showRing();
+      });
+    });
+    _play();
+  }
+
+  void _removeLayer() {
+    if (_layers.length < 2) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      _glideNow();
+      _layers.removeAt(_on);
+      _arrange();
+      _on = _layers.length - 1;
+      _showRing();
+    });
+  }
+
+  Color _colorOf(GymColors gc) {
+    final all = _swatches(gc);
+    return _swatch < all.length ? all[_swatch] : (_custom ?? all.first);
+  }
+
+  Future<void> _pickCustom(GymColors gc) async {
+    final picked = await askColor(context, _custom ?? _colorOf(gc));
+    if (picked == null || !mounted) return;
+    setState(() {
+      _custom = picked;
+      _swatch = _swatches(gc).length;
+    });
+  }
 
   List<Color> _swatches(GymColors gc) => [
         Colors.white,
@@ -81,7 +210,94 @@ class _StickerEditorState extends State<StickerEditor> {
     } catch (_) {}
   }
 
+  @override
+  void dispose() {
+    _ringOff?.cancel();
+    _glideOff?.cancel();
+    _motion.dispose();
+    super.dispose();
+  }
+
+  bool get _canAnimate =>
+      !_streak && _layers.any((l) => shareLookMoves(widget.session, l.look)) && videoExportAvailable;
+
+  bool get _video => _animated && _canAnimate;
+
+  void _play() {
+    if (!_video || (MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
+      _motion.value = 1;
+      return;
+    }
+    _motion.forward(from: 0);
+  }
+
+  void _pickLook(int i) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _layer.look = i;
+      if (_layers.length > 1) _showRing();
+      if (!_streak && shareLookMoves(widget.session, i)) _animated = true;
+    });
+    _play();
+  }
+
+  Future<String> _renderVideo() async {
+    await WidgetsBinding.instance.endOfFrame;
+    final boundary = _canvas.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    if (boundary == null) throw StateError('render');
+    final dir = await getTemporaryDirectory();
+    final path = '${dir.path}/gymmane-${DateTime.now().millisecondsSinceEpoch}.mp4';
+    final ratio = 1080 / boundary.size.width;
+    final frames = (kShareVideoSeconds * _fps).round();
+    _motion.stop();
+    VideoWriter? writer;
+    try {
+      for (var i = 0; i < frames; i++) {
+        _motion.value = math.min(1.0, i / _fps / kShareMotionSeconds);
+        await WidgetsBinding.instance.endOfFrame;
+        final image = await boundary.toImage(pixelRatio: ratio);
+        final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+        final stride = image.width;
+        final w = image.width & ~1, h = image.height & ~1;
+        image.dispose();
+        if (data == null) throw StateError('frame');
+        writer ??= await VideoWriter.start(path, width: w, height: h, fps: _fps);
+        await writer.frame(data.buffer.asUint8List(), stride);
+        if (mounted) setState(() => _progress = (i + 1) / frames);
+      }
+      return await writer!.finish();
+    } catch (_) {
+      await writer?.cancel();
+      rethrow;
+    } finally {
+      _motion.value = 1;
+    }
+  }
+
+  Future<void> _runVideo(Future<void> Function(String path) job) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _progress = 0;
+    });
+    try {
+      await job(await _renderVideo());
+    } catch (_) {
+      if (mounted) {
+        showNotchToast(context, t.shareFailed, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _progress = null;
+        });
+      }
+    }
+  }
+
   Future<Uint8List?> _render() async {
+    await WidgetsBinding.instance.endOfFrame;
     final boundary = _canvas.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     if (boundary == null) return null;
     final image = await boundary.toImage(pixelRatio: 1080 / boundary.size.width);
@@ -107,27 +323,39 @@ class _StickerEditorState extends State<StickerEditor> {
     }
   }
 
-  Future<void> _share() => _run((png) async {
+  Future<void> _share() => _video
+      ? _runVideo((path) => SharePlus.instance.share(
+          ShareParams(files: [XFile(path, mimeType: 'video/mp4')], subject: 'GymMane')))
+      : _run((png) async {
         final dir = await getTemporaryDirectory();
         final file = File('${dir.path}/gymmane-sticker.png');
         await file.writeAsBytes(png, flush: true);
         await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'GymMane'));
       });
 
-  Future<void> _save() => _run((png) async {
-        final ok = await saveImageToGallery(png, 'gymmane-${DateTime.now().millisecondsSinceEpoch}.png');
-        if (!ok) throw StateError('save');
-        HapticFeedback.lightImpact();
-        if (mounted) {
-          showNotchToast(context, t.stickerSaved,
-              icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);
-        }
-      });
+  Future<void> _save() => _video
+      ? _runVideo((path) async {
+          final ok = await saveVideoToGallery(path, 'gymmane-${DateTime.now().millisecondsSinceEpoch}.mp4');
+          if (!ok) throw StateError('save');
+          HapticFeedback.lightImpact();
+          if (mounted) {
+            showNotchToast(context, t.stickerVideoSaved, icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);
+          }
+        })
+      : _run((png) async {
+          final ok = await saveImageToGallery(png, 'gymmane-${DateTime.now().millisecondsSinceEpoch}.png');
+          if (!ok) throw StateError('save');
+          HapticFeedback.lightImpact();
+          if (mounted) {
+            showNotchToast(context, t.stickerSaved,
+                icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);
+          }
+        });
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final color = _swatches(gc)[_swatch];
+    final color = _colorOf(gc);
     return Scaffold(
       backgroundColor: gc.bg,
       body: SafeArea(
@@ -157,7 +385,10 @@ class _StickerEditorState extends State<StickerEditor> {
                     aspectRatio: 9 / 16,
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(22),
-                      child: LayoutBuilder(builder: (context, c) => _stage(gc, c.biggest, color)),
+                      child: Stack(fit: StackFit.expand, children: [
+                        LayoutBuilder(builder: (context, c) => _stage(gc, c.biggest, color)),
+                        if (_progress != null) _making(gc),
+                      ]),
                     ),
                   ),
                 ),
@@ -172,23 +403,56 @@ class _StickerEditorState extends State<StickerEditor> {
 
   Widget _stage(GymColors gc, Size size, Color color) {
     final unit = size.width / _base;
+    final guide = Colors.white.withValues(alpha: 0.55);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onScaleStart: (_) {
-        _startScale = _scale;
-        _startTurn = _turn;
+      onTapUp: (d) {
+        final close = _close.currentContext?.findRenderObject() as RenderBox?;
+        if (close != null && close.hasSize) {
+          final area = MatrixUtils.transformRect(close.getTransformTo(null), Offset.zero & close.size).inflate(10);
+          if (area.contains(d.globalPosition)) {
+            _removeLayer();
+            return;
+          }
+        }
+        final hit = _hit(d.globalPosition);
+        if (hit == null || _layers.length < 2) return;
+        setState(() {
+          _select(hit);
+          _showRing();
+        });
+      },
+      onScaleStart: (d) {
+        final hit = _hit(d.focalPoint);
+        if (hit != null) _select(hit);
+        _startScale = _layer.scale;
+        _startTurn = _layer.turn;
+        _drag = _layer.pos;
+        if (_layers.length > 1) setState(_showRing);
       },
       onScaleUpdate: (d) => setState(() {
-        _pos = Offset(
-          (_pos.dx + d.focalPointDelta.dx / size.width).clamp(0.0, 1.0),
-          (_pos.dy + d.focalPointDelta.dy / size.height).clamp(0.0, 1.0),
+        _drag = Offset(
+          (_drag.dx + d.focalPointDelta.dx / size.width).clamp(0.0, 1.0),
+          (_drag.dy + d.focalPointDelta.dy / size.height).clamp(0.0, 1.0),
         );
+        final x = (_drag.dx - 0.5).abs() < _snap;
+        final y = (_drag.dy - 0.5).abs() < _snap;
+        if ((x && !_snapX) || (y && !_snapY)) HapticFeedback.selectionClick();
+        _snapX = x;
+        _snapY = y;
+        _layer.pos = Offset(x ? 0.5 : _drag.dx, y ? 0.5 : _drag.dy);
         if (d.pointerCount > 1) {
-          _scale = (_startScale * d.scale).clamp(0.45, 2.6);
-          _turn = _startTurn + d.rotation;
+          _layer.scale = (_startScale * d.scale).clamp(0.45, 2.6);
+          final turn = _startTurn + d.rotation;
+          _layer.turn = turn.abs() < 0.05 ? 0 : turn;
         }
+        if (_layers.length > 1) _showRing();
       }),
-      onDoubleTap: () => setState(() => _turn = 0),
+      onScaleEnd: (_) => setState(() {
+        _snapX = false;
+        _snapY = false;
+      }),
+      onDoubleTap: () => setState(() => _layer.turn = 0),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -198,31 +462,128 @@ class _StickerEditorState extends State<StickerEditor> {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                if (_photo != null) Image.file(_photo!, fit: BoxFit.cover),
-                Positioned(
-                  left: _pos.dx * size.width,
-                  top: _pos.dy * size.height,
-                  child: FractionalTranslation(
-                    translation: const Offset(-0.5, -0.5),
-                    child: Transform.rotate(
-                      angle: _turn,
-                      child: Transform.scale(
-                        scale: _scale * unit,
-                        child: _Sticker(
-                          session: widget.session,
-                          prs: widget.prs,
-                          streak: _streak,
-                          layout: _layout,
-                          showDate: _date,
-                          color: color,
+                if (_photo != null)
+                  Image.file(_photo!, fit: BoxFit.cover)
+                else if (_video)
+                  const ColoredBox(color: Color(0xFF0E0E0E)),
+                for (final (i, l) in _layers.indexed)
+                  AnimatedPositioned(
+                    key: ObjectKey(l),
+                    duration: _glide ? const Duration(milliseconds: 460) : Duration.zero,
+                    curve: Curves.easeOutCubic,
+                    left: l.pos.dx * size.width,
+                    top: l.pos.dy * size.height,
+                    child: FractionalTranslation(
+                      translation: const Offset(-0.5, -0.5),
+                      child: Transform.rotate(
+                        angle: l.turn,
+                        child: AnimatedScale(
+                          duration: _glide ? const Duration(milliseconds: 460) : Duration.zero,
+                          curve: Curves.easeOutBack,
+                          scale: l.scale * unit,
+                          child: Stack(clipBehavior: Clip.none, children: [
+                            KeyedSubtree(
+                              key: l.key,
+                              child: AnimatedBuilder(
+                                animation: _motion,
+                                builder: (_, _) => _Sticker(
+                                  session: widget.session,
+                                  prs: widget.prs,
+                                  streak: _streak,
+                                  layout: l.look,
+                                  showDate: _date && i == 0,
+                                  mark: i == 0,
+                                  color: color,
+                                  progress: _video && shareLookMoves(widget.session, l.look) ? _motion.value : 1,
+                                  motion: _routeMotion,
+                                ),
+                              ),
+                            ),
+                            if (!_busy)
+                            Positioned(
+                              left: -12,
+                              top: -12,
+                              right: -12,
+                              bottom: -12,
+                              child: IgnorePointer(
+                                child: AnimatedOpacity(
+                                  opacity: i == _on && _ring ? 1 : 0,
+                                  duration: const Duration(milliseconds: 220),
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14),
+                                      border: Border.all(
+                                          color: Colors.black.withValues(alpha: 0.28), width: 3 / (l.scale * unit)),
+                                    ),
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(color: Colors.white, width: 1.3 / (l.scale * unit)),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (!_busy && i == _on && _layers.length > 1)
+                              Positioned(
+                                top: -12 - 13 / (l.scale * unit),
+                                right: -12 - 13 / (l.scale * unit),
+                                child: Semantics(
+                                  button: true,
+                                  label: t.delete,
+                                  onTap: _removeLayer,
+                                  child: IgnorePointer(
+                                    child: Container(
+                                      key: _close,
+                                      width: 26 / (l.scale * unit),
+                                      height: 26 / (l.scale * unit),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 6 / (l.scale * unit)),
+                                        ],
+                                      ),
+                                      child: Icon(PhosphorIconsBold.x, size: 13 / (l.scale * unit), color: const Color(0xFF111111)),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ]),
                         ),
                       ),
                     ),
                   ),
-                ),
               ],
             ),
           ),
+          if (_snapX)
+            Align(child: IgnorePointer(child: SizedBox(width: 1, height: double.infinity, child: ColoredBox(color: guide)))),
+          if (_snapY)
+            Align(child: IgnorePointer(child: SizedBox(height: 1, width: double.infinity, child: ColoredBox(color: guide)))),
+          if (!_busy && _layers.length < _maxLayers)
+            Positioned(
+              top: 10,
+              right: 10,
+              child: Pressable(
+                onTap: _addLayer,
+                child: Container(
+                  height: 34,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    const Icon(PhosphorIconsBold.plus, size: 14, color: Colors.white),
+                    const SizedBox(width: 6),
+                    Text(t.stickerAdd, style: AppTheme.f(12, weight: FontWeight.w700, color: Colors.white)),
+                  ]),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -248,9 +609,28 @@ class _StickerEditorState extends State<StickerEditor> {
           Row(children: [
             SegToggle([
               SegOption(t.stickerWorkout, !_streak, () => setState(() => _streak = false)),
-              SegOption(t.stickerStreak, _streak, () => setState(() => _streak = true)),
+              SegOption(t.stickerStreak, _streak, () => setState(() {
+                    _streak = true;
+                    for (final l in _layers) {
+                      if (l.look >= kShareClassic) l.look = 0;
+                    }
+                  })),
             ]),
             const Spacer(),
+            if (_canAnimate) ...[
+              Pill(
+                label: t.stickerAnimated,
+                bg: _animated ? gc.emberSoft : gc.bgRaised2,
+                fg: _animated ? gc.text : gc.textTertiary,
+                fontSize: 12,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  setState(() => _animated = !_animated);
+                  _play();
+                },
+              ),
+              const SizedBox(width: 6),
+            ],
             Pill(
               label: t.stickerDate,
               bg: _date ? gc.emberSoft : gc.bgRaised2,
@@ -259,20 +639,25 @@ class _StickerEditorState extends State<StickerEditor> {
               onTap: () => setState(() => _date = !_date),
             ),
           ]),
+          if (_video && shareLookTakesMotion(widget.session, _layer.look)) ...[
+            const SizedBox(height: 10),
+            Row(children: [
+              SegToggle([
+                for (final (m, label) in [
+                  (RouteMotion.draw, t.stickerMotionDraw),
+                  (RouteMotion.comet, t.stickerMotionComet),
+                  (RouteMotion.rise, t.routeLook3d),
+                ])
+                  SegOption(label, _routeMotion == m, () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _routeMotion = m);
+                    _play();
+                  }),
+              ]),
+            ]),
+          ],
           const SizedBox(height: 10),
-          Row(children: [
-            for (final (i, icon) in [
-              PhosphorIconsRegular.rows,
-              PhosphorIconsRegular.columns,
-              PhosphorIconsRegular.textAa,
-              PhosphorIconsRegular.squaresFour,
-              PhosphorIconsRegular.listBullets,
-              PhosphorIconsRegular.equals,
-            ].indexed) ...[
-              if (i > 0) const SizedBox(width: 6),
-              Expanded(child: _iconToggle(gc, icon, _layout == i, () => setState(() => _layout = i))),
-            ],
-          ]),
+          _looks(gc),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -298,6 +683,41 @@ class _StickerEditorState extends State<StickerEditor> {
                     ),
                   ),
                 ),
+              Pressable(
+                onTap: () => _pickCustom(gc),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  width: 34,
+                  height: 34,
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: _swatch == swatches.length ? gc.text : Colors.transparent, width: 2),
+                  ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const SweepGradient(colors: [
+                        Color(0xFFFF5A5A), Color(0xFFFFC94A), Color(0xFF6BE38A), Color(0xFF4AC8FF), Color(0xFF8A6BFF), Color(0xFFFF5AC8), Color(0xFFFF5A5A),
+                      ]),
+                      border: Border.all(color: gc.border),
+                    ),
+                    child: Center(
+                      child: _custom == null
+                          ? Icon(PhosphorIconsBold.plus, size: 12, color: Colors.white)
+                          : Container(
+                              width: 16,
+                              height: 16,
+                              decoration: BoxDecoration(
+                                color: _custom,
+                                shape: BoxShape.circle,
+                                border: Border.all(color: Colors.white, width: 1.5),
+                              ),
+                            ),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 14),
@@ -344,18 +764,92 @@ class _StickerEditorState extends State<StickerEditor> {
         ),
       );
 
-  Widget _iconToggle(GymColors gc, IconData icon, bool on, VoidCallback onTap) => Pressable(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          height: 38,
-          decoration: BoxDecoration(
-            color: on ? gc.emberSoft : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(icon, size: 17, color: on ? gc.text : gc.textTertiary),
+  Widget _making(GymColors gc) => ColoredBox(
+        color: Colors.black.withValues(alpha: 0.55),
+        child: Center(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            SizedBox(
+              width: 46,
+              height: 46,
+              child: CircularProgressIndicator(
+                value: _progress,
+                strokeWidth: 3,
+                color: Colors.white,
+                backgroundColor: Colors.white.withValues(alpha: 0.2),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(t.stickerMakingVideo, style: AppTheme.f(13, weight: FontWeight.w700, color: Colors.white)),
+            const SizedBox(height: 2),
+            Text('${((_progress ?? 0) * 100).round()} %',
+                style: AppTheme.f(12, weight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.7))
+                    .copyWith(fontFeatures: const [ui.FontFeature.tabularFigures()])),
+          ]),
         ),
       );
+
+  Widget _looks(GymColors gc) {
+    final count = _streak ? kShareClassic : shareLookCount(widget.session);
+    final color = _colorOf(gc);
+    final shown = color.computeLuminance() < 0.08 ? Colors.white : color;
+    return SizedBox(
+      height: 76,
+      child: FadedStrip(
+        gap: 8,
+        itemCount: count,
+        itemBuilder: (context, at) {
+          final i = at;
+          final on = i == _layout;
+          return Semantics(
+            button: true,
+            selected: on,
+            child: Pressable(
+              onTap: () => _pickLook(i),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                width: 58,
+                height: 76,
+                padding: const EdgeInsets.all(7),
+                decoration: BoxDecoration(
+                  color: gc.bgRaised2,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: on ? gc.text : Colors.transparent, width: 1.6),
+                ),
+                child: ExcludeSemantics(
+                  child: Stack(clipBehavior: Clip.none, children: [
+                    Positioned.fill(
+                      child: FittedBox(
+                        child: _Sticker(
+                          session: widget.session,
+                          prs: widget.prs,
+                          streak: _streak,
+                          layout: i,
+                          showDate: _date,
+                          color: shown,
+                        ),
+                      ),
+                    ),
+                    if (!_streak && shareLookMoves(widget.session, i))
+                      Positioned(
+                        right: -3,
+                        top: -3,
+                        child: Container(
+                          width: 15,
+                          height: 15,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(color: gc.text, shape: BoxShape.circle),
+                          child: Icon(PhosphorIconsFill.play, size: 8, color: gc.bg),
+                        ),
+                      ),
+                  ]),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
 class _Sticker extends StatelessWidget {
@@ -366,6 +860,9 @@ class _Sticker extends StatelessWidget {
     required this.layout,
     required this.showDate,
     required this.color,
+    this.mark = true,
+    this.progress = 1,
+    this.motion = RouteMotion.draw,
   });
 
   final LoggedSession session;
@@ -374,6 +871,9 @@ class _Sticker extends StatelessWidget {
   final int layout;
   final bool showDate;
   final Color color;
+  final bool mark;
+  final double progress;
+  final RouteMotion motion;
 
   bool get _light => color.computeLuminance() > 0.5;
 
@@ -397,6 +897,26 @@ class _Sticker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!streak && layout >= kShareClassic) {
+      final gc = context.gc;
+      final warm = color.toARGB32() == gc.accent.toARGB32() || color.toARGB32() == gc.brass.toARGB32();
+      final line = fit.routeColor != null ? Color(fit.routeColor!) : (warm ? Colors.white : const Color(0xFFFF4A2B));
+      return Column(mainAxisSize: MainAxisSize.min, children: [
+        ShareLook(
+          facts: ShareFacts.of(session, prs),
+          look: layout,
+          color: color,
+          line: line,
+          showDate: showDate,
+          at: progress,
+          motion: motion,
+        ),
+        if (mark) ...[
+          const SizedBox(height: 14),
+          Opacity(opacity: shareStep(progress, 0.7, 0.95), child: _mark(size: 10)),
+        ],
+      ]);
+    }
     return SizedBox(
       width: (fit.routesOn && session.route != null && !streak ? _routeWidths : _widths)[layout.clamp(0, 5)],
       child: streak ? _streakBody() : _workoutBody(),
@@ -409,7 +929,9 @@ class _Sticker extends StatelessWidget {
     return warm ? Colors.white : gc.accent;
   }
 
-  Widget _mark({double size = 12}) => Builder(builder: (context) {
+  Widget _mark({double size = 12}) => !mark
+      ? const SizedBox.shrink()
+      : Builder(builder: (context) {
         final brand = _brand(context.gc);
         return Row(mainAxisSize: MainAxisSize.min, children: [
           Image.asset(
@@ -844,4 +1366,14 @@ class _Checker extends CustomPainter {
 
   @override
   bool shouldRepaint(_Checker old) => old.a != a || old.b != b;
+}
+
+class _Layer {
+  _Layer(this.look, this.pos);
+
+  int look;
+  Offset pos;
+  double scale = 1;
+  double turn = 0;
+  final key = GlobalKey();
 }

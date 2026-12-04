@@ -65,35 +65,68 @@ class _SessionPhotosState extends State<SessionPhotos> {
     );
   }
 
-  Widget _addTile(GymColors gc, {double size = 72}) => Pressable(
+  Widget _plus(GymColors gc, {double size = 26}) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: gc.text,
+          shape: BoxShape.circle,
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.28), blurRadius: 6, offset: const Offset(0, 2))],
+        ),
+        child: _busy
+            ? Padding(padding: const EdgeInsets.all(6), child: CircularProgressIndicator(strokeWidth: 2, color: gc.bg))
+            : Icon(PhosphorIconsBold.plus, size: size * 0.5, color: gc.bg),
+      );
+
+  Widget _addTile(GymColors gc) => Pressable(
         onTap: _add,
         child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: gc.bgRaised2,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: gc.border),
-          ),
-          child: Center(
-            child: _busy
-                ? SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2.2, color: gc.accent),
-                  )
-                : Icon(PhosphorIconsBold.plus, size: 20, color: gc.accent),
-          ),
+          width: 72,
+          height: 72,
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+          child: Center(child: _plus(gc, size: 30)),
         ),
       );
 
-  Widget _empty(GymColors gc) => Row(children: [
-        _addTile(gc, size: 60),
-        const SizedBox(width: 14),
-        Expanded(
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _add,
+  Widget _paper(GymColors gc, double turn, {Widget? child}) {
+    final dark = gc.bg.computeLuminance() < 0.5;
+    return Transform.rotate(
+      angle: turn,
+      child: Container(
+        width: 44,
+        height: 52,
+        padding: const EdgeInsets.fromLTRB(4, 4, 4, 11),
+        decoration: BoxDecoration(
+          color: Color.lerp(gc.bgRaised2, Colors.white, dark ? 0.12 : 0)!,
+          borderRadius: BorderRadius.circular(6),
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: dark ? 0.35 : 0.12), blurRadius: 6, offset: const Offset(0, 2))],
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(3)),
+          child: child == null ? null : Center(child: child),
+        ),
+      ),
+    );
+  }
+
+  Widget _empty(GymColors gc) => Pressable(
+        onTap: _add,
+        child: Row(children: [
+          SizedBox(
+            width: 70,
+            height: 64,
+            child: Stack(clipBehavior: Clip.none, children: [
+              PositionedDirectional(start: 2, top: 4, child: _paper(gc, -0.14)),
+              PositionedDirectional(
+                start: 16,
+                top: 2,
+                child: _paper(gc, 0.08, child: Icon(PhosphorIconsRegular.camera, size: 16, color: gc.textTertiary)),
+              ),
+              PositionedDirectional(end: 0, bottom: 0, child: _plus(gc, size: 24)),
+            ]),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t.sessionPhotosAdd, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
               const SizedBox(height: 3),
@@ -101,8 +134,8 @@ class _SessionPhotosState extends State<SessionPhotos> {
                   style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
             ]),
           ),
-        ),
-      ]);
+        ]),
+      );
 
   Widget _strip(GymColors gc, List<Moment> photos) => SizedBox(
         height: 72,
