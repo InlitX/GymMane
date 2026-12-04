@@ -305,7 +305,7 @@ class _PlanDoc {
     var x = 0.0;
     const h = 26.0;
     for (var i = 0; i < list.length; i++) {
-      final routine = fit.routineById(list[i]);
+      final routine = fit.rotationStepRoutine(list[i]);
       final label = '${i + 1}  ${routine == null ? t.restDayShort : fit.routineTitle(routine)}';
       final w = math.min(160.0, _textWidth(label, _st(10, weight: FontWeight.w800))) + 24;
       final arrow = i < list.length - 1 ? 18.0 : 0.0;

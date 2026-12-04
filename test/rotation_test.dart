@@ -408,5 +408,79 @@ void main() {
       fit.continueSession();
       expect(fit.restingToday, isTrue);
     });
+
+    group('#505 la misma rutina varias veces', () {
+      test('repetirla la pone al final, con la misma rutina y su propio paso', () {
+        final legs = routine('Legs A'), upper = routine('Upper'), arms = routine('Arms'), legsB = routine('Legs B');
+        fit.setRotation(true);
+        for (final r in [legs, upper, arms, legsB]) {
+          fit.toggleRotationRoutine(r.id);
+        }
+        fit.repeatRotationStep(upper.id);
+        fit.repeatRotationStep(arms.id);
+        expect(fit.rotationSteps.length, 6);
+        expect([for (final s in fit.rotationSteps) fit.rotationStepRoutine(s)!.id],
+            [legs.id, upper.id, arms.id, legsB.id, upper.id, arms.id]);
+        expect(fit.rotationSteps.toSet().length, 6);
+        expect(fit.rotationRoutines.length, 4);
+      });
+
+      test('la vuelta entera pasa por cada aparición en orden', () {
+        final legs = routine('Legs A'), upper = routine('Upper'), arms = routine('Arms'), legsB = routine('Legs B');
+        fit.setRotation(true);
+        for (final r in [legs, upper, arms, legsB]) {
+          fit.toggleRotationRoutine(r.id);
+        }
+        fit.repeatRotationStep(upper.id);
+        fit.repeatRotationStep(arms.id);
+        final order = <String>[];
+        for (var i = 0; i < 7; i++) {
+          final next = fit.rotationNext!;
+          order.add(next.id);
+          train(next, on: day(i - 7));
+        }
+        expect(order, [legs.id, upper.id, arms.id, legsB.id, upper.id, arms.id, legs.id]);
+      });
+
+      test('quitar una aparición deja la otra y la rutina', () {
+        final a = routine('A'), b = routine('B');
+        fit.setRotation(true);
+        fit.toggleRotationRoutine(a.id);
+        fit.toggleRotationRoutine(b.id);
+        fit.repeatRotationStep(b.id);
+        fit.removeRotationStep(b.id);
+        expect([for (final s in fit.rotationSteps) fit.rotationStepRoutine(s)!.id], [a.id, b.id]);
+        expect(fit.routines.any((r) => r.id == b.id), isTrue);
+        expect(fit.inRotation(b.id), isTrue);
+      });
+
+      test('quitarla desde la lista o borrarla quita todas sus apariciones', () {
+        final a = routine('A'), b = routine('B');
+        fit.setRotation(true);
+        fit.toggleRotationRoutine(a.id);
+        fit.toggleRotationRoutine(b.id);
+        fit.repeatRotationStep(a.id);
+        fit.toggleRotationRoutine(a.id);
+        expect(fit.rotationSteps, [b.id]);
+        fit.repeatRotationStep(b.id);
+        fit.setRotationNext(fit.rotationSteps.last);
+        fit.deleteRoutine(b.id);
+        expect(fit.rotationSteps, isEmpty);
+      });
+
+      test('editar la rutina vale para todas sus apariciones y se guarda al reabrir', () {
+        final a = routine('A'), b = routine('B');
+        fit.setRotation(true);
+        fit.toggleRotationRoutine(a.id);
+        fit.toggleRotationRoutine(b.id);
+        fit.repeatRotationStep(a.id);
+        fit.renameRoutine(a.id, 'Pierna');
+        expect(fit.rotationStepRoutine(fit.rotationSteps.last)!.name, 'Pierna');
+        fit.persistNow();
+        fit.loadFromStore();
+        expect(fit.rotationSteps.length, 3);
+        expect(fit.rotationStepRoutine(fit.rotationSteps.last)!.id, a.id);
+      });
+    });
   });
 }

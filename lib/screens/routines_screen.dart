@@ -260,7 +260,7 @@ class RoutinesScreen extends StatelessWidget {
         padding: sheetPad(sheet),
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.85),
         decoration: sheetDecoration(gc),
-        child: SingleChildScrollView(
+        child: SheetScroll(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -465,7 +465,7 @@ class RoutinesScreen extends StatelessWidget {
         padding: sheetPad(sheet),
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.85),
         decoration: sheetDecoration(gc),
-        child: SingleChildScrollView(
+        child: SheetScroll(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -594,8 +594,8 @@ class RoutinesScreen extends StatelessWidget {
                 if (RoutinesState.isRestStep(list[i]))
                   _rotationRestRow(context, gc, list[i], i, i == step)
                 else
-                  _rotationRow(context, gc, fit.routineById(list[i])!, i, i == step,
-                      routines.indexWhere((r) => r.id == list[i])),
+                  _rotationRow(context, gc, list[i], fit.rotationStepRoutine(list[i])!, i, i == step,
+                      routines.indexWhere((r) => r.id == RoutinesState.routineOfStep(list[i]))),
             ],
           ),
           _rotationAddRow(gc, PhosphorIconsBold.plus, t.rotationAdd, () => _pickRotation(context)),
@@ -773,11 +773,11 @@ class RoutinesScreen extends StatelessWidget {
         ),
       );
 
-  Widget _rotationRow(BuildContext context, GymColors gc, Routine r, int i, bool isNext, int order) {
+  Widget _rotationRow(BuildContext context, GymColors gc, String stepId, Routine r, int i, bool isNext, int order) {
     final letter = String.fromCharCode(65 + order % 26);
     final done = i < fit.rotationStep;
     return Container(
-      key: ValueKey('rot-${r.id}'),
+      key: ValueKey('rot-$stepId'),
       margin: const EdgeInsets.symmetric(vertical: 2),
       decoration: BoxDecoration(
         color: isNext ? gc.emberSoft : gc.bgRaised,
@@ -787,7 +787,7 @@ class RoutinesScreen extends StatelessWidget {
         Expanded(
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => _rotationMenu(context, r, isNext),
+            onTap: () => _rotationMenu(context, stepId, r, isNext),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
               child: Row(children: [
@@ -851,7 +851,7 @@ class RoutinesScreen extends StatelessWidget {
     );
   }
 
-  void _rotationMenu(BuildContext context, Routine r, bool isNext) {
+  void _rotationMenu(BuildContext context, String stepId, Routine r, bool isNext) {
     final gc = context.gc;
     showAppSheet<void>(
       context: context,
@@ -871,7 +871,7 @@ class RoutinesScreen extends StatelessWidget {
               if (!isNext)
                 OptionItem(t.rotationMakeNext, icon: PhosphorIconsRegular.flagPennant, onTap: () {
                   Navigator.pop(sheet);
-                  fit.setRotationNext(r.id);
+                  fit.setRotationNext(stepId);
                 }),
               if (r.exerciseIds.isNotEmpty)
                 OptionItem(titleCase(t.startWorkout), icon: PhosphorIconsRegular.play, onTap: () {
@@ -882,9 +882,13 @@ class RoutinesScreen extends StatelessWidget {
                 Navigator.pop(sheet);
                 fit.openRoutine(r.id);
               }),
+              OptionItem(t.routineAddAgain, icon: PhosphorIconsRegular.copySimple, onTap: () {
+                Navigator.pop(sheet);
+                fit.repeatRotationStep(stepId);
+              }),
               OptionItem(t.rotationRemove, icon: PhosphorIconsRegular.minusCircle, danger: true, onTap: () {
                 Navigator.pop(sheet);
-                fit.toggleRotationRoutine(r.id);
+                fit.removeRotationStep(stepId);
               }),
             ]),
           ],
@@ -928,10 +932,10 @@ class RoutinesScreen extends StatelessWidget {
                     for (final r in routines)
                       OptionItem(
                         fit.routineTitle(r),
-                        detail: fit.rotationIds.contains(r.id)
+                        detail: fit.inRotation(r.id)
                             ? String.fromCharCode(65 + fit.rotationRoutines.indexOf(r) % 26)
                             : (r.group.isEmpty ? null : r.group),
-                        selected: fit.rotationIds.contains(r.id),
+                        selected: fit.inRotation(r.id),
                         onTap: () => fit.toggleRotationRoutine(r.id),
                       ),
                   ],
