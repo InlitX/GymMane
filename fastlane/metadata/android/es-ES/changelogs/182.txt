@@ -1,0 +1,13 @@
+GymMane 2.7.0
+
+• Comparte entrenos y rutas con tarjetas fijas o animadas, en vídeo
+• Las rutas tienen su página y su sitio en Inicio
+• Cronómetro en el entreno y kg/lb en el selector de peso
+• Tope de esfuerzo en la progresión automática (RPE/RIR)
+• Importa de Flex/Flexify
+• Una rutina puede repetirse en la rotación
+• Reloj: el entreno sale como actividad en curso
+• Widgets redimensionables y translúcidos
+• 31 ejercicios nuevos de calistenia
+
+Y mucho más. Instálala y descúbrelo.

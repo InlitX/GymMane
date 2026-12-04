@@ -1,0 +1,13 @@
+GymMane 2.7.0
+
+• Share cards for workouts and routes, still or animated, saved as video
+• Routes get their own page and a spot on Home
+• Stopwatch in the workout and kg/lb right in the weight picker
+• Effort cap for auto progression (RPE/RIR)
+• Import from Flex/Flexify
+• The same routine can repeat in a rotation
+• Watch: workout shows as an ongoing activity
+• Resizable, see-through widgets
+• 31 new calisthenics exercises
+
+And a lot more. Install it and find out.
