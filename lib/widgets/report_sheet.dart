@@ -157,7 +157,7 @@ class _ReportSheetState extends State<ReportSheet> {
       padding: sheetPad(context),
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.88),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const SheetHandle(),
           const SizedBox(height: 16),

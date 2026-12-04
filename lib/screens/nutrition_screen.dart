@@ -591,7 +591,7 @@ Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFa
       height: heightFactor > 0 ? MediaQuery.of(context).size.height * heightFactor : null,
       padding: EdgeInsets.only(top: pad.top, bottom: pad.bottom),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         padding: EdgeInsets.only(left: pad.left, right: pad.right),
         child: Column(
           mainAxisSize: MainAxisSize.min,

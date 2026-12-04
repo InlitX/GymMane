@@ -116,7 +116,7 @@ Widget _sheetBox(BuildContext context, List<Widget> children) {
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
       padding: sheetPad(context),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

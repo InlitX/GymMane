@@ -215,6 +215,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(t.placeAll), findsOneWidget);
+    await tester.ensureVisible(find.text('Casa'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Casa'));
     await tester.pumpAndSettle();
     expect(fit.activePlace?.name, 'Casa');

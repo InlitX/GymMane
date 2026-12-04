@@ -311,7 +311,7 @@ class _FolderEditorState extends State<_FolderEditor> {
     return Container(
       padding: sheetPad(context),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const SheetHandle(),
           const SizedBox(height: 16),

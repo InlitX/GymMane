@@ -735,7 +735,7 @@ class _NewMeasureSheetState extends State<_NewMeasureSheet> {
       child: Container(
         padding: sheetPad(context),
         decoration: sheetDecoration(gc),
-        child: SingleChildScrollView(
+        child: SheetScroll(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

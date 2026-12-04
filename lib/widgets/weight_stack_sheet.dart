@@ -110,7 +110,7 @@ class _WeightStackSheetState extends State<_WeightStackSheet> {
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         padding: sheetPad(context),
         child: Column(
           mainAxisSize: MainAxisSize.min,

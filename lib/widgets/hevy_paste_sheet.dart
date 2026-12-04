@@ -100,7 +100,7 @@ class _HevyPasteSheetState extends State<_HevyPasteSheet> {
     return Container(
       padding: sheetPad(context),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

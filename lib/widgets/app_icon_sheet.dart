@@ -116,7 +116,7 @@ class _Group extends StatelessWidget {
         ),
         SizedBox(
           height: _tile + 8 + 8 + names + 6,
-          child: _FadedStrip(
+          child: FadedStrip(
             itemCount: styles.length,
             itemBuilder: (_, i) => SizedBox(
               width: _tile + 8,
@@ -129,17 +129,18 @@ class _Group extends StatelessWidget {
   }
 }
 
-class _FadedStrip extends StatefulWidget {
-  const _FadedStrip({required this.itemCount, required this.itemBuilder});
+class FadedStrip extends StatefulWidget {
+  const FadedStrip({super.key, required this.itemCount, required this.itemBuilder, this.gap = 12});
 
   final int itemCount;
   final IndexedWidgetBuilder itemBuilder;
+  final double gap;
 
   @override
-  State<_FadedStrip> createState() => _FadedStripState();
+  State<FadedStrip> createState() => _FadedStripState();
 }
 
-class _FadedStripState extends State<_FadedStrip> {
+class _FadedStripState extends State<FadedStrip> {
   static const _fade = 22.0;
   final _scroll = ScrollController();
   double _start = 0;
@@ -199,7 +200,7 @@ class _FadedStripState extends State<_FadedStrip> {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsetsDirectional.only(end: 6),
           itemCount: widget.itemCount,
-          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          separatorBuilder: (_, _) => SizedBox(width: widget.gap),
           itemBuilder: widget.itemBuilder,
         ),
       ),

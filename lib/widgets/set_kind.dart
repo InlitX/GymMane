@@ -110,7 +110,7 @@ Future<SetKind?> askSetKind(BuildContext context, SetKind current) {
     builder: (sheet) => Container(
       padding: sheetPad(sheet),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

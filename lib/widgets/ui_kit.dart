@@ -45,7 +45,98 @@ class AppSheet extends StatelessWidget {
         constraints: BoxConstraints(maxHeight: media.size.height * maxHeight),
         padding: sheetPad(context, bottom: bottom),
         decoration: sheetDecoration(context.gc),
-        child: scroll ? SingleChildScrollView(child: column) : column,
+        child: scroll ? SheetScroll(child: column) : column,
+      ),
+    );
+  }
+}
+
+class SheetScroll extends StatefulWidget {
+  const SheetScroll({super.key, required this.child, this.controller, this.padding, this.physics, this.fade = 36});
+
+  final Widget child;
+  final ScrollController? controller;
+  final EdgeInsetsGeometry? padding;
+  final ScrollPhysics? physics;
+  final double fade;
+
+  @override
+  State<SheetScroll> createState() => _SheetScrollState();
+}
+
+class _SheetScrollState extends State<SheetScroll> {
+  ScrollController? _own;
+  double _top = 0;
+  double _bottom = 0;
+
+  ScrollController get _scroll => widget.controller ?? (_own ??= ScrollController());
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _scroll.hasClients && _scroll.positions.length == 1 && _scroll.position.hasContentDimensions) {
+        _measure(_scroll.position);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _own?.dispose();
+    super.dispose();
+  }
+
+  void _measure(ScrollMetrics m) {
+    if (m.axis != Axis.vertical) return;
+    final top = (m.pixels / widget.fade).clamp(0.0, 1.0);
+    final bottom = ((m.maxScrollExtent - m.pixels) / widget.fade).clamp(0.0, 1.0);
+    if ((top - _top).abs() < 0.01 && (bottom - _bottom).abs() < 0.01 && (bottom == 0) == (_bottom == 0)) return;
+    setState(() {
+      _top = top;
+      _bottom = bottom;
+    });
+  }
+
+  bool _onMetrics(ScrollMetricsNotification n) {
+    if (n.depth == 0) _measure(n.metrics);
+    return false;
+  }
+
+  bool _onScroll(ScrollNotification n) {
+    if (n.depth == 0) _measure(n.metrics);
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (rect) {
+        final edge = (widget.fade / math.max(rect.height, 1)).clamp(0.0, 0.5);
+        return LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: 1 - _top),
+            Colors.white,
+            Colors.white,
+            Colors.white.withValues(alpha: 1 - _bottom),
+          ],
+          stops: [0, edge, 1 - edge, 1],
+        ).createShader(rect);
+      },
+      child: NotificationListener<ScrollMetricsNotification>(
+        onNotification: _onMetrics,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: _onScroll,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            padding: widget.padding,
+            physics: widget.physics,
+            child: widget.child,
+          ),
+        ),
       ),
     );
   }
@@ -310,11 +401,12 @@ class _PressableState extends State<Pressable> {
 }
 
 class GhostButton extends StatelessWidget {
-  const GhostButton({super.key, required this.label, required this.icon, required this.onTap});
+  const GhostButton({super.key, required this.label, required this.icon, required this.onTap, this.highlight = false});
 
   final String label;
   final IconData icon;
   final VoidCallback onTap;
+  final bool highlight;
 
   @override
   Widget build(BuildContext context) {
@@ -326,19 +418,20 @@ class GhostButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: context.gc.bgRaised2,
+          color: highlight ? gc.accentSoft : gc.bgRaised2,
           borderRadius: BorderRadius.circular(100),
+          border: highlight ? Border.all(color: gc.accent.withValues(alpha: 0.55), width: 1.2) : null,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: gc.ember),
+            Icon(icon, size: 16, color: highlight ? gc.accent : gc.ember),
             const SizedBox(width: 8),
             Flexible(
               child: Text(titleCase(label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: highlight ? gc.accent : gc.text)),
             ),
           ],
         ),
