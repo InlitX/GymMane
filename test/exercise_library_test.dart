@@ -202,6 +202,20 @@ void main() {
       fit.clearExFilters();
     });
 
+    test('#529 solo los que están en tus rutinas', () {
+      final bench = fit.matchExerciseByName('Bench Press')!.id;
+      final squat = fit.matchExerciseByName('Squat')!.id;
+      final a = fit.createRoutine('A');
+      final b = fit.createRoutine('B');
+      fit.toggleRoutineExercise(a, bench);
+      fit.toggleRoutineExercise(b, squat);
+      fit.toggleRoutineExercise(b, bench);
+      fit.toggleInRoutinesFilter();
+      expect(fit.exercisesMatching('').map((e) => e.id).toSet(), {bench, squat});
+      fit.clearExFilters();
+      expect(fit.exInRoutinesOnly, isFalse);
+    });
+
     group('#120 calentamiento y #106 cardio', () {
       test('los ejercicios sin peso también calientan', () {
         fit.startRoutine(routineOf(['Push-up']));

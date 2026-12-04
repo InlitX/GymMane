@@ -187,6 +187,9 @@ mixin PlacesState on FitCore, LibraryState {
 
   bool exNoGearOnly = false;
   bool exMineOnly = false;
+  bool exInRoutinesOnly = false;
+
+  bool get hasRoutineExercises => routines.any((r) => r.exerciseIds.isNotEmpty);
 
   void toggleNoGearFilter() {
     exNoGearOnly = !exNoGearOnly;
@@ -199,6 +202,11 @@ mixin PlacesState on FitCore, LibraryState {
     notifyListeners();
   }
 
+  void toggleInRoutinesFilter() {
+    exInRoutinesOnly = !exInRoutinesOnly;
+    notifyListeners();
+  }
+
   @override
   void setEquipmentFilter(String e) {
     exNoGearOnly = false;
@@ -206,16 +214,25 @@ mixin PlacesState on FitCore, LibraryState {
   }
 
   @override
-  List<Exercise> exercisesMatching(String query) => super
-      .exercisesMatching(query)
-      .where((ex) =>
-          (!exNoGearOnly || isNoKit(ex)) && (!exMineOnly || isCustom(ex.id)) && fitsHere(ex))
-      .toList();
+  List<Exercise> exercisesMatching(String query) {
+    final inRoutines = exInRoutinesOnly
+        ? {for (final r in routines) for (final s in r.exerciseIds) slotExercise(s)}
+        : const <String>{};
+    return super
+        .exercisesMatching(query)
+        .where((ex) =>
+            (!exNoGearOnly || isNoKit(ex)) &&
+            (!exMineOnly || isCustom(ex.id)) &&
+            (!exInRoutinesOnly || inRoutines.contains(ex.id)) &&
+            fitsHere(ex))
+        .toList();
+  }
 
   @override
   void clearExFilters() {
     exNoGearOnly = false;
     exMineOnly = false;
+    exInRoutinesOnly = false;
     super.clearExFilters();
   }
 
