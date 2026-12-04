@@ -369,7 +369,13 @@ abstract class FitCore extends ChangeNotifier {
 
   double weightStepFor(String id) => isLbFor(id) ? stepLb : stepKg;
 
-  double rulerStepFor(String id) => isLbFor(id) ? (stepLb == 2.5 ? 0.5 : 1) : (stepKg == 1.25 ? 0.25 : 0.5);
+  double rulerStepFor(String id) => rulerStepIn(isLbFor(id));
+
+  double rulerStepIn(bool lb) => lb ? (stepLb == 2.5 ? 0.5 : 1) : (stepKg == 1.25 ? 0.25 : 0.5);
+
+  double kgToLb(double kg) => kg * _lbPerKg;
+
+  double lbToKg(double lb) => lb / _lbPerKg;
 
   void setExerciseUnits(String id, String unit) {
     unit == units ? exerciseUnits.remove(id) : exerciseUnits[id] = unit;
