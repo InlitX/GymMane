@@ -475,6 +475,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get muscleMap => 'پٹھوں کا نقشہ';
 
   @override
+  String get bodyMap => 'جسم کا نقشہ';
+
+  @override
   String get days7 => '7 دن';
 
   @override
@@ -3008,6 +3011,21 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get stickerSaved => 'تمہاری گیلری میں محفوظ ہو گئی';
+
+  @override
+  String get stickerAnimated => 'Animated';
+
+  @override
+  String get stickerMakingVideo => 'Making the video…';
+
+  @override
+  String get stickerVideoSaved => 'Video saved to your gallery';
+
+  @override
+  String get stickerMotionDraw => 'Trace';
+
+  @override
+  String get stickerMotionComet => 'Comet';
 
   @override
   String get stickerWeek => 'اس ہفتے';
@@ -9169,10 +9187,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get aiSetting => 'Features with AI';
 
   @override
-  String get aiSettingHint =>
-      'Shows the options to ask your own assistant for a routine or a meal. GymMane never talks to an AI: you copy and paste.';
-
-  @override
   String get importPasteHintNoAi => 'Paste a routine here: one shared from GymMane, JSON or CSV.';
 
   @override
@@ -9220,6 +9234,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get routesBetaHint => 'Runs, rides and hikes from GPX or FIT files';
 
   @override
+  String get routesEmpty =>
+      'Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.';
+
+  @override
+  String routesHomeDetail(int n, String distance) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n routes', one: '1 route');
+    return '$_temp0 this month · $distance';
+  }
+
+  @override
   String get routeBestsCaps => 'BESTS';
 
   @override
@@ -9239,4 +9263,57 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get widgetGlassHint =>
       'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.';
+
+  @override
+  String get widgetOpacity => 'Opacity';
+
+  @override
+  String get saveToMyFoods => 'Save to My foods';
+
+  @override
+  String get savedToMyFoods => 'Saved to My foods';
+
+  @override
+  String get feelTitle => 'How did it go?';
+
+  @override
+  String get feelStars => 'Rating';
+
+  @override
+  String get feelStrain => 'Effort';
+
+  @override
+  String get strainLevel1 => 'Easy';
+
+  @override
+  String get strainLevel2 => 'Comfortable';
+
+  @override
+  String get strainLevel3 => 'Hard';
+
+  @override
+  String get strainLevel4 => 'Very hard';
+
+  @override
+  String get strainLevel5 => 'All out';
+
+  @override
+  String get stickerAdd => 'Add another';
+
+  @override
+  String get inYourRoutines => 'In your routines';
+
+  @override
+  String get progEffortCap => 'Max effort';
+
+  @override
+  String nextTough(String cap) {
+    return 'same weight: last time went past $cap';
+  }
+
+  @override
+  String get colorPickTitle => 'Your colour';
+
+  @override
+  String get colorPickUse => 'Use this colour';
 }

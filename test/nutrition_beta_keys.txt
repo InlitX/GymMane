@@ -407,3 +407,5 @@ scannerKicker
 scannerBody
 scannerBody2
 scannerGet
+saveToMyFoods
+savedToMyFoods

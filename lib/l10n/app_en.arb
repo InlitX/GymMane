@@ -173,6 +173,7 @@
   "logBodyweight": "LOG BODYWEIGHT",
   "trackWeight": "Track your weight over time",
   "muscleMap": "MUSCLE MAP",
+  "bodyMap": "Body Map",
   "days7": "7D",
   "days30": "30D",
   "days90": "90D",
@@ -1049,6 +1050,11 @@
   "stickerDate": "Date",
   "stickerHint": "Drag to move it, pinch to resize or turn it",
   "stickerSaved": "Saved to your gallery",
+  "stickerAnimated": "Animated",
+  "stickerMakingVideo": "Making the video…",
+  "stickerVideoSaved": "Video saved to your gallery",
+  "stickerMotionDraw": "Trace",
+  "stickerMotionComet": "Comet",
   "stickerWeek": "This week",
 
   "getReady": "Get ready",
@@ -3230,7 +3236,6 @@
   "useRuler": "Use the ruler",
 
   "aiSetting": "Features with AI",
-  "aiSettingHint": "Shows the options to ask your own assistant for a routine or a meal. GymMane never talks to an AI: you copy and paste.",
   "importPasteHintNoAi": "Paste a routine here: one shared from GymMane, JSON or CSV.",
 
   "momentAddNote": "Add a note",
@@ -3251,6 +3256,9 @@
 
   "routesBeta": "Routes",
   "routesBetaHint": "Runs, rides and hikes from GPX or FIT files",
+  "routesEmpty": "Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.",
+  "routesHomeDetail": "{n, plural, =1{1 route} other{{n} routes}} this month · {distance}",
+  "@routesHomeDetail": {"placeholders": {"n": {"type": "int"}, "distance": {"type": "String"}}},
 
   "routeBestsCaps": "BESTS",
   "routeRecord": "Record",
@@ -3259,5 +3267,28 @@
   "@routeYourBest": {"placeholders": {"time": {"type": "String"}}},
 
   "widgetGlassSetting": "See-through background",
-  "widgetGlassHint": "Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred."
+  "widgetGlassHint": "Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.",
+
+  "widgetOpacity": "Opacity",
+  "saveToMyFoods": "Save to My foods",
+  "savedToMyFoods": "Saved to My foods",
+  "feelTitle": "How did it go?",
+  "feelStars": "Rating",
+  "feelStrain": "Effort",
+  "strainLevel1": "Easy",
+  "strainLevel2": "Comfortable",
+  "strainLevel3": "Hard",
+  "strainLevel4": "Very hard",
+  "strainLevel5": "All out",
+
+  "stickerAdd": "Add another",
+
+  "inYourRoutines": "In your routines",
+
+  "progEffortCap": "Max effort",
+  "nextTough": "same weight: last time went past {cap}",
+  "@nextTough": {"placeholders": {"cap": {"type": "String"}}},
+
+  "colorPickTitle": "Your colour",
+  "colorPickUse": "Use this colour"
 }

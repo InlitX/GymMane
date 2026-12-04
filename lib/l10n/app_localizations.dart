@@ -986,6 +986,12 @@ abstract class AppLocalizations {
   /// **'MUSCLE MAP'**
   String get muscleMap;
 
+  /// No description provided for @bodyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Body Map'**
+  String get bodyMap;
+
   /// No description provided for @days7.
   ///
   /// In en, this message translates to:
@@ -5497,6 +5503,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved to your gallery'**
   String get stickerSaved;
+
+  /// No description provided for @stickerAnimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Animated'**
+  String get stickerAnimated;
+
+  /// No description provided for @stickerMakingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the video…'**
+  String get stickerMakingVideo;
+
+  /// No description provided for @stickerVideoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Video saved to your gallery'**
+  String get stickerVideoSaved;
+
+  /// No description provided for @stickerMotionDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace'**
+  String get stickerMotionDraw;
+
+  /// No description provided for @stickerMotionComet.
+  ///
+  /// In en, this message translates to:
+  /// **'Comet'**
+  String get stickerMotionComet;
 
   /// No description provided for @stickerWeek.
   ///
@@ -16226,12 +16262,6 @@ abstract class AppLocalizations {
   /// **'Features with AI'**
   String get aiSetting;
 
-  /// No description provided for @aiSettingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Shows the options to ask your own assistant for a routine or a meal. GymMane never talks to an AI: you copy and paste.'**
-  String get aiSettingHint;
-
   /// No description provided for @importPasteHintNoAi.
   ///
   /// In en, this message translates to:
@@ -16322,6 +16352,18 @@ abstract class AppLocalizations {
   /// **'Runs, rides and hikes from GPX or FIT files'**
   String get routesBetaHint;
 
+  /// No description provided for @routesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.'**
+  String get routesEmpty;
+
+  /// No description provided for @routesHomeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 route} other{{n} routes}} this month · {distance}'**
+  String routesHomeDetail(int n, String distance);
+
   /// No description provided for @routeBestsCaps.
   ///
   /// In en, this message translates to:
@@ -16357,6 +16399,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.'**
   String get widgetGlassHint;
+
+  /// No description provided for @widgetOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Opacity'**
+  String get widgetOpacity;
+
+  /// No description provided for @saveToMyFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to My foods'**
+  String get saveToMyFoods;
+
+  /// No description provided for @savedToMyFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to My foods'**
+  String get savedToMyFoods;
+
+  /// No description provided for @feelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How did it go?'**
+  String get feelTitle;
+
+  /// No description provided for @feelStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get feelStars;
+
+  /// No description provided for @feelStrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Effort'**
+  String get feelStrain;
+
+  /// No description provided for @strainLevel1.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get strainLevel1;
+
+  /// No description provided for @strainLevel2.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get strainLevel2;
+
+  /// No description provided for @strainLevel3.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get strainLevel3;
+
+  /// No description provided for @strainLevel4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very hard'**
+  String get strainLevel4;
+
+  /// No description provided for @strainLevel5.
+  ///
+  /// In en, this message translates to:
+  /// **'All out'**
+  String get strainLevel5;
+
+  /// No description provided for @stickerAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another'**
+  String get stickerAdd;
+
+  /// No description provided for @inYourRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'In your routines'**
+  String get inYourRoutines;
+
+  /// No description provided for @progEffortCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Max effort'**
+  String get progEffortCap;
+
+  /// No description provided for @nextTough.
+  ///
+  /// In en, this message translates to:
+  /// **'same weight: last time went past {cap}'**
+  String nextTough(String cap);
+
+  /// No description provided for @colorPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your colour'**
+  String get colorPickTitle;
+
+  /// No description provided for @colorPickUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this colour'**
+  String get colorPickUse;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

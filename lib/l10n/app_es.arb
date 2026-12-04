@@ -142,6 +142,7 @@
   "logBodyweight": "ANOTAR PESO",
   "trackWeight": "Sigue tu peso en el tiempo",
   "muscleMap": "MAPA MUSCULAR",
+  "bodyMap": "Mapa corporal",
   "days7": "7D",
   "days30": "30D",
   "days90": "90D",
@@ -891,6 +892,11 @@
   "stickerDate": "Fecha",
   "stickerHint": "Arrástrala para moverla y pellizca para cambiar su tamaño o girarla",
   "stickerSaved": "Guardada en tu galería",
+  "stickerAnimated": "Animado",
+  "stickerMakingVideo": "Creando el vídeo…",
+  "stickerVideoSaved": "Vídeo guardado en tu galería",
+  "stickerMotionDraw": "Trazo",
+  "stickerMotionComet": "Cometa",
   "stickerWeek": "Esta semana",
   "getReady": "Prepárate",
   "sideOfTwo": "Lado {n} de 2",
@@ -2837,7 +2843,6 @@
   "useRuler": "Usar la regla",
 
   "aiSetting": "Funciones con IA",
-  "aiSettingHint": "Muestra las opciones de pedirle una rutina o una comida a tu propio asistente. GymMane nunca habla con una IA: tú copias y pegas.",
   "importPasteHintNoAi": "Pega aquí una rutina: una compartida desde GymMane, JSON o CSV.",
 
   "momentAddNote": "Añadir nota",
@@ -2858,6 +2863,8 @@
 
   "routesBeta": "Rutas",
   "routesBetaHint": "Carreras, bici y rutas desde archivos GPX o FIT",
+  "routesEmpty": "Importa una carrera, salida en bici o ruta de Strava, Garmin, Komoot o tu reloj (GPX o FIT) y aparecerá aquí con su mapa, parciales y marcas.",
+  "routesHomeDetail": "{n, plural, =1{1 ruta} other{{n} rutas}} este mes · {distance}",
 
   "routeBestsCaps": "MARCAS",
   "routeRecord": "Récord",
@@ -2866,5 +2873,27 @@
   "@routeYourBest": {"placeholders": {"time": {"type": "String"}}},
 
   "widgetGlassSetting": "Fondo translúcido",
-  "widgetGlassHint": "Deja ver el fondo de pantalla detrás de los widgets. En Samsung con One UI 7 o posterior se ve desenfocado."
+  "widgetGlassHint": "Deja ver el fondo de pantalla detrás de los widgets. En Samsung con One UI 7 o posterior se ve desenfocado.",
+
+  "widgetOpacity": "Opacidad",
+  "saveToMyFoods": "Guardar en Mis alimentos",
+  "savedToMyFoods": "Guardado en Mis alimentos",
+  "feelTitle": "¿Qué tal fue?",
+  "feelStars": "Valoración",
+  "feelStrain": "Agotamiento",
+  "strainLevel1": "Suave",
+  "strainLevel2": "Cómodo",
+  "strainLevel3": "Exigente",
+  "strainLevel4": "Duro",
+  "strainLevel5": "Al límite",
+
+  "stickerAdd": "Añadir otra",
+
+  "inYourRoutines": "En tus rutinas",
+
+  "progEffortCap": "Tope de esfuerzo",
+  "nextTough": "mismo peso: la última vez pasaste de {cap}",
+
+  "colorPickTitle": "Tu color",
+  "colorPickUse": "Usar este color"
 }

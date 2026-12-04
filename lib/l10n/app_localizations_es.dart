@@ -487,6 +487,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get muscleMap => 'MAPA MUSCULAR';
 
   @override
+  String get bodyMap => 'Mapa corporal';
+
+  @override
   String get days7 => '7D';
 
   @override
@@ -3029,6 +3032,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stickerSaved => 'Guardada en tu galería';
+
+  @override
+  String get stickerAnimated => 'Animado';
+
+  @override
+  String get stickerMakingVideo => 'Creando el vídeo…';
+
+  @override
+  String get stickerVideoSaved => 'Vídeo guardado en tu galería';
+
+  @override
+  String get stickerMotionDraw => 'Trazo';
+
+  @override
+  String get stickerMotionComet => 'Cometa';
 
   @override
   String get stickerWeek => 'Esta semana';
@@ -9266,10 +9284,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aiSetting => 'Funciones con IA';
 
   @override
-  String get aiSettingHint =>
-      'Muestra las opciones de pedirle una rutina o una comida a tu propio asistente. GymMane nunca habla con una IA: tú copias y pegas.';
-
-  @override
   String get importPasteHintNoAi => 'Pega aquí una rutina: una compartida desde GymMane, JSON o CSV.';
 
   @override
@@ -9317,6 +9331,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routesBetaHint => 'Carreras, bici y rutas desde archivos GPX o FIT';
 
   @override
+  String get routesEmpty =>
+      'Importa una carrera, salida en bici o ruta de Strava, Garmin, Komoot o tu reloj (GPX o FIT) y aparecerá aquí con su mapa, parciales y marcas.';
+
+  @override
+  String routesHomeDetail(int n, String distance) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n rutas', one: '1 ruta');
+    return '$_temp0 este mes · $distance';
+  }
+
+  @override
   String get routeBestsCaps => 'MARCAS';
 
   @override
@@ -9336,4 +9360,57 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get widgetGlassHint =>
       'Deja ver el fondo de pantalla detrás de los widgets. En Samsung con One UI 7 o posterior se ve desenfocado.';
+
+  @override
+  String get widgetOpacity => 'Opacidad';
+
+  @override
+  String get saveToMyFoods => 'Guardar en Mis alimentos';
+
+  @override
+  String get savedToMyFoods => 'Guardado en Mis alimentos';
+
+  @override
+  String get feelTitle => '¿Qué tal fue?';
+
+  @override
+  String get feelStars => 'Valoración';
+
+  @override
+  String get feelStrain => 'Agotamiento';
+
+  @override
+  String get strainLevel1 => 'Suave';
+
+  @override
+  String get strainLevel2 => 'Cómodo';
+
+  @override
+  String get strainLevel3 => 'Exigente';
+
+  @override
+  String get strainLevel4 => 'Duro';
+
+  @override
+  String get strainLevel5 => 'Al límite';
+
+  @override
+  String get stickerAdd => 'Añadir otra';
+
+  @override
+  String get inYourRoutines => 'En tus rutinas';
+
+  @override
+  String get progEffortCap => 'Tope de esfuerzo';
+
+  @override
+  String nextTough(String cap) {
+    return 'mismo peso: la última vez pasaste de $cap';
+  }
+
+  @override
+  String get colorPickTitle => 'Tu color';
+
+  @override
+  String get colorPickUse => 'Usar este color';
 }
