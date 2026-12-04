@@ -26,6 +26,12 @@ String progressKindHint(ProgressKind k) => switch (k) {
       ProgressKind.amrap => t.progAmrapHint,
     };
 
+double _bumpCap(double cap, int dir) {
+  if (cap <= 0) return 8.5;
+  final next = cap + (fit.usesRir ? -dir : dir) * 0.5;
+  return next < kMinRpeCap ? 0 : math.min(next, kMaxRpeCap);
+}
+
 void showProgressionSheet(BuildContext context, String id) {
   showAppSheet<void>(
     context: context,
@@ -117,13 +123,19 @@ void showProgressionSheet(BuildContext context, String id) {
               stepper('${rule.deloadPct} %', () => set(rule.copyWith(deloadPct: rule.deloadPct - 5)),
                   () => set(rule.copyWith(deloadPct: rule.deloadPct + 5))),
             ]),
+            if (fit.logRpe || rule.maxRpe > 0)
+              line(t.progEffortCap, [
+                stepper(rule.maxRpe > 0 ? fit.effortLabel(rule.maxRpe) : t.restOff,
+                    () => set(rule.copyWith(maxRpe: _bumpCap(rule.maxRpe, -1))),
+                    () => set(rule.copyWith(maxRpe: _bumpCap(rule.maxRpe, 1)))),
+              ]),
           ],
         ];
         return ConstrainedBox(
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.9),
           child: Container(
             decoration: sheetDecoration(gc),
-            child: SingleChildScrollView(
+            child: SheetScroll(
               padding: sheetPad(sheet),
               child: Column(
                 mainAxisSize: MainAxisSize.min,

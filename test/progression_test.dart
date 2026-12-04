@@ -182,6 +182,24 @@ void main() {
         expect(opening(id).take(2), [(12, 26.0), (12, 26.0)]);
       });
 
+      test('#528 tope de esfuerzo: al tope del rango pero pasado de RPE, mismo peso', () {
+        final id = bench();
+        use(id, const ProgressRule(kind: ProgressKind.double, low: 8, high: 12, maxRpe: 8.5));
+        logged(id, 2, [LoggedSet(12, 26, rpe: 8), LoggedSet(12, 26, rpe: 9.5)]);
+        expect(fit.nextTarget(id)!.move, NextMove.tough);
+        expect(opening(id).take(2), [(12, 26.0), (12, 26.0)]);
+        expect(fit.nextWhy(id), t.nextTough(fit.effortLabel(8.5)));
+      });
+
+      test('#528 tope de esfuerzo: dentro del tope o sin RPE apuntado, sube', () {
+        final id = bench();
+        use(id, const ProgressRule(kind: ProgressKind.double, low: 8, high: 12, maxRpe: 8.5));
+        logged(id, 2, [LoggedSet(12, 26, rpe: 8.5), LoggedSet(12, 26)]);
+        expect(fit.nextTarget(id)!.move, NextMove.up);
+        expect(const ProgressRule().copyWith(maxRpe: 6.5).maxRpe, 0);
+        expect(ProgressRule.fromJson(const ProgressRule(maxRpe: 9).toJson()).maxRpe, 9);
+      });
+
       test('estancado: sin sumar repes 3 veces seguidas, descarga', () {
         final id = bench();
         logged(id, 12, [LoggedSet(9, 60), LoggedSet(8, 60)]);

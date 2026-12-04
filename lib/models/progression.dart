@@ -9,6 +9,7 @@ class ProgressRule {
     this.maxSets = 5,
     this.fails = 3,
     this.deloadPct = 10,
+    this.maxRpe = 0,
   });
 
   final ProgressKind kind;
@@ -18,6 +19,7 @@ class ProgressRule {
   final int maxSets;
   final int fails;
   final int deloadPct;
+  final double maxRpe;
 
   bool get usesRange => kind == ProgressKind.double || kind == ProgressKind.volume;
 
@@ -29,6 +31,7 @@ class ProgressRule {
     int? maxSets,
     int? fails,
     int? deloadPct,
+    double? maxRpe,
   }) {
     final lo = (low ?? this.low).clamp(1, 50);
     final hi = (high ?? this.high).clamp(lo + 1, 60);
@@ -41,6 +44,7 @@ class ProgressRule {
       maxSets: (maxSets ?? this.maxSets).clamp(base + 1, 12),
       fails: (fails ?? this.fails).clamp(1, 6),
       deloadPct: (deloadPct ?? this.deloadPct).clamp(5, 30),
+      maxRpe: _snapRpe(maxRpe ?? this.maxRpe),
     );
   }
 
@@ -52,6 +56,7 @@ class ProgressRule {
         'ms': maxSets,
         'f': fails,
         'd': deloadPct,
+        if (maxRpe > 0) 'r': maxRpe,
       };
 
   factory ProgressRule.fromJson(Map<String, dynamic> j) {
@@ -64,8 +69,17 @@ class ProgressRule {
       maxSets: (j['ms'] as num?)?.toInt(),
       fails: (j['f'] as num?)?.toInt(),
       deloadPct: (j['d'] as num?)?.toInt(),
+      maxRpe: (j['r'] as num?)?.toDouble(),
     );
   }
 }
 
-enum NextMove { up, reps, addSet, hold, deload }
+const double kMinRpeCap = 7;
+const double kMaxRpeCap = 9.5;
+
+double _snapRpe(double v) {
+  if (v < kMinRpeCap) return 0;
+  return ((v * 2).round() / 2).clamp(kMinRpeCap, kMaxRpeCap).toDouble();
+}
+
+enum NextMove { up, reps, addSet, hold, deload, tough }
