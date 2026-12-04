@@ -55,7 +55,7 @@ void main() {
 
     expect(find.text('0:45 · 1:10'), findsOneWidget);
     expect(find.text('5.25 km · 30:00'), findsOneWidget);
-    expect(find.text('60×8'), findsOneWidget);
+    expect(find.text('8x60'), findsOneWidget);
     expect(find.text('0×0'), findsNothing);
   });
 }
