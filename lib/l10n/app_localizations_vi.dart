@@ -470,6 +470,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get muscleMap => 'BẢN ĐỒ CƠ';
 
   @override
+  String get bodyMap => 'Bản đồ cơ thể';
+
+  @override
   String get days7 => '7 ngày';
 
   @override

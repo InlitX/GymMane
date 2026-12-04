@@ -485,6 +485,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get muscleMap => 'КАРТА М’ЯЗІВ';
 
   @override
+  String get bodyMap => 'Карта тіла';
+
+  @override
   String get days7 => '7 Д';
 
   @override

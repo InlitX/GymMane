@@ -475,6 +475,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get muscleMap => '筋肉マップ';
 
   @override
+  String get bodyMap => 'ボディマップ';
+
+  @override
   String get days7 => '7日';
 
   @override

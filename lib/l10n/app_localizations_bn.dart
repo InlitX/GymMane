@@ -495,6 +495,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get muscleMap => 'পেশির মানচিত্র';
 
   @override
+  String get bodyMap => 'শরীরের মানচিত্র';
+
+  @override
   String get days7 => '7দি';
 
   @override

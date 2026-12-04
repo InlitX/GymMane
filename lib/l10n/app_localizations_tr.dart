@@ -485,6 +485,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get muscleMap => 'KAS HARİTASI';
 
   @override
+  String get bodyMap => 'Vücut haritası';
+
+  @override
   String get days7 => '7 G';
 
   @override
