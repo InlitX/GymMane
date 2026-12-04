@@ -48,31 +48,41 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
   )..forward();
   late final List<_Bit> _bits = _seedBits(widget.id);
   bool _saving = false;
+  bool _card = false;
   String? _toast;
 
   @override
   void initState() {
     super.initState();
+    Medal.paused = true;
     HapticFeedback.mediumImpact();
+    _in.addStatusListener(_settled);
+  }
+
+  void _settled(AnimationStatus status) {
+    if (status == AnimationStatus.completed && mounted) setState(() => _card = true);
   }
 
   @override
   void dispose() {
+    Medal.paused = false;
     _in.dispose();
     _fall.dispose();
     super.dispose();
   }
 
-  double _stagger(double start, double end) {
-    final v = ((_in.value - start) / (end - start)).clamp(0.0, 1.0);
-    return Curves.easeOutCubic.transform(v);
-  }
+  Animation<double> _part(double start, double end, [Curve curve = Curves.easeOutCubic]) =>
+      CurvedAnimation(parent: _in, curve: Interval(start, end, curve: curve));
 
   Future<void> _save() async {
     if (_saving) return;
-    setState(() => _saving = true);
+    setState(() {
+      _saving = true;
+      _card = true;
+    });
     var message = t.shareFailed;
     try {
+      await WidgetsBinding.instance.endOfFrame;
       final boundary = _cardKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
       if (boundary != null) {
         final image = await boundary.toImage(pixelRatio: 3);
@@ -108,23 +118,26 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
     final size = MediaQuery.sizeOf(context);
     final medal = math.min(math.min(size.width * 0.72, 300.0), size.height * 0.3);
 
-    return AnimatedBuilder(
-      animation: _in,
-      builder: (context, _) {
-        final scrim = Curves.easeOut.transform((_in.value * 2.2).clamp(0.0, 1.0));
-        return Material(
-          color: gc.pageBg.withValues(alpha: 0.95 * scrim),
+    return Material(
+          type: MaterialType.transparency,
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              Positioned(
-                left: -1400,
-                top: 0,
-                child: RepaintBoundary(
-                  key: _cardKey,
-                  child: _SaveCard(id: widget.id, gc: gc, bits: _bits),
+              Positioned.fill(
+                child: FadeTransition(
+                  opacity: _part(0, 1 / 2.2, Curves.easeOut),
+                  child: ColoredBox(color: gc.pageBg.withValues(alpha: 0.95)),
                 ),
               ),
+              if (_card)
+                Positioned(
+                  left: -1400,
+                  top: 0,
+                  child: RepaintBoundary(
+                    key: _cardKey,
+                    child: _SaveCard(id: widget.id, gc: gc, bits: _bits),
+                  ),
+                ),
               Positioned.fill(
                 child: RepaintBoundary(
                   child: CustomPaint(painter: _ConfettiPainter(_fall, _bits)),
@@ -137,28 +150,28 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
                     child: Column(
                       children: [
                         const Spacer(),
-                        Transform.scale(
-                          scale: 0.74 + 0.26 * _stagger(0, 0.55),
-                          child: Opacity(
-                            opacity: _stagger(0, 0.3),
+                        ScaleTransition(
+                          scale: Tween(begin: 0.74, end: 1.0).animate(_part(0, 0.55)),
+                          child: FadeTransition(
+                            opacity: _part(0, 0.3),
                             child: SizedBox(
                               width: medal,
                               height: medal,
                               child: Stack(
                                 alignment: Alignment.center,
                                 children: [
-                                  DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      gradient: RadialGradient(
-                                        colors: [
-                                          glow.withValues(alpha: 0.30 * _stagger(0.1, 0.7)),
-                                          glow.withValues(alpha: 0),
-                                        ],
-                                        stops: const [0.18, 0.74],
+                                  FadeTransition(
+                                    opacity: _part(0.1, 0.7),
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        gradient: RadialGradient(
+                                          colors: [glow.withValues(alpha: 0.30), glow.withValues(alpha: 0)],
+                                          stops: const [0.18, 0.74],
+                                        ),
                                       ),
+                                      child: const SizedBox.expand(),
                                     ),
-                                    child: const SizedBox.expand(),
                                   ),
                                   MedalSpin(
                                       id: widget.id, size: medal, spinIn: true, faceFront: true),
@@ -238,15 +251,17 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
             ],
           ),
         );
-      },
-    );
   }
 
   Widget _fade(double from, double to, Widget child) {
-    final v = _stagger(from, to);
-    return Opacity(
+    final v = _part(from, to);
+    return FadeTransition(
       opacity: v,
-      child: Transform.translate(offset: Offset(0, 16 * (1 - v)), child: child),
+      child: AnimatedBuilder(
+        animation: v,
+        child: child,
+        builder: (context, child) => Transform.translate(offset: Offset(0, 16 * (1 - v.value)), child: child),
+      ),
     );
   }
 }

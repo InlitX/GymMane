@@ -22,6 +22,7 @@ class Medal extends StatelessWidget {
   final bool locked;
 
   static bool _warm = false;
+  static bool paused = false;
 
   static void warm(BuildContext context, {double size = 74}) {
     if (_warm) return;
@@ -43,6 +44,10 @@ class Medal extends StatelessWidget {
     }
     Future<void> step(int i) async {
       if (i >= paths.length) return;
+      if (paused) {
+        await Future<void>.delayed(const Duration(milliseconds: 600));
+        return step(i);
+      }
       await Future.wait([for (final p in paths.skip(i).take(3)) load(p)]);
       await Future<void>.delayed(const Duration(milliseconds: 120));
       await step(i + 3);
@@ -130,6 +135,39 @@ Future<ui.Image> _backImage(String? handle, String title, String? date) {
   return recorder.endRecording().toImage(px.toInt(), px.toInt());
 }
 
+typedef _SpinParts = ({ui.FragmentProgram program, ui.Image icon, ui.Image back});
+
+final Map<AwardId, _SpinParts> _ready = {};
+
+Future<ui.Image> _backFor(AwardId id) {
+  final at = fit.awardWonAt(id);
+  return _backImage(
+    fit.hasOwnIdentity ? fit.profileHandle : null,
+    awardName(id),
+    at == null ? null : t.shortDateYear(at),
+  );
+}
+
+Future<void> prepareMedalSpin(AwardId id) async {
+  if (_ready.containsKey(id)) return;
+  try {
+    final program = await (_programOnce ??= ui.FragmentProgram.fromAsset('assets/shaders/medal.frag'));
+    final icon = await _iconImage(medalLook(id).icon);
+    final back = await _backFor(id);
+    final shader = program.fragmentShader();
+    final pose = _Pose();
+    final recorder = ui.PictureRecorder();
+    _MedalPainter(shader: shader, icon: icon, back: back, look: medalLook(id), pose: pose, locked: false)
+        .paint(Canvas(recorder), const Size(48, 48));
+    final warm = await recorder.endRecording().toImage(48, 48);
+    warm.dispose();
+    shader.dispose();
+    pose.dispose();
+    _ready[id]?.back.dispose();
+    _ready[id] = (program: program, icon: icon, back: back);
+  } catch (_) {}
+}
+
 class MedalSpin extends StatefulWidget {
   const MedalSpin({
     super.key,
@@ -174,8 +212,15 @@ class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMix
       _yawVel = 13;
       _landed = false;
     }
+    final ready = _ready.remove(widget.id);
+    if (ready != null) {
+      _shader = ready.program.fragmentShader();
+      _icon = ready.icon;
+      _back = ready.back;
+    } else {
+      _load();
+    }
     _ticker.start();
-    _load();
   }
 
   Future<void> _load() async {
@@ -183,12 +228,7 @@ class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMix
       final program =
           await (_programOnce ??= ui.FragmentProgram.fromAsset('assets/shaders/medal.frag'));
       final icon = await _iconImage(medalLook(widget.id).icon);
-      final at = fit.awardWonAt(widget.id);
-      final back = await _backImage(
-        fit.hasOwnIdentity ? fit.profileHandle : null,
-        awardName(widget.id),
-        at == null ? null : t.shortDateYear(at),
-      );
+      final back = await _backFor(widget.id);
       if (!mounted) return;
       setState(() {
         _shader = program.fragmentShader();
