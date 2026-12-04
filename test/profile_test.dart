@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/nutrition.dart';
+import 'package:gymmane/models/profile.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/recap_screen.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -166,5 +167,16 @@ void main() {
 
     fit.sessions.insert(0, lift(DateTime(2026, 8, 3, 19), [('qXTaZnJ', 80), ('eZyBC3j', 50), ('kTbSH9h', 40)]));
     expect(recapWallIds(fit.recapFor(DateTime(2026, 9))).take(4), ['EIeI8Vf', 'qXTaZnJ', 'eZyBC3j', 'kTbSH9h']);
+  });
+
+  test('the age is kept as a birth year, so it goes up by itself every year', () {
+    final year = DateTime.now().year;
+    final old = Profile.fromJson({'age': 30});
+    expect(old.age, 30);
+    expect(old.toJson()['born'], year - 30);
+    final saved = Profile.fromJson({'age': 30, 'born': year - 31});
+    expect(saved.age, 31);
+    saved.age = 25;
+    expect(Profile.fromJson(saved.toJson()).age, 25);
   });
 }

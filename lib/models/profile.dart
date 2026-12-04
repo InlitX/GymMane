@@ -5,7 +5,8 @@ class Profile {
   Profile({
     this.name = kDefaultName,
     this.sex = 'male',
-    this.age = 28,
+    int age = 28,
+    int? born,
     this.heightCm = 175,
     this.weightKg = 75,
     this.activity = 1.55,
@@ -16,11 +17,14 @@ class Profile {
     this.banner = '',
     this.since,
     List<String>? medals,
-  }) : medals = medals ?? [];
+  })  : born = born ?? DateTime.now().year - age,
+        medals = medals ?? [];
 
   String name;
   String sex;
-  int age;
+  int born;
+  int get age => DateTime.now().year - born;
+  set age(int value) => born = DateTime.now().year - value;
   double heightCm;
   double weightKg;
   double activity;
@@ -36,6 +40,7 @@ class Profile {
         'name': name,
         'sex': sex,
         'age': age,
+        'born': born,
         'h': heightCm,
         'w': weightKg,
         'act': activity,
@@ -51,6 +56,7 @@ class Profile {
         name: (j['name'] as String?) ?? kDefaultName,
         sex: (j['sex'] as String?) ?? 'male',
         age: (j['age'] as num?)?.toInt() ?? 28,
+        born: (j['born'] as num?)?.toInt(),
         heightCm: (j['h'] as num?)?.toDouble() ?? 175,
         weightKg: (j['w'] as num?)?.toDouble() ?? 75,
         activity: (j['act'] as num?)?.toDouble() ?? 1.55,
