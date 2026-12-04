@@ -28,6 +28,19 @@ class ScreenAwake {
     }
   }
 
+  static String? _ongoing;
+
+  static Future<void> ongoing(String? title) async {
+    if (kIsWeb || _ongoing == title) return;
+    _ongoing = title;
+    try {
+      await _channel.invokeMethod<void>('ongoing', {'on': title != null, 'title': title});
+    } catch (e) {
+      _ongoing = null;
+      debugPrint('ScreenAwake no disponible: $e');
+    }
+  }
+
   static Future<void> keepOn(bool on) async {
     if (kIsWeb || _last == on) return;
     _last = on;

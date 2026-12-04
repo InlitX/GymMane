@@ -119,6 +119,10 @@ class MainActivity : FlutterActivity() {
                     window.attributes = params
                     result.success(null)
                 }
+                "ongoing" -> {
+                    if (on) WearOngoing.start(this, call.argument<String>("title") ?: "GymMane") else WearOngoing.stop(this)
+                    result.success(null)
+                }
                 else -> result.notImplemented()
             }
         }
@@ -191,6 +195,7 @@ class MainActivity : FlutterActivity() {
         WearSurfaces.attach(this, MethodChannel(messenger, WearSurfaces.CHANNEL))
         WatchLinkBridge.attach(this, MethodChannel(messenger, WatchLinkBridge.CHANNEL))
         QuickTiles.attach(this, MethodChannel(messenger, QuickTiles.CHANNEL))
+        VideoBridge.attach(this, MethodChannel(messenger, VideoBridge.CHANNEL))
     }
 
     private fun currentDisplay(): android.view.Display? =
@@ -315,7 +320,10 @@ class MainActivity : FlutterActivity() {
         WatchLinkBridge.detach()
         LiveNotifier.dart = null
         HealthBridge.channel = null
-        if (isFinishing) LiveNotifier.cancel(this)
+        if (isFinishing) {
+            LiveNotifier.cancel(this)
+            WearOngoing.stop(this)
+        }
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

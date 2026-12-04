@@ -73,7 +73,7 @@ Future<void> main() async {
   runApp(const GymManeApp());
 
   GraphicsMode.watchFirstFrame();
-  WidgetsBinding.instance.addPostFrameCallback((_) => HomeWidgetBridge.update());
+  WidgetsBinding.instance.addPostFrameCallback((_) => Timer(const Duration(seconds: 4), HomeWidgetBridge.update));
 }
 
 bool _onWatch = false;
@@ -82,4 +82,5 @@ void _sessionSideEffects() {
   if (!_onWatch) LiveWorkout.sync();
   final live = fit.isSessionActive && fit.session?.manual == false;
   ScreenAwake.keepOn(fit.keepScreenOn && live);
+  if (_onWatch) ScreenAwake.ongoing(live ? (fit.session!.name ?? 'GymMane') : null);
 }
