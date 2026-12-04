@@ -2,8 +2,34 @@ import 'dart:convert';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/services/flex_backup.dart';
 import 'package:gymmane/services/workout_import.dart';
 import 'package:gymmane/state/fit_state.dart';
+
+const _flex = '''
+format,recordType,id,exerciseId,workoutId,name,kind,displayUnit,category,image,defaultRestDurationMs,notes,graphMetric,graphPeriod,graphLimit,graphTimeBasedXAxis,archived,timestamp,reps,loadKg,durationMs,distanceMetres,incline,bodyWeightKg,photo,planId,startedAt,endedAt
+flex_graphs_v2,exercise,1,,,Push-up,strength,kg,Chest,,,,volume,day,20,false,false,,,,,,,,,,,
+flex_graphs_v2,exercise,2,,,Barbell bench press,strength,kg,Chest,,,,bestWeight,day,20,false,false,,,,,,,,,,,
+flex_graphs_v2,exercise,3,,,Pull-up,strength,kg,Back,,,,bestWeight,day,20,false,false,,,,,,,,,,,
+flex_graphs_v2,exercise,4,,,Run,cardio,km,,,,,bestWeight,day,20,false,false,,,,,,,,,,,
+flex_graphs_v2,workout,10,,,,,,,,,,,,,,,,,,,,,,,4,2026-08-04T21:00:00.000,2026-08-04T22:00:00.000
+flex_graphs_v2,workout,11,,,,,,,,,,,,,,,,,,,,,,,,2026-08-06T18:00:00.000,
+flex_graphs_v2,exerciseSet,1,2,10,,,,,,,,,,,,,2026-08-04T21:05:00.000,8.0,60.0,0,,,68.0,,,,
+flex_graphs_v2,exerciseSet,2,1,10,,,,,,,Roja,,,,,,2026-08-04T21:02:00.000,10.0,47.6,0,,,68.0,,,,
+flex_graphs_v2,exerciseSet,3,3,10,,,,,,,,,,,,,2026-08-04T21:10:00.000,6.0,78.0,0,,,68.0,,,,
+flex_graphs_v2,exerciseSet,4,2,10,,,,,,,,,,,,,2026-08-04T21:12:00.000,0.0,0.0,0,,,68.0,,,,
+flex_graphs_v2,exerciseSet,5,4,11,,,,,,,,,,,,,2026-08-06T18:10:00.000,0.0,0.0,1500000,5000.0,,68.0,,,,
+flex_graphs_v2,bodyWeight,1,,,,,,,,,,,,,,,2026-08-04T08:00:00.000,,,,,,68.0,,,,
+''';
+
+const _flexify = '''
+id,name,reps,weight,created,unit,bodyWeight,duration,distance,cardio,hidden,incline
+1,Squat,5,225,2024-03-01T10:00:00.000,lb,0,0,0,0,0,
+2,Squat,5,225,2024-03-01T10:05:00.000,lb,0,0,0,0,0,
+3,Weight,1,80,2024-03-01T08:00:00.000,kg,0,0,0,0,0,
+4,Run,0,0,2024-03-02T07:00:00.000,km,0,30,5,1,0,
+5,Squat,5,100,2024-03-03T10:00:00.000,kg,0,0,0,0,1,
+''';
 
 const _hevy = '''
 "title","start_time","end_time","description","exercise_title","superset_id","exercise_notes","set_index","set_type","weight_kg","reps","distance_km","duration_seconds","rpe"
@@ -462,6 +488,57 @@ https://hevy.com/workout/abc''';
       expect(s.date, day);
       expect(s.name, 'Push');
       expect(s.exercises.single.sets.single.weightKg, 60);
+    });
+  });
+
+  group('#507 Flex y Flexify', () {
+    test('el CSV de Flex agrupa por entreno, con duración, notas y cardio', () {
+      expect(detectFormat(_flex), ImportFormat.flex);
+      expect(needsUnitChoice(_flex), false);
+      final r = parseImport(_flex);
+      expect(r.format, ImportFormat.flex);
+      expect(r.sessions.length, 2);
+      final first = r.sessions.first;
+      expect(first.date, DateTime(2026, 8, 4, 21));
+      expect(first.durationSec, 3600);
+      expect(first.exercises.map((e) => e.name), ['Push-up', 'Barbell bench press', 'Pull-up']);
+      expect(first.exercises.first.sets.single.note, 'Roja');
+      expect(first.exercises[1].sets.single.weightKg, 60, reason: 'la serie vacía no entra');
+      expect(first.exercises.first.muscle, 'chest');
+      final run = r.sessions.last.exercises.single.sets.single;
+      expect(run.km, 5);
+      expect(run.sec, 1500);
+      expect(r.sessions.last.durationSec, 0);
+      expect(r.weights.single.kg, 68);
+    });
+
+    test('el peso corporal que Flex mete en la carga no cuenta como lastre', () {
+      fit.sessions.clear();
+      fit.importParsedSessions(parseImport(_flex).sessions);
+      final exs = fit.sessions.firstWhere((s) => s.date == DateTime(2026, 8, 4, 21)).exercises;
+      expect(exs[0].sets.single.weight, 0, reason: 'flexiones: 47,6 kg era el 70 % del cuerpo');
+      expect(exs[1].sets.single.weight, 60, reason: 'el press banca no se toca');
+      expect(exs[2].sets.single.weight, closeTo(10, 0.01), reason: 'dominadas: 78 kg con 68 de cuerpo son 10 de lastre');
+      fit.sessions.clear();
+    });
+
+    test('el CSV antiguo de Flexify: lb a kg, pesajes, cardio y ocultas fuera', () {
+      expect(detectFormat(_flexify), ImportFormat.flex);
+      final r = parseImport(_flexify);
+      expect(r.sessions.length, 2);
+      final squat = r.sessions.first.exercises.single;
+      expect(squat.name, 'Squat');
+      expect(squat.sets.length, 2);
+      expect(squat.sets.first.weightKg, closeTo(102.06, 0.01));
+      final run = r.sessions.last.exercises.single.sets.single;
+      expect(run.km, 5);
+      expect(run.sec, 1800);
+      expect(r.weights.single.kg, 80);
+    });
+
+    test('un fichero que no es de Flex no se lee como Flex', () {
+      expect(parseFlex([1, 2, 3]), isNull);
+      expect(parseFlexZip([0x50, 0x4B, 1, 2]), isNull);
     });
   });
 }

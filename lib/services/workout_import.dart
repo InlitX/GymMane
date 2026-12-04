@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:archive/archive.dart';
 
 import '../catalog/opengym_ids.dart';
+import 'flex_backup.dart';
 import '../models/route_track.dart';
 
 const double _lbPerKg = 2.2046226218;
@@ -17,6 +18,7 @@ enum ImportFormat {
   stronglifts,
   jefit,
   fitnotes,
+  flex,
   gymmane,
   openGym,
   garmin,
@@ -36,8 +38,9 @@ extension ImportFormatX on ImportFormat {
 }
 
 class ParsedSet {
-  ParsedSet(this.reps, this.weightKg, {this.rpe, this.note = '', this.sec, this.km});
+  ParsedSet(this.reps, this.weightKg, {this.rpe, this.note = '', this.sec, this.km, this.bodyKg});
   final int reps;
+  final double? bodyKg;
   final int? sec;
   final double? km;
   final String note;
@@ -228,6 +231,7 @@ ImportFormat detectFormat(String csv) {
   if (_isJefit(csv)) return ImportFormat.jefit;
   final cols = _header(csv);
   if (cols.isEmpty) return ImportFormat.unknown;
+  if (_isFlex(cols) || _isFlexify(cols)) return ImportFormat.flex;
   if (cols.contains('date (yyyy/mm/dd)') && cols.contains('exercise') && cols.any(_slRepsCol.hasMatch)) {
     return ImportFormat.stronglifts;
   }
@@ -348,6 +352,85 @@ ImportResult _parseStrongLifts(String csv) {
     for (final s in sessions.values)
       if (s.exercises.isNotEmpty) s,
   ]);
+}
+
+bool _isFlex(List<String> cols) =>
+    cols.contains('format') && cols.contains('recordtype') && cols.contains('exerciseid') && cols.contains('loadkg');
+
+bool _isFlexify(List<String> cols) =>
+    cols.contains('name') && cols.contains('created') && cols.contains('unit') && cols.contains('reps') && cols.contains('weight');
+
+ImportResult _parseFlexCsv(String csv) {
+  final rows = _rows(csv, ',');
+  if (rows.length < 2) return ImportResult(ImportFormat.flex, const []);
+  final index = {for (var i = 0; i < rows.first.length; i++) _norm(rows.first[i]): i};
+  String get(List<String> row, String col) => _cell(row, index[col] ?? -1);
+  double n(List<String> row, String col) => _number(get(row, col)) ?? 0;
+  final exercises = <int, FlexExercise>{};
+  final workouts = <int, FlexWorkout>{};
+  final sets = <FlexSet>[];
+  final weights = <ParsedWeight>[];
+  if (!index.containsKey('recordtype')) {
+    final ids = <String, int>{};
+    for (final row in rows.skip(1)) {
+      final name = get(row, 'name');
+      final at = _parseDate(get(row, 'created'));
+      if (name.isEmpty || at == null || _norm(get(row, 'hidden')) == 'true' || get(row, 'hidden') == '1') continue;
+      final unit = _norm(get(row, 'unit'));
+      final raw = n(row, 'weight');
+      final kg = unit.startsWith('lb') ? raw / _lbPerKg : raw;
+      if (name == 'Weight') {
+        if (kg > 0) weights.add(ParsedWeight(at, kg));
+        continue;
+      }
+      final cardio = _norm(get(row, 'cardio')) == 'true' || get(row, 'cardio') == '1';
+      final id = ids.putIfAbsent(name, () => ids.length);
+      exercises[id] = (name: name, category: '', cardio: cardio);
+      final dist = n(row, 'distance');
+      final metres = switch (unit) { 'mi' => dist * 1609.344, 'm' => dist, 'km' => dist * 1000, _ => 0.0 };
+      sets.add((
+        exercise: id,
+        workout: null,
+        at: at,
+        reps: n(row, 'reps'),
+        kg: cardio ? 0 : kg,
+        body: 0,
+        ms: (n(row, 'duration') * 60000).round(),
+        metres: cardio ? metres : 0,
+        note: '',
+      ));
+    }
+    return flexResult(exercises, workouts, sets, weights);
+  }
+  for (final row in rows.skip(1)) {
+    final id = int.tryParse(get(row, 'id')) ?? -1;
+    switch (get(row, 'recordtype')) {
+      case 'exercise':
+        exercises[id] = (name: get(row, 'name'), category: get(row, 'category'), cardio: _norm(get(row, 'kind')) == 'cardio');
+      case 'workout':
+        final start = _parseDate(get(row, 'startedat'));
+        if (start != null) workouts[id] = (start: start, end: _parseDate(get(row, 'endedat')), plan: null);
+      case 'exerciseSet':
+        final at = _parseDate(get(row, 'timestamp'));
+        if (at == null) continue;
+        sets.add((
+          exercise: int.tryParse(get(row, 'exerciseid')) ?? -1,
+          workout: int.tryParse(get(row, 'workoutid')),
+          at: at,
+          reps: n(row, 'reps'),
+          kg: n(row, 'loadkg'),
+          body: n(row, 'bodyweightkg'),
+          ms: n(row, 'durationms').round(),
+          metres: n(row, 'distancemetres'),
+          note: get(row, 'notes'),
+        ));
+      case 'bodyWeight':
+        final at = _parseDate(get(row, 'timestamp'));
+        final kg = n(row, 'bodyweightkg');
+        if (at != null && kg > 0) weights.add(ParsedWeight(at, kg));
+    }
+  }
+  return flexResult(exercises, workouts, sets, weights);
 }
 
 bool _isJefit(String text) =>
@@ -513,6 +596,7 @@ ImportResult parseImport(String csv, {bool isLb = false}) {
   if (format == ImportFormat.openGym) return _parseOpenGym(_backupOf(csv)!);
   if (format == ImportFormat.stronglifts) return _parseStrongLifts(csv);
   if (format == ImportFormat.jefit) return _parseJefit(csv, isLb);
+  if (format == ImportFormat.flex) return _parseFlexCsv(csv);
   if (format.isWeights) {
     return ImportResult(format, const [], weights: parseWeights(csv, isLb: isLb));
   }

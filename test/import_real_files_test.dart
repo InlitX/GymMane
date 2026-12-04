@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/services/flex_backup.dart';
 import 'package:gymmane/services/workout_import.dart';
 import 'package:gymmane/state/fit_state.dart';
 
@@ -93,6 +94,42 @@ void main() {
       expect(w.length, 2);
       expect(w.first.kg, closeTo(69.85, 0.01));
       expect(w.last.kg, closeTo(69.17, 0.01));
+    });
+  });
+
+  group('Flex (#507)', () {
+    test('el graphs.csv real entra entero', () {
+      final csv = read('flex_graphs.csv');
+      expect(detectFormat(csv), ImportFormat.flex);
+      final r = parseImport(csv);
+      expect(r.sessions.length, 94);
+      expect(r.sessions.fold<int>(0, (n, s) => n + s.exercises.fold(0, (m, e) => m + e.sets.length)), 1090);
+      expect(r.weights.length, 6);
+      final first = r.sessions.first;
+      expect(first.exercises.map((e) => e.name), ['Push-up', 'Lateral squat', 'Dumbbell bent-over row', 'Plank shoulder taps']);
+      expect(first.durationSec, 3512);
+    });
+
+    test('la copia .zip da lo mismo y además el nombre del plan', () {
+      final r = parseFlexZip(File('test/fixtures/import/flex_backup.zip').readAsBytesSync())!;
+      final csv = parseImport(read('flex_graphs.csv'));
+      expect(r.sessions.length, 97, reason: 'la copia es de un día después que el CSV');
+      expect(r.sessions.first.date, csv.sessions.first.date);
+      expect(r.sessions.first.name, 'Circuito 1: Pecho/espalda/core');
+      expect(r.weights.length, 6);
+    });
+
+    test('en la app los ejercicios se reconocen y no se duplican', () {
+      final parsed = parseImport(read('flex_graphs.csv'));
+      expect(fit.importParsedSessions(parsed.sessions), 94);
+      expect(fit.importParsedSessions(parsed.sessions), 0);
+      final unknown = {
+        for (final s in fit.sessions)
+          for (final e in s.exercises)
+            if (e.id.startsWith('imp:')) e.name
+      };
+      printOnFailure('$unknown');
+      expect(unknown, {'Knee equilibrium', 'Terminal knee extension', 'Single leg stand up', 'Finger strength band hold'});
     });
   });
 
