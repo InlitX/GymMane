@@ -16,6 +16,7 @@ class MusclesWidgetProvider : HomeWidgetProvider() {
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_body).apply {
                 bindThemedImage(context, widgetData, "muscles_img", R.drawable.preview_muscles)
+                bindCard(widgetData)
             }
             appWidgetManager.updateAppWidget(widgetId, views)
         }

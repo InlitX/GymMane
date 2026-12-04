@@ -21,10 +21,26 @@ Color _heat(int level, GymColors gc) => level < 0
         : heatLevelColor(gc, level);
 
 BoxDecoration _card(GymColors gc, bool framed, double radius) => BoxDecoration(
-      color: fit.widgetGlass ? gc.bgRaised.withValues(alpha: 0.62) : gc.bgRaised,
+      color: fit.widgetGlass ? gc.bgRaised.withValues(alpha: fit.widgetOpacity / 100) : gc.bgRaised,
       borderRadius: framed ? BorderRadius.circular(radius) : null,
-      border: framed ? Border.all(color: gc.border, width: _kBorder) : null,
+      border: framed
+          ? Border.all(color: fit.widgetGlass || gc.bgRaised.a == 0 ? Colors.transparent : gc.border, width: _kBorder)
+          : null,
     );
+
+GymColors glassWidgetColors(GymColors gc) {
+  final dark = gc.text.computeLuminance() > 0.5;
+  final ink = dark ? Colors.white : const Color(0xFF14141A);
+  return gc.copyWith(
+    text: ink,
+    textSecondary: ink.withValues(alpha: 0.78),
+    textTertiary: ink.withValues(alpha: 0.6),
+    bgRaised2: ink.withValues(alpha: 0.14),
+    mutedFill: ink.withValues(alpha: 0.14),
+    heatEmpty: ink.withValues(alpha: 0.12),
+    border: ink.withValues(alpha: 0.22),
+  );
+}
 
 class HeatmapWidgetView extends StatelessWidget {
   const HeatmapWidgetView({
@@ -283,7 +299,7 @@ class TodayWidgetView extends StatelessWidget {
           ),
           child: Center(
             child: done
-                ? Icon(Icons.check_rounded, size: side * 0.34, color: gc.bgRaised)
+                ? Icon(Icons.check_rounded, size: side * 0.34, color: gc.bg)
                 : rest
                     ? Icon(Icons.local_cafe_rounded, size: side * 0.24, color: gc.sage)
                     : Icon(Icons.fitness_center_rounded, size: side * 0.22, color: tone),

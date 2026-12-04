@@ -25,6 +25,7 @@ import '../services/backup_zip.dart';
 import '../services/fit_file.dart';
 import '../services/gpx_file.dart';
 import '../services/fitnotes_backup.dart';
+import '../services/flex_backup.dart';
 import '../services/home_widget_bridge.dart';
 import '../services/notif_sound.dart';
 import '../services/rest_alarm.dart';
@@ -292,7 +293,7 @@ class SettingsScreen extends StatelessWidget {
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: fit.toggleAi,
-              child: _prefRow(gc, PhosphorIconsRegular.sparkle, t.aiSetting, TinySwitch(on: fit.aiOn), hint: t.aiSettingHint),
+              child: _prefRow(gc, PhosphorIconsRegular.sparkle, t.aiSetting, TinySwitch(on: fit.aiOn)),
             ),
           ]),
           const SizedBox(height: 22),
@@ -870,6 +871,7 @@ class SettingsScreen extends StatelessWidget {
                 child: _prefRow(gc, PhosphorIconsRegular.drop, t.widgetGlassSetting, TinySwitch(on: fit.widgetGlass),
                     hint: t.widgetGlassHint),
               ),
+              if (fit.widgetGlass) _opacityRow(gc),
             ]),
           ],
           const SizedBox(height: 22),
@@ -1179,7 +1181,7 @@ class SettingsScreen extends StatelessWidget {
           return Container(
             padding: sheetPad(sheet),
             decoration: sheetDecoration(gc),
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1299,6 +1301,47 @@ class SettingsScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _opacityRow(GymColors gc) => _Flash(
+        label: t.widgetOpacity,
+        child: SizedBox(
+          height: 52,
+          child: Row(children: [
+            _rowIcon(gc, PhosphorIconsRegular.circleHalf),
+            Text(t.widgetOpacity, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text)),
+            Expanded(
+              child: SliderTheme(
+                data: SliderThemeData(
+                  trackHeight: 4,
+                  activeTrackColor: gc.text,
+                  inactiveTrackColor: gc.bgRaised2,
+                  thumbColor: gc.text,
+                  overlayColor: gc.text.withValues(alpha: 0.08),
+                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
+                  trackShape: const RoundedRectSliderTrackShape(),
+                ),
+                child: Slider(
+                  value: fit.widgetOpacity.toDouble(),
+                  max: 100,
+                  divisions: 20,
+                  onChanged: (v) => fit.setWidgetOpacity(v.round(), save: false),
+                  onChangeEnd: (v) {
+                    fit.setWidgetOpacity(v.round());
+                    fit.refreshWidgets();
+                  },
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 44,
+              child: Text('${fit.widgetOpacity} %',
+                  textAlign: TextAlign.end,
+                  style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)
+                      .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+            ),
+          ]),
+        ),
+      );
 
   Widget _rowIcon(GymColors gc, IconData icon, {Color? color}) => Padding(
         padding: const EdgeInsetsDirectional.only(end: 14),
@@ -1485,7 +1528,7 @@ class SettingsScreen extends StatelessWidget {
       builder: (sheet) => Container(
         padding: sheetPad(sheet),
         decoration: sheetDecoration(gc),
-        child: SingleChildScrollView(
+        child: SheetScroll(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1629,7 +1672,7 @@ class SettingsScreen extends StatelessWidget {
     }
 
     if (SqliteDb.looksLikeSqlite(bytes)) {
-      final parsed = parseFitNotes(bytes);
+      final parsed = parseFitNotes(bytes) ?? parseFlex(bytes);
       if (parsed == null) {
         _snack(context, t.importUnknownFormat);
         return;
@@ -1641,6 +1684,11 @@ class SettingsScreen extends StatelessWidget {
     String? raw;
     try {
       if (bytes.length > 2 && bytes[0] == 0x50 && bytes[1] == 0x4B) {
+        final flex = parseFlexZip(bytes);
+        if (flex != null) {
+          _applyImport(context, flex);
+          return;
+        }
         raw = openGymBackupFromZip(bytes) ?? weightCsvFromZip(bytes);
         if (raw == null) {
           _snack(context, t.importZipNoWeights);
@@ -1914,7 +1962,7 @@ class SettingsScreen extends StatelessWidget {
           return Container(
             padding: sheetPad(sheet),
             decoration: sheetDecoration(gc),
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2180,7 +2228,7 @@ class _NotifSoundSheet extends StatelessWidget {
       builder: (context, _) => Container(
         padding: sheetPad(context),
         decoration: sheetDecoration(gc),
-        child: SingleChildScrollView(
+        child: SheetScroll(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             const SheetHandle(),
             const SizedBox(height: 16),
@@ -2366,7 +2414,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
     return Container(
       padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.of(context).viewInsets.bottom + MediaQuery.paddingOf(context).bottom),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

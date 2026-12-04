@@ -47,6 +47,7 @@ class WeekWidgetProvider : DayWidgetProvider() {
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_week).apply {
                 bindThemedBitmaps(context, day, night, R.drawable.preview_week)
+                bindCard(widgetData)
             }
             appWidgetManager.updateAppWidget(widgetId, views)
         }

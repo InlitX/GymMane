@@ -16,6 +16,7 @@ class StatsWidgetProvider : HomeWidgetProvider() {
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_stats).apply {
                 bindThemedImage(context, widgetData, "stats_img", R.drawable.preview_stats)
+                bindCard(widgetData)
             }
             appWidgetManager.updateAppWidget(widgetId, views)
         }

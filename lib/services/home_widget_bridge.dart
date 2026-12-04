@@ -64,14 +64,15 @@ class HomeWidgetBridge {
     try {
       final today = _stamp(DateTime.now());
       final everyone = _allPainted != today;
-      final installed = _ios || everyone
+      final placed = _ios
           ? null
           : {
               ..._forced,
               for (final w in await HomeWidget.getInstalledWidgets()) w.androidClassName?.split('.').last,
             };
       _forced.clear();
-      if (installed != null && installed.isEmpty) return;
+      if (placed != null && placed.isEmpty) return;
+      final installed = everyone ? null : placed;
       bool wants(String provider) => installed == null || installed.contains(provider);
       if (_ios && !_groupReady) {
         await HomeWidget.setAppGroupId(appGroup);
@@ -79,8 +80,20 @@ class HomeWidgetBridge {
       }
       final pref = fit.themePref;
       final darkColors = pref == 'amoled' ? GymColors.amoled : GymColors.dark;
-      final day = pref == 'dark' || pref == 'amoled' ? darkColors : GymColors.light;
-      final night = pref == 'light' ? GymColors.light : darkColors;
+      final glass = fit.widgetGlass && !_ios;
+      GymColors ink(GymColors c) => glass ? glassWidgetColors(c) : c;
+      GymColors look(GymColors c) => _ios ? ink(c) : ink(c).copyWith(bgRaised: const Color(0x00000000));
+      Color card(GymColors c) => glass ? c.bgRaised.withValues(alpha: fit.widgetOpacity / 100) : c.bgRaised;
+      final dayBase = pref == 'dark' || pref == 'amoled' ? darkColors : GymColors.light;
+      final nightBase = pref == 'light' ? GymColors.light : darkColors;
+      final day = look(dayBase);
+      final night = identical(dayBase, nightBase) ? day : look(nightBase);
+      final nutritionDay = ink(dayBase);
+      final nutritionNight = identical(dayBase, nightBase) ? nutritionDay : ink(nightBase);
+      if (!_ios) {
+        await HomeWidget.saveWidgetData<String>('widget_card', _hex(card(dayBase)));
+        await HomeWidget.saveWidgetData<String>('widget_card_night', _hex(card(nightBase)));
+      }
       final framed = !_ios;
       const heatmapSize = Size(320, 150);
       const statsSize = Size(155, 155);
@@ -200,7 +213,7 @@ class HomeWidgetBridge {
         }
       }
       if (NutritionWidgets.providers.any(wants)) {
-        await NutritionWidgets.paint(render: _render, wants: wants, day: day, night: night, framed: framed);
+        await NutritionWidgets.paint(render: _render, wants: wants, day: nutritionDay, night: nutritionNight, framed: framed);
       }
       final now = DateTime.now();
       if (everyone) _allPainted = today;

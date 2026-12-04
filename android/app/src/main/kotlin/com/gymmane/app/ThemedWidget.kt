@@ -9,6 +9,8 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetProvider
 import java.util.Calendar
@@ -37,6 +39,21 @@ fun RemoteViews.bindThemedBitmaps(context: Context, day: Bitmap?, night: Bitmap?
     )
     setOnClickPendingIntent(R.id.widget_image, open)
     setOnClickPendingIntent(R.id.widget_image_night, open)
+}
+
+fun RemoteViews.bindCard(widgetData: SharedPreferences) {
+    fun parse(key: String): Int? = widgetData.getString(key, null)?.let { runCatching { Color.parseColor(it) }.getOrNull() }
+    val day = parse("widget_card")
+    val night = parse("widget_card_night") ?: day
+    if (day == null || night == null) {
+        setViewVisibility(R.id.widget_bg, View.GONE)
+        setViewVisibility(R.id.widget_bg_night, View.GONE)
+        return
+    }
+    for ((id, color) in listOf(R.id.widget_bg to day, R.id.widget_bg_night to night)) {
+        setInt(id, "setColorFilter", color or 0xFF000000.toInt())
+        setInt(id, "setImageAlpha", Color.alpha(color))
+    }
 }
 
 fun dayStamp(day: Calendar): String = String.format(

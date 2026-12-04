@@ -25,6 +25,7 @@ class TodayWidgetProvider : DayWidgetProvider() {
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_today).apply {
                 bindThemedImage(context, widgetData, shown, R.drawable.preview_today)
+                bindCard(widgetData)
             }
             appWidgetManager.updateAppWidget(widgetId, views)
         }
