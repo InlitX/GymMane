@@ -550,6 +550,27 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return e;
   }
 
+  FoodItem? promoteEntry(String id) {
+    final i = foodLog.indexWhere((e) => e.id == id);
+    if (i < 0) return null;
+    final e = foodLog[i];
+    final name = e.name.trim();
+    if (e.foodId.isNotEmpty || name.isEmpty || e.per.isEmpty) return null;
+    final key = name.toLowerCase();
+    final same = foods.where((f) => f.name.trim().toLowerCase() == key && f.grams == e.grams).firstOrNull;
+    final food = same ?? saveFood(name: name, grams: e.grams, liquid: e.liquid, macros: e.per, water: e.water);
+    for (var j = 0; j < foodLog.length; j++) {
+      final x = foodLog[j];
+      if (x.foodId.isEmpty && x.name.trim().toLowerCase() == key && x.grams == e.grams) {
+        foodLog[j] = x.copyWith(foodId: food.id);
+      }
+    }
+    _foodByDay = null;
+    _persist();
+    notifyListeners();
+    return food;
+  }
+
   void updateEntry(String id, {double? servings, Meal? meal}) {
     final i = foodLog.indexWhere((e) => e.id == id);
     if (i < 0) return;
