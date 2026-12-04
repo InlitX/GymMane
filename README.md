@@ -180,6 +180,11 @@ Proxmox VE, a template for Unraid and a compose file you can paste into
 Synology, QNAP, TrueNAS, CasaOS or Portainer. Everything, including syncing
 with the phone through Syncthing, is in [SELFHOST.md](SELFHOST.md).
 
+### MCP server
+
+Want an AI app on your computer to read your training log? A small read-only
+MCP server reads your synced backups, see [MCP.md](MCP.md).
+
 ## Privacy
 
 GymMane doesn't have the internet permission, so your training never leaves

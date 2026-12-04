@@ -1,0 +1,16 @@
+name: gymmane_mcp
+description: "Read-only MCP server for a GymMane training log."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  archive: ^4.0.9
+  sync:
+    path: ../packages/sync
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
