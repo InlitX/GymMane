@@ -49,9 +49,10 @@ ImportResult parseGpxFiles(Iterable<String> files) {
   return ImportResult(ImportFormat.gpx, sessions);
 }
 
-final _trk = RegExp(r'<(?:\w+:)?trk\b[^>]*>([\s\S]*?)</(?:\w+:)?trk>', caseSensitive: false);
+final _trk = RegExp(r'<(?:\w+:)?(trk|rte)\b[^>]*>([\s\S]*?)</(?:\w+:)?\1>', caseSensitive: false);
 final _seg = RegExp(r'<(?:\w+:)?trkseg\b[^>]*>([\s\S]*?)</(?:\w+:)?trkseg>', caseSensitive: false);
-final _pt = RegExp(r'<(?:\w+:)?trkpt\b([^>]*?)(?:/>|>([\s\S]*?)</(?:\w+:)?trkpt>)', caseSensitive: false);
+final _pt = RegExp(r'<(?:\w+:)?(?:trkpt|rtept)\b([^>]*?)(?:/>|>([\s\S]*?)</(?:\w+:)?(?:trkpt|rtept)>)', caseSensitive: false);
+final _meta = RegExp(r'<(?:\w+:)?metadata\b[^>]*>([\s\S]*?)</(?:\w+:)?metadata>', caseSensitive: false);
 final _lat = RegExp(r'''\blat\s*=\s*["']([-+0-9.eE]+)["']''');
 final _lon = RegExp(r'''\blon\s*=\s*["']([-+0-9.eE]+)["']''');
 final _ele = RegExp(r'<(?:\w+:)?ele>\s*([-+0-9.eE]+)\s*<', caseSensitive: false);
@@ -59,9 +60,12 @@ final _time = RegExp(r'<(?:\w+:)?time>\s*([^<\s]+)\s*<', caseSensitive: false);
 final _hr = RegExp(r'<(?:\w+:)?(?:hr|heartrate)>\s*([0-9.]+)\s*<', caseSensitive: false);
 final _type = RegExp(r'<(?:\w+:)?type>\s*(?:<!\[CDATA\[)?([^<\]]*)', caseSensitive: false);
 
-List<ParsedSession> parseGpx(String text) {
+List<ParsedSession> parseGpx(String text, {DateTime? now}) {
   final out = <ParsedSession>[];
-  final tracks = _trk.allMatches(text).map((m) => m.group(1)!).toList();
+  final fileTime = DateTime.tryParse(_time.firstMatch(_meta.firstMatch(text)?.group(1) ?? '')?.group(1) ?? '')?.toLocal();
+  final found = _trk.allMatches(text).toList();
+  final hasTrk = found.any((m) => m.group(1)!.toLowerCase() == 'trk');
+  final tracks = [for (final m in found) if (!hasTrk || m.group(1)!.toLowerCase() == 'trk') m.group(2)!];
   for (final trk in tracks.isEmpty ? [text] : tracks) {
     final samples = <RouteSample>[];
     final segs = _seg.allMatches(trk).map((m) => m.group(1)!).toList();
@@ -78,15 +82,17 @@ List<ParsedSession> parseGpx(String text) {
         samples.add(RouteSample(lat, lon, time: time, ele: ele, hr: hr, seg: si));
       }
     }
-    final built = RouteTrack.fromSamples(samples);
-    if (built == null || built.start == null || built.end == null) continue;
+    final built = RouteTrack.fromSamples(samples.any((s) => s.time == null) ? [for (final s in samples) RouteSample(s.lat, s.lon, ele: s.ele, hr: s.hr, seg: s.seg)] : samples);
+    if (built == null) continue;
+    final planned = built.start == null || built.end == null;
     final type = _type.firstMatch(trk.replaceAll(RegExp(r'<(?:\w+:)?trkseg\b[\s\S]*', caseSensitive: false), ''))?.group(1);
     final moving = built.movingSec > 0 ? built.movingSec : built.elapsedSec;
     final km = built.meters / 1000;
-    final session = ParsedSession(built.end!, built.elapsedSec,
+    final day = planned ? (fileTime ?? now ?? DateTime.now()).add(Duration(seconds: out.length)) : built.end!;
+    final session = ParsedSession(day, built.elapsedSec,
         route: built.track, hrAvg: built.hrAvg, hrMax: built.hrMax);
     session.exercises.add(ParsedExercise(gpxActivity(type, km, moving), null)
-      ..sets.add(ParsedSet(0, 0, sec: moving, km: double.parse(km.toStringAsFixed(3)))));
+      ..sets.add(ParsedSet(0, 0, sec: moving > 0 ? moving : null, km: double.parse(km.toStringAsFixed(3)))));
     out.add(session);
   }
   return out;

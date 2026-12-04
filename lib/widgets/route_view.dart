@@ -10,6 +10,7 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'color_pick_sheet.dart';
 import 'exercise_history_sheet.dart';
 import 'ui_kit.dart';
 
@@ -460,6 +461,11 @@ class _ScenePainter extends CustomPainter {
   bool shouldRepaint(_ScenePainter old) =>
       old.progress != progress || old.tilt != tilt || old.yaw != yaw || old.shape != shape || old.line != line || old.ground != ground;
 }
+
+void paintRouteScene(Canvas canvas, Size size, RouteShape shape,
+        {required double progress, required double tilt, required double yaw, required Color line, required bool dark}) =>
+    _ScenePainter(shape: shape, progress: progress, tilt: tilt, yaw: yaw, line: line, ground: Colors.transparent, dark: dark, plate: false)
+        .paint(canvas, size);
 
 double routeStickerHeight(RouteShape shape, int style, double width, double maxHeight) {
   if (style != 1) return shape.heightFor(width, min: 0.42, max: maxHeight / width);
@@ -1006,6 +1012,34 @@ Future<void> showRouteLookSheet(BuildContext context, RouteTrack track) {
                   onTap: () => fit.setRouteLook(color: c),
                   child: DecoratedBox(decoration: BoxDecoration(color: Color(c), shape: BoxShape.circle)),
                 ),
+              () {
+                final own = fit.routeColor != null && !kRouteColors.contains(fit.routeColor);
+                return _Swatch(
+                  selected: own,
+                  onTap: () async {
+                    final picked = await askColor(context, color);
+                    if (picked != null) fit.setRouteLook(color: picked.toARGB32());
+                  },
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const SweepGradient(colors: [
+                        Color(0xFFFF5A5A), Color(0xFFFFC94A), Color(0xFF6BE38A), Color(0xFF4AC8FF), Color(0xFF8A6BFF), Color(0xFFFF5AC8), Color(0xFFFF5A5A),
+                      ]),
+                      border: Border.all(color: gc.border),
+                    ),
+                    child: Center(
+                      child: own
+                          ? Container(
+                              width: 13,
+                              height: 13,
+                              decoration: BoxDecoration(color: Color(fit.routeColor!), shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 1.5)),
+                            )
+                          : const Icon(PhosphorIconsBold.plus, size: 11, color: Colors.white),
+                    ),
+                  ),
+                );
+              }(),
             ]),
           ]);
         },
@@ -1028,8 +1062,8 @@ class _Swatch extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
-        width: 33,
-        height: 33,
+        width: 30,
+        height: 30,
         padding: const EdgeInsets.all(2.5),
         decoration: BoxDecoration(
           shape: BoxShape.circle,

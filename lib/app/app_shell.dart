@@ -26,6 +26,7 @@ import '../screens/places_screen.dart';
 import '../screens/plan_import_sheet.dart';
 import '../screens/progress_screen.dart';
 import '../screens/recovery_screen.dart';
+import '../screens/routes_screen.dart';
 import '../screens/routine_edit_screen.dart';
 import '../screens/routines_screen.dart';
 import '../screens/session_screen.dart';
@@ -54,6 +55,7 @@ import '../theme/app_theme.dart';
 import '../widgets/nfc_sheet.dart';
 import '../widgets/app_background.dart';
 import '../widgets/award_celebration.dart';
+import '../widgets/medal.dart' show prepareMedalSpin;
 import '../widgets/dialogs.dart';
 import '../widgets/rest_glow.dart';
 import '../widgets/steps_card.dart';
@@ -381,9 +383,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       return;
     }
     if (_celebrating != null || _awardWait != null || fit.route == 'session') return;
-    _awardWait = Timer(_celebratedOne ? _nextAwardWait : _firstAwardWait, () {
-      _awardWait = null;
+    final ready = prepareMedalSpin(fit.nextCelebration!);
+    _awardWait = Timer(_celebratedOne ? _nextAwardWait : _firstAwardWait, () async {
+      await ready.timeout(const Duration(milliseconds: 400), onTimeout: () {});
       final next = fit.nextCelebration;
+      _awardWait = null;
       if (!mounted || next == null || fit.route == 'session') return;
       setState(() => _celebrating = next);
     });
@@ -681,6 +685,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'health' => t.healthTitle,
         'nutrition' => t.nutrition,
         'recovery' => t.recoveryTitle,
+        'routes' => t.routesBeta,
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),
         _ => null,
       };
@@ -737,6 +742,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return NutritionScreen();
       case 'recovery':
         return RecoveryScreen();
+      case 'routes':
+        return const RoutesScreen();
       case 'health':
         return const HealthScreen();
       case 'note-edit':
@@ -1321,6 +1328,7 @@ class _Sidebar extends StatelessWidget {
         'tools' => titleCase(t.tools),
         'nutrition' => sentenceCase(t.nutrition),
         'recovery' => sentenceCase(t.recoveryTitle),
+        'routes' => sentenceCase(t.routesBeta),
         _ => titleCase(t.settings),
       };
 
@@ -1349,6 +1357,9 @@ class _Sidebar extends StatelessWidget {
       case 'recovery':
         fit.goHome();
         fit.goRecovery();
+      case 'routes':
+        fit.goHome();
+        fit.goRoutes();
       default:
         fit.goSettings();
         fit.goPreferences();
@@ -1417,6 +1428,7 @@ class _Sidebar extends StatelessWidget {
           ('tools', PhosphorIconsRegular.calculator, PhosphorIconsFill.calculator),
           if (fit.nutritionBeta) ('nutrition', PhosphorIconsRegular.forkKnife, PhosphorIconsFill.forkKnife),
           if (fit.recoveryOn) ('recovery', PhosphorIconsRegular.thermometerSimple, PhosphorIconsFill.thermometerSimple),
+          if (fit.routesOn) ('routes', PhosphorIconsRegular.mapTrifold, PhosphorIconsFill.mapTrifold),
         ]) ...[
           _SideItem(
             label: _label(id),
@@ -1585,7 +1597,7 @@ class _DesktopPage extends StatelessWidget {
 
   static const _sheets = {'history', 'awards'};
 
-  static const _flow = {'home', 'progress', 'settings', 'tools', 'nutrition', 'preferences', 'notes', 'routines', 'exercises', 'history', 'workout', 'awards', 'exercise-detail', 'recovery'};
+  static const _flow = {'home', 'progress', 'settings', 'tools', 'nutrition', 'preferences', 'notes', 'routines', 'exercises', 'history', 'workout', 'awards', 'exercise-detail', 'recovery', 'routes'};
 
   @override
   Widget build(BuildContext context) {

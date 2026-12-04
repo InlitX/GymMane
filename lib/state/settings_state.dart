@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery'];
+const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery', 'routes'];
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {
   String themePref = 'dark';
@@ -123,12 +123,21 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool aiOn = true;
   bool routesOn = true;
   bool widgetGlass = false;
+  int widgetOpacity = 35;
 
   void toggleWidgetGlass() {
     widgetGlass = !widgetGlass;
     _persist();
     notifyListeners();
   }
+
+  void setWidgetOpacity(int percent, {bool save = true}) {
+    widgetOpacity = percent.clamp(0, 100);
+    if (save) _persist();
+    notifyListeners();
+  }
+
+  void goRoutes() => pushRoute('routes');
 
   void setRoutesOn(bool on) {
     if (routesOn == on) return;

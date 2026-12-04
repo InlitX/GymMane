@@ -19,6 +19,7 @@ import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
 import '../widgets/home_folder.dart';
 import '../widgets/recovery_art.dart';
+import 'routes_screen.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/scroll_away.dart';
 import '../widgets/steps_card.dart';
@@ -70,7 +71,7 @@ class HomeScreen extends StatelessWidget {
     Widget one(List<Widget> b) =>
         b.length == 1 ? b.single : Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: b);
     final year = fit.heatmapYear;
-    const slots = {'weekdays': 1, 'routines': 1, 'folders': 0, 'week': 2, 'nutrition': 2, 'steps': 2, 'activity': 2, 'recovery': 2};
+    const slots = {'weekdays': 1, 'routines': 1, 'folders': 0, 'week': 2, 'nutrition': 2, 'steps': 2, 'activity': 2, 'recovery': 2, 'routes': 2};
     final hero = fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true;
     bool shown(String id) => blocks[id]?.isNotEmpty ?? false;
     final fixed = hero &&
@@ -160,7 +161,7 @@ class HomeScreen extends StatelessWidget {
           ? (fit.photoDue ? (card ? 14.0 : 30.0) : (card ? 0.0 : 16.0))
           : (card && (last == 'weekdays' || last == 'steps'))
               ? 14.0
-              : (id == 'nutrition' || id == 'recovery') && (last == 'folders' || last == 'nutrition')
+              : (id == 'nutrition' || id == 'recovery' || id == 'routes') && (last == 'folders' || last == 'nutrition' || last == 'recovery')
                   ? 12.0
                   : 30.0;
       out.add(SizedBox(height: gap));
@@ -170,8 +171,36 @@ class HomeScreen extends StatelessWidget {
     return out;
   }
 
+  Widget _pairedFolders() => Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            child: HomeFolder(
+              title: _tc(t.recoveryTitle),
+              detail: t.recoveryHomeDetail(((fit.recoveryWeek.heat + fit.recoveryWeek.cold + fit.recoveryWeek.breath) / 60).round()),
+              peek: const RecoveryPeek(compact: true),
+              badge: BetaTag(t.sectionBeta, small: true),
+              onTap: fit.goRecovery,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: HomeFolder(
+              title: _tc(t.routesBeta),
+              detail: routesHomeDetail(),
+              peek: const RoutesPeek(compact: true),
+              badge: BetaTag(t.sectionBeta, small: true),
+              onTap: fit.goRoutes,
+            ),
+          ),
+        ],
+      );
+
   Map<String, List<Widget>> _blockMap(
       BuildContext context, GymColors gc, List<Routine> routines, List<Exercise> recommended) {
+    final pair = fit.recoveryOn && fit.routesOn;
+    final order = fit.homeOrderShown;
+    final pairFirst = order.indexOf('recovery') <= order.indexOf('routes') ? 'recovery' : 'routes';
     return <String, List<Widget>>{
       'weekdays': [_away(_weekCard(context, gc))],
       'steps': [
@@ -285,7 +314,8 @@ class HomeScreen extends StatelessWidget {
             ],
       ],
       'recovery': [
-            if (fit.recoveryOn)
+            if (pair && pairFirst == 'recovery') _pairedFolders()
+            else if (fit.recoveryOn && !pair)
               HomeFolder(
                 title: _tc(t.recoveryTitle),
                 detail: fit.recoveryWeek.sessions == 0
@@ -294,6 +324,17 @@ class HomeScreen extends StatelessWidget {
                 peek: const RecoveryPeek(),
                 badge: BetaTag(t.sectionBeta, small: true),
                 onTap: fit.goRecovery,
+              ),
+      ],
+      'routes': [
+            if (pair && pairFirst == 'routes') _pairedFolders()
+            else if (fit.routesOn && !pair)
+              HomeFolder(
+                title: _tc(t.routesBeta),
+                detail: routesHomeDetail(),
+                peek: const RoutesPeek(),
+                badge: BetaTag(t.sectionBeta, small: true),
+                onTap: fit.goRoutes,
               ),
       ],
     };

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
+import 'home_folder.dart' show FolderFan;
 
 String _asset(String name) => 'assets/img/recovery-$name.webp';
 
@@ -26,7 +28,9 @@ class RecoveryArt extends StatelessWidget {
 }
 
 class RecoveryPeek extends StatelessWidget {
-  const RecoveryPeek({super.key});
+  const RecoveryPeek({super.key, this.compact = false});
+
+  final bool compact;
 
   static const _items = [
     ('towel', -124.0, 50.0, -0.06, 1.31, 8.0),
@@ -38,6 +42,31 @@ class RecoveryPeek extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (compact) {
+      final gc = context.gc;
+      final dark = gc.bg.computeLuminance() < 0.5;
+      final paper = Color.lerp(gc.bgRaised2, Colors.white, dark ? 0.1 : 0)!;
+      return FolderFan(
+        width: 50,
+        height: 50,
+        spread: 1.45,
+        children: [
+          for (final name in const ['sauna', 'cold', 'heat'])
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: paper,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.white.withValues(alpha: dark ? 0.06 : 0)),
+                boxShadow: [
+                  BoxShadow(color: Colors.black.withValues(alpha: dark ? 0.35 : 0.1), blurRadius: 6, offset: const Offset(0, 2)),
+                ],
+              ),
+              child: Image.asset(_asset(name), fit: BoxFit.contain, cacheHeight: 120),
+            ),
+        ],
+      );
+    }
     return LayoutBuilder(
       builder: (context, box) => Stack(
         clipBehavior: Clip.none,

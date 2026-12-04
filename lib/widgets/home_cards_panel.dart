@@ -111,6 +111,7 @@ String _blockLabel(String id) => switch (id) {
       'recommended' => t.homeCardRecommended,
       'folders' => t.homeOrderFolders,
       'recovery' => titleCase(t.recoveryTitle),
+      'routes' => titleCase(t.routesBeta),
       _ => titleCase(t.nutrition),
     };
 
@@ -118,7 +119,7 @@ void _showOrderSheet(BuildContext context) {
   final gc = context.gc;
   var order = [
     for (final id in fit.homeOrderShown)
-      if ((id != 'nutrition' || fit.nutritionBeta) && (id != 'recovery' || fit.recoveryOn) && (id != 'steps' || (fit.stepsOn && fit.stepsAvailable))) id,
+      if ((id != 'nutrition' || fit.nutritionBeta) && (id != 'recovery' || fit.recoveryOn) && (id != 'routes' || fit.routesOn) && (id != 'steps' || (fit.stepsOn && fit.stepsAvailable))) id,
   ];
   showAppSheet<void>(
     context: context,
@@ -354,6 +355,20 @@ class _HomeSketch extends StatelessWidget {
             ],
           ])),
     );
+    extra['routes'] = (
+      fit.routesOn,
+      _box(30,
+          pad: const EdgeInsets.fromLTRB(9, 7, 9, 7),
+          child: Row(children: [
+            _bar(22, 6, gc.text.withValues(alpha: 0.6)),
+            const Spacer(),
+            SizedBox(
+              width: 22,
+              height: 14,
+              child: CustomPaint(painter: _SquigglePainter(gc.text.withValues(alpha: 0.55))),
+            ),
+          ])),
+    );
     final byId = <String, (bool, Widget)>{
       'weekdays': blocks[1],
       'steps': blocks[2],
@@ -411,4 +426,29 @@ class _HomeSketch extends StatelessWidget {
       ),
     );
   }
+}
+
+class _SquigglePainter extends CustomPainter {
+  _SquigglePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(1, size.height - 2)
+      ..cubicTo(size.width * 0.3, size.height * 0.2, size.width * 0.5, size.height, size.width * 0.7, size.height * 0.45)
+      ..cubicTo(size.width * 0.82, size.height * 0.1, size.width * 0.9, size.height * 0.2, size.width - 1, 2);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..strokeCap = StrokeCap.round
+        ..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SquigglePainter old) => old.color != color;
 }

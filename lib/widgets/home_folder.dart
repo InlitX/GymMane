@@ -189,8 +189,8 @@ class _FrontPainter extends CustomPainter {
       o.top != top || o.bottom != bottom || o.edge != edge || o.shadow != shadow;
 }
 
-class _Fan extends StatelessWidget {
-  const _Fan({required this.children, required this.width, required this.height, this.spread = 1});
+class FolderFan extends StatelessWidget {
+  const FolderFan({super.key, required this.children, required this.width, required this.height, this.spread = 1});
 
   final List<Widget> children;
   final double width;
@@ -234,7 +234,7 @@ class RoutinesPeek extends StatelessWidget {
     final dark = gc.bg.computeLuminance() < 0.5;
     final hues = [for (final r in fit.activeRoutines.take(3)) folderHue(r)];
     final colors = hues.isEmpty ? kFolderHues.take(3).toList() : hues;
-    return _Fan(
+    return FolderFan(
       width: 60,
       height: 50,
       children: [
@@ -287,7 +287,7 @@ class ToolsPeek extends StatelessWidget {
     final gc = context.gc;
     final dark = gc.bg.computeLuminance() < 0.5;
     final base = Color.lerp(gc.bgRaised2, Colors.white, dark ? 0.1 : 0)!;
-    return _Fan(
+    return FolderFan(
       width: 46,
       height: 50,
       spread: 1.4,
@@ -324,7 +324,7 @@ class NotesPeek extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final dark = gc.bg.computeLuminance() < 0.5;
-    return _Fan(
+    return FolderFan(
       width: 48,
       height: 48,
       children: [
