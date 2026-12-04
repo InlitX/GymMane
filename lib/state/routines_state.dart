@@ -861,8 +861,10 @@ mixin RoutinesState on FitCore, LibraryState {
       final working = planned.where((p) => p.kind != SetKind.warmup).length;
       return working == 0 ? planned.length : working;
     }
-    return r.sets[exId] ?? (modeOf(slotExercise(exId)) == 'cardio' ? 1 : kDefaultRoutineSets);
+    return r.sets[exId] ?? defaultSetsFor(slotExercise(exId));
   }
+
+  int defaultSetsFor(String exerciseId) => modeOf(exerciseId) == 'cardio' ? 1 : kDefaultRoutineSets;
 
   List<PlannedSet> plannedSets(Routine r, String exId) => r.plan[exId] ?? const [];
 

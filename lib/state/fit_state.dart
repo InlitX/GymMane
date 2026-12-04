@@ -1316,7 +1316,7 @@ class FitState extends FitCore
         for (final (ex, item) in picked) {
           final slot = addRoutineSlot(id, ex.id);
           slots.add(slot);
-          final sets = _plannedFrom(item);
+          final sets = _plannedFrom(item, defaultSetsFor(ex.id));
           if (sets.isNotEmpty) {
             setPlannedSets(id, slot, sets);
           } else if (item.sets != null) {
@@ -1357,7 +1357,7 @@ class FitState extends FitCore
     return (routines: made, added: added, missed: missed, notesAdded: notesAdded);
   }
 
-  List<PlannedSet> _plannedFrom(PlanItem item) {
+  List<PlannedSet> _plannedFrom(PlanItem item, int defaultSets) {
     final explicit = [
       for (final p in item.plan)
         PlannedSet(
@@ -1371,7 +1371,7 @@ class FitState extends FitCore
     ];
     final working = explicit.where((p) => p.kind != SetKind.warmup).length;
     final simple = item.reps == null && item.weightKg == null && item.sec == null && item.km == null;
-    final wanted = item.sets ?? (working > 0 || simple ? working : kDefaultRoutineSets);
+    final wanted = item.sets ?? (working > 0 || simple ? working : defaultSets);
     if (simple && explicit.isEmpty) return const [];
     return [
       ...explicit,

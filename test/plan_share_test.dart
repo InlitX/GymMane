@@ -153,8 +153,16 @@ void main() {
       fit.importPlan('{"name":"X","exercises":[{"name":"Treadmill Run","time":600}]}');
       final routine = fit.routines.single;
       final sets = fit.plannedSets(routine, routine.exerciseIds.single);
-      expect(sets, isNotEmpty);
+      expect(sets, hasLength(1), reason: 'un cardio sin "sets" es una sola serie, como al añadirlo a mano');
       expect(sets.first.sec, 600);
+    });
+
+    test('un ejercicio de tiempo sin "sets" sigue teniendo tres series', () {
+      fit.importPlan('{"name":"X","exercises":[{"name":"Hollow Body Hold","time":45}]}');
+      final routine = fit.routines.single;
+      final sets = fit.plannedSets(routine, routine.exerciseIds.single);
+      expect(sets, hasLength(kDefaultRoutineSets));
+      expect(sets.every((s) => s.sec == 45), isTrue);
     });
 
     test('el CSV acepta columnas de tiempo y distancia', () {
