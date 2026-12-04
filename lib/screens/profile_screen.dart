@@ -768,11 +768,21 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
               if (p <= 0) return Opacity(opacity: 1 - gone, child: child);
               final sigma = 14 * p;
               final zoomed = Transform.scale(scale: 1 + 0.35 * p, alignment: Alignment.topCenter, child: child);
+              final edge = math.max(0.45 * Curves.easeOutCubic.transform(p), 0.001);
               return Opacity(
                 opacity: ((1 - gone) * (1 - p)).clamp(0.0, 1.0),
-                child: blurEffects
-                    ? ImageFiltered(imageFilter: ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma), child: zoomed)
-                    : zoomed,
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (rect) => LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: const [Color(0x00000000), Color(0x8C000000), Color(0xFF000000)],
+                    stops: [0, edge * 0.55, edge],
+                  ).createShader(rect),
+                  child: blurEffects
+                      ? ImageFiltered(imageFilter: ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma), child: zoomed)
+                      : zoomed,
+                ),
               );
             },
             child: GestureDetector(

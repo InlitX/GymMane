@@ -307,10 +307,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       padding: _wide ? const EdgeInsets.fromLTRB(44, 8, 44, 32) : const EdgeInsets.fromLTRB(24, 8, 24, 22),
       child: Row(
         children: [
-          if (_index > 0)
-            GestureDetector(
+          TweenAnimationBuilder<double>(
+            tween: Tween(end: _index > 0 ? 1.0 : 0.0),
+            duration: const Duration(milliseconds: 320),
+            curve: Curves.easeOutCubic,
+            builder: (context, v, child) => SizedBox(
+              width: 68 * v,
+              height: 56,
+              child: v == 0
+                  ? null
+                  : OverflowBox(
+                      alignment: AlignmentDirectional.centerStart,
+                      minWidth: 68,
+                      maxWidth: 68,
+                      child: Opacity(
+                        opacity: Curves.easeOut.transform(v),
+                        child: Transform.scale(scale: 0.7 + 0.3 * v, alignment: Alignment.center, child: child),
+                      ),
+                    ),
+            ),
+            child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => _go(_index - 1),
+              onTap: () => _index > 0 ? _go(_index - 1) : null,
               child: Container(
                 width: 56,
                 height: 56,
@@ -319,6 +337,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Icon(PhosphorIconsBold.arrowLeft, size: 18, color: gc.textSecondary),
               ),
             ),
+          ),
           if (_wide) ...[const Spacer(), SizedBox(width: 240, child: next)] else Expanded(child: next),
         ],
       ),
