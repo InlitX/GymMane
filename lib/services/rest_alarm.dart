@@ -94,6 +94,8 @@ class RestAlarm {
   final _plugin = FlutterLocalNotificationsPlugin();
 
   AudioPlayer? _player;
+  AudioPlayer? _warm;
+  bool _phones = false;
   String? customSoundPath;
 
   Source get _source {
@@ -131,6 +133,10 @@ class RestAlarm {
       await player.setReleaseMode(ReleaseMode.stop);
       await player.setPlayerMode(PlayerMode.mediaPlayer);
       _player = player;
+      final warm = AudioPlayer();
+      await warm.setReleaseMode(ReleaseMode.stop);
+      await warm.setPlayerMode(PlayerMode.mediaPlayer);
+      _warm = warm;
       await _applyAudioContext();
     } catch (e) {
       debugPrint('RestAlarm (audio) no disponible: $e');
@@ -143,12 +149,12 @@ class RestAlarm {
     final player = _player;
     if (player == null) return;
     final phones = await Headphones.connected();
+    _phones = phones;
     final key = '$style/$phones';
     if (_contextFor == key) return;
     final loud = style == 'loud';
     try {
-      await player.setAudioContext(
-        AudioContext(
+      final context = AudioContext(
           android: AudioContextAndroid(
             isSpeakerphoneOn: false,
             stayAwake: true,
@@ -164,8 +170,9 @@ class RestAlarm {
             category: loud ? AVAudioSessionCategory.playback : AVAudioSessionCategory.ambient,
             options: const {},
           ),
-        ),
-      );
+        );
+      await player.setAudioContext(context);
+      await _warm?.setAudioContext(context);
       _contextFor = key;
     } catch (e) {
       debugPrint('RestAlarm (contexto de audio): $e');
@@ -254,9 +261,7 @@ class RestAlarm {
     final player = _player;
     if (player == null) return;
     try {
-      await _applyAudioContext();
-      await player.stop();
-      await player.play(_source, volume: 1.0);
+      await _sound(player);
     } catch (e) {
       debugPrint('No se pudo reproducir el aviso: $e');
     }
@@ -266,12 +271,24 @@ class RestAlarm {
     final player = _player;
     if (player == null) return;
     try {
-      await _applyAudioContext();
-      await player.stop();
-      await player.play(_source, volume: 1.0);
+      await _sound(player);
     } catch (e) {
       debugPrint('No se pudo reproducir la vista previa: $e');
     }
+  }
+
+  Future<void> _sound(AudioPlayer player) async {
+    await _applyAudioContext();
+    await player.stop();
+    final warm = _warm;
+    if (_phones && warm != null) {
+      try {
+        await warm.stop();
+        await warm.play(AssetSource('audio/silence.wav'), volume: 1.0);
+        await Future<void>.delayed(const Duration(milliseconds: 450));
+      } catch (_) {}
+    }
+    await player.play(_source, volume: 1.0);
   }
 
   Future<Duration?> probeDuration(String path) async {
