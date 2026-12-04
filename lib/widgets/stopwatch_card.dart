@@ -9,7 +9,9 @@ import '../theme/app_theme.dart';
 import 'ui_kit.dart';
 
 class StopwatchCard extends StatefulWidget {
-  const StopwatchCard({super.key});
+  const StopwatchCard({super.key, this.compact = false});
+
+  final bool compact;
 
   @override
   State<StopwatchCard> createState() => _StopwatchCardState();
@@ -52,18 +54,22 @@ class _StopwatchCardState extends State<StopwatchCard> {
     final s = _sw.elapsed.inSeconds;
     final label = '${(s ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}';
     final running = _sw.isRunning;
+    final compact = widget.compact;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      padding: compact
+          ? const EdgeInsetsDirectional.fromSTEB(14, 6, 6, 6)
+          : const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(20),
+        color: compact ? gc.bgRaised2 : gc.bgRaised,
+        borderRadius: BorderRadius.circular(compact ? 16 : 20),
       ),
       child: Row(
         children: [
           Icon(PhosphorIconsRegular.timer, size: 20, color: running ? gc.text : gc.textSecondary),
           const SizedBox(width: 14),
           Text(label,
-              style: AppTheme.f(28, weight: FontWeight.w800, color: gc.text, height: 1)),
+              style: AppTheme.f(compact ? 20 : 28, weight: FontWeight.w800, color: gc.text, height: 1)
+                  .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
           const Spacer(),
           if (s > 0)
             GestureDetector(
@@ -77,8 +83,8 @@ class _StopwatchCardState extends State<StopwatchCard> {
           GestureDetector(
             onTap: _toggle,
             child: Container(
-              width: 44,
-              height: 44,
+              width: compact ? 38 : 44,
+              height: compact ? 38 : 44,
               decoration: BoxDecoration(color: running ? gc.bgRaised2 : gc.ember, shape: BoxShape.circle),
               child: Icon(running ? PhosphorIconsFill.pause : PhosphorIconsFill.play,
                   size: 20, color: running ? gc.text : gc.onEmber),
