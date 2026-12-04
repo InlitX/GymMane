@@ -12,6 +12,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/workout_import.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/route_view.dart' show routeBestOver;
+import 'package:gymmane/widgets/share_looks.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _epoch = 631065600;
@@ -242,9 +243,20 @@ void main() {
       expect(fit.sessions.last.exercises.single.id, 'outdoor-cycling');
     });
 
-    test('a GPX without times or with garbage is skipped', () {
-      expect(parseGpxFiles(['<gpx><trk><trkseg><trkpt lat="1" lon="1"/><trkpt lat="1.01" lon="1"/></trkseg></trk></gpx>']).sessions,
-          isEmpty);
+    test('a planned GPX without times imports as a route, garbage is skipped', () {
+      final planned = parseGpxFiles(['<gpx><trk><trkseg><trkpt lat="1" lon="1"/><trkpt lat="1.01" lon="1"/></trkseg></trk></gpx>']).sessions;
+      expect(planned, hasLength(1));
+      expect(planned.single.route, isNotNull);
+      expect(planned.single.exercises.single.sets.single.sec, isNull);
+      expect(planned.single.exercises.single.sets.single.km, closeTo(1.11, 0.01));
+      final rte = parseGpxFiles([
+        '<gpx><metadata><time>2026-12-01T10:00:00Z</time></metadata><rte><name>Loop</name>'
+            '<rtept lat="40.40" lon="-3.70"><ele>600</ele></rtept><rtept lat="40.41" lon="-3.70"><ele>610</ele></rtept>'
+            '<rtept lat="40.41" lon="-3.69"><ele>605</ele></rtept></rte></gpx>'
+      ]).sessions;
+      expect(rte, hasLength(1));
+      expect(rte.single.date, DateTime.utc(2026, 12, 1, 10).toLocal());
+      expect(rte.single.route!.hasEle, isTrue);
       expect(parseGpxFiles(['not a gpx']).sessions, isEmpty);
       expect(looksLikeGpx('date,exercise'.codeUnits), isFalse);
     });
@@ -341,6 +353,26 @@ void main() {
       expect(fit.toJson()['routes'], false);
       fit.setRoutesOn(true);
       expect(fit.toJson().containsKey('routes'), isFalse);
+    });
+
+    test('a route can be rated in half stars and old whole ratings still load', () {
+      fit.setRoutesOn(true);
+      fit.importParsedSessions(parseGpxFiles([_gpx(DateTime(2026, 11, 21, 8, 0))]).sessions);
+      final s = fit.sessions.firstWhere((s) => s.route != null);
+      fit.feelSession(s, stars: true, value: 4.5);
+      expect(s.stars, 4.5);
+      expect(LoggedSession.fromJson(jsonDecode(jsonEncode(s.toJson())) as Map<String, dynamic>).stars, 4.5);
+      fit.feelSession(s, stars: true, value: 4);
+      expect(s.toJson()['stars'], 4);
+      expect(s.toJson()['stars'], isA<int>());
+    });
+
+    test('only the share looks with a big route offer a motion', () {
+      fit.setRoutesOn(true);
+      fit.importParsedSessions(parseGpxFiles([_gpx(DateTime(2026, 11, 21, 8, 0))]).sessions);
+      final s = fit.sessions.firstWhere((s) => s.route != null);
+      final moving = [for (var i = 0; i < shareLookCount(s); i++) if (shareLookTakesMotion(s, i)) i];
+      expect(moving, [kShareClassic + 5, kShareClassic + 6]);
     });
   });
 }

@@ -1719,6 +1719,24 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     notifyListeners();
   }
 
+  bool isCardioSession(LoggedSession s) =>
+      s.route != null || (s.exercises.isNotEmpty && s.exercises.every((e) => modeOf(e.id) == 'cardio'));
+
+  void feelSession(LoggedSession s, {required bool stars, num? value}) {
+    if (!sessions.contains(s)) return;
+    if (stars) {
+      final v = value == null ? null : ((value * 2).round() / 2).clamp(0.5, 5.0);
+      if (s.stars == v) return;
+      s.stars = v;
+    } else {
+      final v = value?.round().clamp(1, 5);
+      if (s.strain == v) return;
+      s.strain = v;
+    }
+    _persist();
+    notifyListeners();
+  }
+
   Map<LoggedSession, double> get _sessionForm => _remember('sessionForm', () {
         final out = <LoggedSession, double>{};
         final best = <String, List<(DateTime, double)>>{};

@@ -138,7 +138,7 @@ class LoggedExercise {
 }
 
 class LoggedSession {
-  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.deload = false, this.route}) {
+  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.stars, this.strain, this.deload = false, this.route}) {
     for (final e in exercises) {
       e.on ??= date;
     }
@@ -152,6 +152,8 @@ class LoggedSession {
   int? hrMax;
   int? sleep;
   int? energy;
+  double? stars;
+  int? strain;
   final bool deload;
   RouteTrack? route;
 
@@ -169,6 +171,8 @@ class LoggedSession {
         if (hrMax != null) 'hrm': hrMax,
         if (sleep != null) 'sl': sleep,
         if (energy != null) 'en': energy,
+        if (stars != null) 'stars': stars! % 1 == 0 ? stars!.toInt() : stars,
+        if (strain != null) 'strain': strain,
         if (deload) 'dl': true,
         if (route != null) 'rt': route!.toJson(),
       };
@@ -182,6 +186,8 @@ class LoggedSession {
         hrMax: (j['hrm'] as num?)?.toInt(),
         sleep: (j['sl'] as num?)?.toInt().clamp(1, 5),
         energy: (j['en'] as num?)?.toInt().clamp(1, 5),
+        stars: j['stars'] is num ? (((j['stars'] as num) * 2).round() / 2).clamp(0.5, 5.0) : null,
+        strain: (j['strain'] as num?)?.toInt().clamp(1, 5),
         deload: j['dl'] == true,
         route: RouteTrack.fromJson(j['rt']),
       );

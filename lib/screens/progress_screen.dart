@@ -1147,7 +1147,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
         return Container(
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
           decoration: sheetDecoration(gc),
-          child: SingleChildScrollView(
+          child: SheetScroll(
             padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.paddingOf(context).bottom),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2346,7 +2346,7 @@ class _DaySheet extends StatelessWidget {
               ),
             ),
           ),
-          if (fit.askCheckIn || s.sleep != null || s.energy != null) ...[
+          if (fit.askCheckIn || s.sleep != null || s.energy != null || fit.isCardioSession(s)) ...[
             const SizedBox(width: 8),
             _checkInPill(context, gc, s),
             const SizedBox(width: 4),
@@ -2423,7 +2423,12 @@ class _DaySheet extends StatelessWidget {
               builder: (_, _) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 const SheetHandle(),
                 const SizedBox(height: 18),
-                CheckInCard(s, flat: true),
+                if (fit.isCardioSession(s)) ...[
+                  SessionFeelCard(s, flat: true),
+                  const SizedBox(height: 22),
+                ],
+                if (!fit.isCardioSession(s) || fit.askCheckIn || s.sleep != null || s.energy != null)
+                  CheckInCard(s, flat: true),
                 const SizedBox(height: 8),
               ]),
             ),
@@ -2432,10 +2437,10 @@ class _DaySheet extends StatelessWidget {
       );
 
   Widget _checkInPill(BuildContext context, GymColors gc, LoggedSession s) {
-    Widget part(IconData icon, int? v, Color color) => Row(mainAxisSize: MainAxisSize.min, children: [
+    Widget part(IconData icon, num? v, Color color) => Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(icon, size: 12, color: v == null ? gc.textTertiary : color),
           const SizedBox(width: 4),
-          Text(v == null ? '–' : '$v', style: AppTheme.s(11, weight: FontWeight.w700, color: gc.textSecondary)),
+          Text(v == null ? '–' : starsText(v.toDouble()), style: AppTheme.s(11, weight: FontWeight.w700, color: gc.textSecondary)),
         ]);
     return Semantics(
       button: true,
@@ -2447,9 +2452,15 @@ class _DaySheet extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            part(PhosphorIconsRegular.moon, s.sleep, gc.sage),
-            const SizedBox(width: 8),
-            part(PhosphorIconsRegular.lightning, s.energy, gc.brass),
+            if (fit.isCardioSession(s)) ...[
+              part(PhosphorIconsRegular.star, s.stars, gc.accent),
+              const SizedBox(width: 8),
+              part(PhosphorIconsRegular.heartbeat, s.strain, gc.brass),
+            ] else ...[
+              part(PhosphorIconsRegular.moon, s.sleep, gc.sage),
+              const SizedBox(width: 8),
+              part(PhosphorIconsRegular.lightning, s.energy, gc.brass),
+            ],
           ]),
         ),
       ),
