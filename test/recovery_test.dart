@@ -16,13 +16,13 @@ void main() {
     fit.onboarded = true;
   });
 
-  test('viene apagado y no sale en Inicio hasta encenderlo', () {
-    expect(fit.recoveryOn, isFalse);
-    fit.setRecoveryOn(true);
+  test('viene encendido y se puede apagar', () {
     expect(fit.recoveryOn, isTrue);
+    fit.setRecoveryOn(false);
+    expect(fit.recoveryOn, isFalse);
     fit.persistNow();
     fit.loadFromStore();
-    expect(fit.recoveryOn, isTrue);
+    expect(fit.recoveryOn, isFalse);
   });
 
   test('la semana separa calor, frío y respiración, y el contraste cuenta en los dos', () {
@@ -55,15 +55,15 @@ void main() {
   });
 
   test('va en la copia de seguridad y vuelve igual', () {
-    fit.setRecoveryOn(true);
+    fit.setRecoveryOn(false);
     fit.addRecovery(kind: 'sauna', sec: 900, tempC: 85.5, rounds: 3, note: 'Muy bien');
     fit.addRecovery(kind: 'contrast', sec: 600, coldSec: 180, coldTempC: 6);
     final saved = fit.toJson();
     fit.resetAllData();
     expect(fit.recovery, isEmpty);
-    expect(fit.recoveryOn, isFalse);
-    fit.applyBackup(saved);
     expect(fit.recoveryOn, isTrue);
+    fit.applyBackup(saved);
+    expect(fit.recoveryOn, isFalse);
     expect(fit.recovery.length, 2);
     final sauna = fit.recovery.firstWhere((e) => e.kind == 'sauna');
     expect(sauna.tempC, 85.5);

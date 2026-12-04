@@ -4,7 +4,7 @@ mixin RecoveryState on FitCore, StatsState {
   static const defaultHeatGoal = 60;
   static const defaultColdGoal = 11;
 
-  bool recoveryOn = false;
+  bool recoveryOn = true;
   bool recoveryTipSeen = false;
   int heatGoalMin = defaultHeatGoal;
   int coldGoalMin = defaultColdGoal;
@@ -12,7 +12,7 @@ mixin RecoveryState on FitCore, StatsState {
   int _recoverySeq = 0;
 
   void loadRecovery(Map<String, dynamic>? j) {
-    recoveryOn = j?['on'] as bool? ?? false;
+    recoveryOn = !(j?['off'] as bool? ?? false);
     recoveryTipSeen = j?['tip'] as bool? ?? false;
     heatGoalMin = ((j?['hg'] as num?)?.toInt() ?? defaultHeatGoal).clamp(0, 1000);
     coldGoalMin = ((j?['cg'] as num?)?.toInt() ?? defaultColdGoal).clamp(0, 1000);
@@ -26,7 +26,7 @@ mixin RecoveryState on FitCore, StatsState {
   }
 
   Map<String, dynamic> recoveryJson() => {
-        if (recoveryOn) 'on': true,
+        if (!recoveryOn) 'off': true,
         if (recoveryTipSeen) 'tip': true,
         if (heatGoalMin != defaultHeatGoal) 'hg': heatGoalMin,
         if (coldGoalMin != defaultColdGoal) 'cg': coldGoalMin,
