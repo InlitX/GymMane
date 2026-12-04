@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:gymmane/widgets/body_map.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart';
@@ -278,6 +279,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           onTap: () => _pickGroup(routine),
           child: _GroupCard(routine: routine),
         ),
+        const SizedBox(height: 12),
+        _BodyMap(routine: routine),
         const SizedBox(height: 24),
         _label(gc, t.exercisesWithCount(count)),
         const SizedBox(height: 12),
@@ -354,6 +357,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         chip(picked > 0 ? '${t.filters} · $picked' : t.filters, picked > 0,
             () => showExerciseFilters(context, onClear: _clearSearch)),
         chip(t.favouritesOnly, fit.exFavouritesOnly, fit.toggleFavouritesFilter),
+        if (fit.hasRoutineExercises || fit.exInRoutinesOnly)
+          chip(t.inYourRoutines, fit.exInRoutinesOnly, fit.toggleInRoutinesFilter),
         chip(t.noGearOnly, fit.exNoGearOnly, fit.toggleNoGearFilter),
         if (fit.customExercises.isNotEmpty || fit.exMineOnly)
           chip(t.mineOnly, fit.exMineOnly, fit.toggleMineFilter),
@@ -838,7 +843,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             padding: sheetPad(sheet),
             constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.9),
             decoration: sheetDecoration(gc),
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1530,6 +1535,95 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     );
   }
 }
+
+class _BodyMap extends StatefulWidget {
+  const _BodyMap({required this.routine,});
+
+  final Routine routine;
+
+  @override
+  State<_BodyMap> createState() => _BodyMapState();
+}
+
+class _BodyMapState extends State<_BodyMap> {
+  bool showBodyMap = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Column(
+      children: [
+        GestureDetector(
+          onTap: () => setState(() => showBodyMap = !showBodyMap),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+            decoration: BoxDecoration(
+              color: gc.bgRaised,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              children: [
+                Icon(PhosphorIconsRegular.personArmsSpread, size: 17,
+                    color: gc.textSecondary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    spacing: 2,
+                    children: [
+                      Text(
+                        t.bodyMap,
+                        style: AppTheme.f(
+                            13, weight: FontWeight.w600, color: gc.text),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 6),
+                AnimatedRotation(
+                  duration: const Duration(milliseconds: 250),
+                  turns: showBodyMap ? 0.25 : 0,
+                  child: Icon(PhosphorIconsRegular.caretRight, size: 14,
+                      color: gc.textTertiary),
+                ),
+              ],
+            ),
+          ),
+        ),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          transitionBuilder: (child, animation) => SizeTransition(
+            sizeFactor: animation,
+            axisAlignment: -1,
+            child: FadeTransition(
+              opacity: animation,
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.95, end: 1).animate(animation),
+                alignment: Alignment.topCenter,
+                child: child,
+              ),
+            ),
+          ),
+          child: showBodyMap ? Center(
+            key: const Key('body_map'),
+            child: SizedBox(
+              height: 320,
+              width: 320,
+              child: Center(
+                child: BodyMap(
+                  onToggle: (_) {},
+                  selected: const {},
+                  sets: fit.routineMuscleSets(widget.routine),
+                ),
+              ),
+            ),
+          ) : null,
+        ),
+      ],
+    );
+  }
+}
+
 
 class _GroupCard extends StatelessWidget {
   const _GroupCard({
