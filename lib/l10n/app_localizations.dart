@@ -16501,6 +16501,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use this colour'**
   String get colorPickUse;
+
+  /// No description provided for @tplCalisPush.
+  ///
+  /// In en, this message translates to:
+  /// **'5-level bodyweight push progression from negatives to one-arm push-ups'**
+  String get tplCalisPush;
+
+  /// No description provided for @tplCalisPull.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up plus 5 levels from rows and hangs to strict pull-ups'**
+  String get tplCalisPull;
+
+  /// No description provided for @tplCalisSquat.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up plus 5 levels from deep squats to unassisted pistol squats'**
+  String get tplCalisSquat;
+
+  /// No description provided for @progLevelReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for {nextLevel}'**
+  String progLevelReadyTitle(String nextLevel);
+
+  /// No description provided for @progLevelReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You hit the target benchmarks in {currentLevel}. Try moving up on your next session.'**
+  String progLevelReadyBody(String currentLevel);
+
+  /// No description provided for @progLevelMasteredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} complete'**
+  String progLevelMasteredTitle(String level);
+
+  /// No description provided for @progLevelMasteredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-level targets met. Keep building clean reps or add resistance.'**
+  String get progLevelMasteredBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

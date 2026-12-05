@@ -2321,6 +2321,10 @@ class SessionScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Rise(index: 3, child: SessionFeelCard(fit.filedSession!)),
             ],
+            if (fit.progressionLevelUpHint() case final progHint?) ...[
+              const SizedBox(height: 10),
+              Rise(index: 3, child: _progressionLevelCard(gc, progHint)),
+            ],
             if (fit.askCheckIn && fit.filedSession != null) ...[
               const SizedBox(height: 10),
               Rise(index: 3, child: CheckInCard(fit.filedSession!)),
@@ -2758,6 +2762,34 @@ class SessionScreen extends StatelessWidget {
       ]),
     );
   }
+
+  Widget _progressionLevelCard(GymColors gc, ({String title, String body}) hint) => SoftCard(
+        radius: 16,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(PhosphorIconsFill.arrowCircleUp, size: 20, color: gc.sage),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    hint.title,
+                    style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    hint.body,
+                    style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
 
   Widget _levelUpCard(BuildContext context, GymColors gc, ({Exercise from, Exercise to, int reps}) level) {
     final inRoutine = fit.levelUpInRoutine;

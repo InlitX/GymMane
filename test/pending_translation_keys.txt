@@ -71,3 +71,10 @@ progEffortCap
 nextTough
 colorPickTitle
 colorPickUse
+tplCalisPush
+tplCalisPull
+tplCalisSquat
+progLevelReadyTitle
+progLevelReadyBody
+progLevelMasteredTitle
+progLevelMasteredBody

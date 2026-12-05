@@ -3290,5 +3290,16 @@
   "@nextTough": {"placeholders": {"cap": {"type": "String"}}},
 
   "colorPickTitle": "Your colour",
-  "colorPickUse": "Use this colour"
+  "colorPickUse": "Use this colour",
+
+  "tplCalisPush": "5-level bodyweight push progression from negatives to one-arm push-ups",
+  "tplCalisPull": "Warm-up plus 5 levels from rows and hangs to strict pull-ups",
+  "tplCalisSquat": "Warm-up plus 5 levels from deep squats to unassisted pistol squats",
+  "progLevelReadyTitle": "Ready for {nextLevel}",
+  "@progLevelReadyTitle": {"placeholders": {"nextLevel": {"type": "String"}}},
+  "progLevelReadyBody": "You hit the target benchmarks in {currentLevel}. Try moving up on your next session.",
+  "@progLevelReadyBody": {"placeholders": {"currentLevel": {"type": "String"}}},
+  "progLevelMasteredTitle": "{level} complete",
+  "@progLevelMasteredTitle": {"placeholders": {"level": {"type": "String"}}},
+  "progLevelMasteredBody": "Top-level targets met. Keep building clean reps or add resistance."
 }
