@@ -3895,6 +3895,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get keepScreenOnHint => 'Het scherm blijft aan tijdens het trainen';
 
   @override
+  String get librePodsHrmSetting => 'Control AirPods heart rate with LibrePods';
+
+  @override
+  String get librePodsHrmHint =>
+      'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
+
+  @override
+  String get librePodsHrmMissing => 'LibrePods isn\'t installed, so this does nothing yet';
+
+  @override
   String get demoSizeRowHint => 'De tekening van de oefening tijdens de training';
 
   @override

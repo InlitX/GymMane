@@ -10,6 +10,7 @@ import 'services/auto_backup.dart';
 import 'services/device_kind.dart';
 import 'services/home_widget_bridge.dart';
 import 'services/nutrition_widgets.dart';
+import 'services/librepods_hrm.dart';
 import 'services/live_workout.dart';
 import 'services/local_store.dart';
 import 'services/media_store.dart';
@@ -28,13 +29,15 @@ import 'wear/wear_sync.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    systemNavigationBarColor: Colors.transparent,
-    systemNavigationBarDividerColor: Colors.transparent,
-    systemNavigationBarContrastEnforced: false,
-    systemStatusBarContrastEnforced: false,
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarDividerColor: Colors.transparent,
+      systemNavigationBarContrastEnforced: false,
+      systemStatusBarContrastEnforced: false,
+    ),
+  );
 
   final watchCheck = DeviceKind.isWatch();
   await Future.wait([
@@ -70,6 +73,7 @@ Future<void> main() async {
   AutoBackup.instance.init();
   unawaited(WatchPhone.init());
   unawaited(QuickTiles.init());
+  LibrePodsHrm.init();
   runApp(const GymManeApp());
 
   GraphicsMode.watchFirstFrame();
@@ -80,6 +84,7 @@ bool _onWatch = false;
 
 void _sessionSideEffects() {
   if (!_onWatch) LiveWorkout.sync();
+  if (!_onWatch) unawaited(LibrePodsHrm.sync(fit.librePodsHrm && fit.isWorkoutRunning));
   final live = fit.isSessionActive && fit.session?.manual == false;
   ScreenAwake.keepOn(fit.keepScreenOn && live);
 }

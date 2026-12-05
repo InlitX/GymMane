@@ -3818,6 +3818,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get keepScreenOnHint => 'Màn hình luôn sáng khi bạn tập';
 
   @override
+  String get librePodsHrmSetting => 'Control AirPods heart rate with LibrePods';
+
+  @override
+  String get librePodsHrmHint =>
+      'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
+
+  @override
+  String get librePodsHrmMissing => 'LibrePods isn\'t installed, so this does nothing yet';
+
+  @override
   String get demoSizeRowHint => 'Hình minh họa bài tập trong buổi tập';
 
   @override

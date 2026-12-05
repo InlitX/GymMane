@@ -7010,6 +7010,24 @@ abstract class AppLocalizations {
   /// **'The screen stays on while you train'**
   String get keepScreenOnHint;
 
+  /// No description provided for @librePodsHrmSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Control AirPods heart rate with LibrePods'**
+  String get librePodsHrmSetting;
+
+  /// No description provided for @librePodsHrmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end'**
+  String get librePodsHrmHint;
+
+  /// No description provided for @librePodsHrmMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'LibrePods isn\'t installed, so this does nothing yet'**
+  String get librePodsHrmMissing;
+
   /// No description provided for @demoSizeRowHint.
   ///
   /// In en, this message translates to:

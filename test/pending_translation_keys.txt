@@ -50,3 +50,6 @@ recoveryErrFuture
 streakByGoalSetting
 helpStreakQ
 helpStreakA
+librePodsHrmSetting
+librePodsHrmHint
+librePodsHrmMissing
