@@ -261,8 +261,13 @@ TSTORE=$(pvesm status -content vztmpl 2>/dev/null | awk 'NR > 1 && $3 == "active
 [ -n "$TSTORE" ] || TSTORE=$(pvesm status -content vztmpl 2>/dev/null | awk 'NR > 1 && $3 == "active" { print $1 }' | head -n1)
 [ -n "$TSTORE" ] || die "No storage here can hold container templates (content type vztmpl)."
 run "Refreshing the template list" pveam update || warn "Using the template list Proxmox already has"
-TEMPLATE=$(pveam available --section system 2>/dev/null | awk '{ print $2 }' | grep -E '^debian-[0-9]+-standard_' | sort -V | tail -n1)
-[ -n "$TEMPLATE" ] || die "Could not find a Debian template. Check that this Proxmox can reach the internet."
+case "$(uname -m)" in
+  x86_64|amd64) TARCH=amd64 ;;
+  aarch64|arm64) TARCH=arm64 ;;
+  *) die "There is no build for $(uname -m) yet. GymMane needs a 64-bit Intel, AMD or ARM Proxmox." ;;
+esac
+TEMPLATE=$(pveam available --section system 2>/dev/null | awk '{ print $2 }' | grep -E "^debian-[0-9]+-standard_.*_$TARCH\.tar\." | sort -V | tail -n1)
+[ -n "$TEMPLATE" ] || die "Could not find a Debian template for $TARCH. Check that this Proxmox can reach the internet."
 if pveam list "$TSTORE" 2>/dev/null | grep -q "$TEMPLATE"; then
   ok "Template $TEMPLATE is already here"
 else
