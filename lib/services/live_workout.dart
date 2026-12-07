@@ -93,7 +93,7 @@ class LiveWorkout {
     final flashing = _flashAt != null && DateTime.now().difference(_flashAt!) < const Duration(seconds: 2);
     List<(String, String)> actionsFor(bool resting) => [
           if (paused)
-            ('pause', '▶  ${t.liveResume}')
+            ('resume', '▶  ${t.liveResume}')
           else ...[
             if (resting) ...[
               ('add', '+15 s'),
@@ -203,7 +203,9 @@ class LiveWorkout {
         final pending = ex?.sets.indexWhere((st) => !st.done) ?? -1;
         if (pending >= 0) fit.toggleSet(s.currentIndex, pending);
       case 'pause':
-        fit.toggleSessionPause();
+        if (!fit.sessionPaused) fit.toggleSessionPause();
+      case 'resume':
+        if (fit.sessionPaused) fit.toggleSessionPause();
       case 'add':
         _flashes++;
         _flashAt = DateTime.now();

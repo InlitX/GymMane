@@ -168,4 +168,19 @@ void main() {
 
     expect(fit.session!.restEndsAt, isNull);
   });
+
+  test('pause and resume from the notification never flip the wrong way', () {
+    startAndLog();
+    killAndReopen();
+    final at = position();
+
+    LiveWorkout.replayPending({'index': 1, 'progress': at, 'ids': ['pause', 'pause']});
+    expect(fit.sessionPaused, true, reason: 'a second pause tap is not a resume');
+
+    LiveWorkout.replayPending({'index': 1, 'progress': at, 'ids': ['resume', 'resume']});
+    expect(fit.sessionPaused, false, reason: 'a second resume tap is not a pause');
+
+    LiveWorkout.replayPending({'index': 1, 'progress': at, 'ids': ['pause', 'resume']});
+    expect(fit.sessionPaused, false, reason: 'a pause and resume queued while killed both count');
+  });
 }
