@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/services/live_workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -124,5 +125,47 @@ void main() {
     fit.persistNow();
     expect(Store.instance.load().containsKey('live'), false,
         reason: 'la sesión completa ya está en el historial');
+  });
+
+  int position() {
+    final s = fit.session!;
+    var p = 0;
+    for (var i = 0; i < s.currentIndex; i++) {
+      p += s.exercises[i].sets.length;
+    }
+    return p + s.exercises[s.currentIndex].sets.indexWhere((st) => !st.done);
+  }
+
+  test('a set ticked off from the notification while the app was killed counts', () {
+    startAndLog();
+    killAndReopen();
+    final at = position();
+
+    LiveWorkout.replayPending({'index': 1, 'progress': at, 'ids': ['done']});
+
+    expect(fit.session!.exercises[1].sets[0].done, true);
+    expect(position(), at + 1);
+  });
+
+  test('notification taps from an older point of the workout are dropped', () {
+    startAndLog();
+    killAndReopen();
+    final at = position();
+
+    LiveWorkout.replayPending({'index': 1, 'progress': at - 1, 'ids': ['done']});
+    LiveWorkout.replayPending({'index': 0, 'progress': at, 'ids': ['done']});
+
+    expect(fit.session!.exercises[1].sets[0].done, false,
+        reason: 'the workout moved on since the tap, so it would tick the wrong set');
+  });
+
+  test('skip rest from the notification ends the rest on reopen', () {
+    startAndLog();
+    fit.session!.restEndsAt = DateTime.now().add(const Duration(seconds: 60));
+    killAndReopen();
+
+    LiveWorkout.replayPending({'index': 1, 'progress': position(), 'ids': ['skip']});
+
+    expect(fit.session!.restEndsAt, isNull);
   });
 }
