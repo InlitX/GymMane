@@ -616,6 +616,13 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     route = 'session';
     persistNow();
     notifyListeners();
+    if (countdownUntil == null) _sayNext();
+  }
+
+  void _sayNext() {
+    if (!voiceCoach || session == null || session!.manual || sessionPaused) return;
+    final next = voiceNext();
+    if (next != null) VoiceCoach.say(next, intlLocale);
   }
 
   void _lighten(WorkoutSession s) {
@@ -702,6 +709,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (!sessionPaused && _runningSince != null && _runningSince!.isAfter(now)) _runningSince = now;
     persistNow();
     notifyListeners();
+    _sayNext();
   }
 
   void toggleSessionPause() {
@@ -1060,8 +1068,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final s = session!;
     final after = chain.where((i) => i > exIdx && s.exercises[i].hasUndone).toList();
     if (after.isNotEmpty) {
-      if (s.exercises[exIdx].jumpNext) startRest(mini: mini, seconds: rest);
+      final rests = s.exercises[exIdx].jumpNext;
+      if (rests) startRest(mini: mini, seconds: rest);
       s.currentIndex = after.first;
+      if (!rests) _sayNext();
       _persist();
       notifyListeners();
       return;
@@ -1214,6 +1224,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (seconds <= 0) {
       session!.clearRest();
       notifyListeners();
+      _sayNext();
       return;
     }
 

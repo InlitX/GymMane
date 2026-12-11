@@ -8,8 +8,11 @@ class VoiceCoach {
 
   static const _channel = MethodChannel('gymmane/voice');
   static bool enabled = true;
+  @visibleForTesting
+  static List<String>? heard;
 
   static Future<void> say(String text, String lang) async {
+    if (enabled) heard?.add(text);
     if (!enabled || kIsWeb || !(Platform.isAndroid || Platform.isIOS) || text.trim().isEmpty) return;
     try {
       await _channel.invokeMethod('say', {'text': text, 'lang': lang});

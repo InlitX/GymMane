@@ -16,6 +16,7 @@ void showVoiceSheet(BuildContext context) {
   final gc = context.gc;
   final status = VoiceCoach.check(intlLocale);
   final points = [
+    (PhosphorIconsRegular.playCircle, t.voicePointStart),
     (PhosphorIconsRegular.timer, t.voicePointRest),
     (PhosphorIconsRegular.hourglassMedium, t.voicePointCount),
     (PhosphorIconsRegular.speakerHigh, t.voicePointPhone),
