@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
+import '../models/live_session.dart';
 import '../state/fit_state.dart';
 import '../widgets/ui_kit.dart';
 import 'host.dart';
@@ -30,6 +31,7 @@ class LiveWorkout {
       _android.setMethodCallHandler((call) async {
         if (call.method == 'action') _act(call.arguments as String? ?? '');
       });
+      await _takePending();
     }
     if (_busy) {
       _dirty = true;
@@ -54,7 +56,7 @@ class LiveWorkout {
     }
     final ex = fit.currentExercise;
     final total = s.exercises.length;
-    final index = s.currentIndex.clamp(0, total == 0 ? 0 : total - 1);
+    final (:index, :position) = _where(s);
     final paused = fit.sessionPaused;
     final restEnd = paused ? null : s.restEndsAt;
     final resting = restEnd != null && s.restRemaining != null;
@@ -83,12 +85,7 @@ class LiveWorkout {
     final nextIdx = fit.pendingAfter(index) ?? (index + 1 < total ? index + 1 : null);
     final nextEx = nextIdx == null ? null : s.exercises[nextIdx];
     final nextName = nextEx == null ? null : t.catalogName(nextEx.id, nextEx.name);
-    var position = 0;
-    for (var i = 0; i < index; i++) {
-      position += s.exercises[i].sets.length;
-    }
     final pendingIdx = ex?.sets.indexWhere((st) => !st.done) ?? -1;
-    position += pendingIdx < 0 ? (ex?.sets.length ?? 0) : pendingIdx;
     final chip = ex == null || ex.sets.isEmpty
         ? null
         : '${pendingIdx < 0 ? ex.sets.length : pendingIdx + 1}/${ex.sets.length}';
@@ -96,7 +93,7 @@ class LiveWorkout {
     final flashing = _flashAt != null && DateTime.now().difference(_flashAt!) < const Duration(seconds: 2);
     List<(String, String)> actionsFor(bool resting) => [
           if (paused)
-            ('pause', '▶  ${t.liveResume}')
+            ('resume', '▶  ${t.liveResume}')
           else ...[
             if (resting) ...[
               ('add', '+15 s'),
@@ -163,6 +160,40 @@ class LiveWorkout {
     }
   }
 
+  static ({int index, int position}) _where(WorkoutSession s) {
+    final total = s.exercises.length;
+    final index = s.currentIndex.clamp(0, total == 0 ? 0 : total - 1);
+    var position = 0;
+    for (var i = 0; i < index; i++) {
+      position += s.exercises[i].sets.length;
+    }
+    final sets = total == 0 ? const <SessionSet>[] : s.exercises[index].sets;
+    final pending = sets.indexWhere((st) => !st.done);
+    position += pending < 0 ? sets.length : pending;
+    return (index: index, position: position);
+  }
+
+  static Future<void> _takePending() async {
+    try {
+      final pending = await _android.invokeMapMethod<String, dynamic>('takePending');
+      if (pending != null) replayPending(pending);
+    } catch (e) {
+      debugPrint('LiveWorkout.takePending falló: $e');
+    }
+  }
+
+  @visibleForTesting
+  static void replayPending(Map<String, dynamic> pending) {
+    final s = fit.session;
+    final ids = (pending['ids'] as List?)?.whereType<String>().toList() ?? const <String>[];
+    if (s == null || s.complete || ids.isEmpty) return;
+    final at = _where(s);
+    if (pending['index'] != at.index || pending['progress'] != at.position) return;
+    for (final id in ids) {
+      _act(id);
+    }
+  }
+
   static void _act(String id) {
     final s = fit.session;
     if (s == null || s.complete) return;
@@ -172,7 +203,9 @@ class LiveWorkout {
         final pending = ex?.sets.indexWhere((st) => !st.done) ?? -1;
         if (pending >= 0) fit.toggleSet(s.currentIndex, pending);
       case 'pause':
-        fit.toggleSessionPause();
+        if (!fit.sessionPaused) fit.toggleSessionPause();
+      case 'resume':
+        if (fit.sessionPaused) fit.toggleSessionPause();
       case 'add':
         _flashes++;
         _flashAt = DateTime.now();

@@ -1,5 +1,6 @@
 package com.gymmane.app
 
+import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -22,15 +23,21 @@ import android.view.View
 import android.widget.RemoteViews
 import androidx.annotation.RequiresApi
 import io.flutter.plugin.common.MethodChannel
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 
 object LiveNotifier {
-    private const val ID = 1003
+    const val ID = 1003
     private const val CHANNEL = "live_workout_v2"
     private const val ACTION = "com.gymmane.app.LIVE_ACTION"
     private const val FLASH_MS = 1600L
+    private const val REST_END = "restEnd"
+    private const val PREFS = "live_notifier"
 
     var dart: MethodChannel? = null
+
+    val active: Boolean get() = last != null
 
     private val main = Handler(Looper.getMainLooper())
     private var app: Context? = null
@@ -39,6 +46,7 @@ object LiveNotifier {
     private var flashId = -1
     private var flashUntil = 0L
     private var endedRest = 0L
+    private var armedRest = 0L
     private val tick = Runnable { repost() }
 
     fun update(ctx: Context, a: Map<*, *>) {
@@ -49,7 +57,109 @@ object LiveNotifier {
             flashId = fid
         }
         last = a
+        save(ctx, a)
         repost()
+    }
+
+    fun onAction(ctx: Context, id: String) {
+        app = ctx.applicationContext
+        val a = last ?: restore(ctx) ?: return
+        last = a
+        if (id == REST_END) {
+            repost()
+            return
+        }
+        val d = dart
+        if (d != null) {
+            d.invokeMethod("action", id)
+            return
+        }
+        enqueue(ctx, a, id)
+        val next = HashMap<Any?, Any?>(a)
+        val now = System.currentTimeMillis()
+        val restEnd = (a["restEnd"] as? Number)?.toLong() ?: 0L
+        val resting = a["resting"] as? Boolean ?: false
+        when {
+            id == "skip" && resting && restEnd > now -> next["restEnd"] = now
+            id == "add" && resting && restEnd > now ->
+                next["restEnd"] = minOf(restEnd + 15_000L, now + 600_000L)
+            else -> {
+                val list = (a[if (resting && restEnd <= now) "afterRest" else "actions"] as? List<*>) ?: emptyList<Any>()
+                val label = list.mapNotNull { it as? Map<*, *> }.firstOrNull { it["id"] == id }?.get("label") as? String
+                next["flash"] = label?.trim()
+                next["flashId"] = flashId + 1
+            }
+        }
+        update(ctx, next)
+    }
+
+    fun takePending(ctx: Context): Map<String, Any>? {
+        val p = prefs(ctx)
+        val raw = p.getString("pending", null) ?: return null
+        p.edit().remove("pending").apply()
+        return runCatching {
+            val o = JSONObject(raw)
+            val ids = o.getJSONArray("ids")
+            mapOf(
+                "index" to o.getInt("index"),
+                "progress" to o.getInt("progress"),
+                "ids" to (0 until ids.length()).map { ids.getString(it) },
+            )
+        }.getOrNull()
+    }
+
+    private fun enqueue(ctx: Context, a: Map<*, *>, id: String) {
+        val p = prefs(ctx)
+        val o = p.getString("pending", null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
+            .put("index", (a["index"] as? Number)?.toInt() ?: 0)
+            .put("progress", (a["progress"] as? Number)?.toInt() ?: 0)
+            .put("ids", JSONArray())
+        val ids = o.optJSONArray("ids") ?: JSONArray().also { o.put("ids", it) }
+        if (id == "add" || ids.length() == 0 || ids.optString(ids.length() - 1) != id) ids.put(id)
+        p.edit().putString("pending", o.toString()).apply()
+    }
+
+    private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    private fun save(ctx: Context, a: Map<*, *>) {
+        runCatching { prefs(ctx).edit().putString("last", JSONObject(a).toString()).apply() }
+    }
+
+    private fun restore(ctx: Context): Map<*, *>? {
+        val raw = prefs(ctx).getString("last", null) ?: return null
+        return runCatching { unwrap(JSONObject(raw)) as? Map<*, *> }.getOrNull()
+    }
+
+    private fun unwrap(v: Any?): Any? = when (v) {
+        is JSONObject -> v.keys().asSequence().associateWith { unwrap(v.get(it)) }
+        is JSONArray -> (0 until v.length()).map { unwrap(v.get(it)) }
+        JSONObject.NULL -> null
+        else -> v
+    }
+
+    private fun armRestEnd(ctx: Context, at: Long) {
+        if (at == armedRest) return
+        armedRest = at
+        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
+        val pi = PendingIntent.getBroadcast(
+            ctx,
+            99,
+            Intent(ctx, LiveActionReceiver::class.java).setAction("$ACTION.$REST_END").putExtra("id", REST_END),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        if (at <= 0L) {
+            am.cancel(pi)
+            return
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !am.canScheduleExactAlarms()) {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+            } else {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+            }
+        } catch (_: SecurityException) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+        }
     }
 
     private fun repost() {
@@ -156,7 +266,10 @@ object LiveNotifier {
             b.setCustomBigContentView(views(ctx, R.layout.live_big, name, shown, next, resting, paused, clockAt, segments, progress, accent))
         }
 
-        nm.notify(ID, b.build())
+        val n = b.build()
+        nm.notify(ID, n)
+        LiveService.show(ctx, n)
+        armRestEnd(ctx, if (resting && !paused) restEnd else 0L)
 
         var wait = Long.MAX_VALUE
         if (Build.VERSION.SDK_INT >= 36 && !paused) {
@@ -277,6 +390,10 @@ object LiveNotifier {
     fun cancel(ctx: Context) {
         main.removeCallbacks(tick)
         last = null
+        armedRest = -1L
+        armRestEnd(ctx, 0L)
+        prefs(ctx).edit().remove("last").remove("pending").apply()
+        LiveService.stop(ctx)
         ctx.getSystemService(NotificationManager::class.java)?.cancel(ID)
     }
 }
@@ -284,11 +401,6 @@ object LiveNotifier {
 class LiveActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val id = intent.getStringExtra("id") ?: return
-        val dart = LiveNotifier.dart
-        if (dart == null) {
-            LiveNotifier.cancel(context)
-            return
-        }
-        dart.invokeMethod("action", id)
+        LiveNotifier.onAction(context, id)
     }
 }
