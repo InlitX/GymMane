@@ -90,7 +90,7 @@ List<ParsedSession> parseGpx(String text, {DateTime? now}) {
     final km = built.meters / 1000;
     final day = planned ? (fileTime ?? now ?? DateTime.now()).add(Duration(seconds: out.length)) : built.end!;
     final session = ParsedSession(day, built.elapsedSec,
-        route: built.track, hrAvg: built.hrAvg, hrMax: built.hrMax);
+        route: built.track, hrAvg: built.hrAvg, hrMax: built.hrMax, atEnd: true);
     session.exercises.add(ParsedExercise(gpxActivity(type, km, moving), null)
       ..sets.add(ParsedSet(0, 0, sec: moving > 0 ? moving : null, km: double.parse(km.toStringAsFixed(3)))));
     out.add(session);

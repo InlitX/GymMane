@@ -19,6 +19,7 @@ enum ImportFormat {
   jefit,
   fitnotes,
   flex,
+  gymkeeper,
   gymmane,
   openGym,
   garmin,
@@ -49,9 +50,10 @@ class ParsedSet {
 }
 
 class ParsedWeight {
-  ParsedWeight(this.date, this.kg);
+  ParsedWeight(this.date, this.kg, {this.fat});
   final DateTime date;
   final double kg;
+  final double? fat;
 }
 
 class ParsedExercise {
@@ -63,8 +65,9 @@ class ParsedExercise {
 }
 
 class ParsedSession {
-  ParsedSession(this.date, this.durationSec, {this.route, this.hrAvg, this.hrMax, this.name});
+  ParsedSession(this.date, this.durationSec, {this.route, this.hrAvg, this.hrMax, this.name, this.atEnd = false});
   DateTime date;
+  final bool atEnd;
   String? name;
   final int durationSec;
   final List<ParsedExercise> exercises = [];
@@ -225,6 +228,7 @@ const _anyWeight = ['weight (kg)', 'weight (lbs)', 'weight (lb)', 'weight', 'wei
 const _weightKgCols = ['weight_kg', 'weight (kg)', 'weight kg', 'peso (kg)'];
 const _weightLbCols = ['weight_lbs', 'weight_lb', 'weight (lbs)', 'weight (lb)', 'weight lbs'];
 const _dateCols = ['date', 'fecha', 'start_time', 'time'];
+const _fatCols = ['body_fat', 'fat_percent', 'body fat', 'body fat (%)', 'bodyfat', 'fat', 'grasa', 'grasa corporal'];
 
 ImportFormat detectFormat(String csv) {
   if (_backupOf(csv) != null) return ImportFormat.openGym;
@@ -569,6 +573,7 @@ List<ParsedWeight> parseWeights(String csv, {bool isLb = false}) {
   final lbCol = _pick(cols, _weightLbCols);
   final plainCol = kgCol == null && lbCol == null ? _pick(cols, ['weight', 'peso']) : null;
   if (kgCol == null && lbCol == null && plainCol == null) return const [];
+  final fatCol = _pick(cols, _fatCols);
 
   String cell(List<String> row, String? name) {
     final i = name == null ? null : index[name];
@@ -586,7 +591,8 @@ List<ParsedWeight> parseWeights(String csv, {bool isLb = false}) {
       plainIsLb: isLb,
     );
     if (kg <= 0) continue;
-    out.add(ParsedWeight(date, kg));
+    final fat = _number(cell(row, fatCol));
+    out.add(ParsedWeight(date, kg, fat: fat != null && fat > 2 && fat < 70 ? fat : null));
   }
   return out;
 }

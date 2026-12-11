@@ -355,6 +355,25 @@ void main() {
   group('fusión en el estado', () {
     setUp(() => fit.sessions.clear());
 
+    test('#542 OpenScale trae el peso y la grasa corporal', () {
+      const csv = 'DATE,TIME,BCM,BMI,BODY_FAT,BONE,LBM,MUSCLE,VISCERAL_FAT,WATER,WEIGHT\n'
+          '2026-12-01,08:47:32,,22.43,14.900001,2.71,52.6,42.8,,57.98,61.809998\n'
+          '2026-12-02,08:40:00,,22.40,,2.71,52.6,42.8,,57.98,61.7\n';
+      expect(detectFormat(csv), ImportFormat.weights);
+      final r = parseImport(csv);
+      expect(r.weights.length, 2);
+      expect(r.weights.first.kg, closeTo(61.81, 0.01));
+      expect(r.weights.first.fat, closeTo(14.9, 0.01));
+      expect(r.weights.last.fat, isNull);
+      fit.bodyweight.clear();
+      fit.measures.removeWhere((m) => m.key == 'bodyfat');
+      expect(fit.importParsedWeights(r.weights), 2);
+      final fats = fit.measures.where((m) => m.key == 'bodyfat').toList();
+      expect(fats.single.value, 14.9);
+      expect(fit.importParsedWeights(r.weights), 0);
+      expect(fit.measures.where((m) => m.key == 'bodyfat').length, 1);
+    });
+
     test('empareja con el catálogo, salta duplicados y marca los no encontrados', () {
       final known = fit.allExercises.first;
       final ps = ParsedSession(DateTime(2024, 1, 1), 0)
@@ -515,7 +534,7 @@ https://hevy.com/workout/abc''';
     test('el peso corporal que Flex mete en la carga no cuenta como lastre', () {
       fit.sessions.clear();
       fit.importParsedSessions(parseImport(_flex).sessions);
-      final exs = fit.sessions.firstWhere((s) => s.date == DateTime(2026, 8, 4, 21)).exercises;
+      final exs = fit.sessions.firstWhere((s) => s.day == DateTime(2026, 8, 4, 21)).exercises;
       expect(exs[0].sets.single.weight, 0, reason: 'flexiones: 47,6 kg era el 70 % del cuerpo');
       expect(exs[1].sets.single.weight, 60, reason: 'el press banca no se toca');
       expect(exs[2].sets.single.weight, closeTo(10, 0.01), reason: 'dominadas: 78 kg con 68 de cuerpo son 10 de lastre');
