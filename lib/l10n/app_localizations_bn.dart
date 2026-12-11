@@ -9713,4 +9713,13 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get hcFoodWriteHint =>
       'Each food you log goes to Health Connect with its calories and nutrients, so other apps count it too. Also sends the last 30 days.';
+
+  @override
+  String get monthlyAvgTitle => 'Monthly average';
+
+  @override
+  String get yearlyAvgTitle => 'Yearly average';
+
+  @override
+  String get weightDeleteTitle => 'Delete this weigh-in?';
 }

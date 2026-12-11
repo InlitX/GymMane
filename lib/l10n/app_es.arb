@@ -2998,5 +2998,9 @@
   "suppHistoryDone": "{count, plural, =1{1 día marcado} other{{count} días marcados}}",
   "hcSection": "Health Connect",
   "hcFoodWrite": "Guardar tus comidas",
-  "hcFoodWriteHint": "Cada comida que apuntas va a Health Connect con sus calorías y nutrientes, para que otras apps también la cuenten. Manda también los últimos 30 días."
+  "hcFoodWriteHint": "Cada comida que apuntas va a Health Connect con sus calorías y nutrientes, para que otras apps también la cuenten. Manda también los últimos 30 días.",
+
+  "monthlyAvgTitle": "Media por mes",
+  "yearlyAvgTitle": "Media por año",
+  "weightDeleteTitle": "¿Borrar este pesaje?"
 }

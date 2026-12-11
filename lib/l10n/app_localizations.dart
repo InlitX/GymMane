@@ -17083,6 +17083,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each food you log goes to Health Connect with its calories and nutrients, so other apps count it too. Also sends the last 30 days.'**
   String get hcFoodWriteHint;
+
+  /// No description provided for @monthlyAvgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly average'**
+  String get monthlyAvgTitle;
+
+  /// No description provided for @yearlyAvgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly average'**
+  String get yearlyAvgTitle;
+
+  /// No description provided for @weightDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this weigh-in?'**
+  String get weightDeleteTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

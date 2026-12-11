@@ -3399,5 +3399,9 @@
   "@suppHistoryDone": {"placeholders": {"count": {"type": "int"}}},
   "hcSection": "Health Connect",
   "hcFoodWrite": "Save your meals",
-  "hcFoodWriteHint": "Each food you log goes to Health Connect with its calories and nutrients, so other apps count it too. Also sends the last 30 days."
+  "hcFoodWriteHint": "Each food you log goes to Health Connect with its calories and nutrients, so other apps count it too. Also sends the last 30 days.",
+
+  "monthlyAvgTitle": "Monthly average",
+  "yearlyAvgTitle": "Yearly average",
+  "weightDeleteTitle": "Delete this weigh-in?"
 }

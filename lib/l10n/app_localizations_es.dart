@@ -9744,4 +9744,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get hcFoodWriteHint =>
       'Cada comida que apuntas va a Health Connect con sus calorías y nutrientes, para que otras apps también la cuenten. Manda también los últimos 30 días.';
+
+  @override
+  String get monthlyAvgTitle => 'Media por mes';
+
+  @override
+  String get yearlyAvgTitle => 'Media por año';
+
+  @override
+  String get weightDeleteTitle => '¿Borrar este pesaje?';
 }

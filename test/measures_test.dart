@@ -1,4 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/progress_screen.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:gymmane/screens/pressure_screen.dart';
 import 'package:gymmane/services/health_metrics.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -204,5 +210,33 @@ void main() {
     expect(all[1].note, 'after coffee');
     expect(all.last.own, isNotNull);
     fit.healthByDay.clear();
+  });
+
+  testWidgets('the weight sheet shows the last 10 weigh-ins, body fat beside them and a way to see all', (tester) async {
+    setAppLanguage('en');
+    final now = DateTime.now();
+    for (var d = 0; d < 14; d++) {
+      fit.bodyweight.add(BodyweightEntry(now.subtract(Duration(days: d * 3)), 80 + d * 0.1));
+    }
+    fit.addMeasure('bodyfat', 18, date: now);
+    await tester.binding.setSurfaceSize(const Size(700, 4000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Scaffold(body: Builder(builder: (c) => TextButton(onPressed: () => showBodyweightSheet(c), child: const Text('open')))),
+    ));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BodyweightRow), findsNWidgets(10));
+    expect(find.textContaining(t.measureName('bodyfat')), findsOneWidget);
+    expect(find.text(sentenceCase(t.logBodyweight)), findsOneWidget);
+    expect(find.text('${t.healthSeeAll} · 14'), findsOneWidget);
+    await tester.ensureVisible(find.text('${t.healthSeeAll} · 14'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('${t.healthSeeAll} · 14'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BodyweightRow), findsNWidgets(24));
+    fit.bodyweight.clear();
+    fit.measures.clear();
   });
 }

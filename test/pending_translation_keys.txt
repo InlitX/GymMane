@@ -165,3 +165,6 @@ suppHistoryDone
 hcSection
 hcFoodWrite
 hcFoodWriteHint
+monthlyAvgTitle
+yearlyAvgTitle
+weightDeleteTitle
