@@ -9,6 +9,7 @@ import '../models/measure.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'pressure_screen.dart';
 import '../widgets/charts.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
@@ -28,7 +29,7 @@ class MeasuresScreen extends StatelessWidget {
       bottom: false,
       child: SingleChildScrollView(
         clipBehavior: Clip.none,
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+        padding: EdgeInsets.fromLTRB(20, 12, 20, 40 + NavTabScope.bottom(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -151,7 +152,7 @@ class _MeasureRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => showMeasureSheet(context, measureKey),
+        onTap: () => fit.isPressure(measureKey) ? openPressureScreen(context) : showMeasureSheet(context, measureKey),
         child: SoftCard(
           radius: 16,
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
@@ -564,7 +565,7 @@ class _MeasureSheetState extends State<_MeasureSheet> {
                     _noteField(gc),
                     const SizedBox(height: 14),
                     PrimaryButton(label: t.save, onTap: _save, height: 52),
-                    if (history.isNotEmpty) ...[
+                    if (history.isNotEmpty && !_bp) ...[
                       const SizedBox(height: 22),
                       Text(t.measureHistory,
                           style: AppTheme.d(12, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 2)),

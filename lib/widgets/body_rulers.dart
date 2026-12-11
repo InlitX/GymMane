@@ -1,14 +1,23 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import 'ruler_picker.dart';
 
 Future<void> editAge(BuildContext context) async {
-  final age = fit.profile.age;
-  final v = await askRuler(context,
-      title: t.ageLabel, value: age.toDouble(), min: 10, max: 90, step: 1, majorEvery: 5);
-  if (v != null) fit.updateProfile(ageDelta: v.round() - age);
+  final now = DateTime.now();
+  final first = DateTime(now.year - 90, now.month, now.day);
+  final last = DateTime(now.year - 10, now.month, now.day);
+  final guess = fit.profile.birthdayOrGuess;
+  final picked = await showDatePicker(
+    context: context,
+    initialDate: guess.isBefore(first) ? first : (guess.isAfter(last) ? last : guess),
+    firstDate: first,
+    lastDate: last,
+    initialDatePickerMode: DatePickerMode.year,
+    helpText: t.birthDate,
+  );
+  if (picked != null) fit.updateProfile(birthday: picked);
 }
 
 Future<void> editHeight(BuildContext context) async {

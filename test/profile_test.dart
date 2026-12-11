@@ -179,4 +179,23 @@ void main() {
     saved.age = 25;
     expect(Profile.fromJson(saved.toJson()).age, 25);
   });
+
+  test('a full birth date gives the exact age and survives a save', () {
+    final now = DateTime.now();
+    final p = Profile()..setBirthday(DateTime(now.year - 30, 12, 31));
+    final birthdayDone = now.month == 12 && now.day == 31;
+    expect(p.age, birthdayDone ? 30 : 29);
+    expect(p.born, now.year - 30);
+    final back = Profile.fromJson(p.toJson());
+    expect(back.birthday, DateTime(now.year - 30, 12, 31));
+    expect(back.age, p.age);
+    final jan = Profile()..setBirthday(DateTime(now.year - 30, 1, 1));
+    expect(jan.age, 30);
+    jan.age = 40;
+    expect(jan.birthday, DateTime(now.year - 40, 1, 1));
+    final leap = Profile()..setBirthday(DateTime(2000, 2, 29));
+    leap.age = leap.age + 1;
+    expect(leap.birthday, DateTime(1999, 2, 28));
+    expect(Profile.fromJson({'born': 1990}).birthday, isNull);
+  });
 }

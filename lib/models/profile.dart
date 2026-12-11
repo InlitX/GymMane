@@ -7,6 +7,7 @@ class Profile {
     this.sex = 'male',
     int age = 28,
     int? born,
+    this.birthday,
     this.heightCm = 175,
     this.weightKg = 75,
     this.activity = 1.55,
@@ -17,14 +18,44 @@ class Profile {
     this.banner = '',
     this.since,
     List<String>? medals,
-  })  : born = born ?? DateTime.now().year - age,
+  })  : born = birthday?.year ?? born ?? DateTime.now().year - age,
         medals = medals ?? [];
 
   String name;
   String sex;
   int born;
-  int get age => DateTime.now().year - born;
-  set age(int value) => born = DateTime.now().year - value;
+  DateTime? birthday;
+
+  int get age {
+    final now = DateTime.now();
+    final b = birthday;
+    if (b == null) return now.year - born;
+    final before = now.month < b.month || (now.month == b.month && now.day < b.day);
+    return now.year - b.year - (before ? 1 : 0);
+  }
+
+  set age(int value) {
+    final b = birthday;
+    if (b == null) {
+      born = DateTime.now().year - value;
+      return;
+    }
+    final year = b.year + age - value;
+    final last = DateTime(year, b.month + 1, 0).day;
+    setBirthday(DateTime(year, b.month, b.day > last ? last : b.day));
+  }
+
+  void setBirthday(DateTime day) {
+    birthday = DateTime(day.year, day.month, day.day);
+    born = day.year;
+  }
+
+  DateTime get birthdayOrGuess {
+    final b = birthday;
+    if (b != null) return b;
+    final now = DateTime.now();
+    return DateTime(born, now.month, now.day > 28 && now.month == 2 ? 28 : now.day);
+  }
   double heightCm;
   double weightKg;
   double activity;
@@ -41,6 +72,7 @@ class Profile {
         'sex': sex,
         'age': age,
         'born': born,
+        if (birthday != null) 'bday': birthday!.toIso8601String().substring(0, 10),
         'h': heightCm,
         'w': weightKg,
         'act': activity,
@@ -57,6 +89,7 @@ class Profile {
         sex: (j['sex'] as String?) ?? 'male',
         age: (j['age'] as num?)?.toInt() ?? 28,
         born: (j['born'] as num?)?.toInt(),
+        birthday: DateTime.tryParse((j['bday'] as String?) ?? ''),
         heightCm: (j['h'] as num?)?.toDouble() ?? 175,
         weightKg: (j['w'] as num?)?.toDouble() ?? 75,
         activity: (j['act'] as num?)?.toDouble() ?? 1.55,

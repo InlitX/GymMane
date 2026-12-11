@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
-import '../screens/measures_screen.dart' show showMeasureSheet;
+import '../screens/pressure_screen.dart' show openPressureScreen;
 import '../screens/trend_screen.dart';
 import '../services/health_metrics.dart';
 import '../services/health_steps.dart';
@@ -395,7 +395,9 @@ class HealthTile extends StatelessWidget {
     final series = [for (final v in fit.healthSeries(metric, 14)) if (v != null) healthShown(metric, v)];
     final unit = healthUnit(metric);
     return Pressable(
-      onTap: granted ? () => showHealthDetail(context, metric) : () => _allow(metric),
+      onTap: metric == HealthMetric.bloodPressure
+          ? () => openPressureScreen(context)
+          : (granted ? () => showHealthDetail(context, metric) : () => _allow(metric)),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 15, 16, 15),
         decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
@@ -699,18 +701,13 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
   final week = fit.healthLastDays(7);
   final month = [for (final v in fit.healthSeries(metric, HealthState.healthDays)) ?v];
   final unit = healthUnit(metric);
-  final pressure = metric == HealthMetric.bloodPressure;
-  final lows = pressure
-      ? [for (final d in fit.healthLastDays(HealthState.healthDays)) if ((fit.healthOnDay(metric, d)?.length ?? 0) > 1) fit.healthOnDay(metric, d)![1]]
-      : const <double>[];
   String avg(List<double> xs) => xs.isEmpty ? '—' : healthNumber(metric, xs.reduce((a, b) => a + b) / xs.length);
   String one(List<double> xs, double Function(double, double) pick) =>
       xs.isEmpty ? '—' : healthNumber(metric, xs.reduce(pick));
-  String pair(String a, String b) => pressure ? '$a/$b' : a;
   final stats = [
-    (t.healthAvg30, pair(avg(month), avg(lows))),
-    (t.healthLow, pair(one(month, math.min), one(lows, math.min))),
-    (t.healthHigh, pair(one(month, math.max), one(lows, math.max))),
+    (t.healthAvg30, avg(month)),
+    (t.healthLow, one(month, math.min)),
+    (t.healthHigh, one(month, math.max)),
   ];
   showAppSheet<void>(
     context: context,
@@ -781,12 +778,6 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
                   if (fit.healthOnDay(metric, d)?.first case final v?) healthShown(metric, v) else null,
               ],
               labels: [for (final d in week) t.weekdayInitial(d.weekday)],
-              tags: pressure
-                  ? [
-                      for (final d in week)
-                        if (fit.healthOnDay(metric, d) case final v? when v.length > 1) healthValue(metric, v) else null,
-                    ]
-                  : null,
               format: (v) => switch (metric) {
                 HealthMetric.sleep => healthNumber(metric, v * 60),
                 HealthMetric.spo2 ||
@@ -825,21 +816,10 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
             ],
           ]),
           const SizedBox(height: 10),
-          Text(health(pressure && fit.measures.any((m) => m.key == 'bp') ? t.healthFromYours : t.healthFrom),
+          Text(health(t.healthFrom),
               textAlign: TextAlign.center,
               style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
           const SizedBox(height: 16),
-          if (pressure) ...[
-            GhostButton(
-              label: t.healthAddReading,
-              icon: PhosphorIconsBold.plus,
-              onTap: () {
-                Navigator.of(sheet).pop();
-                showMeasureSheet(context, 'bp');
-              },
-            ),
-            const SizedBox(height: 10),
-          ],
           PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
         ],
       ),

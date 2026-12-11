@@ -138,7 +138,12 @@ class TrainingLog {
   String overview() {
     final out = StringBuffer();
     final name = profile['name'];
-    final age = profile['born'] is num ? now.year - (profile['born'] as num).toInt() : (profile['age'] as num?)?.toInt();
+    final bday = DateTime.tryParse('${profile['bday'] ?? ''}');
+    final age = bday != null
+        ? now.year - bday.year - (now.month < bday.month || (now.month == bday.month && now.day < bday.day) ? 1 : 0)
+        : profile['born'] is num
+            ? now.year - (profile['born'] as num).toInt()
+            : (profile['age'] as num?)?.toInt();
     final weight = weights.isNotEmpty ? weights.last.$2 : (profile['w'] as num?)?.toDouble();
     out.writeln([
       if (name is String && name.isNotEmpty) 'Name: $name',
