@@ -1,7 +1,9 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/services/health_metrics.dart';
+import 'package:gymmane/services/heart_rate.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/health_cards.dart';
@@ -217,6 +219,64 @@ void main() {
       expect(fit.hcWrite, isFalse);
       fit.loadHealth(j);
       expect(fit.hcWrite, isTrue);
+    });
+  });
+
+  group('#452 pulsómetro Bluetooth', () {
+    test('el pulsómetro elegido se recuerda y se olvida', () {
+      expect(fit.strapId, isEmpty);
+      fit.setStrap('AA:BB:CC:DD:EE:FF', 'HRM-Pro');
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.strapId, 'AA:BB:CC:DD:EE:FF');
+      expect(fit.strapName, 'HRM-Pro');
+      fit.setStrap('', '');
+      expect(fit.toJson().containsKey('strapId'), isFalse);
+      fit.setStrap('AA:BB:CC:DD:EE:FF', 'HRM-Pro');
+      fit.resetAllData();
+      expect(fit.strapId, isEmpty);
+    });
+
+    test('se conecta al pulsómetro guardado, pide permiso una vez por entreno y limpia el pulso si se pierde',
+        () async {
+      const channel = MethodChannel('gymmane/strap');
+      final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final calls = <MethodCall>[];
+      var allow = false;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call);
+        return switch (call.method) {
+          'available' => true,
+          'granted' => allow,
+          'permission' => allow,
+          'start' => true,
+          _ => null,
+        };
+      });
+      final heart = HeartRate.strap..reset();
+      final workout = Object();
+
+      await heart.sync(owner: workout, live: true, allowed: true, args: 'AA:BB');
+      await heart.sync(owner: workout, live: true, allowed: true, args: 'AA:BB');
+      expect(calls.where((c) => c.method == 'permission').length, 1, reason: 'si dice que no, no se insiste');
+      expect(calls.any((c) => c.method == 'start'), isFalse);
+
+      allow = true;
+      calls.clear();
+      final next = Object();
+      await heart.sync(owner: next, live: true, allowed: true, args: 'AA:BB');
+      expect(calls.lastWhere((c) => c.method == 'start').arguments, 'AA:BB');
+
+      heart.add(128);
+      expect(heart.bpm.value, 128);
+      await messenger.handlePlatformMessage(
+          'gymmane/strap', const StandardMethodCodec().encodeMethodCall(const MethodCall('lost')), (_) {});
+      expect(heart.bpm.value, isNull);
+
+      await heart.sync(owner: next, live: false, allowed: true);
+      expect(calls.last.method, 'stop');
+      messenger.setMockMethodCallHandler(channel, null);
+      heart.reset();
     });
   });
 }
