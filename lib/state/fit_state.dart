@@ -147,6 +147,7 @@ class FitState extends FitCore
       }
       bgPattern = data['bg'] as String? ?? 'dots';
       heatTone = data['heatTone'] as String? ?? 'ember';
+      _navSlot = data['navSlot'] as String? ?? 'exercises';
       _loadToggles(data);
       alarmAskedAt = (data['alarmAskedAt'] as num?)?.toInt();
       onboarded = data['onboarded'] as bool? ?? false;
@@ -335,6 +336,9 @@ class FitState extends FitCore
     autoAdvance = data['autoAdvance'] as bool? ?? true;
     autoHold = data['autoHold'] as bool? ?? false;
     keepScreenOn = data['keepAwake'] as bool? ?? true;
+    wearHeart = data['wearHeart'] as bool? ?? true;
+    strapId = data['strapId'] as String? ?? '';
+    strapName = data['strapName'] as String? ?? '';
     blurOn = data['blur'] as bool? ?? true;
     final size = data['textSize'];
     textSize = SettingsState.textSizes.contains(size) ? size as String : 'normal';
@@ -615,6 +619,7 @@ class FitState extends FitCore
           },
         'bg': bgPattern,
         'heatTone': heatTone,
+        'navSlot': _navSlot,
         'bgDim': bgDim,
         'showFocus': showFocus,
         'showRecs': showRecommended,
@@ -633,6 +638,9 @@ class FitState extends FitCore
         'autoAdvance': autoAdvance,
         if (autoHold) 'autoHold': true,
         'keepAwake': keepScreenOn,
+        if (!wearHeart) 'wearHeart': false,
+        if (strapId.isNotEmpty) 'strapId': strapId,
+        if (strapName.isNotEmpty) 'strapName': strapName,
         if (!blurOn) 'blur': false,
         if (textSize != 'normal') 'textSize': textSize,
         if (calmMotion) 'calm': true,
@@ -897,6 +905,8 @@ class FitState extends FitCore
     toastSound = true;
     restGlow = false;
     streakByGoal = false;
+    strapId = '';
+    strapName = '';
     autoProgress = 'off';
     Beeper.instance.chimeOn = true;
     heatmapLabels = true;
@@ -984,6 +994,7 @@ class FitState extends FitCore
     sideRestSeconds = (map['sideRest'] as num?)?.toInt() ?? sideRestSeconds;
     bgPattern = map['bg'] as String? ?? bgPattern;
     heatTone = map['heatTone'] as String? ?? heatTone;
+    _navSlot = map['navSlot'] as String? ?? _navSlot;
     _loadToggles(map);
     onboarded = map['onboarded'] as bool? ?? onboarded;
     favorites
@@ -1042,6 +1053,7 @@ class FitState extends FitCore
     syncPhotoReminder();
     syncMeasureReminder();
     _refreshWidgets();
+    refreshAwards(silent: true);
     notifyListeners();
   }
 
@@ -1486,10 +1498,15 @@ class FitState extends FitCore
     return out.join('\n').trim();
   }
 
-  static String _sessionKey(LoggedSession s) =>
-      '${s.date.toIso8601String()}|${s.exercises.map((e) => '${e.id}:${e.sets.length}').join(',')}';
+  static String _sessionKey(LoggedSession s, [DateTime? at]) =>
+      '${(at ?? s.date).toIso8601String()}|${s.exercises.map((e) => '${e.id}:${e.sets.length}').join(',')}';
   int importParsedSessions(List<ParsedSession> parsed) {
-    final seen = sessions.map(_sessionKey).toSet();
+    final seen = {
+      for (final s in sessions) ...[
+        _sessionKey(s),
+        if (s.durationSec > 0) _sessionKey(s, s.date.add(Duration(seconds: s.durationSec))),
+      ],
+    };
     var added = 0;
     for (final ps in parsed) {
       final exs = <LoggedExercise>[];
@@ -1504,7 +1521,8 @@ class FitState extends FitCore
             [for (final s in pe.sets) LoggedSet(s.reps, _importedLoad(match?.id, s), rpe: s.rpe, note: s.note, sec: s.sec, km: s.km)]));
       }
       if (exs.isEmpty) continue;
-      final ls = LoggedSession(ps.date, ps.durationSec, exs, hrAvg: ps.hrAvg, hrMax: ps.hrMax, route: ps.route, name: ps.name);
+      final end = ps.atEnd ? ps.date : ps.date.add(Duration(seconds: ps.durationSec));
+      final ls = LoggedSession(end, ps.durationSec, exs, hrAvg: ps.hrAvg, hrMax: ps.hrMax, route: ps.route, name: ps.name);
       final key = _sessionKey(ls);
       if (seen.contains(key)) continue;
       sessions.add(ls);
@@ -1515,6 +1533,7 @@ class FitState extends FitCore
       sessions.sort((a, b) => a.date.compareTo(b.date));
       _persist();
       _refreshWidgets();
+      refreshAwards(silent: true);
       notifyListeners();
     }
     return added;
@@ -1530,12 +1549,22 @@ class FitState extends FitCore
 
   int importParsedWeights(List<ParsedWeight> parsed) {
     final seen = bodyweight.map((e) => _dayKey(e.date)).toSet();
+    final fatSeen = {for (final m in measures) if (m.key == 'bodyfat') _dayKey(m.date)};
     var added = 0;
+    var fats = 0;
     for (final w in parsed) {
       if (w.kg <= 0) continue;
+      if (w.fat != null && fatSeen.add(_dayKey(w.date))) {
+        measures.add(BodyMeasure(w.date, 'bodyfat', (w.fat! * 10).round() / 10));
+        fats++;
+      }
       if (!seen.add(_dayKey(w.date))) continue;
       bodyweight.add(BodyweightEntry(w.date, _round3(w.kg)));
       added++;
+    }
+    if (fats > 0 && added == 0) {
+      _persist();
+      notifyListeners();
     }
     if (added > 0) {
       bodyweight.sort((a, b) => a.date.compareTo(b.date));
@@ -1551,6 +1580,10 @@ class FitState extends FitCore
   }
 
   bool handleBack() {
+    if (route == navSlot && route != 'exercises' && routeDepth == 0 && !(route == 'notes' && noteFolderScope.isNotEmpty)) {
+      goHome();
+      return true;
+    }
     switch (route) {
       case 'exercise-detail':
         closeExerciseDetail();
@@ -1600,6 +1633,45 @@ class FitState extends FitCore
         popRoute();
     }
     return true;
+  }
+
+  static const navSlots = ['exercises', 'routines', 'history', 'measures', 'notes', 'tools', 'nutrition'];
+
+  String _navSlot = 'exercises';
+
+  List<String> get navSlotChoices => [for (final s in navSlots) if (s != 'nutrition' || nutritionBeta) s];
+
+  @override
+  String get navSlot => navSlotChoices.contains(_navSlot) ? _navSlot : 'exercises';
+
+  String get navShown => route == 'exercises' ? 'exercises' : navSlot;
+
+  void setNavSlot(String id) {
+    if (!navSlots.contains(id)) return;
+    _navSlot = id;
+    _persist();
+    notifyListeners();
+  }
+
+  void goNavSlot() {
+    switch (navSlot) {
+      case 'routines':
+        goRoutines();
+      case 'history':
+        goHistory();
+      case 'measures':
+        goMeasures();
+      case 'notes':
+        goNotes(all: true);
+      case 'tools':
+        goTools();
+      case 'nutrition':
+        goNutrition();
+      default:
+        goExercises();
+        return;
+    }
+    _routeStack.clear();
   }
 
   void goAbout() => pushRoute('about');

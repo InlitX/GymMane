@@ -2617,9 +2617,5 @@
   "forgotEndAction": "Kết thúc lúc {time}",
   "tplCalisPush": "Lộ trình 5 cấp độ từ hít đất hạ chậm đến hít đất một tay",
   "tplCalisPull": "Khởi động và 5 cấp độ từ kéo lưng, treo xà đến kéo xà đơn chuẩn",
-  "tplCalisSquat": "Khởi động và 5 cấp độ từ squat sâu đến pistol squat một chân",
-  "progLevelReadyTitle": "Sẵn sàng lên {nextLevel}",
-  "progLevelReadyBody": "Bạn đã đạt đủ mục tiêu của {currentLevel}. Hãy thử nâng cấp ở buổi tập tiếp theo.",
-  "progLevelMasteredTitle": "Hoàn thành {level}",
-  "progLevelMasteredBody": "Bạn đã chạm mốc cấp cao nhất. Tiếp tục tăng số lần lặp chuẩn hoặc thêm tạ."
+  "tplCalisSquat": "Khởi động và 5 cấp độ từ squat sâu đến pistol squat một chân"
 }

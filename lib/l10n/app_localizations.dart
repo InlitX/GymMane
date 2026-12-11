@@ -1058,6 +1058,12 @@ abstract class AppLocalizations {
   /// **'Log a session and your body starts lighting up here.'**
   String get muscleMapEmpty;
 
+  /// No description provided for @muscleSeeExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get muscleSeeExercises;
+
   /// No description provided for @muscleMapHint.
   ///
   /// In en, this message translates to:
@@ -2750,6 +2756,12 @@ abstract class AppLocalizations {
   /// **'AGE'**
   String get ageLabel;
 
+  /// No description provided for @birthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get birthDate;
+
   /// No description provided for @heightLabel.
   ///
   /// In en, this message translates to:
@@ -3085,6 +3097,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Moderate'**
   String get actModerate;
+
+  /// No description provided for @actSedentaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Desk job and little or no training'**
+  String get actSedentaryHint;
+
+  /// No description provided for @actLightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You train 1 or 2 days a week'**
+  String get actLightHint;
+
+  /// No description provided for @actModerateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You train 3 to 5 days a week'**
+  String get actModerateHint;
+
+  /// No description provided for @actActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You train 6 or 7 days a week or have a physical job'**
+  String get actActiveHint;
+
+  /// No description provided for @activityFromWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your workouts say: {level}'**
+  String activityFromWorkouts(String level);
+
+  /// No description provided for @activityUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get activityUse;
 
   /// No description provided for @muscleChest.
   ///
@@ -3649,6 +3697,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep the screen on while training'**
   String get keepScreenOn;
+
+  /// No description provided for @hrStrapSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate monitor'**
+  String get hrStrapSetting;
+
+  /// No description provided for @hrStrapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A strap or watch that broadcasts your heart rate over Bluetooth'**
+  String get hrStrapHint;
+
+  /// No description provided for @hrStrapConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get hrStrapConnect;
+
+  /// No description provided for @hrStrapForgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this monitor?'**
+  String get hrStrapForgetTitle;
+
+  /// No description provided for @hrStrapForgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'GymMane will stop reading its heart rate during workouts.'**
+  String get hrStrapForgetBody;
+
+  /// No description provided for @hrStrapForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get hrStrapForget;
 
   /// No description provided for @lockWorkout.
   ///
@@ -4603,6 +4687,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A workout for every day of a year, logged one by one.'**
   String get awardWorkouts365Line;
+
+  /// No description provided for @awardFood1Name.
+  ///
+  /// In en, this message translates to:
+  /// **'First bite'**
+  String get awardFood1Name;
+
+  /// No description provided for @awardFood1Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first meal logged.'**
+  String get awardFood1Line;
+
+  /// No description provided for @awardFood7Name.
+  ///
+  /// In en, this message translates to:
+  /// **'A week on the plate'**
+  String get awardFood7Name;
+
+  /// No description provided for @awardFood7Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Food logged on seven different days.'**
+  String get awardFood7Line;
+
+  /// No description provided for @awardWater30Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Well watered'**
+  String get awardWater30Name;
+
+  /// No description provided for @awardWater30Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Water logged on thirty different days.'**
+  String get awardWater30Line;
+
+  /// No description provided for @awardFood30Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen habit'**
+  String get awardFood30Name;
+
+  /// No description provided for @awardFood30Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Food logged on thirty different days.'**
+  String get awardFood30Line;
+
+  /// No description provided for @awardFood100Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel keeper'**
+  String get awardFood100Name;
+
+  /// No description provided for @awardFood100Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A hundred days of meals logged.'**
+  String get awardFood100Line;
+
+  /// No description provided for @awardKm5Name.
+  ///
+  /// In en, this message translates to:
+  /// **'First 5K'**
+  String get awardKm5Name;
+
+  /// No description provided for @awardKm5Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Five kilometres of cardio in total.'**
+  String get awardKm5Line;
+
+  /// No description provided for @awardKm21Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Half marathon'**
+  String get awardKm21Name;
+
+  /// No description provided for @awardKm21Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty-one kilometres covered in total.'**
+  String get awardKm21Line;
+
+  /// No description provided for @awardKm42Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathon'**
+  String get awardKm42Name;
+
+  /// No description provided for @awardKm42Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A full marathon of distance, piece by piece.'**
+  String get awardKm42Line;
+
+  /// No description provided for @awardKm100Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The hundred'**
+  String get awardKm100Name;
+
+  /// No description provided for @awardKm100Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A hundred kilometres behind you.'**
+  String get awardKm100Line;
+
+  /// No description provided for @awardKm250Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Long road'**
+  String get awardKm250Name;
+
+  /// No description provided for @awardKm250Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Two hundred and fifty kilometres covered.'**
+  String get awardKm250Line;
+
+  /// No description provided for @awardStreak365Name.
+  ///
+  /// In en, this message translates to:
+  /// **'A whole year'**
+  String get awardStreak365Name;
+
+  /// No description provided for @awardStreak365Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A streak of 365 days. Few ever get here.'**
+  String get awardStreak365Line;
+
+  /// No description provided for @awardWorkouts500Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Five hundred'**
+  String get awardWorkouts500Name;
+
+  /// No description provided for @awardWorkouts500Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Five hundred workouts logged.'**
+  String get awardWorkouts500Line;
+
+  /// No description provided for @awardWorkouts1000Name.
+  ///
+  /// In en, this message translates to:
+  /// **'The thousand'**
+  String get awardWorkouts1000Name;
+
+  /// No description provided for @awardWorkouts1000Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A thousand workouts. A life of training.'**
+  String get awardWorkouts1000Line;
+
+  /// No description provided for @awardTonnes1000Name.
+  ///
+  /// In en, this message translates to:
+  /// **'A thousand tonnes'**
+  String get awardTonnes1000Name;
+
+  /// No description provided for @awardTonnes1000Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A million kilos lifted across your sets.'**
+  String get awardTonnes1000Line;
+
+  /// No description provided for @awardHours500Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Five hundred hours'**
+  String get awardHours500Name;
+
+  /// No description provided for @awardHours500Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Five hundred hours of training on the clock.'**
+  String get awardHours500Line;
+
+  /// No description provided for @awardRecords100Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Record hunter'**
+  String get awardRecords100Name;
+
+  /// No description provided for @awardRecords100Line.
+  ///
+  /// In en, this message translates to:
+  /// **'A hundred personal records broken.'**
+  String get awardRecords100Line;
+
+  /// No description provided for @awardHeavyDayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy day'**
+  String get awardHeavyDayName;
+
+  /// No description provided for @awardHeavyDayLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten tonnes moved in a single workout.'**
+  String get awardHeavyDayLine;
+
+  /// No description provided for @awardEarlyBirdName.
+  ///
+  /// In en, this message translates to:
+  /// **'Early bird'**
+  String get awardEarlyBirdName;
+
+  /// No description provided for @awardEarlyBirdLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty-five workouts started before 7 am.'**
+  String get awardEarlyBirdLine;
+
+  /// No description provided for @awardExercises75Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Explorer'**
+  String get awardExercises75Name;
+
+  /// No description provided for @awardExercises75Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Seventy-five different exercises trained.'**
+  String get awardExercises75Line;
+
+  /// No description provided for @awardSets10000Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten thousand'**
+  String get awardSets10000Name;
+
+  /// No description provided for @awardSets10000Line.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten thousand sets finished, one at a time.'**
+  String get awardSets10000Line;
 
   /// No description provided for @awardTonnes10Name.
   ///
@@ -8612,6 +8936,12 @@ abstract class AppLocalizations {
   /// **'Still in beta'**
   String get nutritionAboutBetaTitle;
 
+  /// No description provided for @nutritionAboutIdeasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas and suggestions'**
+  String get nutritionAboutIdeasTitle;
+
   /// No description provided for @nutritionAboutBeta.
   ///
   /// In en, this message translates to:
@@ -9343,6 +9673,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn on Nutrition in Settings › Beta to use this widget.'**
   String get widgetNutritionOff;
+
+  /// No description provided for @widgetNutritionOffHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Nutrition in Settings › Home to use this widget.'**
+  String get widgetNutritionOffHome;
 
   /// No description provided for @widgetPickShake.
   ///
@@ -16520,29 +16856,233 @@ abstract class AppLocalizations {
   /// **'Warm-up plus 5 levels from deep squats to unassisted pistol squats'**
   String get tplCalisSquat;
 
-  /// No description provided for @progLevelReadyTitle.
+  /// No description provided for @holdToFinish.
   ///
   /// In en, this message translates to:
-  /// **'Ready for {nextLevel}'**
-  String progLevelReadyTitle(String nextLevel);
+  /// **'Hold to finish'**
+  String get holdToFinish;
 
-  /// No description provided for @progLevelReadyBody.
+  /// No description provided for @arrangeAction.
   ///
   /// In en, this message translates to:
-  /// **'You hit the target benchmarks in {currentLevel}. Try moving up on your next session.'**
-  String progLevelReadyBody(String currentLevel);
+  /// **'Arrange'**
+  String get arrangeAction;
 
-  /// No description provided for @progLevelMasteredTitle.
+  /// No description provided for @arrangeTitle.
   ///
   /// In en, this message translates to:
-  /// **'{level} complete'**
-  String progLevelMasteredTitle(String level);
+  /// **'Arrange this routine'**
+  String get arrangeTitle;
 
-  /// No description provided for @progLevelMasteredBody.
+  /// No description provided for @arrangeSpread.
   ///
   /// In en, this message translates to:
-  /// **'Top-level targets met. Keep building clean reps or add resistance.'**
-  String get progLevelMasteredBody;
+  /// **'Spread the muscles'**
+  String get arrangeSpread;
+
+  /// No description provided for @arrangeSpreadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorders so the same muscle doesn\'t come twice in a row'**
+  String get arrangeSpreadHint;
+
+  /// No description provided for @arrangePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Make supersets'**
+  String get arrangePair;
+
+  /// No description provided for @arrangePairHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Links back-to-back exercises that share no muscle'**
+  String get arrangePairHint;
+
+  /// No description provided for @arrangeSpreadDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine reordered'**
+  String get arrangeSpreadDone;
+
+  /// No description provided for @arrangePairDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 superset made} other{{n} supersets made}}'**
+  String arrangePairDone(int n);
+
+  /// No description provided for @arrangeNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in good order'**
+  String get arrangeNothing;
+
+  /// No description provided for @wearHeartLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate during workouts'**
+  String get wearHeartLive;
+
+  /// No description provided for @bpReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No readings yet} one{1 reading} other{{n} readings}}'**
+  String bpReadings(int n);
+
+  /// No description provided for @bpNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get bpNormal;
+
+  /// No description provided for @bpElevated.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevated'**
+  String get bpElevated;
+
+  /// No description provided for @bpStage1.
+  ///
+  /// In en, this message translates to:
+  /// **'High · stage 1'**
+  String get bpStage1;
+
+  /// No description provided for @bpStage2.
+  ///
+  /// In en, this message translates to:
+  /// **'High · stage 2'**
+  String get bpStage2;
+
+  /// No description provided for @bpCrisis.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high'**
+  String get bpCrisis;
+
+  /// No description provided for @bpInNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal readings'**
+  String get bpInNormal;
+
+  /// No description provided for @bpShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} of {b}'**
+  String bpShare(int a, int b);
+
+  /// No description provided for @bpAvgPulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Average pulse'**
+  String get bpAvgPulse;
+
+  /// No description provided for @bpGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories follow the AHA guide: normal is under 120/80.'**
+  String get bpGuide;
+
+  /// No description provided for @bpEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your blood pressure and you\'ll see it here: the latest reading, how it changes and every entry.'**
+  String get bpEmpty;
+
+  /// No description provided for @bpDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this reading?'**
+  String get bpDeleteTitle;
+
+  /// No description provided for @historyAsRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a routine'**
+  String get historyAsRoutine;
+
+  /// No description provided for @historyAllWarmup.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as warm-up'**
+  String get historyAllWarmup;
+
+  /// No description provided for @historyUnmarkWarmup.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo warm-up'**
+  String get historyUnmarkWarmup;
+
+  /// No description provided for @openExerciseSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise settings'**
+  String get openExerciseSettings;
+
+  /// No description provided for @suppOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order supplements'**
+  String get suppOrderTitle;
+
+  /// No description provided for @suppOrderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag them into the order you take them.'**
+  String get suppOrderHint;
+
+  /// No description provided for @suppOrderByTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by time'**
+  String get suppOrderByTime;
+
+  /// No description provided for @suppHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken every day since {date}?'**
+  String suppHistoryTitle(String date);
+
+  /// No description provided for @suppHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Ticks the 1 day it was due, so your stats start with your history.} other{Ticks the {count} days it was due, so your stats start with your history.}} You can untick any day later.'**
+  String suppHistoryBody(int count);
+
+  /// No description provided for @suppHistoryYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick them'**
+  String get suppHistoryYes;
+
+  /// No description provided for @suppHistoryNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Start empty'**
+  String get suppHistoryNo;
+
+  /// No description provided for @suppHistoryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ticked} other{{count} days ticked}}'**
+  String suppHistoryDone(int count);
+
+  /// No description provided for @hcSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect'**
+  String get hcSection;
+
+  /// No description provided for @hcFoodWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your meals'**
+  String get hcFoodWrite;
+
+  /// No description provided for @hcFoodWriteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each food you log goes to Health Connect with its calories and nutrients, so other apps count it too. Also sends the last 30 days.'**
+  String get hcFoodWriteHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

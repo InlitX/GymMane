@@ -8,6 +8,8 @@ analyzer:
     - server/**
     - packages/**
     - mcp/**
+    - ios/**
+    - web/**
 
 formatter:
   page_width: 110

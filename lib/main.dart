@@ -16,6 +16,7 @@ import 'services/media_store.dart';
 import 'services/app_icon.dart';
 import 'services/nfc_tags.dart';
 import 'services/graphics_mode.dart';
+import 'services/heart_rate.dart';
 import 'services/rest_alarm.dart';
 import 'services/screen_awake.dart';
 import 'state/fit_state.dart';
@@ -70,6 +71,7 @@ Future<void> main() async {
   AutoBackup.instance.init();
   unawaited(WatchPhone.init());
   unawaited(QuickTiles.init());
+  unawaited(HeartStrap.init());
   runApp(const GymManeApp());
 
   GraphicsMode.watchFirstFrame();
@@ -82,5 +84,36 @@ void _sessionSideEffects() {
   if (!_onWatch) LiveWorkout.sync();
   final live = fit.isSessionActive && fit.session?.manual == false;
   ScreenAwake.keepOn(fit.keepScreenOn && live);
-  if (_onWatch) ScreenAwake.ongoing(live ? (fit.session!.name ?? 'GymMane') : null);
+  if (_onWatch) {
+    ScreenAwake.ongoing(live ? (fit.session!.name ?? 'GymMane') : null);
+    _syncHeart();
+  } else {
+    _syncStrap();
+  }
+}
+
+void _syncHeart() {
+  final heart = HeartRate.instance;
+  final s = fit.session;
+  heart.sync(
+    owner: s,
+    live: s != null && !s.complete && s.manual == false,
+    allowed: fit.wearHeart,
+    onDenied: () => fit.setWearHeart(false),
+  );
+  final stats = heart.stats;
+  if (stats != null && s != null && s.complete) fit.fileHeart(stats);
+}
+
+void _syncStrap() {
+  final heart = HeartRate.strap;
+  final s = fit.session;
+  heart.sync(
+    owner: s,
+    live: s != null && !s.complete && s.manual == false,
+    allowed: fit.strapId.isNotEmpty,
+    args: fit.strapId,
+  );
+  final stats = heart.stats;
+  if (stats != null && s != null && s.complete) fit.fileHeart(stats);
 }

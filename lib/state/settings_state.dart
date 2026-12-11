@@ -52,6 +52,9 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool autoAdvance = true;
   bool autoHold = false;
   bool keepScreenOn = true;
+  bool wearHeart = true;
+  String strapId = '';
+  String strapName = '';
   bool blurOn = true;
   String textSize = 'normal';
   bool calmMotion = false;
@@ -257,6 +260,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     String? name,
     String? sex,
     int? ageDelta,
+    DateTime? birthday,
     double? heightDelta,
     double? weightDelta,
     double? activity,
@@ -265,6 +269,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     if (name != null) profile.name = name.trim();
     if (sex != null) profile.sex = sex;
     if (ageDelta != null) profile.age = (profile.age + ageDelta).clamp(10, 90);
+    if (birthday != null) profile.setBirthday(birthday);
     if (heightDelta != null) profile.heightCm = _clamp(profile.heightCm + heightDelta, 100, 250);
     if (weightDelta != null) profile.weightKg = _clamp(profile.weightKg + weightDelta, 30, 250);
     if (activity != null) profile.activity = activity;
@@ -337,6 +342,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void setHeatTone(String tone) {
     heatTone = tone;
     _persist();
+    _refreshWidgets();
     notifyListeners();
   }
 
@@ -508,6 +514,21 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   void toggleKeepScreenOn() {
     keepScreenOn = !keepScreenOn;
+    _persist();
+    notifyListeners();
+  }
+
+  void setStrap(String id, String name) {
+    if (strapId == id && strapName == name) return;
+    strapId = id;
+    strapName = name;
+    _persist();
+    notifyListeners();
+  }
+
+  void setWearHeart(bool on) {
+    if (wearHeart == on) return;
+    wearHeart = on;
     _persist();
     notifyListeners();
   }

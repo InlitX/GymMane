@@ -527,6 +527,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get muscleMapEmpty => 'Registra una sesión y tu cuerpo se irá encendiendo aquí.';
 
   @override
+  String get muscleSeeExercises => 'Ejercicios';
+
+  @override
   String get muscleMapHint => 'Toca un músculo para ver lo que le ha tocado.';
 
   @override
@@ -1504,6 +1507,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ageLabel => 'EDAD';
 
   @override
+  String get birthDate => 'Fecha de nacimiento';
+
+  @override
   String get heightLabel => 'ALTURA';
 
   @override
@@ -1674,6 +1680,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get actModerate => 'Moderado';
+
+  @override
+  String get actSedentaryHint => 'Trabajo sentado y poco o ningún entreno';
+
+  @override
+  String get actLightHint => 'Entrenas 1 o 2 días a la semana';
+
+  @override
+  String get actModerateHint => 'Entrenas de 3 a 5 días a la semana';
+
+  @override
+  String get actActiveHint => 'Entrenas 6 o 7 días a la semana o tienes un trabajo físico';
+
+  @override
+  String activityFromWorkouts(String level) {
+    return 'Tus entrenos dicen: $level';
+  }
+
+  @override
+  String get activityUse => 'Usar';
 
   @override
   String get muscleChest => 'Pecho';
@@ -1979,6 +2005,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get keepScreenOn => 'Mantener la pantalla encendida al entrenar';
+
+  @override
+  String get hrStrapSetting => 'Pulsómetro';
+
+  @override
+  String get hrStrapHint => 'Una banda o un reloj que emita tu pulso por Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Conectar';
+
+  @override
+  String get hrStrapForgetTitle => '¿Olvidar este pulsómetro?';
+
+  @override
+  String get hrStrapForgetBody => 'GymMane dejará de leer su pulso en los entrenos.';
+
+  @override
+  String get hrStrapForget => 'Olvidar';
 
   @override
   String get lockWorkout => 'Bloquear la pantalla';
@@ -2491,6 +2535,126 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get awardWorkouts365Line => 'Un entreno por cada día del año, registrados uno a uno.';
+
+  @override
+  String get awardFood1Name => 'Primer bocado';
+
+  @override
+  String get awardFood1Line => 'Tu primera comida apuntada.';
+
+  @override
+  String get awardFood7Name => 'Una semana en el plato';
+
+  @override
+  String get awardFood7Line => 'Comida apuntada en siete días distintos.';
+
+  @override
+  String get awardWater30Name => 'Bien hidratado';
+
+  @override
+  String get awardWater30Line => 'Agua apuntada en treinta días distintos.';
+
+  @override
+  String get awardFood30Name => 'Costumbre en la cocina';
+
+  @override
+  String get awardFood30Line => 'Comida apuntada en treinta días distintos.';
+
+  @override
+  String get awardFood100Name => 'Guardián del combustible';
+
+  @override
+  String get awardFood100Line => 'Cien días de comidas apuntadas.';
+
+  @override
+  String get awardKm5Name => 'Primeros 5 km';
+
+  @override
+  String get awardKm5Line => 'Cinco kilómetros de cardio en total.';
+
+  @override
+  String get awardKm21Name => 'Media maratón';
+
+  @override
+  String get awardKm21Line => 'Veintiún kilómetros recorridos en total.';
+
+  @override
+  String get awardKm42Name => 'Maratón';
+
+  @override
+  String get awardKm42Line => 'Una maratón entera de distancia, a trozos.';
+
+  @override
+  String get awardKm100Name => 'Los cien';
+
+  @override
+  String get awardKm100Line => 'Cien kilómetros a tus espaldas.';
+
+  @override
+  String get awardKm250Name => 'Largo camino';
+
+  @override
+  String get awardKm250Line => 'Doscientos cincuenta kilómetros recorridos.';
+
+  @override
+  String get awardStreak365Name => 'Un año entero';
+
+  @override
+  String get awardStreak365Line => 'Una racha de 365 días. Muy pocos llegan aquí.';
+
+  @override
+  String get awardWorkouts500Name => 'Quinientos';
+
+  @override
+  String get awardWorkouts500Line => 'Quinientos entrenos registrados.';
+
+  @override
+  String get awardWorkouts1000Name => 'Los mil';
+
+  @override
+  String get awardWorkouts1000Line => 'Mil entrenos. Una vida entrenando.';
+
+  @override
+  String get awardTonnes1000Name => 'Mil toneladas';
+
+  @override
+  String get awardTonnes1000Line => 'Un millón de kilos levantados entre todas tus series.';
+
+  @override
+  String get awardHours500Name => 'Quinientas horas';
+
+  @override
+  String get awardHours500Line => 'Quinientas horas de entreno en el reloj.';
+
+  @override
+  String get awardRecords100Name => 'Cazarrécords';
+
+  @override
+  String get awardRecords100Line => 'Cien récords personales batidos.';
+
+  @override
+  String get awardHeavyDayName => 'Día pesado';
+
+  @override
+  String get awardHeavyDayLine => 'Diez toneladas movidas en un solo entreno.';
+
+  @override
+  String get awardEarlyBirdName => 'Madrugador';
+
+  @override
+  String get awardEarlyBirdLine => 'Veinticinco entrenos empezados antes de las 7.';
+
+  @override
+  String get awardExercises75Name => 'Explorador';
+
+  @override
+  String get awardExercises75Line => 'Setenta y cinco ejercicios distintos entrenados.';
+
+  @override
+  String get awardSets10000Name => 'Diez mil';
+
+  @override
+  String get awardSets10000Line => 'Diez mil series terminadas, una a una.';
 
   @override
   String get awardTonnes10Name => 'Diez toneladas';
@@ -4837,6 +5001,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nutritionAboutBetaTitle => 'Todavía en beta';
 
   @override
+  String get nutritionAboutIdeasTitle => 'Ideas y sugerencias';
+
+  @override
   String get nutritionAboutBeta =>
       'Si echas algo en falta, proponlo en GitHub. Eso sí, ni escáner ni una base de datos más grande: además de tu privacidad, haría la app mucho más pesada. ¿No necesitas Nutrición? Apágala en Ajustes y tus datos se quedan.';
 
@@ -5262,6 +5429,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get widgetNutritionOff => 'Activa Nutrición en Ajustes › Beta para usar este widget.';
+
+  @override
+  String get widgetNutritionOffHome => 'Activa Nutrición en Ajustes › Inicio para usar este widget.';
 
   @override
   String get widgetPickShake => 'Elige tu batido';
@@ -9424,21 +9594,154 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tplCalisSquat => 'Calentamiento y 5 niveles desde sentadillas profundas hasta sentadilla pistol';
 
   @override
-  String progLevelReadyTitle(String nextLevel) {
-    return 'Listo para $nextLevel';
+  String get holdToFinish => 'Mantén para terminar';
+
+  @override
+  String get arrangeAction => 'Ordenar';
+
+  @override
+  String get arrangeTitle => 'Ordenar esta rutina';
+
+  @override
+  String get arrangeSpread => 'Repartir los músculos';
+
+  @override
+  String get arrangeSpreadHint => 'Cambia el orden para no repetir el mismo músculo seguido';
+
+  @override
+  String get arrangePair => 'Crear superseries';
+
+  @override
+  String get arrangePairHint => 'Une ejercicios seguidos que no comparten músculo';
+
+  @override
+  String get arrangeSpreadDone => 'Rutina reordenada';
+
+  @override
+  String arrangePairDone(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n superseries creadas',
+      one: '1 superserie creada',
+    );
+    return '$_temp0';
   }
 
   @override
-  String progLevelReadyBody(String currentLevel) {
-    return 'Cumpliste los objetivos de $currentLevel. Prueba a subir de nivel en la próxima sesión.';
+  String get arrangeNothing => 'Ya estaba bien ordenada';
+
+  @override
+  String get wearHeartLive => 'Pulso durante el entreno';
+
+  @override
+  String bpReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lecturas',
+      one: '1 lectura',
+      zero: 'Sin lecturas',
+    );
+    return '$_temp0';
   }
 
   @override
-  String progLevelMasteredTitle(String level) {
-    return '$level completado';
+  String get bpNormal => 'Normal';
+
+  @override
+  String get bpElevated => 'Elevada';
+
+  @override
+  String get bpStage1 => 'Alta · grado 1';
+
+  @override
+  String get bpStage2 => 'Alta · grado 2';
+
+  @override
+  String get bpCrisis => 'Muy alta';
+
+  @override
+  String get bpInNormal => 'Lecturas normales';
+
+  @override
+  String bpShare(int a, int b) {
+    return '$a de $b';
   }
 
   @override
-  String get progLevelMasteredBody =>
-      'Objetivos del último nivel alcanzados. Sigue sumando repeticiones limpias o añade lastre.';
+  String get bpAvgPulse => 'Pulso medio';
+
+  @override
+  String get bpGuide => 'Las categorías siguen la guía de la AHA: normal es menos de 120/80.';
+
+  @override
+  String get bpEmpty => 'Anota tu tensión y la verás aquí: la última lectura, cómo cambia y cada medida.';
+
+  @override
+  String get bpDeleteTitle => '¿Borrar esta lectura?';
+
+  @override
+  String get historyAsRoutine => 'Guardar como rutina';
+
+  @override
+  String get historyAllWarmup => 'Marcar todo como calentamiento';
+
+  @override
+  String get historyUnmarkWarmup => 'Quitar calentamiento';
+
+  @override
+  String get openExerciseSettings => 'Ajustes del ejercicio';
+
+  @override
+  String get suppOrderTitle => 'Ordenar suplementos';
+
+  @override
+  String get suppOrderHint => 'Arrástralos en el orden en que los tomas.';
+
+  @override
+  String get suppOrderByTime => 'Ordenar por hora';
+
+  @override
+  String suppHistoryTitle(String date) {
+    return '¿Tomado cada día desde el $date?';
+  }
+
+  @override
+  String suppHistoryBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Marca los $count días que le tocaban, para que tus estadísticas empiecen con tu historial.',
+      one: 'Marca el día que le tocaba, para que tus estadísticas empiecen con tu historial.',
+    );
+    return '$_temp0 Luego puedes desmarcar cualquier día.';
+  }
+
+  @override
+  String get suppHistoryYes => 'Marcarlos';
+
+  @override
+  String get suppHistoryNo => 'Empezar de cero';
+
+  @override
+  String suppHistoryDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días marcados',
+      one: '1 día marcado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hcSection => 'Health Connect';
+
+  @override
+  String get hcFoodWrite => 'Guardar tus comidas';
+
+  @override
+  String get hcFoodWriteHint =>
+      'Cada comida que apuntas va a Health Connect con sus calorías y nutrientes, para que otras apps también la cuenten. Manda también los últimos 30 días.';
 }

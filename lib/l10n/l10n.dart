@@ -196,6 +196,20 @@ extension GymL10n on AppLocalizations {
         _ => bmiObese,
       };
 
+  String activityHint(double v) => switch (v) {
+        1.2 => actSedentaryHint,
+        1.375 => actLightHint,
+        1.725 => actActiveHint,
+        _ => actModerateHint,
+      };
+
+  String activityKey(double v) => switch (v) {
+        1.2 => 'Sedentary',
+        1.375 => 'Light',
+        1.725 => 'Active',
+        _ => 'Moderate',
+      };
+
   String activityName(String key) => switch (key) {
         'Sedentary' => actSedentary,
         'Light' => actLight,
