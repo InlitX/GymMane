@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../catalog/body_art.dart';
-import 'body_map.dart' show clipMuscles, currentBody, paintBodyBase;
+import 'body_map.dart' show clipMuscles, currentBody, heatLevelColor, heatRamp, paintBodyBase;
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -91,11 +91,12 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
                           values: [for (final id in _axes) top <= 0 ? 0 : sets[id]! / top * grow],
                           radius: radius,
                           picked: picked == null ? -1 : _axes.indexOf(picked),
+                          tone: heatRamp(gc, fit.heatTone)[2],
                         ),
                       ),
                     ),
                     for (var i = 0; i < _axes.length; i++)
-                      _figure(gc, i, side, radius, icon, sets),
+                      _figure(gc, i, side, radius, icon, sets, top),
                   ],
                 ),
               );
@@ -124,7 +125,7 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
 
   static const _gap = 6.0;
 
-  Widget _figure(GymColors gc, int i, double side, double radius, double size, Map<String, double> sets) {
+  Widget _figure(GymColors gc, int i, double side, double radius, double size, Map<String, double> sets, double top) {
     final a = -math.pi / 2 + i * 2 * math.pi / _axes.length;
     final id = _axes[i];
     final on = _picked == id;
@@ -147,7 +148,11 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
             scale: on ? 1.14 : 1,
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutBack,
-            child: CustomPaint(painter: MuscleFigurePainter(gc: gc, muscle: id)),
+            child: CustomPaint(
+                painter: MuscleFigurePainter(
+                    gc: gc,
+                    muscle: id,
+                    fill: heatLevelColor(gc, math.max(1, heatLevel(top <= 0 ? 0 : sets[id]! / top))))),
           ),
         ),
       ),
@@ -156,9 +161,11 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
 }
 
 class _RadarPainter extends CustomPainter {
-  _RadarPainter({required this.gc, required this.values, required this.radius, required this.picked});
+  _RadarPainter(
+      {required this.gc, required this.values, required this.radius, required this.picked, required this.tone});
 
   final GymColors gc;
+  final Color tone;
   final List<double> values;
   final double radius;
   final int picked;
@@ -186,23 +193,27 @@ class _RadarPainter extends CustomPainter {
 
     final pts = [for (var i = 0; i < n; i++) _at(c, i, radius * values[i].clamp(0.0, 1.0))];
     final shape = Path()..addPolygon(pts, true);
-    canvas.drawPath(shape, Paint()..color = gc.accent.withValues(alpha: 0.22));
+    canvas.drawPath(shape, Paint()..color = tone.withValues(alpha: 0.22));
     canvas.drawPath(
       shape,
       Paint()
-        ..color = gc.accent
+        ..color = tone
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2
         ..strokeJoin = StrokeJoin.round,
     );
     for (var i = 0; i < n; i++) {
-      canvas.drawCircle(pts[i], i == picked ? 5 : 3, Paint()..color = i == picked ? gc.text : gc.accent);
+      canvas.drawCircle(pts[i], i == picked ? 5 : 3, Paint()..color = i == picked ? gc.text : tone);
     }
   }
 
   @override
   bool shouldRepaint(_RadarPainter old) =>
-      old.gc != gc || old.radius != radius || old.picked != picked || !_same(old.values, values);
+      old.gc != gc ||
+      old.tone != tone ||
+      old.radius != radius ||
+      old.picked != picked ||
+      !_same(old.values, values);
 
   static bool _same(List<double> a, List<double> b) {
     for (var i = 0; i < a.length; i++) {
@@ -213,9 +224,10 @@ class _RadarPainter extends CustomPainter {
 }
 
 class MuscleFigurePainter extends CustomPainter {
-  MuscleFigurePainter({required this.gc, required this.muscle}) : art = currentBody;
+  MuscleFigurePainter({required this.gc, required this.muscle, this.fill}) : art = currentBody;
 
   final GymColors gc;
+  final Color? fill;
   final String muscle;
   final BodyArt art;
 
@@ -266,7 +278,7 @@ class MuscleFigurePainter extends CustomPainter {
     paintBodyBase(canvas, art, skin, skin);
     clipMuscles(canvas, art);
     for (final e in art.fills.entries) {
-      paint.color = lit.contains(e.key) ? gc.accent : rest;
+      paint.color = lit.contains(e.key) ? fill ?? gc.accent : rest;
       for (final d in e.value) {
         canvas.drawPath(svgPath(d), paint);
       }
@@ -274,5 +286,6 @@ class MuscleFigurePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(MuscleFigurePainter old) => old.gc != gc || old.muscle != muscle || old.art != art;
+  bool shouldRepaint(MuscleFigurePainter old) =>
+      old.gc != gc || old.muscle != muscle || old.art != art || old.fill != fill;
 }
