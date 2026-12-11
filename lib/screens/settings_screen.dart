@@ -1602,6 +1602,7 @@ class SettingsScreen extends StatelessWidget {
                       ('GymKeeper', '.dbi · .zip'),
                       ('openGym', '.json · .zip'),
                       ('Garmin', '.fit · .zip'),
+                      ('openScale', '.csv'),
                       if (fit.routesOn) ('GPX', 'OpenTracks · Strava · Komoot'),
                       ('CSV', ''),
                     ].indexed) ...[
