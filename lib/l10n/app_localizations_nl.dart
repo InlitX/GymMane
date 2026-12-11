@@ -9767,4 +9767,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get weightDeleteTitle => 'Delete this weigh-in?';
+
+  @override
+  String get filterPinHint => 'Hold a filter to pin it to the bar';
+
+  @override
+  String get filterUnpinned => 'Unpinned from the bar';
+
+  @override
+  String get voicePointStart =>
+      'When you start, it tells you the first set. If you don\'t rest, it tells you the next one right away.';
 }

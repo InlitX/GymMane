@@ -191,6 +191,72 @@ mixin PlacesState on FitCore, LibraryState {
 
   bool get hasRoutineExercises => routines.any((r) => r.exerciseIds.isNotEmpty);
 
+  List<String> exPins = [];
+
+  bool isFilterPinned(String key) => exPins.contains(key);
+
+  void togglePinFilter(String key) {
+    if (!exPins.remove(key)) exPins.add(key);
+    _persist();
+    notifyListeners();
+  }
+
+  bool filterOn(String key) {
+    final (kind, value) = _splitFilter(key);
+    return switch (kind) {
+      'kind' => exKindFilter == value,
+      'nogear' => exNoGearOnly,
+      'equip' => exEquipmentFilter == value,
+      'level' => exDifficultyFilter == value,
+      'mine' => exMineOnly,
+      'routines' => exInRoutinesOnly,
+      'archived' => exArchivedOnly,
+      'place' => activePlaceId == value,
+      _ => false,
+    };
+  }
+
+  void toggleFilter(String key) {
+    final (kind, value) = _splitFilter(key);
+    switch (kind) {
+      case 'kind':
+        setKindFilter(value);
+      case 'nogear':
+        toggleNoGearFilter();
+      case 'equip':
+        setEquipmentFilter(value);
+      case 'level':
+        setDifficultyFilter(value);
+      case 'mine':
+        toggleMineFilter();
+      case 'routines':
+        toggleInRoutinesFilter();
+      case 'archived':
+        toggleArchivedFilter();
+      case 'place':
+        setActivePlace(value);
+    }
+  }
+
+  bool filterAvailable(String key) {
+    final (kind, value) = _splitFilter(key);
+    return switch (kind) {
+      'mine' => customExercises.isNotEmpty || exMineOnly,
+      'routines' => hasRoutineExercises || exInRoutinesOnly,
+      'archived' => archived.isNotEmpty || exArchivedOnly,
+      'place' => places.any((p) => p.id == value),
+      'kind' || 'nogear' || 'equip' || 'level' => true,
+      _ => false,
+    };
+  }
+
+  List<String> get shownPins => [for (final k in exPins) if (filterAvailable(k)) k];
+
+  static (String, String) _splitFilter(String key) {
+    final i = key.indexOf(':');
+    return i < 0 ? (key, '') : (key.substring(0, i), key.substring(i + 1));
+  }
+
   void toggleNoGearFilter() {
     exNoGearOnly = !exNoGearOnly;
     if (exNoGearOnly) exEquipmentFilter = null;

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
@@ -323,6 +325,55 @@ void main() {
       expect(fit.exDifficultyFilter, isNull);
       expect(find.text(t.filters), findsOneWidget);
       fit.persistNow();
+    });
+
+    testWidgets('un filtro fijado se queda en la barra, se enciende con un toque y se quita manteniendo', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.75;
+      addTearDown(tester.view.reset);
+      fit.route = 'exercises';
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text(t.filters));
+      await tester.pumpAndSettle();
+      expect(find.text(t.filterPinHint), findsOneWidget);
+      await tester.longPress(find.text(titleCase(t.difficulty('Beginner'))));
+      await tester.pumpAndSettle();
+      expect(fit.exPins, ['level:Beginner']);
+      expect(fit.exDifficultyFilter, isNull, reason: 'fijar no lo enciende');
+      await tester.tap(find.text(t.libraryCount(fit.exercisesFiltered.length)).last);
+      await tester.pumpAndSettle();
+
+      final pinned = find.byKey(const ValueKey('pin-level:Beginner'));
+      await tester.ensureVisible(pinned);
+      await tester.pumpAndSettle();
+      await tester.tap(pinned);
+      await tester.pumpAndSettle();
+      expect(fit.exDifficultyFilter, 'Beginner');
+      expect(find.text(t.filters), findsOneWidget, reason: 'lo fijado no se cuenta otra vez en Filtros');
+
+      await tester.longPress(pinned);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(fit.exPins, isEmpty);
+      expect(find.text(t.filterUnpinned), findsOneWidget);
+      await tester.pumpAndSettle(const Duration(seconds: 6));
+      fit.persistNow();
+    });
+
+    test('los filtros fijados viajan en la copia y se esconden si ya no existen', () {
+      fit.togglePinFilter('routines');
+      fit.togglePinFilter('place:nope');
+      fit.togglePinFilter('kind:cardio');
+      expect(fit.shownPins, ['kind:cardio'], reason: 'sin rutinas ni ese sitio no se enseñan');
+      final backup = jsonDecode(jsonEncode(fit.toJson())) as Map<String, dynamic>;
+      fit.exPins.clear();
+      fit.applyBackup(backup);
+      expect(fit.exPins, ['routines', 'place:nope', 'kind:cardio']);
+      fit.toggleFilter('kind:cardio');
+      expect(fit.exKindFilter, 'cardio');
+      expect(fit.filterOn('kind:cardio'), isTrue);
+      fit.exPins.clear();
     });
   });
 

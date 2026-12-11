@@ -148,6 +148,7 @@ class FitState extends FitCore
       bgPattern = data['bg'] as String? ?? 'dots';
       heatTone = data['heatTone'] as String? ?? 'ember';
       _navSlot = data['navSlot'] as String? ?? 'exercises';
+      exPins = [...((data['exPins'] as List?) ?? const []).whereType<String>()];
       _loadToggles(data);
       alarmAskedAt = (data['alarmAskedAt'] as num?)?.toInt();
       onboarded = data['onboarded'] as bool? ?? false;
@@ -620,6 +621,7 @@ class FitState extends FitCore
         'bg': bgPattern,
         'heatTone': heatTone,
         'navSlot': _navSlot,
+        'exPins': exPins,
         'bgDim': bgDim,
         'showFocus': showFocus,
         'showRecs': showRecommended,
@@ -995,6 +997,7 @@ class FitState extends FitCore
     bgPattern = map['bg'] as String? ?? bgPattern;
     heatTone = map['heatTone'] as String? ?? heatTone;
     _navSlot = map['navSlot'] as String? ?? _navSlot;
+    if (map['exPins'] case final List pins) exPins = [...pins.whereType<String>()];
     _loadToggles(map);
     onboarded = map['onboarded'] as bool? ?? onboarded;
     favorites

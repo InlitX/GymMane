@@ -9753,4 +9753,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get weightDeleteTitle => '¿Borrar este pesaje?';
+
+  @override
+  String get filterPinHint => 'Mantén pulsado un filtro para fijarlo en la barra';
+
+  @override
+  String get filterUnpinned => 'Quitado de la barra';
+
+  @override
+  String get voicePointStart =>
+      'Al empezar te dice la primera serie. Si no descansas, te dice la siguiente al momento.';
 }

@@ -1176,6 +1176,8 @@ class Pill extends StatelessWidget {
     this.hPad = 14,
     this.vPad = 8,
     this.fontSize = 13,
+    this.icon,
+    this.onLongPress,
   });
   final String label;
   final Color bg;
@@ -1184,20 +1186,29 @@ class Pill extends StatelessWidget {
   final double hPad;
   final double vPad;
   final double fontSize;
+  final IconData? icon;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
+    final text = Text(titleCase(label), style: AppTheme.f(fontSize, weight: FontWeight.w600, color: fg));
     return Pressable(
       onTap: onTap,
+      onLongPress: onLongPress,
       scale: 0.94,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
+        padding: EdgeInsetsDirectional.fromSTEB(icon == null ? hPad : hPad - 3, vPad, hPad, vPad),
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(100)),
         child: Align(
           widthFactor: 1,
           heightFactor: 1,
-          child: Text(titleCase(label),
-              style: AppTheme.f(fontSize, weight: FontWeight.w600, color: fg)),
+          child: icon == null
+              ? text
+              : Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(icon, size: fontSize - 1, color: fg.withValues(alpha: 0.75)),
+                  const SizedBox(width: 5),
+                  text,
+                ]),
         ),
       ),
     );

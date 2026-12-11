@@ -14,6 +14,7 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/liquid_notch.dart';
 import '../widgets/body_map.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/exercise_media.dart';
@@ -326,18 +327,10 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           vPad: 7,
           fontSize: 12.5,
         );
-    final active = <(String, VoidCallback)>[
-      if (fit.exKindFilter != null) (t.exerciseKind(fit.exKindFilter!), () => fit.setKindFilter(fit.exKindFilter!)),
-      if (fit.exNoGearOnly) (t.noGearOnly, fit.toggleNoGearFilter),
-      if (fit.exEquipmentFilter != null)
-        (t.equipment(fit.exEquipmentFilter!), () => fit.setEquipmentFilter(fit.exEquipmentFilter!)),
-      if (fit.exDifficultyFilter != null)
-        (t.difficulty(fit.exDifficultyFilter!), () => fit.setDifficultyFilter(fit.exDifficultyFilter!)),
-      if (fit.exMineOnly) (t.mineOnly, fit.toggleMineFilter),
-      if (fit.exInRoutinesOnly) (t.inYourRoutines, fit.toggleInRoutinesFilter),
-      if (fit.exArchivedOnly) (t.archivedFilter, fit.toggleArchivedFilter),
-      for (final place in fit.places)
-        if (place.id == fit.activePlaceId) (place.name, () => fit.setActivePlace('')),
+    final pins = fit.shownPins;
+    final active = [
+      for (final key in _activeFilterKeys())
+        if (!pins.contains(key)) (filterLabel(key), () => fit.toggleFilter(key)),
     ];
     return SingleChildScrollView(
       key: const PageStorageKey('h-exercises_screen-342'),
@@ -354,11 +347,28 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           () => showBodyZones(context),
         ),
         const SizedBox(width: 8),
-        pill(sheetOn > 0 ? '${t.filters} · $sheetOn' : t.filters, false,
+        pill(_hiddenFilters > 0 ? '${t.filters} · $_hiddenFilters' : t.filters, false,
             () => showExerciseFilters(context, onClear: _c.clear)),
         for (final (label, off) in active) ...[
           const SizedBox(width: 8),
           _ActiveFilter(label: label, onTap: off),
+        ],
+        for (final key in pins) ...[
+          const SizedBox(width: 8),
+          Pill(
+            key: ValueKey('pin-$key'),
+            label: filterLabel(key),
+            bg: fit.filterOn(key) ? gc.ember : gc.bgRaised2,
+            fg: fit.filterOn(key) ? gc.onEmber : gc.textSecondary,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              fit.toggleFilter(key);
+            },
+            onLongPress: () => _unpin(context, key),
+            hPad: 14,
+            vPad: 7,
+            fontSize: 12.5,
+          ),
         ],
         const SizedBox(width: 8),
         pill(fit.favouriteCount > 0 ? '${t.favouritesOnly} · ${fit.favouriteCount}' : t.favouritesOnly,
@@ -577,10 +587,11 @@ class _ActiveFilter extends StatelessWidget {
 }
 
 class _FilterChipData {
-  _FilterChipData(this.label, this.active, this.onTap);
+  _FilterChipData(this.label, this.active, this.onTap, {this.pin});
   final String label;
   final bool active;
   final VoidCallback onTap;
+  final String? pin;
 }
 
 void showCreateExerciseSheet(BuildContext context,
@@ -1156,6 +1167,55 @@ bool get _showGroupOn =>
     fit.exInRoutinesOnly ||
     fit.exArchivedOnly;
 
+String filterLabel(String key) {
+  final i = key.indexOf(':');
+  final value = i < 0 ? '' : key.substring(i + 1);
+  return switch (i < 0 ? key : key.substring(0, i)) {
+    'kind' => t.exerciseKind(value),
+    'nogear' => t.noGearOnly,
+    'equip' => t.equipment(value),
+    'level' => t.difficulty(value),
+    'mine' => t.mineOnly,
+    'routines' => t.inYourRoutines,
+    'archived' => t.archivedFilter,
+    'place' => fit.places.where((p) => p.id == value).firstOrNull?.name ?? '',
+    _ => key,
+  };
+}
+
+List<String> _activeFilterKeys() => [
+      if (fit.exKindFilter != null) 'kind:${fit.exKindFilter}',
+      if (fit.exNoGearOnly) 'nogear',
+      if (fit.exEquipmentFilter != null) 'equip:${fit.exEquipmentFilter}',
+      if (fit.exDifficultyFilter != null) 'level:${fit.exDifficultyFilter}',
+      if (fit.exMineOnly) 'mine',
+      if (fit.exInRoutinesOnly) 'routines',
+      if (fit.exArchivedOnly) 'archived',
+      if (fit.activePlaceId.isNotEmpty) 'place:${fit.activePlaceId}',
+    ];
+
+int get _hiddenFilters {
+  final pins = fit.shownPins;
+  return _activeFilterKeys().where((k) => !pins.contains(k)).length;
+}
+
+void _unpin(BuildContext context, String key) {
+  HapticFeedback.mediumImpact();
+  final label = filterLabel(key);
+  fit.togglePinFilter(key);
+  showNotchToast(
+    context,
+    t.filterUnpinned,
+    subtitle: titleCase(label),
+    icon: PhosphorIconsFill.pushPin,
+    accent: context.gc.accent,
+    action: t.undo,
+    onTap: () {
+      if (!fit.isFilterPinned(key)) fit.togglePinFilter(key);
+    },
+  );
+}
+
 int get _sheetFilters =>
     (fit.activePlaceId.isEmpty ? 0 : 1) +
     (fit.exEquipmentFilter == null && !fit.exNoGearOnly ? 0 : 1) +
@@ -1178,6 +1238,11 @@ class _FilterSheet extends StatelessWidget {
       apply();
     }
 
+    void pin(String key) {
+      HapticFeedback.mediumImpact();
+      fit.togglePinFilter(key);
+    }
+
     Widget group(String label, List<_FilterChipData> chips) => Padding(
           padding: const EdgeInsets.only(bottom: 22),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1189,7 +1254,9 @@ class _FilterSheet extends StatelessWidget {
                   label: c.label,
                   bg: c.active ? gc.ember : gc.bgRaised2,
                   fg: c.active ? gc.onEmber : gc.textSecondary,
+                  icon: c.pin != null && fit.isFilterPinned(c.pin!) ? PhosphorIconsFill.pushPin : null,
                   onTap: () => tap(c.onTap),
+                  onLongPress: c.pin == null ? null : () => pin(c.pin!),
                   hPad: 14,
                   vPad: 8,
                   fontSize: 13,
@@ -1201,36 +1268,39 @@ class _FilterSheet extends StatelessWidget {
     return ListenableBuilder(
       listenable: fit,
       builder: (sheet, _) => AppSheet(children: [
-        SheetTitle(titleCase(t.filters)),
+        SheetTitle(titleCase(t.filters), subtitle: t.filterPinHint),
         const SizedBox(height: 22),
         group(t.kindLabel, [
           for (final k in kExerciseKinds)
-            _FilterChipData(t.exerciseKind(k), fit.exKindFilter == k, () => fit.setKindFilter(k)),
+            _FilterChipData(t.exerciseKind(k), fit.exKindFilter == k, () => fit.setKindFilter(k), pin: 'kind:$k'),
         ]),
         group(t.equipmentLabel, [
-          _FilterChipData(t.noGearOnly, fit.exNoGearOnly, fit.toggleNoGearFilter),
+          _FilterChipData(t.noGearOnly, fit.exNoGearOnly, fit.toggleNoGearFilter, pin: 'nogear'),
           for (final e in kFilterEquipment)
-            _FilterChipData(t.equipment(e), fit.exEquipmentFilter == e, () => fit.setEquipmentFilter(e)),
+            _FilterChipData(t.equipment(e), fit.exEquipmentFilter == e, () => fit.setEquipmentFilter(e), pin: 'equip:$e'),
         ]),
         group(t.levelFilter, [
           for (final d in kDifficulties)
-            _FilterChipData(t.difficulty(d), fit.exDifficultyFilter == d, () => fit.setDifficultyFilter(d)),
+            _FilterChipData(t.difficulty(d), fit.exDifficultyFilter == d, () => fit.setDifficultyFilter(d),
+                pin: 'level:$d'),
         ]),
         if (_showGroupOn)
           group(t.filterShowLabel, [
             if (fit.customExercises.isNotEmpty || fit.exMineOnly)
-              _FilterChipData(t.mineOnly, fit.exMineOnly, fit.toggleMineFilter),
+              _FilterChipData(t.mineOnly, fit.exMineOnly, fit.toggleMineFilter, pin: 'mine'),
             if (fit.hasRoutineExercises || fit.exInRoutinesOnly)
-              _FilterChipData(t.inYourRoutines, fit.exInRoutinesOnly, fit.toggleInRoutinesFilter),
+              _FilterChipData(t.inYourRoutines, fit.exInRoutinesOnly, fit.toggleInRoutinesFilter, pin: 'routines'),
             if (fit.archived.isNotEmpty || fit.exArchivedOnly)
               _FilterChipData('${t.archivedFilter} · ${fit.archived.length}', fit.exArchivedOnly,
-                  fit.toggleArchivedFilter),
+                  fit.toggleArchivedFilter,
+                  pin: 'archived'),
           ]),
         group(t.placeFilterLabel, [
           if (fit.places.isNotEmpty)
             _FilterChipData(t.placeAll, fit.activePlaceId.isEmpty, () => fit.setActivePlace('')),
           for (final place in fit.places)
-            _FilterChipData(place.name, fit.activePlaceId == place.id, () => fit.setActivePlace(place.id)),
+            _FilterChipData(place.name, fit.activePlaceId == place.id, () => fit.setActivePlace(place.id),
+                pin: 'place:${place.id}'),
           _FilterChipData(fit.places.isEmpty ? t.placeNew : '+', false, () {
             Navigator.pop(sheet);
             fit.goPlaces();

@@ -3403,5 +3403,10 @@
 
   "monthlyAvgTitle": "Monthly average",
   "yearlyAvgTitle": "Yearly average",
-  "weightDeleteTitle": "Delete this weigh-in?"
+  "weightDeleteTitle": "Delete this weigh-in?",
+
+  "filterPinHint": "Hold a filter to pin it to the bar",
+  "filterUnpinned": "Unpinned from the bar",
+
+  "voicePointStart": "When you start, it tells you the first set. If you don't rest, it tells you the next one right away."
 }

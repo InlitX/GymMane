@@ -3002,5 +3002,10 @@
 
   "monthlyAvgTitle": "Media por mes",
   "yearlyAvgTitle": "Media por año",
-  "weightDeleteTitle": "¿Borrar este pesaje?"
+  "weightDeleteTitle": "¿Borrar este pesaje?",
+
+  "filterPinHint": "Mantén pulsado un filtro para fijarlo en la barra",
+  "filterUnpinned": "Quitado de la barra",
+
+  "voicePointStart": "Al empezar te dice la primera serie. Si no descansas, te dice la siguiente al momento."
 }

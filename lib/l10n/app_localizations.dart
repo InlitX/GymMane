@@ -17101,6 +17101,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this weigh-in?'**
   String get weightDeleteTitle;
+
+  /// No description provided for @filterPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a filter to pin it to the bar'**
+  String get filterPinHint;
+
+  /// No description provided for @filterUnpinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpinned from the bar'**
+  String get filterUnpinned;
+
+  /// No description provided for @voicePointStart.
+  ///
+  /// In en, this message translates to:
+  /// **'When you start, it tells you the first set. If you don\'t rest, it tells you the next one right away.'**
+  String get voicePointStart;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

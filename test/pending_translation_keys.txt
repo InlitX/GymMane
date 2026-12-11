@@ -168,3 +168,6 @@ hcFoodWriteHint
 monthlyAvgTitle
 yearlyAvgTitle
 weightDeleteTitle
+filterPinHint
+filterUnpinned
+voicePointStart
