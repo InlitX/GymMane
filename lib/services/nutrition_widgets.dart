@@ -104,7 +104,7 @@ class NutritionWidgets {
     final today = DateTime.now();
     final g = fit.goalsFor(today);
     final total = fit.totalOn(today);
-    final off = fit.nutritionBeta ? null : t.widgetNutritionOff;
+    final off = fit.nutritionBeta ? null : t.widgetNutritionOffHome;
     await HomeWidget.saveWidgetData<String>('nutri_on', fit.nutritionBeta ? '1' : '0');
     await HomeWidget.saveWidgetData<String>('nutri_day', _stamp(today));
     await HomeWidget.saveWidgetData<String>('nutri_dec', decimalSeparator);

@@ -308,7 +308,6 @@ class HomeScreen extends StatelessWidget {
                 title: _tc(t.nutrition),
                 detail: _nutritionDetail,
                 peek: const NutritionPeek(),
-                badge: BetaTag(t.sectionBeta, small: true),
                 onTap: fit.goNutrition,
               ),
             ],

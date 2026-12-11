@@ -28,6 +28,10 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   bool nutritionBeta = true;
   bool useKj = false;
   bool vesselMotion = true;
+  bool hcFood = false;
+  Map<String, int>? _hcFoodSent;
+  Timer? _hcFoodTimer;
+  bool _hcFoodBusy = false;
   double weightGoalKg = 0;
   int? supplementReminderMin;
   String shakeFoodId = '';
@@ -1723,6 +1727,176 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     notifyListeners();
   }
 
+  Future<bool> setHcFood(bool on) async {
+    if (on && !(await HealthMetrics.grantedKeys()).contains('writeNutrition')) {
+      await HealthMetrics.requestKeys(['writeNutrition']);
+      if (!(await HealthMetrics.grantedKeys()).contains('writeNutrition')) {
+        notifyListeners();
+        return false;
+      }
+    }
+    hcFood = on;
+    _hcFoodSent = on ? {} : null;
+    _persist();
+    notifyListeners();
+    return true;
+  }
+
+  @override
+  void afterSave() {
+    if (!hcFood) return;
+    _hcFoodTimer?.cancel();
+    _hcFoodTimer = Timer(const Duration(seconds: 2), syncFoodToHealth);
+  }
+
+  static bool _hcFoodCounts(FoodEntry e) {
+    final m = e.total;
+    return m.kcal > 0 || m.protein > 0 || m.carbs > 0 || m.fat > 0;
+  }
+
+  static int _hcFoodSig(FoodEntry e) => Object.hash(jsonEncode(e.toJson()), e.at.millisecondsSinceEpoch);
+
+  static Map<String, Object> hcFoodRecord(FoodEntry e) {
+    final m = e.total;
+    return {
+      'id': 'gymmane-food-${e.id}',
+      'at': e.at.millisecondsSinceEpoch,
+      'name': e.name,
+      'meal': e.meal.id,
+      'kcal': m.kcal,
+      'protein': m.protein,
+      'carbs': m.carbs,
+      'fat': m.fat,
+      'fiber': m.fiber,
+      'sugar': m.sugar,
+      'sat': m.sat,
+      'trans': m.trans,
+      'mono': m.mono,
+      'poly': m.poly,
+      'sodium': m.sodium,
+      'chol': m.chol,
+      'iron': m.iron,
+      'potassium': m.potassium,
+    };
+  }
+
+  ({List<FoodEntry> put, List<String> gone}) hcFoodChanges(DateTime now) {
+    if (!hcFood) return (put: const [], gone: const []);
+    final sent = _hcFoodSent ?? const <String, int>{};
+    final since = now.subtract(const Duration(days: 30));
+    final soon = now.add(const Duration(minutes: 5));
+    final kept = <String>{};
+    final put = <FoodEntry>[];
+    for (final e in foodLog) {
+      if (!_hcFoodCounts(e)) continue;
+      kept.add(e.id);
+      if (e.at.isBefore(since) || e.at.isAfter(soon) || sent[e.id] == _hcFoodSig(e)) continue;
+      put.add(e);
+    }
+    return (put: put, gone: [for (final id in sent.keys) if (!kept.contains(id)) id]);
+  }
+
+  Future<void> syncFoodToHealth() async {
+    if (!hcFood) return;
+    if (_hcFoodBusy) {
+      afterSave();
+      return;
+    }
+    _hcFoodBusy = true;
+    try {
+      final sent = _hcFoodSent ??= {};
+      final (:put, :gone) = hcFoodChanges(DateTime.now());
+      for (var i = 0; i < put.length; i += 200) {
+        if (!hcFood) return;
+        final part = put.sublist(i, math.min(put.length, i + 200));
+        if (!await HealthMetrics.writeFoods([for (final e in part) hcFoodRecord(e)])) break;
+        for (final e in part) {
+          sent[e.id] = _hcFoodSig(e);
+        }
+      }
+      if (gone.isNotEmpty && hcFood && await HealthMetrics.deleteFoods([for (final id in gone) 'gymmane-food-$id'])) {
+        gone.forEach(sent.remove);
+      }
+    } finally {
+      _hcFoodBusy = false;
+    }
+  }
+
+  void reorderSupplements(List<String> ids) {
+    final byId = {for (final s in supplements) s.id: s};
+    final picked = [for (final id in ids) ?byId[id]];
+    if (picked.length != ids.length) return;
+    final next = [...picked, for (final s in supplements) if (!ids.contains(s.id)) s];
+    if (listEquals([for (final s in next) s.id], [for (final s in supplements) s.id])) return;
+    supplements
+      ..clear()
+      ..addAll(next);
+    _persist();
+    notifyListeners();
+  }
+
+  void moveSupplement(int from, int to) {
+    final ids = [for (final s in activeSupplements) s.id];
+    if (from < 0 || from >= ids.length) return;
+    ids.insert((to > from ? to - 1 : to).clamp(0, ids.length - 1), ids.removeAt(from));
+    reorderSupplements(ids);
+  }
+
+  bool get canSortSuppsByTime {
+    final list = activeSupplements;
+    final ids = [for (final s in list) s.id];
+    return list.any((s) => s.at != null) && !listEquals(ids, _suppIdsByTime(list));
+  }
+
+  List<String> _suppIdsByTime(List<Supplement> list) {
+    final sorted = [...list.indexed]..sort((a, b) {
+        final x = a.$2.at, y = b.$2.at;
+        if (x != y) return x == null ? 1 : (y == null ? -1 : x.compareTo(y));
+        return a.$1.compareTo(b.$1);
+      });
+    return [for (final (_, s) in sorted) s.id];
+  }
+
+  void sortSupplementsByTime() => reorderSupplements(_suppIdsByTime(activeSupplements));
+
+  int suppMissedSince(String id) {
+    final s = supplements.where((s) => s.id == id).firstOrNull;
+    final from = s?.from;
+    if (s == null || from == null) return 0;
+    final today = _dayKey(DateTime.now());
+    var n = 0;
+    for (var d = _dayKey(from); d.isBefore(today); d = shiftDays(d, 1)) {
+      if (s.dueOn(d) && !takenOn(d).contains(id)) n++;
+    }
+    return n;
+  }
+
+  List<String> markSuppTakenSince(String id) {
+    final s = supplements.where((s) => s.id == id).firstOrNull;
+    final from = s?.from;
+    if (s == null || from == null) return const [];
+    final today = _dayKey(DateTime.now());
+    final added = <String>[];
+    for (var d = _dayKey(from); d.isBefore(today); d = shiftDays(d, 1)) {
+      final key = _dk(d);
+      if (s.dueOn(d) && supplementsTaken.putIfAbsent(key, () => <String>{}).add(id)) added.add(key);
+    }
+    supplementsTaken.removeWhere((_, v) => v.isEmpty);
+    if (added.isEmpty) return const [];
+    _persist();
+    notifyListeners();
+    return added;
+  }
+
+  void unmarkSuppTaken(String id, List<String> days) {
+    for (final key in days) {
+      supplementsTaken[key]?.remove(id);
+    }
+    supplementsTaken.removeWhere((_, v) => v.isEmpty);
+    _persist();
+    notifyListeners();
+  }
+
   void toggleSupplement(String id) {
     final key = _dk(nutritionDay);
     final taken = supplementsTaken.putIfAbsent(key, () => <String>{});
@@ -2099,6 +2273,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         if (!nutritionBeta) 'betaOff': true,
         if (useKj) 'kj': true,
         if (!vesselMotion) 'still': true,
+        if (hcFood) 'hcFood': true,
         if (weightGoalKg > 0) 'wGoal': weightGoalKg,
         if (weightAim.isNotEmpty) 'wAim': weightAim,
         'suppAt': ?supplementReminderMin,
@@ -2178,6 +2353,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     nutritionBeta = !(j?['betaOff'] as bool? ?? false);
     useKj = j?['kj'] as bool? ?? false;
     vesselMotion = !(j?['still'] as bool? ?? false);
+    hcFood = j?['hcFood'] == true;
+    _hcFoodSent = hcFood ? _hcFoodSent ?? {for (final e in foodLog) if (_hcFoodCounts(e)) e.id: _hcFoodSig(e)} : null;
     final suppAt = (j?['suppAt'] as num?)?.toInt();
     supplementReminderMin = suppAt?.clamp(0, 24 * 60 - 1);
     final wGoal = (j?['wGoal'] as num?)?.toDouble() ?? 0;

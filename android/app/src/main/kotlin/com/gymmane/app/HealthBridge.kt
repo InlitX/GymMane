@@ -26,7 +26,9 @@ import android.health.connect.datatypes.ExerciseSessionType
 import android.health.connect.datatypes.FloorsClimbedRecord
 import android.health.connect.datatypes.HeartRateRecord
 import android.health.connect.datatypes.HeartRateVariabilityRmssdRecord
+import android.health.connect.datatypes.MealType
 import android.health.connect.datatypes.Metadata
+import android.health.connect.datatypes.NutritionRecord
 import android.health.connect.datatypes.OxygenSaturationRecord
 import android.health.connect.datatypes.Record
 import android.health.connect.datatypes.RespiratoryRateRecord
@@ -34,6 +36,8 @@ import android.health.connect.datatypes.RestingHeartRateRecord
 import android.health.connect.datatypes.SleepSessionRecord
 import android.health.connect.datatypes.StepsRecord
 import android.health.connect.datatypes.WeightRecord
+import android.health.connect.datatypes.units.Energy
+import android.health.connect.datatypes.units.Mass
 import android.os.Build
 import android.os.OutcomeReceiver
 import androidx.annotation.RequiresApi
@@ -71,6 +75,7 @@ object HealthBridge {
         "workoutHr" to "android.permission.health.READ_HEART_RATE",
         "weight" to "android.permission.health.READ_WEIGHT",
         "writeWorkouts" to "android.permission.health.WRITE_EXERCISE",
+        "writeNutrition" to "android.permission.health.WRITE_NUTRITION",
         "steps" to "android.permission.health.READ_STEPS",
     )
 
@@ -145,6 +150,8 @@ object HealthBridge {
                     result,
                 )
                 "deleteWorkout" -> deleteWorkout(activity, call.argument<String>("id").orEmpty(), result)
+                "writeFoods" -> writeFoods(activity, call.argument<List<Map<String, Any?>>>("foods").orEmpty(), result)
+                "deleteFoods" -> deleteFoods(activity, call.argument<List<String>>("ids").orEmpty(), result)
                 else -> result.notImplemented()
             }
         }
@@ -194,9 +201,9 @@ object HealthBridge {
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    private fun canWrite(activity: Activity): HealthConnectManager? {
+    private fun canWrite(activity: Activity, key: String = "writeWorkouts"): HealthConnectManager? {
         val manager = activity.getSystemService(HealthConnectManager::class.java) ?: return null
-        val granted = activity.checkSelfPermission(metrics.getValue("writeWorkouts")) == PackageManager.PERMISSION_GRANTED
+        val granted = activity.checkSelfPermission(metrics.getValue(key)) == PackageManager.PERMISSION_GRANTED
         return if (granted) manager else null
     }
 
@@ -236,6 +243,86 @@ object HealthBridge {
                 activity.mainExecutor,
                 object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
                     override fun onResult(response: InsertRecordsResponse) = result.success(true)
+
+                    override fun onError(error: HealthConnectException) = result.success(false)
+                },
+            )
+        } catch (e: Exception) {
+            result.success(false)
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun foodRecord(food: Map<String, Any?>, version: Long): NutritionRecord? {
+        val id = food["id"] as? String ?: return null
+        val at = (food["at"] as? Number)?.toLong() ?: return null
+        fun num(key: String): Double? = (food[key] as? Number)?.toDouble()?.takeIf { it.isFinite() && it > 0 }
+        fun grams(key: String, max: Double) = num(key)?.takeIf { it <= max }?.let { Mass.fromGrams(it) }
+        fun milligrams(key: String, max: Double) = num(key)?.takeIf { it <= max }?.let { Mass.fromGrams(it / 1000) }
+        val metadata = Metadata.Builder()
+            .setClientRecordId(id)
+            .setClientRecordVersion(version)
+            .setRecordingMethod(Metadata.RECORDING_METHOD_MANUAL_ENTRY)
+            .build()
+        return NutritionRecord.Builder(metadata, Instant.ofEpochMilli(at), Instant.ofEpochMilli(at + 60_000)).apply {
+            (food["name"] as? String)?.takeIf { it.isNotBlank() }?.let { setMealName(it.take(100)) }
+            setMealType(
+                when (food["meal"]) {
+                    "breakfast" -> MealType.MEAL_TYPE_BREAKFAST
+                    "lunch" -> MealType.MEAL_TYPE_LUNCH
+                    "dinner" -> MealType.MEAL_TYPE_DINNER
+                    "snacks" -> MealType.MEAL_TYPE_SNACK
+                    else -> MealType.MEAL_TYPE_UNKNOWN
+                },
+            )
+            num("kcal")?.takeIf { it <= 100_000 }?.let { setEnergy(Energy.fromCalories(it * 1000)) }
+            grams("protein", 100_000.0)?.let { setProtein(it) }
+            grams("carbs", 100_000.0)?.let { setTotalCarbohydrate(it) }
+            grams("fat", 100_000.0)?.let { setTotalFat(it) }
+            grams("fiber", 100_000.0)?.let { setDietaryFiber(it) }
+            grams("sugar", 100_000.0)?.let { setSugar(it) }
+            grams("sat", 100_000.0)?.let { setSaturatedFat(it) }
+            grams("trans", 100_000.0)?.let { setTransFat(it) }
+            grams("mono", 100_000.0)?.let { setMonounsaturatedFat(it) }
+            grams("poly", 100_000.0)?.let { setPolyunsaturatedFat(it) }
+            milligrams("sodium", 100_000_000.0)?.let { setSodium(it) }
+            milligrams("chol", 100_000_000.0)?.let { setCholesterol(it) }
+            milligrams("iron", 100_000_000.0)?.let { setIron(it) }
+            milligrams("potassium", 100_000_000.0)?.let { setPotassium(it) }
+        }.build()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun writeFoods(activity: Activity, foods: List<Map<String, Any?>>, result: MethodChannel.Result) {
+        val manager = canWrite(activity, "writeNutrition") ?: return result.success(false)
+        val version = System.currentTimeMillis()
+        val records = foods.mapNotNull { runCatching { foodRecord(it, version) }.getOrNull() }
+        if (records.isEmpty()) return result.success(foods.isEmpty())
+        try {
+            manager.insertRecords(
+                records,
+                activity.mainExecutor,
+                object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
+                    override fun onResult(response: InsertRecordsResponse) = result.success(true)
+
+                    override fun onError(error: HealthConnectException) = result.success(false)
+                },
+            )
+        } catch (e: Exception) {
+            result.success(false)
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun deleteFoods(activity: Activity, ids: List<String>, result: MethodChannel.Result) {
+        val manager = canWrite(activity, "writeNutrition") ?: return result.success(false)
+        if (ids.isEmpty()) return result.success(true)
+        try {
+            manager.deleteRecords(
+                ids.map { RecordIdFilter.fromClientRecordId(NutritionRecord::class.java, it) },
+                activity.mainExecutor,
+                object : OutcomeReceiver<Void, HealthConnectException> {
+                    override fun onResult(response: Void?) = result.success(true)
 
                     override fun onError(error: HealthConnectException) = result.success(false)
                 },

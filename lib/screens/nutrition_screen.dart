@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -32,6 +33,7 @@ import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/when_row.dart';
 import '../services/file_share.dart';
+import '../services/health_steps.dart';
 import '../services/community_apps.dart';
 import 'plan_import_sheet.dart' show pickTextFile;
 import 'progress_screen.dart' show showBodyweightSheet;
@@ -206,7 +208,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
       title: t.nutrition,
       subtitle: _dayLabel,
       onBack: fit.backFromNutrition,
-      badge: BetaTag(t.sectionBeta),
       actions: [
         RoundAction(
           label: t.nutritionCopyDay,
@@ -293,7 +294,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
       child: ListView(
         clipBehavior: Clip.none,
         cacheExtent: 600,
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+        padding: EdgeInsets.fromLTRB(20, 12, 20, 40 + NavTabScope.bottom(context)),
         children: [
           for (final w in <Widget>[
             header,

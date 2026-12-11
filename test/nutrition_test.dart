@@ -813,6 +813,84 @@ void main() {
     });
   });
 
+  group('ordenar suplementos e historial', () {
+    test('se arrastran a otro sitio y se ordenan por hora, con los archivados aparte', () {
+      final night = fit.addSupplement('Magnesio', at: 23 * 60)!;
+      final morning = fit.addSupplement('B-50', at: 8 * 60)!;
+      final loose = fit.addSupplement('Creatina')!;
+      final old = fit.addSupplement('Zinc')!;
+      fit.setSuppArchived(old.id, true);
+      List<String> names() => [for (final s in fit.activeSupplements) s.name];
+      expect(fit.canSortSuppsByTime, isTrue);
+      fit.sortSupplementsByTime();
+      expect(names(), ['B-50', 'Magnesio', 'Creatina']);
+      expect(fit.canSortSuppsByTime, isFalse);
+      fit.moveSupplement(2, 0);
+      expect(names(), ['Creatina', 'B-50', 'Magnesio']);
+      fit.moveSupplement(0, 3);
+      expect(names(), ['B-50', 'Magnesio', 'Creatina']);
+      expect(fit.archivedSuppList.single.id, old.id);
+      final saved = fit.nutritionJson();
+      fit.loadNutrition(saved);
+      expect(names(), ['B-50', 'Magnesio', 'Creatina']);
+      expect([night.id, morning.id, loose.id].every((id) => fit.supplements.any((s) => s.id == id)), isTrue);
+    });
+
+    test('con fecha de inicio pasada marca solo los días que tocaban y se puede deshacer', () {
+      final today = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+      final from = shiftDays(today, -10);
+      final s = fit.addSupplement('Creatina', every: 2, from: from)!;
+      fit.takeSupplementsOn(shiftDays(today, -2), [s.id]);
+      expect(fit.suppMissedSince(s.id), 4);
+      final added = fit.markSuppTakenSince(s.id);
+      expect(added, hasLength(4));
+      expect(fit.suppMissedSince(s.id), 0);
+      expect(fit.takenOn(today).contains(s.id), isFalse);
+      expect(fit.takenOn(shiftDays(today, -1)).contains(s.id), isFalse);
+      expect(fit.takenOn(from).contains(s.id), isTrue);
+      fit.unmarkSuppTaken(s.id, added);
+      expect(fit.suppMissedSince(s.id), 4);
+      expect(fit.takenOn(shiftDays(today, -2)).contains(s.id), isTrue);
+      final loose = fit.addSupplement('Omega 3')!;
+      expect(fit.markSuppTakenSince(loose.id), isEmpty);
+    });
+  });
+
+  group('comidas en Health Connect', () {
+    test('cada comida lleva sus calorías y nutrientes con su id fijo', () {
+      final food = fit.saveFood(name: 'Whey', serving: '30 g', macros: whey);
+      final e = fit.logFood(food, servings: 2, meal: Meal.breakfast);
+      final r = NutritionState.hcFoodRecord(e);
+      expect(r['id'], 'gymmane-food-${e.id}');
+      expect(r['meal'], 'breakfast');
+      expect(r['name'], 'Whey');
+      expect(r['kcal'], 240);
+      expect(r['protein'], 48);
+      expect(r['at'], e.at.millisecondsSinceEpoch);
+    });
+
+    test('solo manda lo nuevo o cambiado de 30 días y borra lo que quitas', () {
+      final food = fit.saveFood(name: 'Whey', serving: '30 g', macros: whey);
+      final a = fit.logFood(food, meal: Meal.breakfast);
+      final b = fit.logFood(food, meal: Meal.lunch);
+      expect(fit.hcFoodChanges(DateTime.now()).put, isEmpty);
+      fit.loadNutrition({...fit.nutritionJson(), 'hcFood': true});
+      expect(fit.hcFood, isTrue);
+      expect(fit.nutritionJson()['hcFood'], isTrue);
+      expect(fit.hcFoodChanges(DateTime.now()).put, isEmpty);
+      fit.updateEntry(a.id, servings: 3);
+      fit.removeEntry(b.id);
+      final c = fit.logFood(food, meal: Meal.dinner);
+      final changes = fit.hcFoodChanges(DateTime.now());
+      expect(changes.put.map((e) => e.id), unorderedEquals([a.id, c.id]));
+      expect(changes.gone, [b.id]);
+      expect(fit.hcFoodChanges(DateTime.now().add(const Duration(days: 40))).put, isEmpty);
+      fit.loadNutrition(null);
+      expect(fit.hcFood, isFalse);
+      expect(fit.hcFoodChanges(DateTime.now()).gone, isEmpty);
+    });
+  });
+
   group('suplementos con hora', () {
     test('cada suplemento guarda su foto, su dosis y su hora', () {
       final s = fit.addSupplement('Creatina', dose: '5 g', at: 9 * 60)!;

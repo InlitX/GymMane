@@ -1022,6 +1022,24 @@ class _SupplementsCardState extends State<_SupplementsCard> {
           if (due.isNotEmpty)
             Text('$done/${due.length}',
                 style: AppTheme.f(13, weight: FontWeight.w800, color: done == due.length ? gc.sage : gc.textSecondary)),
+          if (list.length > 1)
+            Semantics(
+              button: true,
+              label: t.suppOrderTitle,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showSuppOrder(context),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 10),
+                  child: Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
+                    child: Icon(PhosphorIconsRegular.arrowsDownUp, size: 15, color: gc.text),
+                  ),
+                ),
+              ),
+            ),
           if (list.isNotEmpty || archived.isNotEmpty)
             Semantics(
               button: true,
@@ -1113,6 +1131,96 @@ class _SupplementsCardState extends State<_SupplementsCard> {
     ));
   }
 }
+
+Future<void> showSuppOrder(BuildContext context) => _sheet<void>(context, (context) {
+      final gc = context.gc;
+      final list = fit.activeSupplements;
+      return _sheetFrame(context, [
+        SheetTitle(t.suppOrderTitle, subtitle: t.suppOrderHint),
+        const SizedBox(height: 16),
+        ReorderableListView(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          buildDefaultDragHandles: false,
+          proxyDecorator: liftedRow(18),
+          onReorderStart: reorderPicked,
+          onReorderEnd: reorderDropped,
+          onReorder: fit.moveSupplement,
+          children: [
+            for (final (i, s) in list.indexed)
+              Padding(
+                key: ValueKey(s.id),
+                padding: const EdgeInsets.only(bottom: 8),
+                child: ReorderableDelayedDragStartListener(
+                  index: i,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 60),
+                    padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 4, 6),
+                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+                    child: Row(children: [
+                      SizedBox(
+                        width: 46,
+                        height: 46,
+                        child: Center(
+                          child: FoodSticker(photo: _suppPhoto(s), name: s.name, size: 40, tilt: false, shadow: false),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(s.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
+                              if (_suppSchedule(context, s) case final line when line.isNotEmpty) ...[
+                                const SizedBox(height: 2),
+                                Text(line,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                              ],
+                            ]),
+                      ),
+                      ReorderableDragStartListener(
+                        index: i,
+                        child: Semantics(
+                          label: t.reorderHandle(s.name),
+                          child: SizedBox(
+                            width: 44,
+                            height: 48,
+                            child: Icon(PhosphorIconsRegular.dotsSixVertical, size: 18, color: gc.textTertiary),
+                          ),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: fit.canSortSuppsByTime
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: GhostButton(
+                    label: t.suppOrderByTime,
+                    icon: PhosphorIconsBold.clock,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      fit.sortSupplementsByTime();
+                    },
+                  ),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ]);
+    });
 
 String _suppDays(Supplement s) {
   if (s.every > 1) return t.suppEveryN(s.every);
@@ -1443,6 +1551,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
   late int _every = math.max(2, widget.supp?.every ?? 2);
   late DateTime _from = widget.supp?.from ?? _today;
   late DateTime? _until = widget.supp?.until;
+  bool _saving = false;
 
   static DateTime get _today {
     final n = DateTime.now();
@@ -1467,7 +1576,8 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
   int get _savedDays => _repeat == _Repeat.days ? _days : 0;
   int get _savedEvery => _repeat == _Repeat.every ? _every : 1;
 
-  void _save() {
+  Future<void> _save() async {
+    if (_saving) return;
     final name = _name.text.trim();
     if (name.isEmpty) {
       HapticFeedback.heavyImpact();
@@ -1476,12 +1586,14 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
     if (_repeat == _Repeat.days && _days == 0) _repeat = _Repeat.daily;
     _dropDrafts(keep: _photo);
     final supp = widget.supp;
-    final from = _from.isAfter(_today) || _repeat == _Repeat.every ? _from : null;
+    final from = _from != _today || _repeat == _Repeat.every ? _from : null;
     final until = _until;
     final amount = _parsed(_amount);
     final stock = _parsed(_stock);
+    final before = supp?.from;
+    String? id = supp?.id;
     if (supp == null) {
-      fit.addSupplement(name,
+      id = fit.addSupplement(name,
           amount: amount,
           unit: _unit,
           stock: stock,
@@ -1490,7 +1602,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
           days: _savedDays,
           every: _savedEvery,
           from: from,
-          until: until);
+          until: until)?.id;
     } else {
       fit.updateSupplement(
         supp.id,
@@ -1512,7 +1624,30 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       );
     }
     if (_at != null) fit.askAlarmPermission(force: true);
+    final earlier = from != null && from.isBefore(_today) && (before == null || from.isBefore(before));
+    final missed = id == null || !earlier ? 0 : fit.suppMissedSince(id);
+    var added = const <String>[];
+    if (missed > 0) {
+      _saving = true;
+      final yes = await askConfirm(
+        context,
+        title: t.suppHistoryTitle(t.shortDate(from!).replaceAll(' ', '\u00A0')),
+        body: t.suppHistoryBody(missed),
+        confirmLabel: t.suppHistoryYes,
+        cancelLabel: t.suppHistoryNo,
+      );
+      if (yes) added = fit.markSuppTakenSince(id!);
+    }
+    if (!mounted) return;
     Navigator.of(context).pop();
+    if (added.isNotEmpty) {
+      showNotchToast(context, t.suppHistoryDone(added.length),
+          subtitle: name,
+          icon: PhosphorIconsFill.checkCircle,
+          accent: context.gc.sage,
+          action: t.undo,
+          onTap: () => fit.unmarkSuppTaken(id!, added));
+    }
   }
 
   void _archive() {
@@ -1792,7 +1927,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
           icon: PhosphorIconsBold.calendarBlank,
           selected: fromCustom,
           onTap: () async {
-            final d = await _date(_from, _today);
+            final d = await _date(_from, _today.subtract(const Duration(days: 730)));
             if (d == null || !mounted) return;
             setState(() {
               _from = d;

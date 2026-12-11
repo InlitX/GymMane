@@ -69,7 +69,7 @@ class _FoodShelf extends StatelessWidget {
             SizedBox(
               width: 112,
               height: 56,
-              child: Stack(children: [
+              child: Stack(clipBehavior: Clip.none, children: [
                 for (final (i, c) in [FoodCat.fruit, FoodCat.meat, FoodCat.grain].indexed)
                   Positioned(left: i * 30.0, child: FoodSticker(photo: catPhoto(c), name: catName(c), size: 54)),
               ]),

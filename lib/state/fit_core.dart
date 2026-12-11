@@ -40,6 +40,8 @@ abstract class FitCore extends ChangeNotifier {
 
   void healthForget(LoggedSession s) {}
 
+  void afterSave() {}
+
   Future<void> stepsAllowed() async {}
 
   String route = 'home';
@@ -248,6 +250,7 @@ abstract class FitCore extends ChangeNotifier {
     } finally {
       _storing = null;
     }
+    afterSave();
   }
 
   Map<String, String>? _storing;
@@ -325,7 +328,9 @@ abstract class FitCore extends ChangeNotifier {
 
   int get routeDepth => _routeStack.length;
 
-  bool get showNav => const ['home', 'progress', 'exercises', 'settings'].contains(route);
+  String get navSlot => 'exercises';
+
+  bool get showNav => const ['home', 'progress', 'exercises', 'settings'].contains(route) || route == navSlot;
 
   void setUnits(String u) {
     units = u;

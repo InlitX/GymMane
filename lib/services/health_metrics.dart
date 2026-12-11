@@ -115,6 +115,28 @@ class HealthMetrics {
     }
   }
 
+  static Future<bool> writeFoods(List<Map<String, Object>> foods) async {
+    if (!onMobile) return false;
+    try {
+      return await _channel.invokeMethod<bool>('writeFoods', {'foods': foods}) ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
+  static Future<bool> deleteFoods(List<String> ids) async {
+    if (!onMobile) return false;
+    try {
+      return await _channel.invokeMethod<bool>('deleteFoods', {'ids': ids}) ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
   static Future<bool> deleteWorkout(String id) async {
     if (!onMobile) return false;
     try {

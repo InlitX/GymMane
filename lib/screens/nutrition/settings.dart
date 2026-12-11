@@ -96,6 +96,36 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
         GhostButton(label: t.mealAdd, icon: PhosphorIconsBold.plus, onTap: add),
         const SizedBox(height: 6),
         Text(t.mealsHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android && fit.stepsAvailable) ...[
+          label(t.hcSection),
+          ToolGroup([
+            ToolRow(
+              label: t.hcFoodWrite,
+              control: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () async {
+                  HapticFeedback.selectionClick();
+                  final ok = await fit.setHcFood(!fit.hcFood);
+                  if (!ok && context.mounted) {
+                    showNotchToast(context, t.healthLinkDenied,
+                        icon: PhosphorIconsFill.warningCircle,
+                        accent: gc.warn,
+                        action: t.healthOpenSettings,
+                        onTap: () => HealthSteps.openSettings());
+                  }
+                },
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(PhosphorIconsRegular.forkKnife, size: 15, color: fit.hcFood ? gc.accent : gc.textTertiary),
+                  const SizedBox(width: 12),
+                  TinySwitch(on: fit.hcFood),
+                ]),
+              ),
+            ),
+          ]),
+          const SizedBox(height: 6),
+          Text(t.hcFoodWriteHint,
+              textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        ],
       ]);
     });
 
@@ -371,7 +401,7 @@ Future<void> showNutritionAbout(BuildContext context) => _sheet<void>(context, (
         point(PhosphorIconsRegular.barbell, gc.accent, t.nutritionAboutWhatTitle, t.nutritionAboutWhat),
         point(PhosphorIconsRegular.shieldCheck, gc.sage, t.nutritionAboutScanTitle, t.nutritionAboutScan),
         point(PhosphorIconsRegular.deviceMobile, gc.protein, t.nutritionAboutLocalTitle, t.nutritionAboutLocal),
-        point(PhosphorIconsRegular.flask, gc.warn, t.nutritionAboutBetaTitle, t.nutritionAboutBeta),
+        point(PhosphorIconsRegular.lightbulb, gc.warn, t.nutritionAboutIdeasTitle, t.nutritionAboutBeta),
         const SizedBox(height: 24),
         PrimaryButton(label: t.nutritionAboutOk, onTap: () => Navigator.of(sheet).pop()),
         const SizedBox(height: 10),
