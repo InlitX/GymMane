@@ -6,12 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/program_templates.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/note.dart';
+import 'package:gymmane/services/heart_rate.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/watch_link.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/wear/wear_app.dart';
 import 'package:gymmane/wear/wear_shell.dart';
 import 'package:gymmane/wear/wear_sync.dart';
+import 'package:gymmane/wear/wear_weight_picker.dart';
 import 'package:gymmane/widgets/ui_kit.dart' show sentenceCase;
 import 'package:sync/sync.dart';
 
@@ -110,6 +112,15 @@ void main() {
 
     await _reveal(tester, _label(t.finishSession));
     await tester.tap(_label(t.finishSession).last);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(fit.isSessionComplete, isFalse, reason: 'un toque suelto no termina el entreno');
+    expect(_label(t.holdToFinish), findsOneWidget);
+
+    final hold = await tester.startGesture(tester.getCenter(_label(t.holdToFinish).last));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await hold.up();
     await tester.pump();
     expect(fit.isSessionComplete, isTrue);
 
@@ -119,6 +130,80 @@ void main() {
     expect(fit.session, isNull);
     expect(fit.sessions.length, 1);
     expect(tester.takeException(), isNull);
+  });
+
+  test('live heart rate keeps the workout average and peak, and files them once (#521)', () async {
+    final heart = HeartRate.instance..reset();
+    final id = _push();
+    fit.startRoutine(fit.routineById(id)!);
+    final s = fit.session!;
+    await heart.sync(owner: s, live: true, allowed: true);
+    for (final v in [12, 96, 110, 300, 124, 130]) {
+      heart.add(v);
+    }
+    expect(heart.bpm.value, 130);
+    expect(heart.stats, (avg: 115, max: 130));
+
+    fit.toggleSet(0, 0);
+    fit.skipRest();
+    fit.finishSession();
+    await heart.sync(owner: s, live: false, allowed: true);
+    expect(heart.bpm.value, isNull);
+    fit.fileHeart(heart.stats!);
+    expect(fit.filedSession!.hrAvg, 115);
+    expect(fit.filedSession!.hrMax, 130);
+    fit.fileHeart((avg: 1, max: 2));
+    expect(fit.filedSession!.hrAvg, 115, reason: 'no pisa lo ya guardado');
+    fit.saveAndExit();
+    expect(fit.sessions.first.hrMax, 130);
+
+    await heart.sync(owner: Object(), live: true, allowed: true);
+    expect(heart.stats, isNull, reason: 'otro entreno empieza de cero');
+    heart.reset();
+  });
+
+  test('the heart rate switch on the watch is saved', () {
+    expect(fit.wearHeart, isTrue);
+    fit.setWearHeart(false);
+    expect(fit.toJson()['wearHeart'], false);
+    fit.setWearHeart(true);
+    expect(fit.toJson().containsKey('wearHeart'), isFalse);
+  });
+
+  test('the weight picker splits and rebuilds values to its steps (#481)', () {
+    expect(WearWeightPicker.split(82.5, false), (82, 2));
+    expect(WearWeightPicker.split(82.3, false), (82, 1));
+    expect(WearWeightPicker.split(82.9, false), (83, 0));
+    expect(WearWeightPicker.split(45.5, true), (45, 1));
+    expect(WearWeightPicker.valueOf(82, 75), 82.75);
+  });
+
+  testWidgets('tapping the weight on the wrist opens the wheels and sets an exact weight (#481)', (tester) async {
+    _push();
+    fit.setUnits('kg');
+    await _pump(tester);
+    await _openSession(tester);
+    final before = fit.session!.exercises.first.sets.first.weight;
+    final shown = find.text(fit.weightValue(before));
+    await _reveal(tester, shown);
+    await tester.tap(shown.first);
+    await _settle(tester);
+    expect(find.byType(WearWeightPicker), findsOneWidget);
+
+    final wheels = find.byType(ListWheelScrollView);
+    await tester.drag(wheels.first, const Offset(0, -68 - 18.0));
+    await _settle(tester);
+    await tester.drag(wheels.last, const Offset(0, -34 - 18.0));
+    await _settle(tester);
+    await tester.tap(_label(t.done).last);
+    await _settle(tester);
+    expect(find.byType(WearWeightPicker), findsNothing);
+    final after = fit.session!.exercises.first.sets.first.weight;
+    expect(before, 20);
+    expect(after, closeTo(22.25, 0.01));
+    expect(tester.takeException(), isNull);
+    fit.discardSession();
+    await _settle(tester);
   });
 
   testWidgets('the routine note and the pinned note show under the exercise name', (tester) async {
