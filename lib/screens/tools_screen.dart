@@ -23,7 +23,7 @@ class ToolsScreen extends StatelessWidget {
       bottom: false,
       child: SingleChildScrollView(
         clipBehavior: Clip.none,
-        padding: wide ? const EdgeInsets.fromLTRB(32, 30, 32, 48) : const EdgeInsets.fromLTRB(20, 12, 20, 40),
+        padding: wide ? const EdgeInsets.fromLTRB(32, 30, 32, 48) : EdgeInsets.fromLTRB(20, 12, 20, 40 + NavTabScope.bottom(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

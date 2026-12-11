@@ -8,6 +8,7 @@ import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import 'nav_slot.dart';
 import '../l10n/l10n.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
@@ -668,8 +669,15 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
           if (currentChild != null) Positioned.fill(key: currentChild.key, child: currentChild),
         ],
       ),
-      child: KeyedSubtree(key: ValueKey(fit.route), child: _DesktopPage(route: fit.route, child: _screen())),
+      child: KeyedSubtree(key: ValueKey(fit.route), child: _DesktopPage(route: fit.route, child: _tabbed(_screen()))),
     );
+  }
+
+  Widget _tabbed(Widget screen) {
+    final tab = fit.route == fit.navSlot &&
+        fit.route != 'exercises' &&
+        !DesktopScope.wideFor(MediaQuery.sizeOf(context).width);
+    return tab ? NavTabScope(child: screen) : screen;
   }
 
   String? _compactTitle() => switch (fit.route) {
@@ -940,7 +948,7 @@ class _NavBarState extends State<_NavBar> {
   static const height = 68.0;
   static const _iw = 58.0;
   static const _fabW = 48.0;
-  static const _routes = ['home', 'progress', 'exercises', 'settings'];
+  static List<String> get _routes => ['home', 'progress', fit.navShown, 'settings'];
 
   double? _dragX;
   int? _hover;
@@ -961,7 +969,7 @@ class _NavBarState extends State<_NavBar> {
         _ => 3 * _iw + 4 * _gap + _fabW,
       };
 
-  void _go(int i) => [fit.goHome, fit.goProgress, fit.goExercises, fit.goSettings][i]();
+  void _go(int i) => [fit.goHome, fit.goProgress, fit.goNavSlot, fit.goSettings][i]();
 
   int _nearest(double x) {
     var best = 0;
@@ -1063,8 +1071,9 @@ class _NavBarState extends State<_NavBar> {
                       _item(context, 1, PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp, t.progress,
                           fit.goProgress),
                       _fab(context),
-                      _item(context, 2, PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell, t.exercises,
-                          fit.goExercises),
+                      _item(context, 2, navSlotIcon(fit.navShown), navSlotIcon(fit.navShown, filled: true),
+                          navSlotLabel(fit.navShown), () => _slotTap(context),
+                          slot: true),
                       _item(context, 3, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),
                           fit.goSettings),
                     ],
@@ -1077,7 +1086,18 @@ class _NavBarState extends State<_NavBar> {
       );
   }
 
-  Widget _item(BuildContext context, int index, IconData icon, IconData iconFill, String label, VoidCallback onTap) {
+  void _slotTap(BuildContext context) {
+    if (fit.route != fit.navShown) {
+      fit.goNavSlot();
+      return;
+    }
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return;
+    showNavSlotMenu(context, box.localToGlobal(Offset.zero) & box.size);
+  }
+
+  Widget _item(BuildContext context, int index, IconData icon, IconData iconFill, String label, VoidCallback onTap,
+      {bool slot = false}) {
     final gc = context.gc;
     final selected = _selectedIndex == index;
     final lifted = selected && _dragX != null;
@@ -1118,6 +1138,11 @@ class _NavBarState extends State<_NavBar> {
                 children: [
                   Opacity(opacity: 0.7 * (1 - v), child: Icon(icon, size: 24, color: gc.text)),
                   Opacity(opacity: v, child: Icon(iconFill, size: 24, color: gc.text)),
+                  if (slot)
+                    Transform.translate(
+                      offset: const Offset(19, 0),
+                      child: Icon(PhosphorIconsBold.caretUpDown, size: 10, color: gc.text.withValues(alpha: 0.35 + 0.35 * v)),
+                    ),
                 ],
               ),
             ),

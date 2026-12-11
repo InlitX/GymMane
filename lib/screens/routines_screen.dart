@@ -228,7 +228,7 @@ class RoutinesScreen extends StatelessWidget {
       child: SingleChildScrollView(
         key: const PageStorageKey('routines'),
         clipBehavior: Clip.none,
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+        padding: EdgeInsets.fromLTRB(20, 12, 20, 40 + NavTabScope.bottom(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: riseAll([

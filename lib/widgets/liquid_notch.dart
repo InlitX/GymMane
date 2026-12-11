@@ -322,7 +322,7 @@ Future<void> showNotchToast(
     accent: accent,
     action: action,
     onTap: onTap,
-    duration: duration ?? Duration(milliseconds: math.max(2200, 900 + words * 330)),
+    duration: duration ?? Duration(milliseconds: math.max(action == null ? 2200 : 5000, 900 + words * 330)),
     themes: InheritedTheme.capture(from: context, to: overlay.context),
     reducedMotion: MediaQuery.maybeOf(context)?.disableAnimations ?? false,
   );

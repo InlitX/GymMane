@@ -649,6 +649,19 @@ class RoundBtn extends StatelessWidget {
       );
 }
 
+class NavTabScope extends InheritedWidget {
+  const NavTabScope({super.key, required super.child});
+
+  static const room = 96.0;
+
+  static bool of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<NavTabScope>() != null;
+
+  static double bottom(BuildContext context) => of(context) ? room : 0;
+
+  @override
+  bool updateShouldNotify(NavTabScope old) => false;
+}
+
 class ScreenHeader extends StatelessWidget {
   const ScreenHeader({
     super.key,
@@ -672,10 +685,13 @@ class ScreenHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    final tab = NavTabScope.of(context);
     return Row(
       children: [
-        RoundBtn(icon: Ic.chevronLeft, onTap: onBack),
-        const SizedBox(width: 12),
+        if (!tab) ...[
+          RoundBtn(icon: Ic.chevronLeft, onTap: onBack),
+          const SizedBox(width: 12),
+        ],
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

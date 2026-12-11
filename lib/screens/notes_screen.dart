@@ -97,7 +97,7 @@ class NotesScreen extends StatelessWidget {
               child: visible.isEmpty
                   ? _empty(gc)
                   : ListView(
-                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
+                      padding: EdgeInsets.fromLTRB(20, 14, 20, 32 + NavTabScope.bottom(context)),
                       children: _groupedGrid(gc, visible, showExercise: showExercise),
                     ),
             ),
