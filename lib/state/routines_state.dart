@@ -995,6 +995,121 @@ mixin RoutinesState on FitCore, LibraryState {
     notifyListeners();
   }
 
+  List<List<String>> _routineBlocks(Routine r) {
+    final out = <List<String>>[];
+    var open = false;
+    for (final slot in r.exerciseIds) {
+      if (open) {
+        out.last.add(slot);
+      } else {
+        out.add([slot]);
+      }
+      open = r.chained.contains(slot);
+    }
+    return out;
+  }
+
+  bool _arrangeable(List<String> block) => block.every((slot) {
+        final ex = exerciseById(slotExercise(slot));
+        return ex != null && countsForMuscles(ex.id);
+      });
+
+  ({Set<String> main, Set<String> side}) _blockMuscles(List<String> block) {
+    final main = <String>{};
+    final side = <String>{};
+    for (final slot in block) {
+      final ex = exerciseById(slotExercise(slot));
+      if (ex == null) continue;
+      main.add(ex.primary);
+      side.addAll(ex.secondary);
+    }
+    return (main: main, side: side.difference(main));
+  }
+
+  int _muscleClash(List<String> a, List<String> b) {
+    final x = _blockMuscles(a);
+    final y = _blockMuscles(b);
+    return 2 * x.main.intersection(y.main).length +
+        x.main.intersection(y.side).length +
+        y.main.intersection(x.side).length;
+  }
+
+  VoidCallback _arrangeUndo(Routine r) {
+    final ids = [...r.exerciseIds];
+    final chained = {...r.chained};
+    final jumped = {...r.jumped};
+    return () {
+      r.exerciseIds
+        ..clear()
+        ..addAll(ids);
+      r.chained
+        ..clear()
+        ..addAll(chained);
+      r.jumped
+        ..clear()
+        ..addAll(jumped);
+      persistNow();
+      notifyListeners();
+    };
+  }
+
+  bool canArrangeRoutine(Routine r) => _routineBlocks(r).where(_arrangeable).length >= 3;
+
+  VoidCallback? spreadRoutineMuscles(String routineId) {
+    final r = _routine(routineId);
+    if (r == null) return null;
+    final blocks = _routineBlocks(r);
+    final spots = [for (var i = 0; i < blocks.length; i++) if (_arrangeable(blocks[i])) i];
+    if (spots.length < 3) return null;
+    final pool = [for (final i in spots) blocks[i]];
+    final order = [pool.removeAt(0)];
+    while (pool.isNotEmpty) {
+      var best = 0;
+      var low = _muscleClash(order.last, pool[0]);
+      for (var i = 1; i < pool.length && low > 0; i++) {
+        final c = _muscleClash(order.last, pool[i]);
+        if (c < low) {
+          low = c;
+          best = i;
+        }
+      }
+      order.add(pool.removeAt(best));
+    }
+    for (var k = 0; k < spots.length; k++) {
+      blocks[spots[k]] = order[k];
+    }
+    final next = [for (final b in blocks) ...b];
+    if (listEquals(next, r.exerciseIds)) return null;
+    final undo = _arrangeUndo(r);
+    r.exerciseIds
+      ..clear()
+      ..addAll(next);
+    persistNow();
+    notifyListeners();
+    return undo;
+  }
+
+  ({int pairs, VoidCallback undo})? pairRoutineSupersets(String routineId) {
+    final r = _routine(routineId);
+    if (r == null) return null;
+    final blocks = _routineBlocks(r);
+    final pick = <String>[];
+    for (var i = 0; i < blocks.length - 1; i++) {
+      final a = blocks[i];
+      final b = blocks[i + 1];
+      if (a.length != 1 || b.length != 1 || !_arrangeable(a) || !_arrangeable(b)) continue;
+      if (_muscleClash(a, b) > 0) continue;
+      pick.add(a.single);
+      i++;
+    }
+    if (pick.isEmpty) return null;
+    final undo = _arrangeUndo(r);
+    r.chained.addAll(pick);
+    persistNow();
+    notifyListeners();
+    return (pairs: pick.length, undo: undo);
+  }
+
   void bumpRoutineSets(String routineId, String exId, int delta) {
     final r = _routine(routineId);
     if (r == null || !r.exerciseIds.contains(exId)) return;

@@ -22,6 +22,7 @@ import '../widgets/set_kind.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/ui_kit.dart';
+import 'circuit_screen.dart' show pickCircuitExercise;
 import 'exercises_screen.dart';
 import 'ladder_sheet.dart';
 import 'plan_import_sheet.dart';
@@ -282,7 +283,26 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         const SizedBox(height: 12),
         _BodyMap(routine: routine),
         const SizedBox(height: 24),
-        _label(gc, t.exercisesWithCount(count)),
+        Row(children: [
+          Expanded(child: _label(gc, t.exercisesWithCount(count))),
+          if (fit.canArrangeRoutine(routine))
+            Semantics(
+              button: true,
+              label: t.arrangeTitle,
+              child: Pressable(
+                scale: 0.92,
+                onTap: () => _arrange(routine),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 4, 4),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(PhosphorIconsRegular.magicWand, size: 15, color: gc.accent),
+                    const SizedBox(width: 6),
+                    Text(t.arrangeAction, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent)),
+                  ]),
+                ),
+              ),
+            ),
+        ]),
         const SizedBox(height: 12),
         if (routine.exerciseIds.isEmpty)
           Padding(
@@ -468,6 +488,46 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             ? fit.distanceUnit
             : '';
     return unit.isEmpty ? parts.join(' · ') : '${parts.join(' · ')} $unit';
+  }
+
+  void _arrange(Routine routine) {
+    void done(BuildContext sheet, String title, VoidCallback? undo) {
+      Navigator.of(sheet).pop();
+      HapticFeedback.lightImpact();
+      showNotchToast(
+        context,
+        undo == null ? t.arrangeNothing : title,
+        icon: PhosphorIconsFill.magicWand,
+        action: undo == null ? null : t.undo,
+        onTap: undo,
+      );
+    }
+
+    showAppSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheet) => AppSheet(children: [
+        SheetTitle(t.arrangeTitle),
+        const SizedBox(height: 16),
+        OptionGroup([
+          OptionItem(
+            t.arrangeSpread,
+            icon: PhosphorIconsRegular.shuffle,
+            detail: t.arrangeSpreadHint,
+            onTap: () => done(sheet, t.arrangeSpreadDone, fit.spreadRoutineMuscles(routine.id)),
+          ),
+          OptionItem(
+            t.arrangePair,
+            icon: PhosphorIconsRegular.link,
+            detail: t.arrangePairHint,
+            onTap: () {
+              final made = fit.pairRoutineSupersets(routine.id);
+              done(sheet, t.arrangePairDone(made?.pairs ?? 0), made?.undo);
+            },
+          ),
+        ]),
+      ]),
+    );
   }
 
   void _remove(String slot, Exercise ex) {
@@ -1114,6 +1174,15 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                     fit.toggleRoutineAlt(routineId, slot, e.id);
                   },
                 ),
+              OptionItem(
+                t.searchAllExercises,
+                icon: PhosphorIconsRegular.magnifyingGlass,
+                onTap: () async {
+                  final id = await pickCircuitExercise(sheet, title: t.altsTitle);
+                  if (id == null || id == ex.id || chosen.contains(id)) return;
+                  fit.toggleRoutineAlt(routineId, slot, id);
+                },
+              ),
             ]),
             const SizedBox(height: 16),
             PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),

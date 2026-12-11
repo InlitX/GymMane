@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
 import '../models/workout.dart';
+import '../services/heart_rate.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -141,7 +142,7 @@ class SessionScreen extends StatelessWidget {
                       child: _guard(
                         locked,
                         GestureDetector(
-                          onTap: () => showExercisePreview(context, def),
+                          onTap: () => showExercisePreview(context, def, details: true),
                           child: ExerciseMedia(
                               ex: def, height: 104, radius: 18, live: true, loops: loops),
                         ),
@@ -156,7 +157,7 @@ class SessionScreen extends StatelessWidget {
                 _guard(
                   locked,
                   GestureDetector(
-                    onTap: () => showExercisePreview(context, def),
+                    onTap: () => showExercisePreview(context, def, details: true),
                     child: ExerciseMedia(ex: def, height: 170, live: true, loops: loops),
                   ),
                 ),
@@ -399,7 +400,7 @@ class SessionScreen extends StatelessWidget {
               _guard(
                 locked,
                 GestureDetector(
-                  onTap: def == null ? null : () => showExercisePreview(context, def),
+                  onTap: def == null ? null : () => showExercisePreview(context, def, details: true),
                   child: SizedBox(
                     width: 46,
                     height: 46,
@@ -1292,6 +1293,24 @@ class SessionScreen extends StatelessWidget {
     ]);
   }
 
+  Widget _liveBpm(GymColors gc) => ValueListenableBuilder<int?>(
+        valueListenable: HeartRate.strap.bpm,
+        builder: (_, bpm, _) => bpm == null
+            ? const SizedBox.shrink()
+            : Semantics(
+                label: '$bpm ${t.healthBpm}',
+                excludeSemantics: true,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 12),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(PhosphorIconsRegular.heart, size: 15, color: gc.textSecondary),
+                    const SizedBox(width: 6),
+                    RollingText('$bpm', style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
+                  ]),
+                ),
+              ),
+      );
+
   Widget _liveBar(GymColors gc, bool locked) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1324,6 +1343,7 @@ class SessionScreen extends StatelessWidget {
             ]),
           ),
         Row(children: [
+          _liveBpm(gc),
           _ticking(() => RollingText(fit.elapsedLabel,
               style: AppTheme.f(18,
                   weight: FontWeight.w700, color: fit.sessionPaused ? gc.textSecondary : gc.text))),
@@ -2321,10 +2341,6 @@ class SessionScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Rise(index: 3, child: SessionFeelCard(fit.filedSession!)),
             ],
-            if (fit.progressionLevelUpHint() case final progHint?) ...[
-              const SizedBox(height: 10),
-              Rise(index: 3, child: _progressionLevelCard(gc, progHint)),
-            ],
             if (fit.askCheckIn && fit.filedSession != null) ...[
               const SizedBox(height: 10),
               Rise(index: 3, child: CheckInCard(fit.filedSession!)),
@@ -2762,34 +2778,6 @@ class SessionScreen extends StatelessWidget {
       ]),
     );
   }
-
-  Widget _progressionLevelCard(GymColors gc, ({String title, String body}) hint) => SoftCard(
-        radius: 16,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(PhosphorIconsFill.arrowCircleUp, size: 20, color: gc.sage),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    hint.title,
-                    style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    hint.body,
-                    style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
 
   Widget _levelUpCard(BuildContext context, GymColors gc, ({Exercise from, Exercise to, int reps}) level) {
     final inRoutine = fit.levelUpInRoutine;

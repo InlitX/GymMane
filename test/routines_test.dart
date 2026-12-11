@@ -745,5 +745,58 @@ void main() {
           '{"name":"Barbell Bench Press","sets":2}]}]}');
       expect(plans.single.items.length, 3);
     });
+
+    test('arrange spreads the muscles and makes supersets, both with undo (#494)', () {
+      final bench = idOf('Barbell Bench Press');
+      final incline = idOf('Incline Dumbbell Press');
+      final squat = idOf('Barbell Squat');
+      final row = idOf('Barbell Row');
+      final r = _arrangeRoutine([bench, incline, squat, row]);
+      expect(fit.exerciseById(bench)!.primary, fit.exerciseById(incline)!.primary);
+      expect(fit.canArrangeRoutine(r), isTrue);
+
+      final undo = fit.spreadRoutineMuscles(r.id);
+      expect(undo, isNotNull);
+      expect(r.exerciseIds.first, bench);
+      final order = [for (final s in r.exerciseIds) fit.exerciseById(slotExercise(s))!.primary];
+      for (var i = 1; i < order.length; i++) {
+        expect(order[i], isNot(order[i - 1]));
+      }
+      expect(fit.spreadRoutineMuscles(r.id), isNull, reason: 'ya ordenada, no cambia nada');
+
+      final made = fit.pairRoutineSupersets(r.id);
+      expect(made, isNotNull);
+      expect(made!.pairs, greaterThan(0));
+      for (final slot in r.chained) {
+        final i = r.exerciseIds.indexOf(slot);
+        final a = fit.exerciseById(slotExercise(slot))!;
+        final b = fit.exerciseById(slotExercise(r.exerciseIds[i + 1]))!;
+        expect(a.primary, isNot(b.primary));
+      }
+      made.undo();
+      expect(r.chained, isEmpty);
+      undo!();
+      expect(r.exerciseIds, [bench, incline, squat, row]);
+    });
+
+    test('arrange leaves cardio and stretches where they are', () {
+      final run = idOf('Treadmill');
+      final bench = idOf('Barbell Bench Press');
+      final incline = idOf('Incline Dumbbell Press');
+      final squat = idOf('Barbell Squat');
+      final r = _arrangeRoutine([run, bench, incline, squat]);
+      expect(fit.countsForMuscles(run), isFalse);
+      fit.spreadRoutineMuscles(r.id);
+      expect(r.exerciseIds.first, run);
+      expect(r.exerciseIds, [run, bench, squat, incline]);
+    });
   });
+}
+
+Routine _arrangeRoutine(List<String> ids) {
+  final id = fit.createRoutine('Arrange');
+  for (final ex in ids) {
+    fit.toggleRoutineExercise(id, ex);
+  }
+  return fit.routines.firstWhere((r) => r.id == id);
 }

@@ -130,4 +130,51 @@ void main() {
       expect(fit.sessions.single, s);
     });
   });
+  group('#540 #539 #507 history fixes', () {
+    test('a past set can become a warm-up and stops counting', () {
+      final s = log();
+      final e = s.exercises.single;
+      fit.setLoggedKind(e, 0, SetKind.warmup);
+      expect(e.sets[0].kind, SetKind.warmup);
+      expect(e.sets[0].reps, 10);
+      expect(s.volume, 8 * 70);
+    });
+
+    test('a whole workout can be marked as warm-up and undone', () {
+      final s = log();
+      expect(fit.allWarmup(s), false);
+      fit.setAllWarmup(s, true);
+      expect(fit.allWarmup(s), true);
+      expect(s.volume, 0);
+      fit.setAllWarmup(s, false);
+      expect(fit.allWarmup(s), false);
+      expect(s.volume, 10 * 60 + 8 * 70);
+    });
+
+    test('a past workout becomes a routine with its sets planned', () {
+      final s = log(sets: [LoggedSet(5, 40, kind: SetKind.warmup), LoggedSet(8, 70)]);
+      final id = fit.routineFromLogged(s, 'Push');
+      final r = fit.routines.firstWhere((r) => r.id == id);
+      expect(r.name, 'Push');
+      final slot = r.exerciseIds.single;
+      final plan = fit.plannedSets(r, slot);
+      expect(plan.length, 2);
+      expect(plan[0].kind, SetKind.warmup);
+      expect(plan[1].reps, 8);
+      expect(plan[1].weightKg, 70);
+    });
+
+    test('two workouts on the same day give one point with the best set', () {
+      final now = DateTime.now();
+      final day = DateTime(now.year, now.month, now.day, 9);
+      fit.sessions.add(LoggedSession(day, 600, [LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(10, 20)])]));
+      fit.sessions.add(LoggedSession(day.add(const Duration(hours: 1)), 1800,
+          [LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(5, 100)])]));
+      final top = fit.exerciseSeries(bench.id, TrendKind.top);
+      expect(top.length, 1);
+      expect(top.single.value, 100);
+      final sets = fit.exerciseSeries(bench.id, TrendKind.sets);
+      expect(sets.single.value, 2);
+    });
+  });
 }

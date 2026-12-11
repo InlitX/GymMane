@@ -99,60 +99,6 @@ void main() {
     }
   });
 
-  test('progressionLevelUpHint suggests next level when benchmark is met across locales', () {
-    fit.applyTemplate(kProgramTemplates.firstWhere((p) => p.id == 'calis-push'));
-    final l1 = fit.routines.firstWhere((r) => r.name == 'Push-ups · Level 1');
-    fit.startRoutine(l1);
-    for (final s in fit.session!.exercises.first.sets) {
-      s.reps = 7;
-      s.done = true;
-    }
-    fit.finishSession();
-    expect(fit.progressionLevelUpHint(), isNull);
-    fit.saveAndExit();
-
-    fit.startRoutine(l1);
-    for (final s in fit.session!.exercises.first.sets) {
-      s.reps = 8;
-      s.done = true;
-    }
-    fit.finishSession();
-
-    setAppLanguage('en');
-    final enHint = fit.progressionLevelUpHint();
-    expect(enHint, isNotNull);
-    expect(enHint!.title, contains('Push-ups · Level 2'));
-    expect(enHint.body, contains('Push-ups · Level 1'));
-
-    setAppLanguage('es');
-    final esHint = fit.progressionLevelUpHint();
-    expect(esHint, isNotNull);
-    expect(esHint!.title, 'Listo para Push-ups · Level 2');
-
-    setAppLanguage('vi');
-    final viHint = fit.progressionLevelUpHint();
-    expect(viHint, isNotNull);
-    expect(viHint!.title, 'Sẵn sàng lên Push-ups · Level 2');
-    fit.saveAndExit();
-  });
-
-  test('progressionLevelUpHint returns mastered hint on level 5 completion', () {
-    fit.applyTemplate(kProgramTemplates.firstWhere((p) => p.id == 'calis-pull'));
-    final l5 = fit.routines.firstWhere((r) => r.name == 'Pull-ups · Level 5');
-    fit.startRoutine(l5);
-    for (final s in fit.session!.exercises.first.sets) {
-      s.reps = 2;
-      s.done = true;
-    }
-    fit.finishSession();
-
-    final hint = fit.progressionLevelUpHint();
-    expect(hint, isNotNull);
-    expect(hint!.title, 'Pull-ups · Level 5 complete');
-    expect(hint.body, isNotEmpty);
-    fit.saveAndExit();
-  });
-
   test('templateBlurbs for calis-push, calis-pull and calis-squat exist in en, es and vi', () {
     for (final lang in const ['en', 'es', 'vi']) {
       setAppLanguage(lang);

@@ -398,6 +398,7 @@ void main() {
       });
 
       test('si cumpliste todas las repes propone subir', () {
+        fit.toggleProgress(bench());
         logBenchSets([(10, 60), (10, 60), (10, 60)]);
         final next = fit.nextTarget(bench())!;
         expect(next.up, isTrue);
@@ -440,7 +441,17 @@ void main() {
         final next = fit.nextTarget(pushUp)!;
         expect(next.up, isTrue);
         expect(next.reps, 13);
+        expect(fit.nextTargetLabel(pushUp), isNull);
+        expect(fit.lastSummaryFor(pushUp), '12 reps');
+        fit.toggleProgress(pushUp);
         expect(fit.nextTargetLabel(pushUp), '13 reps');
+      });
+
+      test('#554 con la progresión apagada no enseña la próxima', () {
+        logBenchSets([(10, 60), (10, 60)]);
+        expect(fit.hasProgress(bench()), isFalse);
+        expect(fit.nextTargetLabel(bench()), isNull);
+        expect(fit.lastSummaryFor(bench()), '60×10 · 60×10');
       });
     });
   });

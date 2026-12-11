@@ -18,20 +18,21 @@ import 'ui_kit.dart';
 import 'local_image.dart';
 
 Future<void> showExercisePreview(BuildContext context, Exercise ex,
-    {bool suggestions = false, ValueGetter<bool>? added, VoidCallback? onAdd}) {
+    {bool suggestions = false, bool details = false, ValueGetter<bool>? added, VoidCallback? onAdd}) {
   HapticFeedback.selectionClick();
   FocusManager.instance.primaryFocus?.unfocus();
   return showAppDialog<void>(
     context: context,
-    builder: (_) => _ExercisePreview(ex: ex, suggestions: suggestions, added: added, onAdd: onAdd),
+    builder: (_) => _ExercisePreview(ex: ex, suggestions: suggestions, details: details, added: added, onAdd: onAdd),
   );
 }
 
 class _ExercisePreview extends StatefulWidget {
-  const _ExercisePreview({required this.ex, required this.suggestions, this.added, this.onAdd});
+  const _ExercisePreview({required this.ex, required this.suggestions, this.details = false, this.added, this.onAdd});
 
   final Exercise ex;
   final bool suggestions;
+  final bool details;
   final ValueGetter<bool>? added;
   final VoidCallback? onAdd;
 
@@ -180,6 +181,7 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
                 ),
               ),
               if (widget.suggestions) _suggestRow(gc),
+              if (widget.details) _detailsRow(gc),
             ],
           ),
         ),
@@ -216,6 +218,26 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
               child: Text(t.suggestInWorkouts, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
             ),
             TinySwitch(on: fit.suggests(ex.id)),
+          ]),
+        ),
+      );
+
+  Widget _detailsRow(GymColors gc) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          Navigator.of(context).pop();
+          fit.openExercise(ex.id);
+        },
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+          decoration: BoxDecoration(border: Border(top: BorderSide(color: gc.border))),
+          child: Row(children: [
+            Icon(PhosphorIconsRegular.slidersHorizontal, size: 18, color: gc.textSecondary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(t.openExerciseSettings, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+            ),
+            Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
           ]),
         ),
       );

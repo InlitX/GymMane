@@ -442,15 +442,17 @@ class _CircuitEditorState extends State<_CircuitEditor> {
   }
 }
 
-Future<String?> pickCircuitExercise(BuildContext context) => showAppSheet<String>(
+Future<String?> pickCircuitExercise(BuildContext context, {String? title}) => showAppSheet<String>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => const _ExercisePick(),
+      builder: (_) => _ExercisePick(title: title),
     );
 
 class _ExercisePick extends StatefulWidget {
-  const _ExercisePick();
+  const _ExercisePick({this.title});
+
+  final String? title;
 
   @override
   State<_ExercisePick> createState() => _ExercisePickState();
@@ -486,7 +488,7 @@ class _ExercisePickState extends State<_ExercisePick> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const SheetHandle(),
           const SizedBox(height: 16),
-          SheetTitle(t.circuitPickExercise),
+          SheetTitle(widget.title ?? t.circuitPickExercise),
           const SizedBox(height: 14),
           SearchField(
             controller: _q,
