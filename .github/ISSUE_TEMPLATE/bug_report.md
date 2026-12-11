@@ -13,6 +13,9 @@ labels: bug
 **Your phone** (model + Android version):
 
 
+**GymMane version** (Settings › About GymMane):
+
+
 **Photo or video** (if you can, drag it here):
 
 
