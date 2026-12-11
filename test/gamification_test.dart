@@ -5,6 +5,7 @@ import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
+import 'package:gymmane/services/workout_import.dart';
 import 'package:gymmane/services/train_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/medal_shelf.dart';
@@ -103,5 +104,40 @@ void main() {
     expect(find.text(t.awardsTitle), findsNothing);
 
     await tester.pumpWidget(const SizedBox());
+  });
+  test('records are counted each time a best is beaten, not once per exercise', () {
+    final now = DateTime.now();
+    for (final (i, kg) in [60.0, 62.5, 62.5, 65.0].indexed) {
+      fit.sessions.add(LoggedSession(now.subtract(Duration(days: 10 - i)), 1800, [
+        LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(8, kg)]),
+      ]));
+    }
+    expect(fit.awardValue(AwardId.records100), 2);
+  });
+
+  test('cardio km, heavy day and early starts feed their medals', () {
+    final day = DateTime.now().subtract(const Duration(days: 2));
+    final start = DateTime(day.year, day.month, day.day, 6, 30);
+    fit.sessions.add(LoggedSession(start.add(const Duration(hours: 1)), 3600, [
+      LoggedExercise('run', 'Run', 'cardio', [LoggedSet(0, 0, sec: 1500, km: 5.4)]),
+      LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [for (var i = 0; i < 10; i++) LoggedSet(10, 100)]),
+    ]));
+    fit.refreshAwards(silent: true);
+    expect(fit.hasAward(AwardId.km5), isTrue);
+    expect(fit.hasAward(AwardId.km21), isFalse);
+    expect(fit.hasAward(AwardId.heavyDay), isTrue);
+    expect(fit.awardValue(AwardId.earlyBird), 1);
+  });
+
+  test('imported workouts keep their start time and earn medals quietly', () {
+    final start = DateTime.now().subtract(const Duration(days: 3));
+    final run = ParsedSession(DateTime(start.year, start.month, start.day, 23, 30), 3600);
+    run.exercises.add(ParsedExercise('Running', null)..sets.add(ParsedSet(0, 0, sec: 3600, km: 6)));
+    expect(fit.importParsedSessions([run]), 1);
+    final s = fit.sessions.single;
+    expect(s.day, run.date);
+    expect(fit.hasAward(AwardId.km5), isTrue);
+    expect(fit.pendingAwards, isEmpty);
+    expect(fit.importParsedSessions([run]), 0, reason: 'reimporting the same file adds nothing');
   });
 }

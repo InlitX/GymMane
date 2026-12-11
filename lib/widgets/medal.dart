@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:io' as io;
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -15,11 +17,12 @@ import '../theme/app_theme.dart';
 const double _restTilt = 0.13;
 
 class Medal extends StatelessWidget {
-  const Medal({super.key, required this.id, required this.size, this.locked = false});
+  const Medal({super.key, required this.id, required this.size, this.locked = false, this.decode});
 
   final AwardId id;
   final double size;
   final bool locked;
+  final double? decode;
 
   static bool _warm = false;
   static bool paused = false;
@@ -63,40 +66,25 @@ class Medal extends StatelessWidget {
       height: size,
       fit: BoxFit.contain,
       filterQuality: FilterQuality.medium,
-      cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
+      cacheWidth: ((decode ?? size) * MediaQuery.devicePixelRatioOf(context)).round(),
+      gaplessPlayback: true,
     );
   }
 }
 
-Future<ui.FragmentProgram>? _programOnce;
-final Map<int, Future<ui.Image>> _iconCache = {};
-
-Future<ui.Image> _iconImage(IconData icon) {
-  return _iconCache.putIfAbsent(icon.codePoint, () async {
-    const px = 384.0;
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder);
-    final painter = TextPainter(
-      text: TextSpan(
-        text: String.fromCharCode(icon.codePoint),
-        style: TextStyle(
-          fontSize: px * 0.84,
-          fontFamily: icon.fontFamily,
-          package: icon.fontPackage,
-          color: const Color(0xFFFFFFFF),
-          height: 1,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    painter.paint(canvas, Offset((px - painter.width) / 2, (px - painter.height) / 2));
-    return recorder.endRecording().toImage(px.toInt(), px.toInt());
-  });
+Future<ui.Image> _assetImage(String path) async {
+  final data = await rootBundle.load(path);
+  final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
+  final frame = await codec.getNextFrame();
+  codec.dispose();
+  return frame.image;
 }
+
+Future<ui.FragmentProgram>? _programOnce;
 
 Future<ui.Image> _backImage(String? handle, String title, String? date) {
   const px = 448.0;
-  const width = px * 0.76;
+  const width = px * 0.66;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
 
@@ -135,9 +123,66 @@ Future<ui.Image> _backImage(String? handle, String title, String? date) {
   return recorder.endRecording().toImage(px.toInt(), px.toInt());
 }
 
-typedef _SpinParts = ({ui.FragmentProgram program, ui.Image icon, ui.Image back});
+typedef _SpinParts = ({ui.FragmentProgram program, List<ui.Image> maps, ui.Image text});
+
+void _drop(_SpinParts parts) {
+  for (final m in parts.maps) {
+    m.dispose();
+  }
+  parts.text.dispose();
+}
+
+const _keep = 4;
+const _thumbSpan = 2.63;
+const _view = 0.30;
 
 final Map<AwardId, _SpinParts> _ready = {};
+final Map<AwardId, Future<_SpinParts?>> _loading = {};
+bool _shelfWarm = false;
+
+_SpinParts _clone(_SpinParts parts) =>
+    (program: parts.program, maps: [for (final m in parts.maps) m.clone()], text: parts.text.clone());
+
+void _remember(AwardId id, _SpinParts parts) {
+  final old = _ready.remove(id);
+  if (old != null && old != parts) _drop(old);
+  _ready[id] = parts;
+  while (_ready.length > _keep) {
+    _drop(_ready.remove(_ready.keys.first)!);
+  }
+}
+
+_SpinParts? _cached(AwardId id) {
+  final have = _ready.remove(id);
+  if (have != null) _ready[id] = have;
+  return have;
+}
+
+Future<_SpinParts?> _fetch(AwardId id) {
+  final have = _cached(id);
+  if (have != null) return Future.value(have);
+  return _loading[id] ??= _partsFor(id).then<_SpinParts?>((parts) {
+    _loading.remove(id);
+    _remember(id, parts);
+    return parts;
+  }, onError: (Object _) {
+    _loading.remove(id);
+    return null;
+  });
+}
+
+void warmMedalSpins(List<AwardId> ids) {
+  if (_shelfWarm || ids.isEmpty) return;
+  _shelfWarm = true;
+  if (_underTest) return;
+  Future<void>.delayed(const Duration(milliseconds: 1200), () async {
+    for (final id in ids.take(_keep)) {
+      await _fetch(id);
+    }
+  });
+}
+
+final bool _underTest = !kIsWeb && io.Platform.environment.containsKey('FLUTTER_TEST');
 
 Future<ui.Image> _backFor(AwardId id) {
   final at = fit.awardWonAt(id);
@@ -148,25 +193,48 @@ Future<ui.Image> _backFor(AwardId id) {
   );
 }
 
-Future<void> prepareMedalSpin(AwardId id) async {
-  if (_ready.containsKey(id)) return;
-  try {
-    final program = await (_programOnce ??= ui.FragmentProgram.fromAsset('assets/shaders/medal.frag'));
-    final icon = await _iconImage(medalLook(id).icon);
-    final back = await _backFor(id);
-    final shader = program.fragmentShader();
-    final pose = _Pose();
-    final recorder = ui.PictureRecorder();
-    _MedalPainter(shader: shader, icon: icon, back: back, look: medalLook(id), pose: pose, locked: false)
-        .paint(Canvas(recorder), const Size(48, 48));
-    final warm = await recorder.endRecording().toImage(48, 48);
-    warm.dispose();
-    shader.dispose();
-    pose.dispose();
-    _ready[id]?.back.dispose();
-    _ready[id] = (program: program, icon: icon, back: back);
-  } catch (_) {}
+Future<_SpinParts> _partsFor(AwardId id) async {
+  final results = await Future.wait<Object>([
+    _programOnce ??= ui.FragmentProgram.fromAsset('assets/shaders/medal3d.frag'),
+    _backFor(id),
+    for (final k in medal3dMaps) _assetImage(medal3dAsset(id, k)),
+  ]);
+  final parts = (
+    program: results[0] as ui.FragmentProgram,
+    maps: [for (final m in results.skip(2)) m as ui.Image],
+    text: results[1] as ui.Image,
+  );
+  await _warmPipeline(parts);
+  return parts;
 }
+
+bool _pipelineWarm = false;
+
+Future<void> _warmPipeline(_SpinParts parts) async {
+  if (_pipelineWarm) return;
+  _pipelineWarm = true;
+  final shader = parts.program.fragmentShader();
+  final recorder = ui.PictureRecorder();
+  const size = Size(4, 4);
+  final pose = _Pose();
+  _MedalPainter(
+    shader: shader,
+    parts: parts,
+    ink: 0,
+    span: 2.2,
+    zoom: 1,
+    pose: pose,
+    locked: false,
+  ).paint(Canvas(recorder), size);
+  pose.dispose();
+  final picture = recorder.endRecording();
+  final image = await picture.toImage(4, 4);
+  image.dispose();
+  picture.dispose();
+  shader.dispose();
+}
+
+Future<void> prepareMedalSpin(AwardId id) => _fetch(id);
 
 class MedalSpin extends StatefulWidget {
   const MedalSpin({
@@ -191,9 +259,8 @@ class MedalSpin extends StatefulWidget {
 class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMixin {
   final _pose = _Pose();
   late final Ticker _ticker = createTicker(_tick);
+  _SpinParts? _parts;
   ui.FragmentShader? _shader;
-  ui.Image? _icon;
-  ui.Image? _back;
   Duration _last = Duration.zero;
   double _yaw = 0;
   double _yawVel = 0;
@@ -202,6 +269,7 @@ class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMix
   double _time = 0;
   bool _held = false;
   bool _landed = true;
+  bool _touched = false;
   int _face = 0;
 
   @override
@@ -212,11 +280,10 @@ class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMix
       _yawVel = 13;
       _landed = false;
     }
-    final ready = _ready.remove(widget.id);
+    final ready = _cached(widget.id);
     if (ready != null) {
+      _parts = _clone(ready);
       _shader = ready.program.fragmentShader();
-      _icon = ready.icon;
-      _back = ready.back;
     } else {
       _load();
     }
@@ -225,15 +292,11 @@ class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMix
 
   Future<void> _load() async {
     try {
-      final program =
-          await (_programOnce ??= ui.FragmentProgram.fromAsset('assets/shaders/medal.frag'));
-      final icon = await _iconImage(medalLook(widget.id).icon);
-      final back = await _backFor(widget.id);
-      if (!mounted) return;
+      final parts = await _fetch(widget.id);
+      if (parts == null || !mounted) return;
       setState(() {
-        _shader = program.fragmentShader();
-        _icon = icon;
-        _back = back;
+        _parts = _clone(parts);
+        _shader = parts.program.fragmentShader();
       });
     } catch (_) {}
   }
@@ -243,12 +306,13 @@ class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMix
     _ticker.dispose();
     _pose.dispose();
     _shader?.dispose();
-    _back?.dispose();
+    final parts = _parts;
+    if (parts != null) _drop(parts);
     super.dispose();
   }
 
   double get _restAngle {
-    final turn = widget.faceFront ? 2 * math.pi : math.pi;
+    final turn = widget.faceFront && !_touched ? 2 * math.pi : math.pi;
     return (_yaw / turn).roundToDouble() * turn;
   }
 
@@ -311,20 +375,21 @@ class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMix
 
   void _flip() {
     _wake();
+    _touched = true;
     _landed = false;
     _yawVel = _yawVel.abs() < 1.5 ? 8.2 : _yawVel + 4.5;
   }
 
   @override
   Widget build(BuildContext context) {
+    final parts = _parts;
     final shader = _shader;
-    final icon = _icon;
-    final back = _back;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _flip,
       onPanStart: (_) {
         _wake();
+        _touched = true;
         _held = true;
         _yawVel = 0;
         _tiltVel = 0;
@@ -341,17 +406,27 @@ class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMix
         _tiltVel = (-d.velocity.pixelsPerSecond.dy * 0.010).clamp(-9.0, 9.0);
       },
       child: SizedBox(
-        width: widget.size,
+        width: widget.size * medal3dWidth(widget.id),
         height: widget.size,
-        child: shader == null || icon == null || back == null
-            ? Center(child: Medal(id: widget.id, size: widget.size * 0.86, locked: widget.locked))
+        child: parts == null || shader == null
+            ? OverflowBox(
+                maxWidth: double.infinity,
+                maxHeight: double.infinity,
+                child: Medal(
+                  id: widget.id,
+                  size: widget.size * _thumbSpan / (2 * 3.6 * _view * medal3dZoom(widget.id)),
+                  locked: widget.locked,
+                  decode: 74,
+                ),
+              )
             : RepaintBoundary(
                 child: CustomPaint(
                   painter: _MedalPainter(
                     shader: shader,
-                    icon: icon,
-                    back: back,
-                    look: medalLook(widget.id),
+                    parts: parts,
+                    ink: medalLook(widget.id).metal.ink,
+                    span: medal3dSpan(widget.id),
+                    zoom: medal3dZoom(widget.id),
                     pose: _pose,
                     locked: widget.locked,
                   ),
@@ -378,27 +453,21 @@ class _Pose extends ChangeNotifier {
 class _MedalPainter extends CustomPainter {
   _MedalPainter({
     required this.shader,
-    required this.icon,
-    required this.back,
-    required this.look,
+    required this.parts,
+    required this.ink,
+    required this.span,
+    required this.zoom,
     required this.pose,
     required this.locked,
   }) : super(repaint: pose);
 
   final ui.FragmentShader shader;
-  final ui.Image icon;
-  final ui.Image back;
-  final MedalLook look;
+  final _SpinParts parts;
+  final int ink;
+  final double span;
+  final double zoom;
   final _Pose pose;
   final bool locked;
-
-  int _rgb(int hex, int at) {
-    var i = at;
-    for (final channel in [hex >> 16 & 255, hex >> 8 & 255, hex & 255]) {
-      shader.setFloat(i++, math.pow(channel / 255, 2.2).toDouble());
-    }
-    return i;
-  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -409,21 +478,22 @@ class _MedalPainter extends CustomPainter {
       ..setFloat(3, pose.tilt)
       ..setFloat(4, pose.time)
       ..setFloat(5, locked ? 1 : 0)
-      ..setFloat(6, look.round ? 1 : 0)
-      ..setFloat(7, look.gem == null ? 0 : 1)
-      ..setFloat(8, look.gem == null ? 0.46 : 0.40);
-    var i = _rgb(look.metal.base, 9);
-    i = _rgb(look.metal.lip, i);
-    i = _rgb(look.metal.plateTop, i);
-    i = _rgb(look.metal.plateLow, i);
-    i = _rgb(look.metal.ink, i);
-    _rgb(look.gem ?? 0x84c4e8, i);
-    shader.setImageSampler(0, icon);
-    shader.setImageSampler(1, back);
+      ..setFloat(6, 1);
+    var i = 7;
+    for (final channel in [ink >> 16 & 255, ink >> 8 & 255, ink & 255]) {
+      shader.setFloat(i++, math.pow(channel / 255, 2.2).toDouble());
+    }
+    shader
+      ..setFloat(i, span)
+      ..setFloat(i + 1, zoom);
+    for (var k = 0; k < parts.maps.length; k++) {
+      shader.setImageSampler(k, parts.maps[k], filterQuality: FilterQuality.low);
+    }
+    shader.setImageSampler(parts.maps.length, parts.text, filterQuality: FilterQuality.low);
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
   }
 
   @override
   bool shouldRepaint(_MedalPainter old) =>
-      old.shader != shader || old.icon != icon || old.locked != locked;
+      old.shader != shader || old.parts != parts || old.locked != locked;
 }

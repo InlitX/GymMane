@@ -21,9 +21,29 @@ enum AwardId {
   streak100,
   tonnes100,
   workouts365,
+  food1,
+  food7,
+  water30,
+  food30,
+  food100,
+  km5,
+  km21,
+  km42,
+  km100,
+  km250,
+  streak365,
+  workouts500,
+  workouts1000,
+  tonnes1000,
+  hours500,
+  records100,
+  heavyDay,
+  earlyBird,
+  exercises75,
+  sets10000,
 }
 
-mixin AwardsState on FitCore, StatsState, SettingsState {
+mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
   final Map<String, DateTime> awards = {};
   final List<AwardId> pendingAwards = [];
   final Set<String> awardsSeen = {};
@@ -50,6 +70,25 @@ mixin AwardsState on FitCore, StatsState, SettingsState {
         AwardId.hours10 => 10,
         AwardId.hours50 => 50,
         AwardId.hours100 => 100,
+        AwardId.food1 => 1,
+        AwardId.food7 => 7,
+        AwardId.water30 || AwardId.food30 => 30,
+        AwardId.food100 => 100,
+        AwardId.km5 => 5,
+        AwardId.km21 => 21,
+        AwardId.km42 => 42,
+        AwardId.km100 => 100,
+        AwardId.km250 => 250,
+        AwardId.streak365 => 365,
+        AwardId.workouts500 => 500,
+        AwardId.workouts1000 => 1000,
+        AwardId.tonnes1000 => 1000000,
+        AwardId.hours500 => 500,
+        AwardId.records100 => 100,
+        AwardId.heavyDay => 10000,
+        AwardId.earlyBird => 25,
+        AwardId.exercises75 => 75,
+        AwardId.sets10000 => 10000,
       };
 
   int awardValue(AwardId id) => switch (id) {
@@ -59,18 +98,101 @@ mixin AwardsState on FitCore, StatsState, SettingsState {
         AwardId.streak3 ||
         AwardId.streak7 ||
         AwardId.streak30 ||
-        AwardId.streak100 =>
+        AwardId.streak100 ||
+        AwardId.streak365 =>
           currentStreak,
         AwardId.firstWorkout ||
         AwardId.workouts10 ||
         AwardId.workouts50 ||
         AwardId.workouts100 ||
-        AwardId.workouts365 =>
+        AwardId.workouts365 ||
+        AwardId.workouts500 ||
+        AwardId.workouts1000 =>
           totalSessions,
-        AwardId.tonne1 || AwardId.tonnes10 || AwardId.tonnes100 => totalVolumeKg.round(),
-        AwardId.sets100 || AwardId.sets1000 => totalSets,
-        AwardId.hours10 || AwardId.hours50 || AwardId.hours100 => totalTime.inHours,
+        AwardId.tonne1 || AwardId.tonnes10 || AwardId.tonnes100 || AwardId.tonnes1000 => totalVolumeKg.round(),
+        AwardId.sets100 || AwardId.sets1000 || AwardId.sets10000 => totalSets,
+        AwardId.hours10 || AwardId.hours50 || AwardId.hours100 || AwardId.hours500 => totalTime.inHours,
+        AwardId.records100 => _recordsBeaten,
+        AwardId.food1 || AwardId.food7 || AwardId.food30 || AwardId.food100 => _foodDays,
+        AwardId.water30 => _waterDays,
+        AwardId.km5 || AwardId.km21 || AwardId.km42 || AwardId.km100 || AwardId.km250 => _totalKm.floor(),
+        AwardId.heavyDay => _heaviestSession.round(),
+        AwardId.earlyBird => _earlySessions,
+        AwardId.exercises75 => _distinctExercises,
       };
+
+  int get _foodDays => {for (final e in foodLog) _dayKey(e.at)}.length;
+
+  int get _waterDays => {for (final w in waterLog) _dayKey(w.at)}.length;
+
+  double get _totalKm => _remember('awardKm', () {
+        var km = 0.0;
+        for (final s in sessions) {
+          for (final e in s.exercises) {
+            for (final x in e.workingSets) {
+              km += x.km ?? 0;
+            }
+          }
+        }
+        return km;
+      });
+
+  double get _heaviestSession => _remember('awardHeavy', () {
+        var top = 0.0;
+        for (final s in sessions) {
+          top = math.max(top, _volumeOf(s));
+        }
+        return top;
+      });
+
+  int get _recordsBeaten => _remember('awardRecords', () {
+        final kinds = {for (final r in personalRecords) r.id: r.kind};
+        final best = <String, double>{};
+        var n = 0;
+        for (final s in sessions) {
+          for (final e in s.exercises) {
+            final kind = kinds[e.id];
+            if (kind == null) continue;
+            var top = 0.0;
+            for (final x in e.workingSets) {
+              top = math.max(top, kind == PrKind.weight ? liftScore(e.id, x) : kind.score(x));
+            }
+            if (top <= 0) continue;
+            final before = best[e.id];
+            if (before != null && top > before) n++;
+            if (before == null || top > before) best[e.id] = top;
+          }
+        }
+        return n;
+      });
+
+  int get _earlySessions => _remember('awardEarly', () {
+        var n = 0;
+        for (final s in sessions) {
+          final hour = s.day.hour;
+          if (hour >= 4 && hour < 7) n++;
+        }
+        return n;
+      });
+
+  int get _distinctExercises => _remember('awardExercises', () => {
+        for (final s in sessions)
+          for (final e in s.exercises)
+            if (e.workingSets.isNotEmpty) e.id,
+      }.length);
+
+  int _seenFood = -1;
+  int _seenWater = -1;
+
+  @override
+  void notifyListeners() {
+    super.notifyListeners();
+    if (_loading || (foodLog.length == _seenFood && waterLog.length == _seenWater)) return;
+    final first = _seenFood < 0;
+    _seenFood = foodLog.length;
+    _seenWater = waterLog.length;
+    if (!first) refreshAwards();
+  }
 
   double awardProgress(AwardId id) =>
       (awardValue(id) / awardGoal(id)).clamp(0.0, 1.0);
@@ -97,7 +219,7 @@ mixin AwardsState on FitCore, StatsState, SettingsState {
   }
 
   List<AwardId> get unseenAwards =>
-      AwardId.values.where((a) => hasAward(a) && !awardsSeen.contains(a.name)).toList();
+      AwardId.values.where((a) => awards.containsKey(a.name) && !awardsSeen.contains(a.name)).toList();
 
   @override
   void refreshAwards({bool silent = false}) {

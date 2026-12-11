@@ -168,7 +168,11 @@ class _AwardsScreenState extends State<AwardsScreen> {
     final at = fit.awardWonAt(id);
     final shown = fit.isProfileMedal(id);
     final pickable = _picking && won;
-    return Pressable(
+    return Listener(
+      onPointerDown: (_) {
+        if (!pickable) prepareMedalSpin(id);
+      },
+      child: Pressable(
       onTap: pickable
           ? () {
               HapticFeedback.selectionClick();
@@ -231,6 +235,7 @@ class _AwardsScreenState extends State<AwardsScreen> {
             ],
           ),
         ),
+      ),
       ),
     );
   }
