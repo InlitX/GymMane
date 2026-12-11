@@ -28,6 +28,11 @@ void main() {
       await draw(tester, TodayWidgetView(gc: gc, done: true, planned: true, streak: 12));
       await draw(tester, TodayWidgetView(gc: gc, done: false, planned: true, streak: 0));
       await draw(tester, TodayWidgetView(gc: gc, done: false, planned: false, streak: 0));
+      await draw(tester, TodayWidgetView(gc: gc, done: false, planned: true, streak: 0, label: 'Push'));
+      await draw(tester,
+          TodayWidgetView(gc: gc, done: true, planned: true, streak: 4, label: 'Oberkörper Hypertrophie Schwerpunkt Brust'));
+      await draw(tester, TodayWidgetView(gc: gc, done: false, planned: false, rest: true, streak: 0, label: 'Legs'));
+      expect(find.text('Legs'), findsNothing);
     });
   }
 

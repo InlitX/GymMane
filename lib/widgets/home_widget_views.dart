@@ -268,6 +268,7 @@ class TodayWidgetView extends StatelessWidget {
     required this.planned,
     required this.streak,
     this.rest = false,
+    this.label,
     this.size = const Size(120, 120),
     this.framed = true,
   });
@@ -277,34 +278,60 @@ class TodayWidgetView extends StatelessWidget {
   final bool planned;
   final bool rest;
   final int streak;
+  final String? label;
   final Size size;
   final bool framed;
 
   @override
   Widget build(BuildContext context) {
     final side = size.shortestSide;
-    final tone = planned ? gc.brass : gc.textTertiary;
+    final name = rest ? null : label?.trim();
+    final named = name != null && name.isNotEmpty;
+    final ring = side * (named ? 0.44 : 0.62);
+    final mark = _mark(side, ring);
     return Container(
       width: size.width,
       height: size.height,
       decoration: _card(gc, framed, side * 0.3),
+      padding: named ? EdgeInsets.symmetric(horizontal: side * 0.1) : null,
+      child: !named
+          ? Center(child: mark)
+          : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              mark,
+              SizedBox(height: side * 0.07),
+              Text(
+                name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontFamily: _kDisplay,
+                    fontSize: side * 0.105,
+                    height: 1.1,
+                    fontWeight: FontWeight.w800,
+                    color: gc.text),
+              ),
+            ]),
+    );
+  }
+
+  Widget _mark(double side, double ring) {
+    final tone = planned ? gc.brass : gc.textTertiary;
+    final k = ring / (side * 0.62);
+    return Container(
+      width: ring,
+      height: ring,
+      decoration: BoxDecoration(
+        color: done ? gc.accent : (rest ? gc.sageSoft : Colors.transparent),
+        shape: BoxShape.circle,
+        border: done || rest ? null : Border.all(color: planned ? gc.brass : gc.border, width: side * 0.035 * k.clamp(0.8, 1)),
+      ),
       child: Center(
-        child: Container(
-          width: side * 0.62,
-          height: side * 0.62,
-          decoration: BoxDecoration(
-            color: done ? gc.accent : (rest ? gc.sageSoft : Colors.transparent),
-            shape: BoxShape.circle,
-            border: done || rest ? null : Border.all(color: planned ? gc.brass : gc.border, width: side * 0.035),
-          ),
-          child: Center(
-            child: done
-                ? Icon(Icons.check_rounded, size: side * 0.34, color: gc.bg)
-                : rest
-                    ? Icon(Icons.local_cafe_rounded, size: side * 0.24, color: gc.sage)
-                    : Icon(Icons.fitness_center_rounded, size: side * 0.22, color: tone),
-          ),
-        ),
+        child: done
+            ? Icon(Icons.check_rounded, size: side * 0.34 * k, color: gc.bg)
+            : rest
+                ? Icon(Icons.local_cafe_rounded, size: side * 0.24 * k, color: gc.sage)
+                : Icon(Icons.fitness_center_rounded, size: side * 0.22 * k, color: tone),
       ),
     );
   }

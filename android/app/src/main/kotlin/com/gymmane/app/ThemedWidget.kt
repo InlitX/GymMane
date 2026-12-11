@@ -10,6 +10,7 @@ import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.os.Build
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetProvider
@@ -48,6 +49,14 @@ fun RemoteViews.bindCard(widgetData: SharedPreferences) {
     if (day == null || night == null) {
         setViewVisibility(R.id.widget_bg, View.GONE)
         setViewVisibility(R.id.widget_bg_night, View.GONE)
+        return
+    }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        setViewVisibility(R.id.widget_bg, View.GONE)
+        setViewVisibility(R.id.widget_bg_night, View.GONE)
+        setColorInt(android.R.id.background, "setBackgroundColor", day, night)
+        setViewOutlinePreferredRadiusDimen(android.R.id.background, R.dimen.widget_radius)
+        setBoolean(android.R.id.background, "setClipToOutline", true)
         return
     }
     for ((id, color) in listOf(R.id.widget_bg to day, R.id.widget_bg_night to night)) {

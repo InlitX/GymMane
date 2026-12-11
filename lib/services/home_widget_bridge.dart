@@ -22,6 +22,7 @@ class HomeWidgetBridge {
   static const todayKey = 'today_img';
   static const todayPlanKey = 'today_plan_img';
   static const todayRestKey = 'today_rest_img';
+  static const todayNextKey = 'today_next_img';
   static const weekKey = 'week_img';
   static const weekFreshKey = 'week_fresh_img';
   static const darkKey = 'widget_dark';
@@ -104,7 +105,10 @@ class HomeWidgetBridge {
       final week = [for (var i = 0; i < 7; i++) fit.isDayDone(i) && !fit.isDayPartial(i)];
       final levels = fit.heatmapWeeksFor(26);
       final heat = fit.muscleHeatOver(bodyDays);
-      final plannedToday = fit.todayRoutine != null;
+      final todayPlan = fit.todayRoutine;
+      final plannedToday = todayPlan != null;
+      final tomorrow = DateTime.now().add(const Duration(days: 1));
+      final nextPlan = fit.routineOn(tomorrow);
 
       final views = <(String, String, Size, Widget Function(GymColors))>[
         (
@@ -161,10 +165,26 @@ class HomeWidgetBridge {
                 planned: plannedToday,
                 rest: !plannedToday,
                 streak: fit.currentStreak,
+                label: todayPlan == null ? null : fit.routineTitle(todayPlan),
                 size: todaySize,
                 framed: framed,
               ),
         ),
+        if (nextPlan != null)
+          (
+            'TodayWidgetProvider',
+            todayNextKey,
+            todaySize,
+            (gc) => TodayWidgetView(
+                  gc: gc,
+                  done: false,
+                  planned: true,
+                  streak: 0,
+                  label: fit.routineTitle(nextPlan),
+                  size: todaySize,
+                  framed: framed,
+                ),
+          ),
         for (final (key, planned, rest) in [
           (todayPlanKey, true, false),
           (todayRestKey, false, true),
@@ -222,6 +242,7 @@ class HomeWidgetBridge {
         for (var d = 1; d <= 7; d++) fit.routineOn(now.add(Duration(days: d - now.weekday))) != null ? '1' : '0',
       ];
       await HomeWidget.saveWidgetData<String>('today_week', plan.join());
+      await HomeWidget.saveWidgetData<String>('today_next_stamp', nextPlan == null ? null : _stamp(tomorrow));
       await HomeWidget.saveWidgetData<String>('week_start', _stamp(fit.weekStartDate));
       await HomeWidget.saveWidgetData<String>('week_first', '${fit.weekStartDay}');
       await HomeWidget.saveWidgetData<String>('week_done', [for (final d in week) d ? '1' : '0'].join());

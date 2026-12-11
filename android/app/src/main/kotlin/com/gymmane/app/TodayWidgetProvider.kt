@@ -18,6 +18,7 @@ class TodayWidgetProvider : DayWidgetProvider() {
         val week = widgetData.getString("today_week", null).orEmpty()
         val key = when {
             saved == null || saved == dayStamp(now) -> "today_img"
+            widgetData.getString("today_next_stamp", null) == dayStamp(now) -> "today_next_img"
             week.getOrNull(weekdayIndex(now)) == '1' -> "today_plan_img"
             else -> "today_rest_img"
         }
