@@ -127,6 +127,16 @@ mixin ToolsState on FitCore {
 
   int get calFat => (tdee * 0.3 / 9).round();
 
+  double? get suggestedActivity {
+    if (sessions.isEmpty) return null;
+    final since = DateTime.now().subtract(const Duration(days: 28));
+    final perWeek = sessions.where((s) => s.date.isAfter(since)).length / 4;
+    if (perWeek < 1) return 1.2;
+    if (perWeek < 3) return 1.375;
+    if (perWeek < 5.5) return 1.55;
+    return 1.725;
+  }
+
   String get activityLabel {
     if (calActivity == 1.2) return 'Sedentary';
     if (calActivity == 1.375) return 'Light';

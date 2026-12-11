@@ -506,7 +506,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   }
 
   void _replaceLoggedSet(LoggedExercise e, int i,
-      {int? reps, int? left, int? right, double? weight, int? sec, double? km}) {
+      {int? reps, int? left, int? right, double? weight, int? sec, double? km, SetKind? kind}) {
     if (i < 0 || i >= e.sets.length) return;
     final old = e.sets[i];
     var l = old.left;
@@ -523,7 +523,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     e.sets[i] = LoggedSet(
       reps ?? old.reps,
       weight ?? old.weight,
-      kind: old.kind,
+      kind: kind ?? old.kind,
       rpe: old.rpe,
       sec: sec ?? old.sec,
       km: km ?? old.km,
@@ -531,6 +531,33 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       left: l,
       right: r,
     );
+    persistNow();
+    _refreshWidgets();
+    notifyListeners();
+  }
+
+  void setLoggedKind(LoggedExercise e, int i, SetKind kind) => _replaceLoggedSet(e, i, kind: kind);
+
+  bool allWarmup(LoggedSession s) =>
+      s.exercises.any((e) => e.sets.isNotEmpty) &&
+      s.exercises.every((e) => e.sets.every((x) => x.kind == SetKind.warmup));
+
+  void setAllWarmup(LoggedSession s, bool on) {
+    for (final e in s.exercises) {
+      for (var i = 0; i < e.sets.length; i++) {
+        final k = e.sets[i].kind;
+        if (on ? k != SetKind.warmup : k == SetKind.warmup) {
+          e.sets[i] = LoggedSet(e.sets[i].reps, e.sets[i].weight,
+              kind: on ? SetKind.warmup : SetKind.normal,
+              rpe: e.sets[i].rpe,
+              sec: e.sets[i].sec,
+              km: e.sets[i].km,
+              note: e.sets[i].note,
+              left: e.sets[i].left,
+              right: e.sets[i].right);
+        }
+      }
+    }
     persistNow();
     _refreshWidgets();
     notifyListeners();
@@ -1422,6 +1449,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     if (sec != null && s.reps <= 0) {
       return s.weight > 0 ? '$w × ${durationLabel(sec)}' : durationLabel(sec);
     }
+    if (s.weight <= 0) return s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps} ${t.repsCol.toLowerCase()}';
     return s.sided ? '$w×${t.sidesReps(s.left!, s.right!)}' : '$w×${s.reps}';
   }
 
@@ -1892,6 +1920,20 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
                   : _round1(h.ex.bestOneRm);
       if (value > 0 || assisted) out.add((date: h.date, value: value));
     }
+    return _oneADay(out, assisted ? math.min : math.max);
+  }
+
+  List<({DateTime date, double value})> _oneADay(
+      List<({DateTime date, double value})> points, double Function(double, double) merge) {
+    final out = <({DateTime date, double value})>[];
+    for (final p in points) {
+      final last = out.isEmpty ? null : out.last;
+      if (last != null && _dayKey(last.date) == _dayKey(p.date)) {
+        out[out.length - 1] = (date: last.date, value: merge(last.value, p.value));
+      } else {
+        out.add(p);
+      }
+    }
     return out;
   }
 
@@ -1925,7 +1967,17 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       };
       if (value > 0 || (assisted && kind == TrendKind.top)) out.add((date: h.date, value: value));
     }
-    return out;
+    final summed = kind == TrendKind.volume ||
+        kind == TrendKind.sets ||
+        kind == TrendKind.distance ||
+        (kind == TrendKind.time && cardio);
+    return _oneADay(
+        out,
+        summed
+            ? (a, b) => a + b
+            : assisted && kind == TrendKind.top
+                ? math.min
+                : math.max);
   }
 
   bool goalFits(String id) => modeOf(id).isEmpty && !isAssisted(id);

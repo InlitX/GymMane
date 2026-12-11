@@ -67,7 +67,7 @@ class ProgressScreen extends StatelessWidget {
       _heroRow(context, gc, change, bw),
       _consistency(context, gc),
       _totals(gc),
-      const _MuscleMapCard(),
+      _MuscleMapCard(),
       if (fit.sessions.isNotEmpty) const MuscleRadarCard(),
       ..._blocks(context, gc, bw, split, prs),
       if (fit.sessions.isNotEmpty && _missing.isNotEmpty) _setupCard(context, gc),
@@ -118,7 +118,7 @@ class ProgressScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _totals(gc),
             const SizedBox(height: 12),
-            const _MuscleMapCard(),
+            _MuscleMapCard(),
             if (fit.sessions.isNotEmpty) ...[
               const SizedBox(height: 12),
               const MuscleRadarCard(),
@@ -1618,6 +1618,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                       child: Text(days[focus] == null ? t.neverTrained : t.trainedAgo(days[focus]!),
                           style: AppTheme.s(13, color: gc.textSecondary)),
                     ),
+                    _browse(gc, focus),
                   ])
                 : Text(
                     empty
@@ -1783,14 +1784,19 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         );
       }),
       const SizedBox(height: 10),
-      Text(
-        [
-          if (toMid != null) t.recoveringIn(when(toMid)),
-          if (toReady != null) t.readyIn(when(toReady)),
-          if (toReady == null) t.recoveryReadyNow,
-        ].join(' · '),
-        style: AppTheme.s(12.5, color: gc.textSecondary),
-      ),
+      Row(children: [
+        Expanded(
+          child: Text(
+            [
+              if (toMid != null) t.recoveringIn(when(toMid)),
+              if (toReady != null) t.readyIn(when(toReady)),
+              if (toReady == null) t.recoveryReadyNow,
+            ].join(' · '),
+            style: AppTheme.s(12.5, color: gc.textSecondary),
+          ),
+        ),
+        _browse(gc, id),
+      ]),
     ]);
   }
 
@@ -1808,7 +1814,27 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         child: Text('${t.setCount(sets.round())} · ${t.ofTarget((heat * 100).round())}',
             style: AppTheme.s(13, color: gc.textSecondary)),
       ),
+      _browse(gc, id),
     ]);
+  }
+
+  Widget _browse(GymColors gc, String id) {
+    if (!fit.canBrowseMuscle(id)) return const SizedBox.shrink();
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => fit.browseMuscle(id),
+      child: Semantics(
+        button: true,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(start: 10, top: 8, bottom: 8),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Text(t.muscleSeeExercises, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent)),
+            const SizedBox(width: 3),
+            Icon(PhosphorIconsBold.caretRight, size: 11, color: gc.accent),
+          ]),
+        ),
+      ),
+    );
   }
 }
 
@@ -2367,6 +2393,13 @@ class _DaySheet extends StatelessWidget {
     );
   }
 
+  Future<void> _routineFrom(BuildContext context, LoggedSession s) async {
+    final accent = context.gc.sage;
+    final name = await askText(context, title: t.routineName, initial: fit.sessionTitle(s) ?? t.newRoutineName);
+    if (name == null || !context.mounted || fit.routineFromLogged(s, name).isEmpty) return;
+    showNotchToast(context, t.savedAsRoutine, icon: PhosphorIconsFill.listChecks, accent: accent);
+  }
+
   void _sessionMenu(BuildContext context, LoggedSession s) {
     final gc = context.gc;
     void go(BuildContext sheet, VoidCallback f) {
@@ -2400,6 +2433,11 @@ class _DaySheet extends StatelessWidget {
             }),
             OptionItem(t.editDuration,
                 icon: PhosphorIconsRegular.timer, onTap: () => go(sheet, () => _editDuration(context, s))),
+            OptionItem(t.historyAsRoutine,
+                icon: PhosphorIconsRegular.listPlus, onTap: () => go(sheet, () => _routineFrom(context, s))),
+            OptionItem(fit.allWarmup(s) ? t.historyUnmarkWarmup : t.historyAllWarmup,
+                icon: PhosphorIconsRegular.thermometerSimple,
+                onTap: () => go(sheet, () => fit.setAllWarmup(s, !fit.allWarmup(s)))),
             OptionItem(t.deleteWorkout,
                 icon: PhosphorIconsRegular.trash,
                 danger: true,
@@ -2948,11 +2986,21 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
     child: Row(
       children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 15),
-          child: SizedBox(
-            width: 22,
-            child: Text('${i + 1}', style: AppTheme.d(15, weight: FontWeight.w700, color: gc.text)),
+        Builder(
+          builder: (ctx) => GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () async {
+              final k = await askSetKind(ctx, set.kind);
+              if (k != null) fit.setLoggedKind(e, i, k);
+            },
+            child: Padding(
+              padding: const EdgeInsets.only(top: 15),
+              child: SizedBox(
+                width: 22,
+                child: Text(set.kind == SetKind.normal ? '${i + 1}' : setKindTag(set.kind),
+                    style: AppTheme.d(15, weight: FontWeight.w700, color: setKindColor(gc, set.kind))),
+              ),
+            ),
           ),
         ),
         if (distance) ...[

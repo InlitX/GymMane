@@ -123,6 +123,14 @@ mixin LibraryState on FitCore {
     notifyListeners();
   }
 
+  bool canBrowseMuscle(String id) => kFilterMuscles.contains(id);
+
+  void browseMuscle(String id) {
+    clearExFilters();
+    exMuscleFilter = id;
+    goExercises();
+  }
+
   void setMuscleFilter(String id) {
     exMuscleFilter = exMuscleFilter == id ? null : id;
     exZoneFilter = null;

@@ -4,6 +4,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/activity_guide.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
@@ -324,6 +325,7 @@ class ToolDetailScreen extends StatelessWidget {
             pill(t.activityName('Moderate'), 1.55),
             pill(t.activityName('Active'), 1.725),
           ]),
+          ActivityGuide(value: fit.calActivity, onPick: fit.setCalActivity),
         ],
       ),
     );

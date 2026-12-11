@@ -615,14 +615,19 @@ class ShareLook extends StatelessWidget {
       }(),
       if (facts.prs > 0) ('PR', '${facts.prs}', ''),
     ];
-    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      _fit(facts.title.toUpperCase(), _wide(20, weight: 840, spacing: -0.3)),
+      if (showDate) ...[const SizedBox(height: 2), Text(_dateLine.toUpperCase(), style: _wide(9.5, weight: 600, alpha: 0.75, spacing: 0.8))],
+      const SizedBox(height: 14),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Expanded(child: _cells(items.take(6).toList())),
       const SizedBox(width: 12),
       SizedBox(
         width: 120 / kBodyAspect,
         height: 120,
-        child: CustomPaint(painter: _ShareBodyPainter(muscles: facts.muscles, color: color, progress: 1)),
+        child: CustomPaint(painter: ShareBodyPainter(muscles: facts.muscles, color: color, progress: 1)),
       ),
+      ]),
     ]);
   }
 
@@ -745,7 +750,7 @@ class ShareLook extends StatelessWidget {
         child: SizedBox(
           width: h / kBodyAspect,
           height: h,
-          child: CustomPaint(painter: _ShareBodyPainter(muscles: facts.muscles, color: color, progress: shareStep(at, 0.15, 0.8, Curves.linear))),
+          child: CustomPaint(painter: ShareBodyPainter(muscles: facts.muscles, color: color, progress: shareStep(at, 0.15, 0.8, Curves.linear))),
         ),
       ),
       const SizedBox(height: 14),
@@ -1520,8 +1525,8 @@ class ShareRoutePainter extends CustomPainter {
 
 
 
-class _ShareBodyPainter extends CustomPainter {
-  _ShareBodyPainter({required this.muscles, required this.color, required this.progress});
+class ShareBodyPainter extends CustomPainter {
+  ShareBodyPainter({required this.muscles, required this.color, required this.progress});
 
   final Map<String, double> muscles;
   final Color color;
@@ -1551,7 +1556,7 @@ class _ShareBodyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ShareBodyPainter old) => old.progress != progress || old.color != color || old.muscles != muscles;
+  bool shouldRepaint(ShareBodyPainter old) => old.progress != progress || old.color != color || old.muscles != muscles;
 }
 
 

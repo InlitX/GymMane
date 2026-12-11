@@ -148,7 +148,7 @@ class BodyHeatMap extends StatelessWidget {
   final String? focus;
   final ValueChanged<String>? onTap;
 
-  String get _token => heatToken(intensity);
+  String get _token => '${heatToken(intensity)}|${fit.heatTone}';
 
   @override
   Widget build(BuildContext context) {

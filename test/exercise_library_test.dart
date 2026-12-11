@@ -395,4 +395,18 @@ void main() {
       fit.clearExFilters();
     });
   });
+  test('#550 a muscle on the map opens the exercise list filtered by it', () {
+    fit.setExSearch('press');
+    fit.toggleFavouritesFilter();
+    fit.pushRoute('progress');
+    fit.browseMuscle('shoulders');
+    expect(fit.route, 'exercises');
+    expect(fit.exMuscleFilter, 'shoulders');
+    expect(fit.exSearch, isEmpty);
+    expect(fit.exFavouritesOnly, isFalse);
+    expect(fit.exercisesFiltered, isNotEmpty);
+    expect(fit.canBrowseMuscle('shoulders'), isTrue);
+    expect(fit.canBrowseMuscle('neck-made-up'), isFalse);
+    fit.clearExFilters();
+  });
 }

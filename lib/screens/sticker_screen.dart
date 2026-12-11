@@ -23,6 +23,7 @@ import '../widgets/app_icon_sheet.dart' show FadedStrip;
 import '../widgets/color_pick_sheet.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart';
+import '../widgets/body_map.dart';
 import '../widgets/share_looks.dart';
 import '../widgets/ui_kit.dart';
 
@@ -143,9 +144,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
   void _addLayer() {
     if (_layers.length >= _maxLayers) return;
     HapticFeedback.selectionClick();
-    final count = _streak ? kShareClassic : shareLookCount(widget.session);
-    final used = {for (final l in _layers) l.look};
-    final look = [for (var i = 0; i < count; i++) i].firstWhere((i) => !used.contains(i), orElse: () => 0);
+    final look = _layout;
     final top = _layers.any((l) => l.pos.dy > 0.5);
     final fresh = _Layer(look, Offset(0.5, top ? 0 : 1));
     setState(() {
@@ -893,6 +892,15 @@ class _Sticker extends StatelessWidget {
   String get _volume => fit.volumeLabel(session.volume);
   String get _sets => '${session.setCount}';
 
+  String get _heading {
+    final h = ShareFacts.of(session, prs).title.trim();
+    return h.isEmpty ? t.stickerWorkout : h;
+  }
+
+  Map<String, double> get _muscles => ShareFacts.of(session, prs).muscles;
+
+  bool get _hasBody => _muscles.isNotEmpty;
+
   static const _widths = [230.0, 300.0, 260.0, 280.0, 280.0, 320.0];
 
   @override
@@ -918,7 +926,11 @@ class _Sticker extends StatelessWidget {
       ]);
     }
     return SizedBox(
-      width: (fit.routesOn && session.route != null && !streak ? _routeWidths : _widths)[layout.clamp(0, 5)],
+      width: fit.routesOn && session.route != null && !streak
+          ? _routeWidths[layout.clamp(0, 5)]
+          : !streak && layout == 0 && _hasBody
+              ? 330
+              : _widths[layout.clamp(0, 5)],
       child: streak ? _streakBody() : _workoutBody(),
     );
   }
@@ -947,6 +959,18 @@ class _Sticker extends StatelessWidget {
 
   Widget _kicker(String text) =>
       Text(text.toUpperCase(), style: _s(10.5, FontWeight.w800, alpha: 0.75, spacing: 2.2));
+
+  Widget _title({TextAlign align = TextAlign.left, double size = 19}) => Text(_heading.toUpperCase(),
+      textAlign: align,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: _s(size, FontWeight.w900, spacing: 0.3, height: 1.08));
+
+  Widget _body(double height) => SizedBox(
+        width: height / kBodyAspect,
+        height: height,
+        child: CustomPaint(painter: ShareBodyPainter(muscles: _muscles, color: color, progress: progress)),
+      );
 
   Widget _date({TextAlign align = TextAlign.left}) =>
       Text(_dateLine, textAlign: align, style: _s(12, FontWeight.w600, alpha: 0.75, height: 1.2));
@@ -1087,7 +1111,7 @@ class _Sticker extends StatelessWidget {
     switch (layout) {
       case 1:
         return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          _kicker(t.stickerWorkout),
+          _title(size: 17),
           if (showDate) ...[const SizedBox(height: 3), _date()],
           const SizedBox(height: 14),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1101,7 +1125,7 @@ class _Sticker extends StatelessWidget {
         ]);
       case 2:
         return Column(mainAxisSize: MainAxisSize.min, children: [
-          _kicker(t.stickerWorkout),
+          _title(align: TextAlign.center, size: 16),
           if (showDate) ...[const SizedBox(height: 3), _date(align: TextAlign.center)],
           const SizedBox(height: 6),
           FittedBox(child: Text(_volume, style: _s(64, FontWeight.w900, height: 1))),
@@ -1113,9 +1137,10 @@ class _Sticker extends StatelessWidget {
         ]);
       case 3:
         return _panel(Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          Row(children: [
-            Expanded(child: _kicker(t.stickerWorkout)),
-            _mark(size: 11),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: _title(size: 16)),
+            const SizedBox(width: 10),
+            Padding(padding: const EdgeInsets.only(top: 2), child: _mark(size: 11)),
           ]),
           if (showDate) ...[const SizedBox(height: 4), _date()],
           const SizedBox(height: 16),
@@ -1134,7 +1159,7 @@ class _Sticker extends StatelessWidget {
         final shown = session.exercises.take(5).toList();
         final more = session.exercises.length - shown.length;
         return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          _kicker(t.stickerWorkout),
+          _title(size: 17),
           if (showDate) ...[const SizedBox(height: 3), _date()],
           const SizedBox(height: 12),
           for (final e in shown) ...[
@@ -1170,6 +1195,8 @@ class _Sticker extends StatelessWidget {
                   style: _s(11, FontWeight.w600, alpha: 0.7))),
             ],
           ]),
+          const SizedBox(height: 8),
+          Text(_heading.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: _s(15, FontWeight.w900, spacing: 0.3)),
           const SizedBox(height: 10),
           Row(children: [
             Expanded(child: _stat(t.duration, _duration, size: 21)),
@@ -1182,15 +1209,25 @@ class _Sticker extends StatelessWidget {
           ]),
         ]);
       default:
-        return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          _kicker(t.stickerWorkout),
-          if (showDate) ...[const SizedBox(height: 3), _date()],
-          const SizedBox(height: 16),
+        final stats = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           _stat(t.duration, _duration, size: 34),
           const SizedBox(height: 12),
           _stat(t.volume, _volume, size: 34),
           const SizedBox(height: 12),
           _stat(t.setsCaps, _sets, size: 34),
+        ]);
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          _title(size: 21),
+          if (showDate) ...[const SizedBox(height: 4), _date()],
+          const SizedBox(height: 16),
+          if (_hasBody)
+            Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+              Expanded(child: stats),
+              const SizedBox(width: 12),
+              _body(196),
+            ])
+          else
+            stats,
           if (prs > 0) ...[const SizedBox(height: 12), _prs()],
           const SizedBox(height: 16),
           _mark(),
