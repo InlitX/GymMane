@@ -22,45 +22,14 @@ class WorkoutNoteStrip extends StatelessWidget {
       fit.routineExerciseNote(fit.session?.routineId, slot ?? exerciseId);
 
   static bool offers(String exerciseId, {String? slot}) =>
-      _routineNote(exerciseId, slot) != null ||
-      fit.workoutNotesFor(exerciseId).isNotEmpty ||
-      (exerciseId.isNotEmpty && fit.notesFor(exerciseId).isEmpty && fit.exerciseHistory(exerciseId).length < 3);
+      _routineNote(exerciseId, slot) != null || fit.workoutNotesFor(exerciseId).isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
     final notes = fit.workoutNotesFor(exerciseId);
     final routineNote = _routineNote(exerciseId, slot);
     final gc = context.gc;
-    if (notes.isEmpty && routineNote == null) {
-      if (!offers(exerciseId, slot: slot)) return const SizedBox.shrink();
-      return Semantics(
-        button: true,
-        label: t.workoutNoteAdd,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => showWorkoutNoteEditor(context, exerciseId),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 40),
-            padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: gc.border.withValues(alpha: 0.8)),
-            ),
-            child: Row(children: [
-              Icon(PhosphorIconsRegular.pushPin, size: 14, color: gc.textTertiary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(t.workoutNoteAdd,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.3)),
-              ),
-              Icon(PhosphorIconsBold.plus, size: 13, color: gc.textTertiary),
-            ]),
-          ),
-        ),
-      );
-    }
+    if (notes.isEmpty && routineNote == null) return const SizedBox.shrink();
     return Semantics(
       button: true,
       label: t.workoutNotesTitle,
@@ -105,6 +74,36 @@ Widget _noteLine(GymColors gc, String text, IconData icon) => Row(
     ),
   ],
 );
+
+class WorkoutNoteChip extends StatelessWidget {
+  const WorkoutNoteChip({super.key, required this.exerciseId});
+
+  final String exerciseId;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Semantics(
+      button: true,
+      label: t.workoutNoteAdd,
+      child: Pressable(
+        scale: 0.94,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          showWorkoutNoteEditor(context, exerciseId);
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(100),
+            border: Border.all(color: gc.border),
+          ),
+          child: Icon(PhosphorIconsRegular.pushPin, size: 13, color: gc.textSecondary),
+        ),
+      ),
+    );
+  }
+}
 
 IconData _iconOf(GymNote n) => n.pinned ? PhosphorIconsFill.pushPin : PhosphorIconsFill.arrowBendDownRight;
 

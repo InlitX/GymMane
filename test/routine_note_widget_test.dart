@@ -65,6 +65,29 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    testWidgets('without notes the strip takes no room and the pin chip opens a new note', (tester) async {
+      final ex = fit.matchExerciseByName('Dumbbell Hammer Curl')!;
+      final id = fit.createRoutine('Arms');
+      fit.toggleRoutineExercise(id, ex.id);
+      fit.startRoutine(fit.routineById(id)!);
+      expect(WorkoutNoteStrip.offers(ex.id), isFalse);
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: Scaffold(
+          body: Column(children: [
+            WorkoutNoteStrip(exerciseId: ex.id),
+            WorkoutNoteChip(exerciseId: ex.id),
+          ]),
+        ),
+      ));
+      expect(find.text(t.workoutNoteAdd), findsNothing);
+      await tester.tap(find.byType(WorkoutNoteChip));
+      await tester.pumpAndSettle();
+      expect(find.text(t.newNote), findsOneWidget);
+      fit.resetAllData();
+      await tester.pumpAndSettle();
+    });
+
     testWidgets('an owned routine offers to import missing notes without a copy', (tester) async {
       final ex = fit.matchExerciseByName('Dumbbell Hammer Curl')!;
       final id = fit.createRoutine('Arms');
