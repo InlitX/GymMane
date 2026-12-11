@@ -227,8 +227,10 @@ Path smoothPath(List<Offset> pts) {
   var n = (((hi / step).ceilToDouble() * step - a) / step).round();
   if (n < 2) n = 2;
   if (n.isOdd) n++;
-  return (a, a + n * step);
+  return (tidyNumber(a), tidyNumber(a + n * step));
 }
+
+double tidyNumber(double v) => v.isFinite ? double.parse(v.toStringAsPrecision(12)) : v;
 
 class ChartScale extends StatelessWidget {
   const ChartScale({
@@ -253,7 +255,7 @@ class ChartScale extends StatelessWidget {
     final (top, bottom) = stops;
     final marks = [
       (top, label(hi)),
-      if (fontSize >= 10) ((top + bottom) / 2, label((hi + lo) / 2)),
+      if (fontSize >= 10) ((top + bottom) / 2, label(tidyNumber((hi + lo) / 2))),
       (bottom, label(lo)),
     ];
     final style = AppTheme.f(fontSize, weight: FontWeight.w600, color: gc.textTertiary, height: 1);
