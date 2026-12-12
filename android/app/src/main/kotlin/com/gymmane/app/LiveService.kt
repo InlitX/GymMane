@@ -14,16 +14,8 @@ class LiveService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         starting = false
-        val n = latest ?: shown
-        if (n != null) {
-            val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
-            try {
-                ServiceCompat.startForeground(this, LiveNotifier.ID, n, type)
-                running = true
-            } catch (_: Exception) {
-            }
-        }
-        if (!running || latest == null) {
+        current = this
+        if (!promote(this) || synchronized(shown) { shown.isEmpty() }) {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
         }
@@ -32,18 +24,33 @@ class LiveService : Service() {
 
     override fun onDestroy() {
         running = false
+        current = null
         super.onDestroy()
     }
 
     companion object {
         @Volatile private var running = false
         @Volatile private var starting = false
-        @Volatile private var latest: Notification? = null
-        @Volatile private var shown: Notification? = null
+        @Volatile private var current: LiveService? = null
+        @Volatile private var lastShown: Pair<Int, Notification>? = null
+        private val shown = LinkedHashMap<Int, Notification>()
 
-        fun show(ctx: Context, n: Notification) {
-            latest = n
-            shown = n
+        private fun promote(service: LiveService): Boolean {
+            val first = synchronized(shown) { shown.entries.firstOrNull()?.toPair() }
+            val (id, n) = first ?: lastShown ?: return false
+            val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
+            return try {
+                ServiceCompat.startForeground(service, id, n, type)
+                running = true
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        fun show(ctx: Context, id: Int, n: Notification) {
+            synchronized(shown) { shown[id] = n }
+            lastShown = id to n
             if (running || starting) return
             starting = true
             try {
@@ -54,9 +61,16 @@ class LiveService : Service() {
             }
         }
 
-        fun stop(ctx: Context) {
-            latest = null
+        fun stop(ctx: Context, id: Int) {
+            val empty = synchronized(shown) {
+                shown.remove(id)
+                shown.isEmpty()
+            }
             if (!running) return
+            if (!empty) {
+                current?.let { promote(it) }
+                return
+            }
             running = false
             ctx.stopService(Intent(ctx, LiveService::class.java))
         }

@@ -19,8 +19,6 @@ import '../widgets/ui_kit.dart';
 
 bool get _sound => fit.alarmStyle != 'vibrate';
 
-String clockOf(int sec) => '${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}';
-
 class RecoveryTip extends StatelessWidget {
   const RecoveryTip({super.key, this.extra});
 
@@ -162,7 +160,15 @@ class _GuidedTimerState extends State<GuidedTimer> {
 
   void _onTick() {
     final clock = fit.recoveryLive?.clock;
-    if (!mounted || clock == null || clock.paused) return;
+    if (!mounted) return;
+    if (clock == null) {
+      _finish();
+      return;
+    }
+    if (clock.paused) {
+      setState(() {});
+      return;
+    }
     final now = DateTime.now();
     final at = clock.phase(now);
     if (at.index != _shownPhase) {

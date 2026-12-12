@@ -18,6 +18,14 @@ String recoveryPhaseName(String kind) => switch (kind) {
       _ => t.recoveryRest,
     };
 
+String clockOf(int sec) => '${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}';
+
+String recoverySummary(({int heat, int cold, int rest, int rounds}) d) => [
+      if (d.heat > 0) '${t.recoveryHeat} ${clockOf(d.heat)}',
+      if (d.cold > 0) '${t.recoveryCold} ${clockOf(d.cold)}',
+      if (d.rounds > 1) t.recoveryRoundsCount(d.rounds),
+    ].join(' · ');
+
 const List<String> kHeatKinds = ['sauna', 'contrast'];
 
 const List<String> kColdKinds = ['cold', 'contrast'];
@@ -168,7 +176,11 @@ class RecoverySession {
   const RecoverySession({required this.kind, required this.clock, this.tempC, this.note = ''});
 
   RecoverySession.start(this.kind, List<(String, int)> plan, DateTime at, {this.tempC, this.note = ''})
-      : clock = PhaseClock(plan: plan, startedAt: at, openEnd: kind == 'cold');
+      : clock = PhaseClock(
+          plan: plan,
+          startedAt: DateTime.fromMillisecondsSinceEpoch(at.millisecondsSinceEpoch),
+          openEnd: kind == 'cold',
+        );
 
   final String kind;
   final PhaseClock clock;

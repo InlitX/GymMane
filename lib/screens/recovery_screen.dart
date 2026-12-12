@@ -555,7 +555,10 @@ class _RecoverySheetState extends State<_RecoverySheet> {
 
   void _finished() {
     final result = fit.finishRecoveryLive();
-    if (result == null) return;
+    if (result == null) {
+      Navigator.of(context).pop();
+      return;
+    }
     _savedId = result.entry?.id;
     setState(() {
       _done = result.done;
@@ -713,12 +716,6 @@ class _RecoverySheetState extends State<_RecoverySheet> {
   }
 
   Widget _summary(GymColors gc) {
-    final d = _done!;
-    final parts = [
-      if (d.heat > 0) '${t.recoveryHeat} ${clockOf(d.heat)}',
-      if (d.cold > 0) '${t.recoveryCold} ${clockOf(d.cold)}',
-      if (d.rounds > 1) t.recoveryRoundsCount(d.rounds),
-    ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 10),
       Center(child: SizedBox(height: 86, child: RecoveryArt(_kind, size: 86))),
@@ -726,7 +723,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
       Center(child: Text(t.breathDone, style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text))),
       const SizedBox(height: 6),
       Center(
-        child: Text(parts.join(' · '),
+        child: Text(recoverySummary(_done!),
             textAlign: TextAlign.center, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.textSecondary)),
       ),
       const SizedBox(height: 22),

@@ -144,10 +144,8 @@ mixin RecoveryState on FitCore, StatsState {
     final live = recoveryLive;
     if (live == null) {
       RestAlarm.instance.cancelRecovery();
-      ProgressReminder.instance.cancelRecovery();
     } else {
       RestAlarm.instance.scheduleRecovery(live);
-      ProgressReminder.instance.showRecovery(live);
     }
   }
 
