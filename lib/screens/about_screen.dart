@@ -11,7 +11,7 @@ import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
 import '../widgets/ui_kit.dart';
 
-const kAppVersion = '2.7.0';
+const kAppVersion = '2.8.0';
 const _kAuthor = 'InlitX';
 const _kAuthorUrl = 'https://github.com/InlitX';
 const _kRepoUrl = 'https://github.com/InlitX/GymMane';
@@ -92,10 +92,6 @@ class AboutScreen extends StatelessWidget {
         _link(gc, PhosphorIconsRegular.githubLogo, t.sourceCode, 'InlitX/GymMane', _kRepoUrl),
         const SizedBox(height: 10),
         _link(gc, PhosphorIconsRegular.coffee, t.buyCoffee, 'ko-fi.com/inlitx', _kKofiUrl),
-        const SizedBox(height: 22),
-        Text(t.aboutBlurb,
-            textAlign: TextAlign.center,
-            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.6)),
       ];
 
   Widget _sectionLabel(GymColors gc, String label) => Padding(
