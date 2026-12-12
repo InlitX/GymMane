@@ -25,6 +25,8 @@ import '../widgets/scroll_away.dart';
 import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/snow.dart';
+import '../widgets/year_card.dart';
 import 'progress_screen.dart';
 import 'routines_screen.dart';
 import 'start_sheet.dart';
@@ -51,7 +53,7 @@ class HomeScreen extends StatelessWidget {
             _topBar(gc),
             const SizedBox(height: 20),
             if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
-              ScrollAway(radius: 26, child: _hero(context, gc)),
+              ScrollAway(radius: 26, child: _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9)),
               const SizedBox(height: 14),
             ],
             if (fit.photoDue) ...[
@@ -83,7 +85,7 @@ class HomeScreen extends StatelessWidget {
       tiles.add(w);
       wraps.add(wrap);
     }
-    if (hero) add(_hero(context, gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
+    if (hero) add(_cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final ids = fixed
         ? [
@@ -355,13 +357,13 @@ class HomeScreen extends StatelessWidget {
 
   Widget _topBar(GymColors gc) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(t.today.toUpperCase(),
+              Text(_todayLabel().toUpperCase(),
                   style: AppTheme.f(10.5,
                       weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
               const SizedBox(height: 3),
@@ -376,6 +378,10 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
+        if (yearPillYear() case final year?) ...[
+          YearPill(year: year),
+          const SizedBox(width: 12),
+        ],
         GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: fit.goProgress,
@@ -394,6 +400,19 @@ class HomeScreen extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _todayLabel() {
+    if (!fit.festive) return t.today;
+    final d = seasonNow();
+    return switch ((d.month, d.day)) {
+      (12, 24) => t.festiveEve,
+      (12, 25) => t.festiveChristmas,
+      (12, 31) => t.festiveNewYearsEve,
+      (1, 1) => t.festiveNewYear,
+      (1, 6) => t.festiveKings,
+      _ => t.today,
+    };
   }
 
   String _tc(String s) => titleCase(s);
@@ -596,7 +615,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _weekCard(BuildContext context, GymColors gc) {
-    return SoftCard(
+    final card = SoftCard(
       radius: 22,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
@@ -605,7 +624,11 @@ class HomeScreen extends StatelessWidget {
         children: [for (int i = 0; i < 7; i++) _weekDay(context, gc, i)],
       ),
     );
+    return _cap(card, 3);
   }
+
+  Widget _cap(Widget child, int seed, {double radius = 22, double from = 0, double to = 1, double depth = 1}) =>
+      fit.festive ? SnowCap(seed: seed, radius: radius, from: from, to: to, depth: depth, child: child) : child;
 
   Widget _weekDay(BuildContext context, GymColors gc, int i) {
     final done = fit.isDayDone(i) && !fit.isDayPartial(i);
@@ -660,6 +683,10 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _weekStats(BuildContext context, GymColors gc) {
+    return _cap(_weekStatsCard(context, gc), 5, to: 0.42, depth: 0.85);
+  }
+
+  Widget _weekStatsCard(BuildContext context, GymColors gc) {
     return SoftCard(
       radius: 22,
       borderColor: Colors.transparent,

@@ -14,6 +14,7 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/snow.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/body_map.dart';
 import '../widgets/dialogs.dart';
@@ -471,7 +472,12 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
             child: Row(children: [
               for (var c = 0; c < n; c++) ...[
                 if (c > 0) const SizedBox(width: 12),
-                Expanded(child: c < row.length ? _row(gc, row[c], first: true, last: true) : const SizedBox.shrink()),
+                Expanded(
+                    child: c >= row.length
+                        ? const SizedBox.shrink()
+                        : fit.festive && c == 0 && (k == 1 || k == 5)
+                            ? SnowCap(seed: 20 + k, radius: 24, depth: 0.8, child: _row(gc, row[c], first: true, last: true))
+                            : _row(gc, row[c], first: true, last: true)),
               ],
             ]),
           );

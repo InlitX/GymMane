@@ -15,6 +15,7 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/snow.dart';
 import '../widgets/body_map.dart';
 import '../widgets/check_in.dart';
 import '../widgets/charts.dart';
@@ -300,7 +301,7 @@ class ProgressScreen extends StatelessWidget {
   }
 
   Widget _consistency(BuildContext context, GymColors gc) {
-    return Container(
+    final card = Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
       child: Column(
@@ -374,6 +375,7 @@ class ProgressScreen extends StatelessWidget {
         ],
       ),
     );
+    return fit.festive ? SnowCap(seed: 7, child: card) : card;
   }
 
   Widget _totals(GymColors gc) {
@@ -610,6 +612,11 @@ class ProgressScreen extends StatelessWidget {
   }
 
   Widget _timelineCard(GymColors gc) {
+    final card = _timelineBody(gc);
+    return fit.festive ? SnowCap(seed: 13, from: 0.55, depth: 0.85, child: card) : card;
+  }
+
+  Widget _timelineBody(GymColors gc) {
     final pair = fit.comparePair;
     final last = fit.lastEntry;
     final left = fit.daysUntilPhoto;
