@@ -55,6 +55,7 @@ import '../theme/app_theme.dart';
 import '../widgets/nfc_sheet.dart';
 import '../widgets/app_background.dart';
 import '../widgets/award_celebration.dart';
+import '../widgets/snow.dart';
 import '../widgets/medal.dart' show prepareMedalSpin;
 import '../widgets/dialogs.dart';
 import '../widgets/rest_glow.dart';
@@ -385,6 +386,15 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     super.dispose();
   }
 
+  bool _snowing(BuildContext context) =>
+      fit.festive && fit.showNav && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false) && MediaQuery.viewInsetsOf(context).bottom < 60;
+
+  Rect _snowBar(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final bottom = size.height - 18 - MediaQuery.viewPaddingOf(context).bottom;
+    return Rect.fromLTRB(24, bottom - _NavBarState.height, size.width - 24, bottom);
+  }
+
   void _queueCelebration() {
     if (fit.nextCelebration == null) {
       _celebratedOne = false;
@@ -529,6 +539,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                     child: EdgeBlur(
                         top: false, height: 128 + MediaQuery.viewPaddingOf(context).bottom + (parked ? _pillSpace : 0)),
                   ),
+                if (!wide) Positioned.fill(child: IgnorePointer(child: SnowLayer(active: _snowing(context), bar: _snowBar(context), front: false))),
                 if (fit.showNav && !wide && MediaQuery.viewInsetsOf(context).bottom < 60) ...[
                   Positioned(
                     left: 24,
@@ -538,6 +549,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                       child: Directionality(textDirection: TextDirection.ltr, child: _NavBar()),
                     ),
                   ),
+                  Positioned.fill(child: SnowSweeper(child: IgnorePointer(child: SnowLayer(active: _snowing(context), bar: _snowBar(context), front: true)))),
                   Positioned(
                     left: 24,
                     right: 24,
