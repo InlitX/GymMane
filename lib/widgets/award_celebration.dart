@@ -145,7 +145,8 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
               ),
               Positioned.fill(
                 child: SafeArea(
-                  child: Padding(
+                  child: _FitTall(
+                    child: Padding(
                     padding: const EdgeInsets.fromLTRB(26, 12, 26, 22),
                     child: Column(
                       children: [
@@ -245,6 +246,7 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
                         ),
                       ],
                     ),
+                  ),
                   ),
                 ),
               ),
@@ -425,4 +427,21 @@ class _ConfettiPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ConfettiPainter old) => false;
+}
+
+class _FitTall extends StatelessWidget {
+  const _FitTall({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, box) {
+      if (box.maxHeight >= 600) return child;
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(width: math.min(box.maxWidth, 440), height: 600, child: child),
+      );
+    });
+  }
 }
