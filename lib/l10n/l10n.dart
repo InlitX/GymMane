@@ -10,6 +10,7 @@ import 'catalog_es.dart';
 import 'catalog_it.dart';
 import 'catalog_pt.dart';
 import 'catalog_ru.dart';
+import 'catalog_uk.dart';
 import 'catalog_vi.dart';
 import 'catalog_zh.dart';
 
@@ -37,8 +38,8 @@ String groupedInt(int n) {
   return (_grouped[locale] ??= NumberFormat.decimalPattern(locale)).format(n);
 }
 
-const Map<String, Map<String, String>> _catalogNames = {'es': kExerciseNameEs, 'it': kExerciseNameIt, 'pt': kExerciseNamePt, 'ru': kExerciseNameRu, 'zh': kExerciseNameZh};
-const Map<String, Map<String, List<String>>> _catalogSteps = {'es': kExerciseStepsEs, 'it': kExerciseStepsIt, 'pt': kExerciseStepsPt, 'ru': kExerciseStepsRu, 'vi': kExerciseStepsVi, 'zh': kExerciseStepsZh};
+const Map<String, Map<String, String>> _catalogNames = {'es': kExerciseNameEs, 'it': kExerciseNameIt, 'pt': kExerciseNamePt, 'ru': kExerciseNameRu, 'uk': kExerciseNameUk, 'zh': kExerciseNameZh};
+const Map<String, Map<String, List<String>>> _catalogSteps = {'es': kExerciseStepsEs, 'it': kExerciseStepsIt, 'pt': kExerciseStepsPt, 'ru': kExerciseStepsRu, 'uk': kExerciseStepsUk, 'vi': kExerciseStepsVi, 'zh': kExerciseStepsZh};
 
 String appLanguage = 'en';
 AppLocalizations t = lookupAppLocalizations(const Locale('en'));

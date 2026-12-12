@@ -5,6 +5,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
 import 'package:gymmane/l10n/catalog_es.dart';
+import 'package:gymmane/l10n/catalog_uk.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/exercise.dart';
 import 'package:gymmane/models/workout.dart';
@@ -268,6 +269,67 @@ void main() {
     test('no leftover mojibake in the catalogue', () {
       final bad = kExercises.where((e) => e.name.contains('Â') || e.name.contains('�'));
       expect(bad.map((e) => e.name), isEmpty);
+    });
+  });
+
+  group('каталог українською', () {
+    test('every factory exercise has a Ukrainian name', () {
+      final missing = kExercises.where((e) => !kExerciseNameUk.containsKey(e.id)).map((e) => e.name);
+      expect(missing, isEmpty);
+    });
+
+    test('the map has no entries for exercises that do not exist', () {
+      final ids = kExercises.map((e) => e.id).toSet();
+      expect(kExerciseNameUk.keys.where((k) => !ids.contains(k)), isEmpty);
+    });
+
+    test('no Ukrainian name is left in English or empty', () {
+      final bad = <String>[];
+      kExerciseNameUk.forEach((id, uk) {
+        if (uk.trim().isEmpty) bad.add('$id empty');
+        final en = kExercises.firstWhere((e) => e.id == id).name;
+        if (uk == en) bad.add('$id untranslated: "$uk"');
+      });
+      expect(bad, isEmpty);
+    });
+
+    test('every factory exercise has Ukrainian steps', () {
+      final missing = kExercises.where((e) => !kExerciseStepsUk.containsKey(e.id)).map((e) => e.name);
+      expect(missing, isEmpty);
+    });
+
+    test('the Ukrainian steps line up one-to-one with the English ones', () {
+      final bad = <String>[];
+      for (final e in kExercises) {
+        final uk = kExerciseStepsUk[e.id];
+        if (uk == null) continue;
+        if (uk.length != e.steps.length) bad.add('${e.name}: ${uk.length} vs ${e.steps.length}');
+        for (final s in uk) {
+          if (s.trim().isEmpty) bad.add('${e.name}: empty step');
+        }
+      }
+      expect(bad, isEmpty);
+    });
+
+    test('no step was left in English', () {
+      final bad = <String>[];
+      for (final e in kExercises) {
+        final uk = kExerciseStepsUk[e.id];
+        if (uk == null) continue;
+        for (var i = 0; i < uk.length && i < e.steps.length; i++) {
+          if (uk[i] == e.steps[i]) bad.add('${e.name}: "${uk[i]}"');
+        }
+      }
+      expect(bad, isEmpty);
+    });
+
+    test('names and steps follow the active language', () {
+      final bench = kExercises.firstWhere((e) => e.id == 'EIeI8Vf');
+      setAppLanguage('en');
+      expect(t.catalogName(bench.id, bench.name), bench.name);
+      setAppLanguage('uk');
+      expect(t.catalogName(bench.id, bench.name), kExerciseNameUk[bench.id]);
+      expect(t.catalogSteps(bench.id, bench.steps), kExerciseStepsUk[bench.id]);
     });
   });
 
