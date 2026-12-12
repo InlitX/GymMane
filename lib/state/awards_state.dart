@@ -41,7 +41,22 @@ enum AwardId {
   earlyBird,
   exercises75,
   sets10000,
+  winter,
 }
+
+DateTime Function() seasonNow = DateTime.now;
+
+int? festiveSeasonOf(DateTime d) => d.month == 12
+    ? d.year
+    : d.month == 1 && d.day <= 6
+        ? d.year - 1
+        : null;
+
+int? winterSeasonOf(DateTime d) => d.month == 12 && d.day >= 20
+    ? d.year
+    : d.month == 1 && d.day <= 6
+        ? d.year - 1
+        : null;
 
 mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
   final Map<String, DateTime> awards = {};
@@ -89,6 +104,7 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
         AwardId.earlyBird => 25,
         AwardId.exercises75 => 75,
         AwardId.sets10000 => 10000,
+        AwardId.winter => 5,
       };
 
   int awardValue(AwardId id) => switch (id) {
@@ -119,6 +135,7 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
         AwardId.heavyDay => _heaviestSession.round(),
         AwardId.earlyBird => _earlySessions,
         AwardId.exercises75 => _distinctExercises,
+        AwardId.winter => _winterBest,
       };
 
   int get _foodDays => {for (final e in foodLog) _dayKey(e.at)}.length;
@@ -175,6 +192,21 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
         return n;
       });
 
+  bool get winterSeason => winterSeasonOf(seasonNow()) != null;
+
+  bool get festiveSeason => festiveSeasonOf(seasonNow()) != null;
+
+  bool awardShown(AwardId id) => id != AwardId.winter || hasAward(id) || winterSeason;
+
+  int get _winterBest => _remember('awardWinter', () {
+        final per = <int, int>{};
+        for (final s in sessions) {
+          final season = winterSeasonOf(s.day);
+          if (season != null) per[season] = (per[season] ?? 0) + 1;
+        }
+        return per.values.fold(0, math.max);
+      });
+
   int get _distinctExercises => _remember('awardExercises', () => {
         for (final s in sessions)
           for (final e in s.exercises)
@@ -215,7 +247,7 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
   List<AwardId> get profileMedals {
     final chosen = [for (final id in AwardId.values) if (hasAward(id) && isProfileMedal(id)) id];
     if (chosen.isNotEmpty) return chosen;
-    return [...AwardId.values.where(hasAward), ...AwardId.values.where((a) => !hasAward(a))];
+    return [...AwardId.values.where(hasAward), ...AwardId.values.where((a) => !hasAward(a) && awardShown(a))];
   }
 
   List<AwardId> get unseenAwards =>
