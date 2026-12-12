@@ -9950,16 +9950,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get bpDeleteTitle => 'Delete this reading?';
 
   @override
-  String get historyAsRoutine => 'Save as a routine';
+  String get historyAsRoutine => 'Зберегти як програму';
 
   @override
-  String get historyAllWarmup => 'Mark all as warm-up';
+  String get historyAllWarmup => 'Позначити все розминкою';
 
   @override
-  String get historyUnmarkWarmup => 'Undo warm-up';
+  String get historyUnmarkWarmup => 'Прибрати розминку';
 
   @override
-  String get openExerciseSettings => 'Exercise settings';
+  String get openExerciseSettings => 'Налаштування вправи';
 
   @override
   String get suppOrderTitle => 'Order supplements';
