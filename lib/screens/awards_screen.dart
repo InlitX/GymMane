@@ -26,9 +26,13 @@ class _AwardsScreenState extends State<AwardsScreen> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final won = AwardId.values.where(fit.hasAward).toList();
-    final left = AwardId.values.where((a) => !fit.hasAward(a)).toList();
-    final total = AwardId.values.length;
+    final shown = [
+      if (fit.winterSeason) AwardId.winter,
+      ...AwardId.values.where((a) => fit.awardShown(a) && !(fit.winterSeason && a == AwardId.winter)),
+    ];
+    final won = shown.where(fit.hasAward).toList();
+    final left = shown.where((a) => !fit.hasAward(a)).toList();
+    final total = shown.length;
 
     return RiseScope(
       id: 'awards',

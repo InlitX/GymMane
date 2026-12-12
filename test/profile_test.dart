@@ -117,7 +117,7 @@ void main() {
     expect(fit.profileMedals, [AwardId.workouts10]);
 
     fit.toggleProfileMedal(AwardId.workouts10);
-    expect(fit.profileMedals.length, AwardId.values.length, reason: 'sin ninguna elegida vuelve a enseñarlas todas');
+    expect(fit.profileMedals.length, AwardId.values.where(fit.awardShown).length, reason: 'sin ninguna elegida vuelve a enseñarlas todas');
   });
 
   LoggedSession lift(DateTime at, List<(String, double)> work) => LoggedSession(at, 1800, [

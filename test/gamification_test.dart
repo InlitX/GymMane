@@ -140,4 +140,29 @@ void main() {
     expect(fit.pendingAwards, isEmpty);
     expect(fit.importParsedSessions([run]), 0, reason: 'reimporting the same file adds nothing');
   });
+
+  void logOn(List<DateTime> days) {
+    for (final d in days) {
+      fit.sessions.add(LoggedSession(d, 1800, [
+        LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(8, 60)]),
+      ]));
+    }
+  }
+
+  test('the winter medal needs five workouts inside one winter, across new year', () {
+    logOn([DateTime(2024, 12, 20, 9), DateTime(2024, 12, 27, 9), DateTime(2024, 12, 31, 9), DateTime(2025, 1, 2, 9)]);
+    logOn([DateTime(2025, 12, 21, 9)]);
+    fit.refreshAwards();
+    expect(fit.hasAward(AwardId.winter), isFalse);
+    logOn([DateTime(2025, 1, 6, 20)]);
+    fit.refreshAwards();
+    expect(fit.hasAward(AwardId.winter), isTrue);
+  });
+
+  test('outside the season the winter medal is hidden until you have it', () {
+    expect(winterSeasonOf(DateTime(2026, 12, 19)), isNull);
+    expect(winterSeasonOf(DateTime(2026, 12, 20)), 2026);
+    expect(winterSeasonOf(DateTime(2027, 1, 6)), 2026);
+    expect(winterSeasonOf(DateTime(2027, 1, 7)), isNull);
+  });
 }

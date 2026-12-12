@@ -76,4 +76,5 @@ MedalLook medalLook(AwardId id) => switch (id) {
       AwardId.earlyBird => const MedalLook(PhosphorIconsFill.sunHorizon, _obsidian, round: true, gem: _violet),
       AwardId.exercises75 => const MedalLook(PhosphorIconsFill.compassRose, _obsidian, gem: _emerald),
       AwardId.sets10000 => const MedalLook(PhosphorIconsFill.star, _obsidian),
+      AwardId.winter => const MedalLook(PhosphorIconsBold.snowflake, _diamond),
     };

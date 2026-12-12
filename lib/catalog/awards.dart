@@ -56,6 +56,7 @@ String awardName(AwardId id) => switch (id) {
       AwardId.earlyBird => t.awardEarlyBirdName,
       AwardId.exercises75 => t.awardExercises75Name,
       AwardId.sets10000 => t.awardSets10000Name,
+      AwardId.winter => t.awardWinterName,
     };
 
 String awardLine(AwardId id) => switch (id) {
@@ -99,4 +100,5 @@ String awardLine(AwardId id) => switch (id) {
       AwardId.earlyBird => t.awardEarlyBirdLine,
       AwardId.exercises75 => t.awardExercises75Line,
       AwardId.sets10000 => t.awardSets10000Line,
+      AwardId.winter => t.awardWinterLine,
     };
