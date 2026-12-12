@@ -10,6 +10,7 @@ import 'services/auto_backup.dart';
 import 'services/device_kind.dart';
 import 'services/home_widget_bridge.dart';
 import 'services/nutrition_widgets.dart';
+import 'services/live_recovery.dart';
 import 'services/live_workout.dart';
 import 'services/local_store.dart';
 import 'services/media_store.dart';
@@ -52,6 +53,7 @@ Future<void> main() async {
   fit.syncPhotoReminder();
   fit.syncMeasureReminder();
   fit.syncTrainReminder();
+  fit.syncRecoveryNotice();
 
   final watch = await watchCheck;
   _onWatch = watch;
@@ -81,9 +83,12 @@ Future<void> main() async {
 bool _onWatch = false;
 
 void _sessionSideEffects() {
-  if (!_onWatch) LiveWorkout.sync();
-  final live = fit.isSessionActive && fit.session?.manual == false;
-  ScreenAwake.keepOn(fit.keepScreenOn && live);
+  if (!_onWatch) {
+    LiveWorkout.sync();
+    LiveRecovery.sync();
+  }
+  final live = fit.trackingWorkout;
+  ScreenAwake.keepOn(fit.screenStaysOn);
   if (_onWatch) {
     ScreenAwake.ongoing(live ? (fit.session!.name ?? 'GymMane') : null);
     _syncHeart();

@@ -34,6 +34,8 @@ int heatLevel(double v) {
 }
 
 abstract class FitCore extends ChangeNotifier {
+  static const liveStaleAfter = Duration(hours: 6);
+
   Map<String, dynamic> toJson();
 
   void healthSave(LoggedSession s) {}

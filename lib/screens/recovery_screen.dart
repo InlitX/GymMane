@@ -22,13 +22,6 @@ import 'recovery_player.dart';
 
 export 'recovery_player.dart' show showBreathSheet;
 
-String recoveryKindName(String kind) => switch (kind) {
-      'sauna' => t.recoveryKindSauna,
-      'cold' => t.recoveryKindCold,
-      'contrast' => t.recoveryKindContrast,
-      _ => t.recoveryKindBreath,
-    };
-
 String recoveryKindDesc(String kind) => switch (kind) {
       'sauna' => t.recoveryDescSauna,
       'cold' => t.recoveryDescCold,
@@ -397,13 +390,15 @@ class _RecentRow extends StatelessWidget {
   }
 }
 
-Future<void> showRecoverySheet(BuildContext context, String kind, {RecoveryEntry? entry}) =>
-    showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _RecoverySheet(kind: kind, entry: entry),
-    );
+Future<void> showRecoverySheet(BuildContext context, String kind, {RecoveryEntry? entry}) {
+  final live = entry == null ? fit.recoveryLive : null;
+  return showAppSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => _RecoverySheet(kind: live?.kind ?? kind, entry: entry),
+  );
+}
 
 class _Field {
   _Field(this.id, this.label, this.value, this.lo, this.hi, this.step, this.major, {this.on = true});
@@ -434,7 +429,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
   late final _note = TextEditingController(text: widget.entry?.note);
   late final List<_Field> _fields = _build();
   var _active = 0;
-  var _mode = _Mode.setup;
+  late var _mode = widget.entry == null && fit.recoveryLive != null ? _Mode.running : _Mode.setup;
   late DateTime _at = widget.entry?.date ?? DateTime.now();
   var _logging = false;
   late int? _feel = widget.entry?.feel;
@@ -554,26 +549,19 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     fit.seeRecoveryTip();
     FocusScope.of(context).unfocus();
     HapticFeedback.mediumImpact();
+    fit.startRecoveryLive(_kind, _plan, tempC: _tempC, note: _note.text);
     setState(() => _mode = _Mode.running);
   }
 
-  void _finished(({int heat, int cold, int rest, int rounds}) done) {
-    final sec = _kind == 'cold' ? done.cold : done.heat;
-    if (sec >= 10) {
-      _savedId = fit
-          .addRecovery(
-            kind: _kind,
-            sec: sec,
-            coldSec: _kind == 'contrast' ? done.cold : 0,
-            restSec: done.rest,
-            tempC: _tempC,
-            rounds: done.rounds,
-            note: _note.text,
-          )
-          .id;
+  void _finished() {
+    final result = fit.finishRecoveryLive();
+    if (result == null) {
+      Navigator.of(context).pop();
+      return;
     }
+    _savedId = result.entry?.id;
     setState(() {
-      _done = done;
+      _done = result.done;
       _mode = _Mode.done;
     });
   }
@@ -728,12 +716,6 @@ class _RecoverySheetState extends State<_RecoverySheet> {
   }
 
   Widget _summary(GymColors gc) {
-    final d = _done!;
-    final parts = [
-      if (d.heat > 0) '${t.recoveryHeat} ${clockOf(d.heat)}',
-      if (d.cold > 0) '${t.recoveryCold} ${clockOf(d.cold)}',
-      if (d.rounds > 1) t.recoveryRoundsCount(d.rounds),
-    ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 10),
       Center(child: SizedBox(height: 86, child: RecoveryArt(_kind, size: 86))),
@@ -741,7 +723,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
       Center(child: Text(t.breathDone, style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text))),
       const SizedBox(height: 6),
       Center(
-        child: Text(parts.join(' · '),
+        child: Text(recoverySummary(_done!),
             textAlign: TextAlign.center, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.textSecondary)),
       ),
       const SizedBox(height: 22),
@@ -762,7 +744,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     final gc = context.gc;
     final body = switch (_mode) {
       _Mode.setup => _setup(gc),
-      _Mode.running => GuidedTimer(kind: _kind, plan: _plan, onFinish: _finished),
+      _Mode.running => GuidedTimer(onFinish: _finished),
       _Mode.done => _summary(gc),
     };
     return PopScope(

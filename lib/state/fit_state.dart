@@ -210,10 +210,12 @@ class FitState extends FitCore
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       _restoreLiveSession(data);
+      restoreRecoveryLive(data['recoveryLive']);
     }
     _stampMemberSince();
     _seedCalculatorsFromProfile();
     _loading = false;
+    finishStaleRecovery();
     refreshAwards(silent: true);
     pendingAwards.clear();
     if (gamification) pendingAwards.addAll(unseenAwards);
@@ -411,6 +413,10 @@ class FitState extends FitCore
           .map((k, v) => MapEntry(k as String, (v as List).cast<String>().toList())));
   }
 
+  bool get trackingWorkout => isSessionActive && session?.manual == false;
+
+  bool get screenStaysOn => (keepScreenOn && trackingWorkout) || recoveryLive != null;
+
   void _restoreLiveSession(Map<String, dynamic> data) {
     final live = data['live'] as Map?;
     if (live == null) return;
@@ -419,7 +425,7 @@ class FitState extends FitCore
     sessionPaused = data['livePaused'] as bool? ?? false;
     final started = data['liveStart'] as String?;
     final since = started == null ? null : DateTime.tryParse(started);
-    if (!sessionPaused && since != null && DateTime.now().difference(since) > const Duration(hours: 6)) {
+    if (!sessionPaused && since != null && DateTime.now().difference(since) > FitCore.liveStaleAfter) {
       _elapsedBefore += const Duration(hours: 3).inSeconds;
       sessionPaused = true;
       _runningSince = null;
@@ -752,6 +758,7 @@ class FitState extends FitCore
         'nutrition': nutritionJson(),
         'steps': stepsJson(),
         'recovery': recoveryJson(),
+        if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
         'health': healthJson(),
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
         if (session != null && !session!.complete) ...{
@@ -818,6 +825,8 @@ class FitState extends FitCore
     loadNutrition(null);
     loadSteps(null);
     loadRecovery(null);
+    recoveryLive = null;
+    syncRecoveryNotice();
     loadHealth(null);
     circuits.clear();
     healthGranted = {};
@@ -1055,6 +1064,7 @@ class FitState extends FitCore
     syncTrainReminder();
     syncPhotoReminder();
     syncMeasureReminder();
+    syncRecoveryNotice();
     _refreshWidgets();
     refreshAwards(silent: true);
     notifyListeners();

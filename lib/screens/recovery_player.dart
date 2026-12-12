@@ -9,6 +9,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../models/recovery.dart';
 import '../services/beeper.dart';
+import '../services/rest_alarm.dart';
 import '../services/screen_awake.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -17,14 +18,6 @@ import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
 
 bool get _sound => fit.alarmStyle != 'vibrate';
-
-String clockOf(int sec) => '${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}';
-
-String recoveryPhaseName(String kind) => switch (kind) {
-      'heat' => t.recoveryHeat,
-      'cold' => t.recoveryCold,
-      _ => t.recoveryRest,
-    };
 
 class RecoveryTip extends StatelessWidget {
   const RecoveryTip({super.key, this.extra});
@@ -137,103 +130,104 @@ class _Ring extends CustomPainter {
 }
 
 class GuidedTimer extends StatefulWidget {
-  const GuidedTimer({super.key, required this.kind, required this.plan, required this.onFinish});
+  const GuidedTimer({super.key, required this.onFinish});
 
-  final String kind;
-  final List<(String, int)> plan;
-  final void Function(({int heat, int cold, int rest, int rounds}) done) onFinish;
+  final VoidCallback onFinish;
 
   @override
   State<GuidedTimer> createState() => _GuidedTimerState();
 }
 
 class _GuidedTimerState extends State<GuidedTimer> {
-  late final DateTime _start = DateTime.now();
-  Duration _paused = Duration.zero;
-  DateTime? _pausedAt;
   Timer? _tick;
-  int _shownPhase = 0;
+  late int _shownPhase = fit.recoveryLive?.clock.phase(DateTime.now()).index ?? 0;
   int _shownLeft = -1;
-  int _skip = 0;
 
-  int get _total => widget.plan.fold(0, (a, p) => a + p.$2);
-
-  int get _elapsed {
-    final now = _pausedAt ?? DateTime.now();
-    return now.difference(_start).inSeconds - _paused.inSeconds + _skip;
-  }
-
-  bool get _openEnd => widget.kind == 'cold';
+  bool get _visible => WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
 
   @override
   void initState() {
     super.initState();
-    ScreenAwake.keepOn(true);
-    Beeper.instance.go(sound: _sound);
+    if (fit.recoveryLive?.clock.elapsedAt(DateTime.now()) == 0) Beeper.instance.go(sound: _sound);
     _tick = Timer.periodic(const Duration(milliseconds: 200), (_) => _onTick());
   }
 
   @override
   void dispose() {
     _tick?.cancel();
-    ScreenAwake.keepOn(fit.session != null && fit.keepScreenOn);
     super.dispose();
   }
 
   void _onTick() {
-    if (!mounted || _pausedAt != null) return;
-    final e = _elapsed;
-    final at = recoveryPhaseAt(widget.plan, e);
+    final clock = fit.recoveryLive?.clock;
+    if (!mounted) return;
+    if (clock == null) {
+      _finish();
+      return;
+    }
+    if (clock.paused) {
+      setState(() {});
+      return;
+    }
+    final now = DateTime.now();
+    final at = clock.phase(now);
     if (at.index != _shownPhase) {
+      final over = _shownPhase;
       _shownPhase = at.index;
-      HapticFeedback.heavyImpact();
-      Beeper.instance.go(sound: _sound);
-      if (at.index >= widget.plan.length && !_openEnd) {
-        _finish();
-        return;
-      }
-    } else if (at.index < widget.plan.length && at.left != _shownLeft && at.left <= 3 && at.left > 0) {
+      _phaseOver(over);
+    } else if (at.index < clock.plan.length && at.left != _shownLeft && at.left <= 3 && at.left > 0 &&
+        _visible) {
       Beeper.instance.tick(sound: _sound);
     }
     _shownLeft = at.left;
+    if (clock.endedAt(now) && _visible) {
+      _finish();
+      return;
+    }
     setState(() {});
+  }
+
+  void _phaseOver(int index) {
+    if (!_visible) return;
+    RestAlarm.instance.cancelRecoveryPhase(index);
+    HapticFeedback.heavyImpact();
+    Beeper.instance.go(sound: _sound);
   }
 
   void _togglePause() {
     HapticFeedback.selectionClick();
-    setState(() {
-      if (_pausedAt == null) {
-        _pausedAt = DateTime.now();
-      } else {
-        _paused += DateTime.now().difference(_pausedAt!);
-        _pausedAt = null;
-      }
-    });
+    if (fit.recoveryLive?.clock.paused ?? false) {
+      fit.resumeRecoveryLive();
+    } else {
+      fit.pauseRecoveryLive();
+    }
+    setState(() {});
   }
 
   void _next() {
-    final at = recoveryPhaseAt(widget.plan, _elapsed);
-    if (at.index >= widget.plan.length) return;
     HapticFeedback.selectionClick();
-    setState(() => _skip += at.left);
+    fit.skipRecoveryPhase();
     _onTick();
   }
 
   void _finish() {
     _tick?.cancel();
-    widget.onFinish(recoveryDone(widget.plan, math.max(0, _elapsed)));
+    widget.onFinish();
   }
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final e = math.max(0, _elapsed);
-    final at = recoveryPhaseAt(widget.plan, e);
-    final over = at.index >= widget.plan.length;
-    final phase = over ? widget.plan.last : widget.plan[at.index];
+    final clock = fit.recoveryLive?.clock;
+    if (clock == null) return const SizedBox.shrink();
+    final plan = clock.plan;
+    final e = clock.elapsedAt(DateTime.now());
+    final at = phaseAt(plan, e);
+    final over = at.index >= plan.length;
+    final phase = over ? plan.last : plan[at.index];
     final progress = over ? 1.0 : at.into / math.max(1, phase.$2);
-    final rounds = widget.plan.where((p) => p.$1 == 'heat').length;
-    final round = widget.plan.take(math.min(at.index + 1, widget.plan.length)).where((p) => p.$1 == 'heat').length;
+    final rounds = plan.where((p) => p.$1 == 'heat').length;
+    final round = plan.take(math.min(at.index + 1, plan.length)).where((p) => p.$1 == 'heat').length;
     final tone = switch (phase.$1) {
       'heat' => gc.accent,
       'cold' => gc.info,
@@ -269,7 +263,7 @@ class _GuidedTimerState extends State<GuidedTimer> {
       const SizedBox(height: 8),
       Center(
         child: Ltr(
-          child: Text(over ? clockOf(e) : '${clockOf(e)} / ${clockOf(_total)}',
+          child: Text(over ? clockOf(e) : '${clockOf(e)} / ${clockOf(clock.total)}',
               style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary)),
         ),
       ),
@@ -277,13 +271,13 @@ class _GuidedTimerState extends State<GuidedTimer> {
       Row(children: [
         Expanded(
           child: PrimaryButton(
-            label: _pausedAt == null ? t.recoveryPause : t.recoveryResume,
+            label: clock.paused ? t.recoveryResume : t.recoveryPause,
             onTap: _togglePause,
             bg: gc.bgRaised2,
             fg: gc.text,
           ),
         ),
-        if (!over && at.index < widget.plan.length - 1) ...[
+        if (!over && at.index < plan.length - 1) ...[
           const SizedBox(width: 10),
           Expanded(child: PrimaryButton(label: t.recoveryNext, onTap: _next, bg: gc.bgRaised2, fg: gc.text)),
         ],

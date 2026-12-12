@@ -171,3 +171,10 @@ weightDeleteTitle
 filterPinHint
 filterUnpinned
 voicePointStart
+notifRecoveryChannel
+notifRecoveryChannelWhy
+notifRecoveryLiveChannel
+notifRecoveryLiveChannelWhy
+notifRecoveryGoalAt
+notifRecoveryGoal
+notifRecoveryPhaseNow

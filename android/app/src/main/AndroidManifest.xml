@@ -432,7 +432,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Workout in progress: rest timer and set controls on the lock screen" />
+                android:value="Workout or recovery timer in progress: controls on the lock screen" />
         </service>
 
         <receiver

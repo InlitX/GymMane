@@ -12308,6 +12308,48 @@ abstract class AppLocalizations {
   /// **'A quiet countdown while you fast.'**
   String get notifFastLiveChannelWhy;
 
+  /// No description provided for @notifRecoveryChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery timer'**
+  String get notifRecoveryChannel;
+
+  /// No description provided for @notifRecoveryChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells you when a sauna or cold plunge phase is over'**
+  String get notifRecoveryChannelWhy;
+
+  /// No description provided for @notifRecoveryLiveChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery in progress'**
+  String get notifRecoveryLiveChannel;
+
+  /// No description provided for @notifRecoveryLiveChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the running sauna or cold plunge timer.'**
+  String get notifRecoveryLiveChannelWhy;
+
+  /// No description provided for @notifRecoveryGoalAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal at {time}'**
+  String notifRecoveryGoalAt(String time);
+
+  /// No description provided for @notifRecoveryGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get notifRecoveryGoal;
+
+  /// No description provided for @notifRecoveryPhaseNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} over · {next} now'**
+  String notifRecoveryPhaseNow(String done, String next);
+
   /// No description provided for @notifFastChannel.
   ///
   /// In en, this message translates to:

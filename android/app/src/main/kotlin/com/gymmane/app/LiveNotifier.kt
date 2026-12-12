@@ -27,22 +27,21 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 
-object LiveNotifier {
-    const val ID = 1003
-    private const val CHANNEL = "live_workout_v2"
-    private const val ACTION = "com.gymmane.app.LIVE_ACTION"
-    private const val FLASH_MS = 1600L
-    private const val REST_END = "restEnd"
-    private const val PREFS = "live_notifier"
-
+class LiveNotifier private constructor(
+    val key: String,
+    val id: Int,
+    val dartChannel: String,
+    private val channel: String,
+    private val legacyChannel: String?,
+    private val prefsName: String,
+    private val requestBase: Int,
+) {
     var dart: MethodChannel? = null
 
     val active: Boolean get() = last != null
 
-    private val main = Handler(Looper.getMainLooper())
     private var app: Context? = null
     private var last: Map<*, *>? = null
-    private var font: Typeface? = null
     private var flashId = -1
     private var flashUntil = 0L
     private var endedRest = 0L
@@ -74,7 +73,7 @@ object LiveNotifier {
             d.invokeMethod("action", id)
             return
         }
-        enqueue(ctx, a, id)
+        enqueue(ctx, a, id, System.currentTimeMillis())
         val next = HashMap<Any?, Any?>(a)
         val now = System.currentTimeMillis()
         val restEnd = (a["restEnd"] as? Number)?.toLong() ?: 0L
@@ -100,26 +99,35 @@ object LiveNotifier {
         return runCatching {
             val o = JSONObject(raw)
             val ids = o.getJSONArray("ids")
+            val at = o.optJSONArray("at") ?: JSONArray()
             mapOf(
                 "index" to o.getInt("index"),
                 "progress" to o.getInt("progress"),
+                "session" to o.optString("session"),
                 "ids" to (0 until ids.length()).map { ids.getString(it) },
+                "at" to (0 until at.length()).map { at.getLong(it) },
             )
         }.getOrNull()
     }
 
-    private fun enqueue(ctx: Context, a: Map<*, *>, id: String) {
+    private fun enqueue(ctx: Context, a: Map<*, *>, id: String, now: Long) {
         val p = prefs(ctx)
         val o = p.getString("pending", null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
             .put("index", (a["index"] as? Number)?.toInt() ?: 0)
             .put("progress", (a["progress"] as? Number)?.toInt() ?: 0)
+            .put("session", a["session"] as? String ?: "")
             .put("ids", JSONArray())
         val ids = o.optJSONArray("ids") ?: JSONArray().also { o.put("ids", it) }
-        if (id == "add" || ids.length() == 0 || ids.optString(ids.length() - 1) != id) ids.put(id)
+        val at = o.optJSONArray("at") ?: JSONArray().also { o.put("at", it) }
+        if (id == "add" || ids.length() == 0 || ids.optString(ids.length() - 1) != id) {
+            ids.put(id)
+            at.put(now)
+        }
         p.edit().putString("pending", o.toString()).apply()
     }
 
-    private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private fun prefs(ctx: Context) =
+        ctx.applicationContext.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
 
     private fun save(ctx: Context, a: Map<*, *>) {
         runCatching { prefs(ctx).edit().putString("last", JSONObject(a).toString()).apply() }
@@ -143,8 +151,8 @@ object LiveNotifier {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         val pi = PendingIntent.getBroadcast(
             ctx,
-            99,
-            Intent(ctx, LiveActionReceiver::class.java).setAction("$ACTION.$REST_END").putExtra("id", REST_END),
+            requestBase,
+            intent(ctx, REST_END),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         if (at <= 0L) {
@@ -203,7 +211,7 @@ object LiveNotifier {
         )
         val b = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             ensureChannel(nm, a)
-            Notification.Builder(ctx, CHANNEL)
+            Notification.Builder(ctx, channel)
         } else {
             @Suppress("DEPRECATION")
             Notification.Builder(ctx).setPriority(Notification.PRIORITY_LOW)
@@ -222,8 +230,8 @@ object LiveNotifier {
             val label = act["label"] as? String ?: continue
             val pi = PendingIntent.getBroadcast(
                 ctx,
-                100 + i,
-                Intent(ctx, LiveActionReceiver::class.java).setAction("$ACTION.$id").putExtra("id", id),
+                requestBase + 1 + i,
+                intent(ctx, id),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
             b.addAction(Notification.Action.Builder(Icon.createWithResource(ctx, R.drawable.ic_stat_gymmane), label, pi).build())
@@ -267,8 +275,8 @@ object LiveNotifier {
         }
 
         val n = b.build()
-        nm.notify(ID, n)
-        LiveService.show(ctx, n)
+        nm.notify(id, n)
+        LiveService.show(ctx, id, n)
         armRestEnd(ctx, if (resting && !paused) restEnd else 0L)
 
         var wait = Long.MAX_VALUE
@@ -324,6 +332,11 @@ object LiveNotifier {
         return Icon.createWithData(bytes, 0, bytes.size)
     }
 
+    private fun intent(ctx: Context, action: String) = Intent(ctx, LiveActionReceiver::class.java)
+        .setAction("$ACTION.$key.$action")
+        .putExtra("live", key)
+        .putExtra("id", action)
+
     private fun clock(seconds: Long): String {
         val m = seconds / 60
         val s = seconds % 60
@@ -371,10 +384,10 @@ object LiveNotifier {
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun ensureChannel(nm: NotificationManager, a: Map<*, *>) {
-        if (nm.getNotificationChannel(CHANNEL) != null) return
-        nm.deleteNotificationChannel("live_workout")
+        if (nm.getNotificationChannel(channel) != null) return
+        legacyChannel?.let { nm.deleteNotificationChannel(it) }
         val ch = NotificationChannel(
-            CHANNEL,
+            channel,
             a["channel"] as? String ?: "Workout",
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply {
@@ -393,14 +406,47 @@ object LiveNotifier {
         armedRest = -1L
         armRestEnd(ctx, 0L)
         prefs(ctx).edit().remove("last").remove("pending").apply()
-        LiveService.stop(ctx)
-        ctx.getSystemService(NotificationManager::class.java)?.cancel(ID)
+        LiveService.stop(ctx, id)
+        ctx.getSystemService(NotificationManager::class.java)?.cancel(id)
+    }
+
+    companion object {
+        private const val ACTION = "com.gymmane.app.LIVE_ACTION"
+        private const val FLASH_MS = 1600L
+        private const val REST_END = "restEnd"
+
+        private val main = Handler(Looper.getMainLooper())
+        private var font: Typeface? = null
+
+        val workout = LiveNotifier(
+            key = "workout",
+            id = 1003,
+            dartChannel = "gymmane/live",
+            channel = "live_workout_v2",
+            legacyChannel = "live_workout",
+            prefsName = "live_notifier",
+            requestBase = 99,
+        )
+        val recovery = LiveNotifier(
+            key = "recovery",
+            id = 1200,
+            dartChannel = "gymmane/live_recovery",
+            channel = "recovery_live_v2",
+            legacyChannel = "recovery_live",
+            prefsName = "live_recovery",
+            requestBase = 199,
+        )
+        val all = listOf(workout, recovery)
+
+        val anyActive: Boolean get() = all.any { it.active }
+
+        fun of(key: String?): LiveNotifier = all.firstOrNull { it.key == key } ?: workout
     }
 }
 
 class LiveActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val id = intent.getStringExtra("id") ?: return
-        LiveNotifier.onAction(context, id)
+        LiveNotifier.of(intent.getStringExtra("live")).onAction(context, id)
     }
 }

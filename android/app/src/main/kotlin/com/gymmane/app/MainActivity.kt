@@ -173,24 +173,26 @@ class MainActivity : FlutterActivity() {
         openChannel = open
 
         val app = applicationContext
-        val live = MethodChannel(messenger, "gymmane/live")
-        live.setMethodCallHandler { call, result ->
-            when (call.method) {
-                "update" -> {
-                    val args = call.arguments as? Map<*, *>
-                    if (args != null) LiveNotifier.update(app, args)
-                    result.success(null)
+        for (notifier in LiveNotifier.all) {
+            val live = MethodChannel(messenger, notifier.dartChannel)
+            live.setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "update" -> {
+                        val args = call.arguments as? Map<*, *>
+                        if (args != null) notifier.update(app, args)
+                        result.success(null)
+                    }
+                    "end" -> {
+                        notifier.cancel(app)
+                        result.success(null)
+                        releaseKept(flutterEngine)
+                    }
+                    "takePending" -> result.success(notifier.takePending(app))
+                    else -> result.notImplemented()
                 }
-                "end" -> {
-                    LiveNotifier.cancel(app)
-                    result.success(null)
-                    releaseKept(flutterEngine)
-                }
-                "takePending" -> result.success(LiveNotifier.takePending(app))
-                else -> result.notImplemented()
             }
+            notifier.dart = live
         }
-        LiveNotifier.dart = live
 
         MethodChannel(messenger, "gymmane/device").setMethodCallHandler { call, result ->
             when (call.method) {
@@ -378,8 +380,8 @@ class MainActivity : FlutterActivity() {
         NfcBridge.detach(this)
         WatchLinkBridge.detach()
         HealthBridge.channel = null
-        keepEngine = LiveNotifier.active
-        if (keepEngine) kept = flutterEngine else LiveNotifier.dart = null
+        keepEngine = LiveNotifier.anyActive
+        if (keepEngine) kept = flutterEngine else LiveNotifier.all.forEach { it.dart = null }
         if (isFinishing) WearOngoing.stop(this)
         super.cleanUpFlutterEngine(flutterEngine)
     }
@@ -499,6 +501,7 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val SOUND_REQUEST = 7311
+        private const val RELEASE_GRACE_MS = 3000L
 
         private var kept: FlutterEngine? = null
         private var keepScreenOn = false
@@ -506,13 +509,13 @@ class MainActivity : FlutterActivity() {
         private var highRefresh = false
 
         private fun releaseKept(engine: FlutterEngine) {
-            Handler(Looper.getMainLooper()).post {
-                if (kept === engine && !LiveNotifier.active) {
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (kept === engine && !LiveNotifier.anyActive) {
                     kept = null
-                    LiveNotifier.dart = null
+                    LiveNotifier.all.forEach { it.dart = null }
                     engine.destroy()
                 }
-            }
+            }, RELEASE_GRACE_MS)
         }
     }
 }
