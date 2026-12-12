@@ -14,6 +14,7 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/fairy_lights.dart';
 import '../widgets/entrance.dart';
 import '../widgets/file_thumb.dart';
 import '../widgets/glass.dart';
@@ -186,7 +187,11 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                             title: t.awardsTitle,
                             count: '${fit.awardCount}',
                             onMore: fit.goAwards,
-                            child: const SizedBox(height: 82, child: MedalShelf(size: 54))),
+                            child: fit.festive
+                                ? FairyLights(
+                                    items: fit.profileMedals.length,
+                                    child: const SizedBox(height: 82, child: MedalShelf(size: 54)))
+                                : const SizedBox(height: 82, child: MedalShelf(size: 54))),
                       ),
                       const SizedBox(height: 30),
                     ],
@@ -332,7 +337,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
               scale: pop,
               duration: const Duration(milliseconds: 260),
               curve: Curves.easeOutBack,
-              child: ProfileAvatar(size: big),
+              child: ProfileAvatar(size: big, hat: true, hatGone: p / 0.4),
             ),
           ),
           Positioned(
@@ -480,7 +485,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
         padding: const EdgeInsetsDirectional.only(start: 2),
         child: Row(
           children: [
-            Text(title.toUpperCase(), style: label),
+            Flexible(flex: 20, child: Text(title.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: label)),
             if (count != null) ...[
               const SizedBox(width: 8),
               Text(count, style: label.copyWith(color: gc.textSecondary)),
@@ -535,13 +540,19 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
             padding: const EdgeInsets.fromLTRB(12, 10, 4, 4),
             child: Row(
               children: [
-                Text(title, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                Flexible(
+                  flex: 20,
+                  child: Text(title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                ),
                 if (count != null) ...[
                   const SizedBox(width: 7),
                   Text(count, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.textTertiary)),
                 ],
                 const Spacer(),
-                if (onMore != null) _seeAll(gc, onMore),
+                if (onMore != null) ...[const SizedBox(width: 8), _seeAll(gc, onMore)],
               ],
             ),
           ),
@@ -860,7 +871,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
           child: ValueListenableBuilder<double>(
             valueListenable: pull,
             builder: (_, v, child) => Opacity(opacity: v > 0 ? 0 : fade, child: child),
-            child: const ProfileAvatar(size: _avatar),
+            child: const ProfileAvatar(size: _avatar, hat: true),
           ),
         ),
         Positioned(
