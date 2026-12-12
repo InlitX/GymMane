@@ -194,3 +194,17 @@ betaAboutIdeas
 librePodsHrmSetting
 librePodsHrmHint
 librePodsHrmMissing
+awardWinterName
+awardWinterLine
+yearCardTitle
+festiveSetting
+festiveSettingHint
+festiveEve
+festiveChristmas
+festiveNewYearsEve
+festiveNewYear
+festiveKings
+historyAsRoutine
+historyAllWarmup
+historyUnmarkWarmup
+openExerciseSettings

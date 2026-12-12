@@ -1809,9 +1809,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get aboutBlurb => 'Hecha por gente que entrena, para gente que entrena.';
-
-  @override
   String get freeForever => 'Gratis para siempre';
 
   @override
@@ -1855,11 +1852,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El volumen, los récords y la racha salen de tus series. Aquí no hay nada decorativo.';
 
   @override
-  String get aboutToolsTitle => 'Calculadoras que enseñan la cuenta';
+  String get aboutToolsTitle => 'Calculadoras';
 
   @override
-  String get aboutToolsWhy =>
-      '1RM, discos, calorías, grasa corporal, proteína, agua y más, cada una con su fórmula publicada.';
+  String get aboutToolsWhy => '1RM, discos, calorías y más, cada una con su fórmula.';
 
   @override
   String get aboutContact => 'Contacto y apoyo';
@@ -2672,6 +2668,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get awardSets10000Line => 'Diez mil series terminadas, una a una.';
+
+  @override
+  String get awardWinterName => 'Edición de invierno';
+
+  @override
+  String get awardWinterLine =>
+      'Cinco entrenos entre el 20 de diciembre y el 6 de enero. Solo mientras dura el invierno.';
+
+  @override
+  String get festiveSetting => 'Navidad';
+
+  @override
+  String get festiveSettingHint => 'Nieve, gorro y luces hasta el 6 de enero';
+
+  @override
+  String get festiveEve => 'Nochebuena';
+
+  @override
+  String get festiveChristmas => 'Navidad';
+
+  @override
+  String get festiveNewYearsEve => 'Nochevieja';
+
+  @override
+  String get festiveNewYear => 'Año Nuevo';
+
+  @override
+  String get festiveKings => 'Reyes';
+
+  @override
+  String yearCardTitle(String year) {
+    return 'Tu $year';
+  }
 
   @override
   String get awardTonnes10Name => 'Diez toneladas';

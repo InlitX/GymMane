@@ -3344,12 +3344,6 @@ abstract class AppLocalizations {
   /// **'Version {v}'**
   String version(String v);
 
-  /// No description provided for @aboutBlurb.
-  ///
-  /// In en, this message translates to:
-  /// **'Built by lifters, for lifters.'**
-  String get aboutBlurb;
-
   /// No description provided for @freeForever.
   ///
   /// In en, this message translates to:
@@ -3431,13 +3425,13 @@ abstract class AppLocalizations {
   /// No description provided for @aboutToolsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Calculators that show the maths'**
+  /// **'Calculators'**
   String get aboutToolsTitle;
 
   /// No description provided for @aboutToolsWhy.
   ///
   /// In en, this message translates to:
-  /// **'1RM, plates, calories, body fat, protein, water and more, each with its published formula.'**
+  /// **'1RM, plates, calories and more, each with its formula.'**
   String get aboutToolsWhy;
 
   /// No description provided for @aboutContact.
@@ -4957,6 +4951,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ten thousand sets finished, one at a time.'**
   String get awardSets10000Line;
+
+  /// No description provided for @awardWinterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter edition'**
+  String get awardWinterName;
+
+  /// No description provided for @awardWinterLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Five workouts between 20 December and 6 January. Only while winter lasts.'**
+  String get awardWinterLine;
+
+  /// No description provided for @festiveSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas'**
+  String get festiveSetting;
+
+  /// No description provided for @festiveSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow, a hat and lights until 6 January'**
+  String get festiveSettingHint;
+
+  /// No description provided for @festiveEve.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas Eve'**
+  String get festiveEve;
+
+  /// No description provided for @festiveChristmas.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas Day'**
+  String get festiveChristmas;
+
+  /// No description provided for @festiveNewYearsEve.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year\'s Eve'**
+  String get festiveNewYearsEve;
+
+  /// No description provided for @festiveNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year\'s Day'**
+  String get festiveNewYear;
+
+  /// No description provided for @festiveKings.
+  ///
+  /// In en, this message translates to:
+  /// **'Epiphany'**
+  String get festiveKings;
+
+  /// No description provided for @yearCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {year}'**
+  String yearCardTitle(String year);
 
   /// No description provided for @awardTonnes10Name.
   ///
