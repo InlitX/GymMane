@@ -469,7 +469,6 @@
   "diffIntermediate": "Intermediário",
   "about": "SOBRE",
   "version": "Versão {v}",
-  "aboutBlurb": "Feito por quem treina, para quem treina.",
   "freeForever": "Gratuito para sempre",
   "freeForeverWhy": "Sem assinatura, sem anúncios, nada bloqueado por um paywall.",
   "fullyOffline": "Totalmente offline",
@@ -2736,9 +2735,5 @@
   "colorPickUse": "Usar esta cor",
   "tplCalisPush": "Progressão de empurrar com o peso do corpo em 5 níveis, de flexões negativas a flexões com um braço",
   "tplCalisPull": "Aquecimento e 5 níveis, de remadas e suspensão na barra a barras fixas sem impulso",
-  "tplCalisSquat": "Aquecimento e 5 níveis, de agachamentos profundos a agachamentos unilaterais sem apoio",
-  "progLevelReadyTitle": "Tudo pronto para {nextLevel}",
-  "progLevelReadyBody": "Você atingiu as metas de {currentLevel}. Experimente avançar na próxima sessão.",
-  "progLevelMasteredTitle": "{level} concluído",
-  "progLevelMasteredBody": "Você atingiu as metas do nível mais alto. Continue fazendo repetições com boa técnica ou aumente a resistência."
+  "tplCalisSquat": "Aquecimento e 5 níveis, de agachamentos profundos a agachamentos unilaterais sem apoio"
 }
