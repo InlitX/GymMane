@@ -294,7 +294,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
       child: ListView(
         clipBehavior: Clip.none,
         cacheExtent: 600,
-        padding: EdgeInsets.fromLTRB(20, 12, 20, 40 + NavTabScope.bottom(context)),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
         children: [
           for (final w in <Widget>[
             header,

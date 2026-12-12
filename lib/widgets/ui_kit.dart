@@ -66,25 +66,52 @@ class SheetScroll extends StatefulWidget {
 
 class _SheetScrollState extends State<SheetScroll> {
   ScrollController? _own;
-  double _top = 0;
-  double _bottom = 0;
 
   ScrollController get _scroll => widget.controller ?? (_own ??= ScrollController());
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _scroll.hasClients && _scroll.positions.length == 1 && _scroll.position.hasContentDimensions) {
-        _measure(_scroll.position);
-      }
-    });
-  }
 
   @override
   void dispose() {
     _own?.dispose();
     super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ScrollFade(
+        controller: _scroll,
+        fade: widget.fade,
+        child: SingleChildScrollView(
+          controller: _scroll,
+          padding: widget.padding,
+          physics: widget.physics,
+          child: widget.child,
+        ),
+      );
+}
+
+class ScrollFade extends StatefulWidget {
+  const ScrollFade({super.key, required this.child, required this.controller, this.fade = 36});
+
+  final Widget child;
+  final ScrollController controller;
+  final double fade;
+
+  @override
+  State<ScrollFade> createState() => _ScrollFadeState();
+}
+
+class _ScrollFadeState extends State<ScrollFade> {
+  double _top = 0;
+  double _bottom = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = widget.controller;
+      if (mounted && c.hasClients && c.positions.length == 1 && c.position.hasContentDimensions) {
+        _measure(c.position);
+      }
+    });
   }
 
   void _measure(ScrollMetrics m) {
@@ -108,8 +135,21 @@ class _SheetScrollState extends State<SheetScroll> {
     return false;
   }
 
+  final _body = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
+    final body = KeyedSubtree(
+      key: _body,
+      child: NotificationListener<ScrollMetricsNotification>(
+        onNotification: _onMetrics,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: _onScroll,
+          child: RepaintBoundary(child: widget.child),
+        ),
+      ),
+    );
+    if (_top == 0 && _bottom == 0) return body;
     return ShaderMask(
       blendMode: BlendMode.dstIn,
       shaderCallback: (rect) {
@@ -126,18 +166,7 @@ class _SheetScrollState extends State<SheetScroll> {
           stops: [0, edge, 1 - edge, 1],
         ).createShader(rect);
       },
-      child: NotificationListener<ScrollMetricsNotification>(
-        onNotification: _onMetrics,
-        child: NotificationListener<ScrollNotification>(
-          onNotification: _onScroll,
-          child: SingleChildScrollView(
-            controller: _scroll,
-            padding: widget.padding,
-            physics: widget.physics,
-            child: widget.child,
-          ),
-        ),
-      ),
+      child: body,
     );
   }
 }
@@ -649,19 +678,6 @@ class RoundBtn extends StatelessWidget {
       );
 }
 
-class NavTabScope extends InheritedWidget {
-  const NavTabScope({super.key, required super.child});
-
-  static const room = 96.0;
-
-  static bool of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<NavTabScope>() != null;
-
-  static double bottom(BuildContext context) => of(context) ? room : 0;
-
-  @override
-  bool updateShouldNotify(NavTabScope old) => false;
-}
-
 class ScreenHeader extends StatelessWidget {
   const ScreenHeader({
     super.key,
@@ -685,13 +701,10 @@ class ScreenHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final tab = NavTabScope.of(context);
     return Row(
       children: [
-        if (!tab) ...[
-          RoundBtn(icon: Ic.chevronLeft, onTap: onBack),
-          const SizedBox(width: 12),
-        ],
+        RoundBtn(icon: Ic.chevronLeft, onTap: onBack),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

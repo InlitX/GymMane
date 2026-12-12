@@ -330,9 +330,7 @@ abstract class FitCore extends ChangeNotifier {
 
   int get routeDepth => _routeStack.length;
 
-  String get navSlot => 'exercises';
-
-  bool get showNav => const ['home', 'progress', 'exercises', 'settings'].contains(route) || route == navSlot;
+  bool get showNav => const ['home', 'progress', 'exercises', 'settings'].contains(route);
 
   void setUnits(String u) {
     units = u;

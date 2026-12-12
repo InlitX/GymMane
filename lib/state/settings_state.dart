@@ -44,6 +44,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool levelHints = true;
   bool toastSound = true;
   bool restGlow = false;
+  bool librePodsHrm = false;
   bool streakByGoal = false;
   String autoProgress = 'off';
   static const autoProgressModes = ['off', 'weight', 'reps'];
@@ -531,6 +532,20 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     wearHeart = on;
     _persist();
     notifyListeners();
+  }
+
+  void toggleLibrePodsHrm() {
+    librePodsHrm = !librePodsHrm;
+    _persist();
+    notifyListeners();
+  }
+
+  Future<void> setLibrePodsHrm(bool on) async {
+    if (librePodsHrm == on) return;
+    toggleLibrePodsHrm();
+    if (on && !(await HealthMetrics.grantedKeys()).contains('workoutHr')) {
+      await HealthMetrics.requestKeys(['workoutHr']);
+    }
   }
 
   static const textSizes = ['small', 'normal', 'large'];

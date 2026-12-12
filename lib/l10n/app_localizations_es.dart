@@ -1855,6 +1855,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'El volumen, los récords y la racha salen de tus series. Aquí no hay nada decorativo.';
 
   @override
+  String get aboutToolsTitle => 'Calculadoras que enseñan la cuenta';
+
+  @override
+  String get aboutToolsWhy =>
+      '1RM, discos, calorías, grasa corporal, proteína, agua y más, cada una con su fórmula publicada.';
+
+  @override
+  String get aboutContact => 'Contacto y apoyo';
+
+  @override
+  String get writeToMe => 'Escríbeme';
+
+  @override
   String get streakCaps => 'RACHA';
 
   @override
@@ -2298,6 +2311,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get importOtherCsv => 'Cualquier otro CSV con fecha, ejercicio, repeticiones y peso';
+
+  @override
+  String get importAppsHint =>
+      'Tus entrenos se suman a lo que ya tienes. No se reemplaza nada y los que ya importaste se saltan.';
 
   @override
   String get importAskApp => '¿Necesitas otra app? Pídemela';
@@ -4064,6 +4081,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get keepScreenOnHint => 'La pantalla no se apaga mientras entrenas';
 
   @override
+  String get librePodsHrmSetting => 'Pulso de los AirPods con LibrePods';
+
+  @override
+  String get librePodsHrmHint =>
+      'Enciende el pulso de tus AirPods Pro 3 con el entreno, lo muestra en directo y lo apaga al terminar';
+
+  @override
+  String get librePodsHrmMissing => 'LibrePods no está instalado, así que de momento no hace nada';
+
+  @override
   String get demoSizeRowHint => 'El dibujo del ejercicio durante el entreno';
 
   @override
@@ -5009,6 +5036,33 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nutritionAboutSuggest => 'Proponer una idea';
+
+  @override
+  String get betaAboutTitle => 'Sobre la beta';
+
+  @override
+  String get betaAboutWhyTitle => 'Por qué están en beta';
+
+  @override
+  String get betaAboutWhy =>
+      'Rutas y Recuperación ya funcionan, pero son jóvenes. Algunas pantallas y detalles aún pueden cambiar mientras se pulen.';
+
+  @override
+  String get betaAboutDataTitle => 'Tus datos están a salvo';
+
+  @override
+  String get betaAboutData =>
+      'Lo que apuntas aquí se guarda como lo demás y entra en tu copia de seguridad. Apagar una beta solo la esconde: tus datos se quedan.';
+
+  @override
+  String get betaAboutNextTitle => 'Lo que viene';
+
+  @override
+  String get betaAboutNext =>
+      'Mejoran con cada versión, en parte gracias a lo que me cuentas. Cuando estén acabadas saldrán de la beta, como hizo Nutrición.';
+
+  @override
+  String get betaAboutIdeas => '¿Algo raro o echas algo en falta? Cuéntamelo en GitHub y va a la lista.';
 
   @override
   String get nutritionAboutOk => 'Entendido';

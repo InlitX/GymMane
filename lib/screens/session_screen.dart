@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
 import '../models/workout.dart';
+import '../services/librepods_hrm.dart';
 import '../services/heart_rate.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -1301,9 +1302,11 @@ class SessionScreen extends StatelessWidget {
     ]);
   }
 
-  Widget _liveBpm(GymColors gc) => ValueListenableBuilder<int?>(
-        valueListenable: HeartRate.strap.bpm,
-        builder: (_, bpm, _) => bpm == null
+  Widget _liveBpm(GymColors gc) => ListenableBuilder(
+        listenable: Listenable.merge([HeartRate.strap.bpm, LiveHeartRate.bpm]),
+        builder: (_, _) {
+          final bpm = HeartRate.strap.bpm.value ?? LiveHeartRate.bpm.value;
+          return bpm == null
             ? const SizedBox.shrink()
             : Semantics(
                 label: '$bpm ${t.healthBpm}',
@@ -1316,7 +1319,8 @@ class SessionScreen extends StatelessWidget {
                     RollingText('$bpm', style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
                   ]),
                 ),
-              ),
+              );
+        },
       );
 
   Widget _liveBar(GymColors gc, bool locked) {
@@ -3335,18 +3339,7 @@ void showSessionOverview(BuildContext context) {
                     style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
               ),
               const SizedBox(height: 16),
-              Flexible(
-                child: ReorderableListView.builder(
-                  shrinkWrap: true,
-                  buildDefaultDragHandles: false,
-                  itemCount: s.exercises.length,
-                  onReorder: fit.reorderSessionExercise,
-                  onReorderStart: reorderPicked,
-                  onReorderEnd: reorderDropped,
-                  proxyDecorator: liftedRow(16),
-                  itemBuilder: (context, i) => _overviewRow(sheet, gc, s, i),
-                ),
-              ),
+              Flexible(child: _OverviewList(sheet: sheet, session: s)),
               const SizedBox(height: 10),
               OptionGroup([
                 OptionItem(t.lightSession,
@@ -3365,6 +3358,47 @@ void showSessionOverview(BuildContext context) {
       },
     ),
   );
+}
+
+class _OverviewList extends StatefulWidget {
+  const _OverviewList({required this.sheet, required this.session});
+
+  final BuildContext sheet;
+  final WorkoutSession session;
+
+  @override
+  State<_OverviewList> createState() => _OverviewListState();
+}
+
+class _OverviewListState extends State<_OverviewList> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.session;
+    final gc = context.gc;
+    return ScrollFade(
+      controller: _scroll,
+      fade: 48,
+      child: ReorderableListView.builder(
+        scrollController: _scroll,
+        shrinkWrap: true,
+        buildDefaultDragHandles: false,
+        itemCount: s.exercises.length,
+        onReorder: fit.reorderSessionExercise,
+        onReorderStart: reorderPicked,
+        onReorderEnd: reorderDropped,
+        proxyDecorator: liftedRow(16),
+        itemBuilder: (context, i) => _overviewRow(widget.sheet, gc, s, i),
+      ),
+    );
+  }
 }
 
 Widget _overviewRow(BuildContext sheet, GymColors gc, WorkoutSession s, int i) {

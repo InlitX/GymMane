@@ -2852,5 +2852,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   void discardSession() => saveAndExit();
 
   bool get isSessionActive => route == 'session' && session != null && !session!.complete;
+
+  bool get isWorkoutRunning {
+    final s = session;
+    return s != null && !s.complete && !s.manual && !sessionPaused;
+  }
   bool get isSessionComplete => route == 'session' && session != null && session!.complete;
 }

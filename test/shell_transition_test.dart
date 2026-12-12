@@ -7,7 +7,6 @@ import 'package:gymmane/screens/home_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:gymmane/widgets/award_celebration.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -116,46 +115,6 @@ void main() {
     await gesture.up();
     await tester.pump();
     expect(fit.route, 'settings');
-    await tester.pump(const Duration(seconds: 1));
-  });
-  testWidgets('#551 the flexible tab opens a menu and keeps what you pick', (tester) async {
-    fit.setNavSlot('exercises');
-    await tester.pumpWidget(const GymManeApp());
-    await tester.pump();
-
-    await tester.tap(find.bySemanticsLabel(titleCase(t.exercises)).last);
-    await tester.pump(const Duration(seconds: 1));
-    expect(fit.route, 'exercises');
-
-    await tester.tap(find.bySemanticsLabel(titleCase(t.exercises)).last);
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    await tester.tap(find.text(titleCase(t.tools)).last);
-    await tester.pump(const Duration(seconds: 1));
-    expect(fit.navSlot, 'tools');
-    expect(fit.route, 'tools');
-    expect(fit.showNav, isTrue);
-    expect(find.byType(NavTabScope), findsOneWidget);
-
-    expect(fit.handleBack(), isTrue);
-    expect(fit.route, 'home');
-    await tester.pump(const Duration(seconds: 1));
-
-    await tester.tap(find.bySemanticsLabel(titleCase(t.tools)).last);
-    await tester.pump(const Duration(seconds: 1));
-    expect(fit.route, 'tools');
-
-    fit.browseMuscle('chest');
-    await tester.pump(const Duration(seconds: 1));
-    expect(fit.navShown, 'exercises', reason: 'the slot shows where you are');
-    fit.goHome();
-    expect(fit.navShown, 'tools');
-
-    fit.setNutritionBeta(false);
-    fit.setNavSlot('nutrition');
-    expect(fit.navSlot, 'exercises', reason: 'a hidden section never sits in the bar');
-    fit.setNutritionBeta(true);
-    fit.setNavSlot('exercises');
     await tester.pump(const Duration(seconds: 1));
   });
 }

@@ -77,7 +77,6 @@ class _SheetPageState extends State<SheetPage> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final pad = MediaQuery.paddingOf(context);
-    final tab = NavTabScope.of(context);
     final sheet = fit.dark ? Color.lerp(gc.bg, gc.bgRaised, 0.42)! : gc.bgRaised2;
     final eyebrow = widget.eyebrow;
 
@@ -169,7 +168,7 @@ class _SheetPageState extends State<SheetPage> {
                   },
                   child: SliverMainAxisGroup(slivers: [
                     SliverPadding(
-                      padding: EdgeInsets.fromLTRB(_side, 20, _side, pad.bottom + 40 + NavTabScope.bottom(context)),
+                      padding: EdgeInsets.fromLTRB(_side, 20, _side, pad.bottom + 40),
                       sliver: SliverMainAxisGroup(slivers: slivers),
                     ),
                     const SliverFillRemaining(hasScrollBody: false, child: SizedBox.shrink()),
@@ -215,7 +214,7 @@ class _SheetPageState extends State<SheetPage> {
                   },
                   child: RepaintBoundary(
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(_side, 20, _side, pad.bottom + 40 + NavTabScope.bottom(context)),
+                      padding: EdgeInsets.fromLTRB(_side, 20, _side, pad.bottom + 40),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
                     ),
                   ),
@@ -251,14 +250,13 @@ class _SheetPageState extends State<SheetPage> {
                         ),
                       ),
                     ),
-                    if (!tab)
-                      Positioned(
-                        left: _side,
-                        top: pad.top + _backTop,
-                        child: RoundBtn(icon: Ic.chevronLeft, onTap: widget.onBack),
-                      ),
                     Positioned(
-                      left: tab ? _side : _side + _backSize + 14,
+                      left: _side,
+                      top: pad.top + _backTop,
+                      child: RoundBtn(icon: Ic.chevronLeft, onTap: widget.onBack),
+                    ),
+                    Positioned(
+                      left: _side + _backSize + 14,
                       right: _side + widget.actions.length * 44,
                       top: pad.top + _backTop,
                       height: _backSize,

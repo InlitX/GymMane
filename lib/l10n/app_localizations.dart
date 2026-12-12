@@ -3428,6 +3428,30 @@ abstract class AppLocalizations {
   /// **'Volume, records and streaks come from your own sets. Nothing here is decoration.'**
   String get mathInsideWhy;
 
+  /// No description provided for @aboutToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculators that show the maths'**
+  String get aboutToolsTitle;
+
+  /// No description provided for @aboutToolsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'1RM, plates, calories, body fat, protein, water and more, each with its published formula.'**
+  String get aboutToolsWhy;
+
+  /// No description provided for @aboutContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact and support'**
+  String get aboutContact;
+
+  /// No description provided for @writeToMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to me'**
+  String get writeToMe;
+
   /// No description provided for @streakCaps.
   ///
   /// In en, this message translates to:
@@ -4213,6 +4237,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any other CSV with date, exercise, reps and weight'**
   String get importOtherCsv;
+
+  /// No description provided for @importAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your workouts are added to what you already have. Nothing is replaced, and workouts you already imported are skipped.'**
+  String get importAppsHint;
 
   /// No description provided for @importAskApp.
   ///
@@ -7370,6 +7400,24 @@ abstract class AppLocalizations {
   /// **'The screen stays on while you train'**
   String get keepScreenOnHint;
 
+  /// No description provided for @librePodsHrmSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Control AirPods heart rate with LibrePods'**
+  String get librePodsHrmSetting;
+
+  /// No description provided for @librePodsHrmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end'**
+  String get librePodsHrmHint;
+
+  /// No description provided for @librePodsHrmMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'LibrePods isn\'t installed, so this does nothing yet'**
+  String get librePodsHrmMissing;
+
   /// No description provided for @demoSizeRowHint.
   ///
   /// In en, this message translates to:
@@ -8953,6 +9001,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggest an idea'**
   String get nutritionAboutSuggest;
+
+  /// No description provided for @betaAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About the beta'**
+  String get betaAboutTitle;
+
+  /// No description provided for @betaAboutWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why they are in beta'**
+  String get betaAboutWhyTitle;
+
+  /// No description provided for @betaAboutWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Routes and Recovery already work, but they are young. Some screens and details may still change while they get polished.'**
+  String get betaAboutWhy;
+
+  /// No description provided for @betaAboutDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is safe'**
+  String get betaAboutDataTitle;
+
+  /// No description provided for @betaAboutData.
+  ///
+  /// In en, this message translates to:
+  /// **'What you log here is saved like the rest and goes into your backup. Turning a beta off only hides it: your data stays.'**
+  String get betaAboutData;
+
+  /// No description provided for @betaAboutNextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next'**
+  String get betaAboutNextTitle;
+
+  /// No description provided for @betaAboutNext.
+  ///
+  /// In en, this message translates to:
+  /// **'They get better with each version, partly thanks to what you tell me. When they feel finished they leave beta, just like Nutrition did.'**
+  String get betaAboutNext;
+
+  /// No description provided for @betaAboutIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'Found something odd or miss a feature? Tell me on GitHub and it goes on the list.'**
+  String get betaAboutIdeas;
 
   /// No description provided for @nutritionAboutOk.
   ///

@@ -73,6 +73,7 @@ import 'profile_screen.dart';
 import 'strava_sheet.dart';
 
 import '../services/host.dart';
+import '../services/librepods_hrm.dart';
 import '../services/file_share.dart';
 import '../services/server/server_link.dart';
 import '../widgets/server_card.dart';
@@ -523,6 +524,17 @@ class SettingsScreen extends StatelessWidget {
                         hint: t.hrStrapHint,
                       ),
                     ),
+                  if (onAndroid)
+                    FutureBuilder<bool>(
+                      future: LibrePodsHrm.installed(),
+                      builder: (context, installed) => GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => fit.setLibrePodsHrm(!fit.librePodsHrm),
+                        child: _prefRow(gc, PhosphorIconsRegular.headphones, t.librePodsHrmSetting,
+                            TinySwitch(on: fit.librePodsHrm),
+                            hint: installed.data == false ? t.librePodsHrmMissing : t.librePodsHrmHint),
+                      ),
+                    ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: fit.toggleAskCheckIn,
@@ -870,6 +882,43 @@ class SettingsScreen extends StatelessWidget {
                   ),
 
           ]),
+          const SizedBox(height: 22),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 0, 12),
+            child: Text(t.betaAboutTitle.toUpperCase(),
+                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (final (icon, title, body) in [
+                (PhosphorIconsRegular.flask, t.betaAboutWhyTitle, t.betaAboutWhy),
+                (PhosphorIconsRegular.shieldCheck, t.betaAboutDataTitle, t.betaAboutData),
+                (PhosphorIconsRegular.trendUp, t.betaAboutNextTitle, t.betaAboutNext),
+                (PhosphorIconsRegular.lightbulb, t.nutritionAboutIdeasTitle, t.betaAboutIdeas),
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(top: 14),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    _rowIcon(gc, icon),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        const SizedBox(height: 2),
+                        Text(title, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
+                        const SizedBox(height: 3),
+                        Text(body,
+                            style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+                      ]),
+                    ),
+                  ]),
+                ),
+            ]),
+          ),
+          const SizedBox(height: 12),
+          _linkGroup(gc, [
+            (PhosphorIconsRegular.githubLogo, t.nutritionAboutSuggest, () => _open(context, '$_kRepoUrl/issues')),
+          ]),
         ];
       case 'widgets':
         return [
@@ -1028,6 +1077,7 @@ class SettingsScreen extends StatelessWidget {
         (t.countdownSetting, PhosphorIconsRegular.timer),
         (t.keepScreenOn, PhosphorIconsRegular.sun),
         if (HeartStrap.available) (t.hrStrapSetting, PhosphorIconsRegular.heartbeat),
+        if (onAndroid) (t.librePodsHrmSetting, PhosphorIconsRegular.headphones),
         (t.checkInSetting, PhosphorIconsRegular.moon),
         (t.tuneSetting, PhosphorIconsRegular.equalizer),
         (t.miniBodySetting, PhosphorIconsRegular.person),
@@ -1613,7 +1663,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              Text(t.importHint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
+              Text(t.importAppsHint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
               const SizedBox(height: 18),
               PrimaryButton(
                 label: t.chooseFile,
@@ -1662,20 +1712,22 @@ class SettingsScreen extends StatelessWidget {
   Widget _appRow(GymColors gc, String name, String what) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 80,
-            child: Text(name, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(what,
-                textAlign: TextAlign.right,
-                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, box) => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: box.maxWidth * 0.6),
+              child: Text(name, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(what,
+                  textAlign: TextAlign.right,
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -147,7 +147,6 @@ class FitState extends FitCore
       }
       bgPattern = data['bg'] as String? ?? 'dots';
       heatTone = data['heatTone'] as String? ?? 'ember';
-      _navSlot = data['navSlot'] as String? ?? 'exercises';
       exPins = [...((data['exPins'] as List?) ?? const []).whereType<String>()];
       _loadToggles(data);
       alarmAskedAt = (data['alarmAskedAt'] as num?)?.toInt();
@@ -321,6 +320,7 @@ class FitState extends FitCore
     levelHints = data['levelHints'] as bool? ?? true;
     toastSound = data['toastSound'] as bool? ?? true;
     restGlow = data['restGlow'] == true;
+    librePodsHrm = data['librePodsHrm'] == true;
     streakByGoal = data['streakGoal'] == true;
     final auto = data['autoProgress'] as String? ?? 'off';
     autoProgress = SettingsState.autoProgressModes.contains(auto) ? auto : 'off';
@@ -626,7 +626,6 @@ class FitState extends FitCore
           },
         'bg': bgPattern,
         'heatTone': heatTone,
-        'navSlot': _navSlot,
         'exPins': exPins,
         'bgDim': bgDim,
         'showFocus': showFocus,
@@ -638,6 +637,7 @@ class FitState extends FitCore
         'levelHints': levelHints,
         'toastSound': toastSound,
         if (restGlow) 'restGlow': true,
+        if (librePodsHrm) 'librePodsHrm': true,
         if (streakByGoal) 'streakGoal': true,
         if (autoProgress != 'off') 'autoProgress': autoProgress,
         'heatLabels': heatmapLabels,
@@ -915,6 +915,7 @@ class FitState extends FitCore
     levelHints = true;
     toastSound = true;
     restGlow = false;
+    librePodsHrm = false;
     streakByGoal = false;
     strapId = '';
     strapName = '';
@@ -1005,7 +1006,6 @@ class FitState extends FitCore
     sideRestSeconds = (map['sideRest'] as num?)?.toInt() ?? sideRestSeconds;
     bgPattern = map['bg'] as String? ?? bgPattern;
     heatTone = map['heatTone'] as String? ?? heatTone;
-    _navSlot = map['navSlot'] as String? ?? _navSlot;
     if (map['exPins'] case final List pins) exPins = [...pins.whereType<String>()];
     _loadToggles(map);
     onboarded = map['onboarded'] as bool? ?? onboarded;
@@ -1593,10 +1593,6 @@ class FitState extends FitCore
   }
 
   bool handleBack() {
-    if (route == navSlot && route != 'exercises' && routeDepth == 0 && !(route == 'notes' && noteFolderScope.isNotEmpty)) {
-      goHome();
-      return true;
-    }
     switch (route) {
       case 'exercise-detail':
         closeExerciseDetail();
@@ -1646,45 +1642,6 @@ class FitState extends FitCore
         popRoute();
     }
     return true;
-  }
-
-  static const navSlots = ['exercises', 'routines', 'history', 'measures', 'notes', 'tools', 'nutrition'];
-
-  String _navSlot = 'exercises';
-
-  List<String> get navSlotChoices => [for (final s in navSlots) if (s != 'nutrition' || nutritionBeta) s];
-
-  @override
-  String get navSlot => navSlotChoices.contains(_navSlot) ? _navSlot : 'exercises';
-
-  String get navShown => route == 'exercises' ? 'exercises' : navSlot;
-
-  void setNavSlot(String id) {
-    if (!navSlots.contains(id)) return;
-    _navSlot = id;
-    _persist();
-    notifyListeners();
-  }
-
-  void goNavSlot() {
-    switch (navSlot) {
-      case 'routines':
-        goRoutines();
-      case 'history':
-        goHistory();
-      case 'measures':
-        goMeasures();
-      case 'notes':
-        goNotes(all: true);
-      case 'tools':
-        goTools();
-      case 'nutrition':
-        goNutrition();
-      default:
-        goExercises();
-        return;
-    }
-    _routeStack.clear();
   }
 
   void goAbout() => pushRoute('about');

@@ -1817,6 +1817,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mathInsideWhy => '볼륨, 기록, 세트는 사용자의 실제 데이터로 계산됩니다. 장식용 수치는 없습니다.';
 
   @override
+  String get aboutToolsTitle => 'Calculators that show the maths';
+
+  @override
+  String get aboutToolsWhy =>
+      '1RM, plates, calories, body fat, protein, water and more, each with its published formula.';
+
+  @override
+  String get aboutContact => 'Contact and support';
+
+  @override
+  String get writeToMe => 'Write to me';
+
+  @override
   String get streakCaps => '연속';
 
   @override
@@ -2244,6 +2257,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get importOtherCsv => '날짜, 운동, 반복, 중량이 포함된 다른 CSV';
+
+  @override
+  String get importAppsHint =>
+      'Your workouts are added to what you already have. Nothing is replaced, and workouts you already imported are skipped.';
 
   @override
   String get importAskApp => '다른 앱이 필요한가요? 추가를 요청하세요';
@@ -3971,6 +3988,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get keepScreenOnHint => '운동하는 동안 화면이 꺼지지 않아요';
 
   @override
+  String get librePodsHrmSetting => 'Control AirPods heart rate with LibrePods';
+
+  @override
+  String get librePodsHrmHint =>
+      'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
+
+  @override
+  String get librePodsHrmMissing => 'LibrePods isn\'t installed, so this does nothing yet';
+
+  @override
   String get demoSizeRowHint => '운동 중 보이는 동작 그림';
 
   @override
@@ -4866,6 +4893,34 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nutritionAboutSuggest => '아이디어 제안';
+
+  @override
+  String get betaAboutTitle => 'About the beta';
+
+  @override
+  String get betaAboutWhyTitle => 'Why they are in beta';
+
+  @override
+  String get betaAboutWhy =>
+      'Routes and Recovery already work, but they are young. Some screens and details may still change while they get polished.';
+
+  @override
+  String get betaAboutDataTitle => 'Your data is safe';
+
+  @override
+  String get betaAboutData =>
+      'What you log here is saved like the rest and goes into your backup. Turning a beta off only hides it: your data stays.';
+
+  @override
+  String get betaAboutNextTitle => 'What comes next';
+
+  @override
+  String get betaAboutNext =>
+      'They get better with each version, partly thanks to what you tell me. When they feel finished they leave beta, just like Nutrition did.';
+
+  @override
+  String get betaAboutIdeas =>
+      'Found something odd or miss a feature? Tell me on GitHub and it goes on the list.';
 
   @override
   String get nutritionAboutOk => '알겠어요';
