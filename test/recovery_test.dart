@@ -309,10 +309,48 @@ void main() {
       expect(DateTime.now().difference(result.entry!.date).inMinutes, closeTo(38, 1));
     });
 
-    test('una sesión de hace más de 6 h no vuelve, como el entreno', () {
-      startedAgo('cold', recoveryPlan('cold', heat: 120), const Duration(hours: 7));
+    test('una sauna olvidada más de 6 h se guarda tal cual se planeó, una sola vez', () {
+      startedAgo('sauna', recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2), const Duration(hours: 7));
+      killAndReopen();
       killAndReopen();
       expect(fit.recoveryLive, isNull);
+      expect(fit.recovery, hasLength(1));
+      final saved = fit.recovery.single;
+      expect((saved.kind, saved.sec, saved.restSec, saved.rounds), ('sauna', 1200, 120, 2));
+      expect(DateTime.now().difference(saved.date).inMinutes, closeTo(7 * 60 - 22, 1));
+    });
+
+    test('un frío olvidado más de 6 h se guarda hasta la meta, sin el tiempo de más', () {
+      startedAgo('cold', recoveryPlan('cold', heat: 120), const Duration(hours: 7), tempC: 8);
+      killAndReopen();
+      expect(fit.recoveryLive, isNull);
+      final saved = fit.recovery.single;
+      expect((saved.kind, saved.sec, saved.tempC), ('cold', 120, 8));
+      expect(DateTime.now().difference(saved.date).inMinutes, closeTo(7 * 60 - 2, 1));
+    });
+
+    test('un contraste en pausa olvidado más de 6 h se guarda hasta la pausa', () {
+      final plan = recoveryPlan('contrast', heat: 300, cold: 60, rounds: 2);
+      final started = DateTime.now().subtract(const Duration(hours: 7));
+      final pausedAt = started.add(const Duration(seconds: 330));
+      fit.startRecoveryLive('contrast', plan);
+      fit.recoveryLive = RecoverySession(
+        kind: 'contrast',
+        clock: PhaseClock(plan: plan, startedAt: started, pausedAt: pausedAt),
+      );
+      fit.persistNow();
+      killAndReopen();
+      expect(fit.recoveryLive, isNull);
+      final saved = fit.recovery.single;
+      expect((saved.sec, saved.coldSec, saved.rounds), (300, 30, 1));
+      expect(saved.date, pausedAt);
+    });
+
+    test('una sesión de menos de 6 h sigue en marcha al volver', () {
+      startedAgo('cold', recoveryPlan('cold', heat: 120), const Duration(hours: 5));
+      killAndReopen();
+      expect(fit.recoveryLive, isNotNull);
+      expect(fit.recovery, isEmpty);
     });
 
     test('una sesión guardada rota no rompe la carga', () {

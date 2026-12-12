@@ -13,10 +13,13 @@ mixin RecoveryState on FitCore, StatsState {
   RecoverySession? recoveryLive;
 
   void restoreRecoveryLive(Object? live) {
-    final session = live is Map ? RecoverySession.fromJson(live.cast<String, dynamic>()) : null;
-    final stale =
-        session != null && DateTime.now().difference(session.clock.startedAt) > FitCore.liveStaleAfter;
-    recoveryLive = stale ? null : session;
+    recoveryLive = live is Map ? RecoverySession.fromJson(live.cast<String, dynamic>()) : null;
+  }
+
+  void finishStaleRecovery() {
+    final clock = recoveryLive?.clock;
+    if (clock == null || DateTime.now().difference(clock.startedAt) <= FitCore.liveStaleAfter) return;
+    finishRecoveryLive(at: clock.end ?? clock.pausedAt);
   }
 
   void loadRecovery(Map<String, dynamic>? j) {
