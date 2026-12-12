@@ -2599,5 +2599,9 @@
   "dayTapHint": "Торкнись вправи або часу, щоб виправити.",
   "forgotEndTitle": "Забув завершити?",
   "forgotEndBody": "Твій останній підхід був о {time}. Якщо ти закінчив тоді, заверши тренування в цей час, щоб тривалість була правильною.",
-  "forgotEndAction": "Завершити о {time}"
+  "forgotEndAction": "Завершити о {time}",
+  "historyAsRoutine": "Зберегти як програму",
+  "historyAllWarmup": "Позначити все розминкою",
+  "historyUnmarkWarmup": "Прибрати розминку",
+  "openExerciseSettings": "Налаштування вправи"
 }
