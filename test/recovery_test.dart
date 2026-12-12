@@ -1,8 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/recovery.dart';
+import 'package:gymmane/screens/recovery_screen.dart';
 import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/wear/wear_sync.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -96,9 +102,9 @@ void main() {
 
   test('la fase en curso y lo que falta', () {
     final plan = recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2);
-    expect(recoveryPhaseAt(plan, 0), (index: 0, left: 600, into: 0));
-    expect(recoveryPhaseAt(plan, 650), (index: 1, left: 70, into: 50));
-    expect(recoveryPhaseAt(plan, 2000).index, plan.length);
+    expect(phaseAt(plan, 0), (index: 0, left: 600, into: 0));
+    expect(phaseAt(plan, 650), (index: 1, left: 70, into: 50));
+    expect(phaseAt(plan, 2000).index, plan.length);
   });
 
   test('parar a medias guarda solo lo hecho, y el frío de más también cuenta', () {
@@ -196,6 +202,255 @@ void main() {
       expect(fit.recoveryInFuture(now), isFalse);
       expect(fit.recoveryInFuture(now.subtract(const Duration(hours: 3))), isFalse);
       expect(fit.recoveryInFuture(now.add(const Duration(minutes: 5))), isTrue);
+    });
+  });
+
+  group('#565 el temporizador sobrevive a que maten la app', () {
+    setUp(() => ProgressReminder.instance.enabled = false);
+    tearDown(() => ProgressReminder.instance.enabled = true);
+
+    void killAndReopen() {
+      fit.recoveryLive = null;
+      fit.loadFromStore();
+    }
+
+    void startedAgo(String kind, List<(String, int)> plan, Duration ago, {double? tempC}) {
+      fit.startRecoveryLive(kind, plan, tempC: tempC, note: 'nota');
+      final live = fit.recoveryLive!;
+      fit.recoveryLive = RecoverySession(
+        kind: kind,
+        clock: PhaseClock(plan: plan, startedAt: DateTime.now().subtract(ago), openEnd: live.clock.openEnd),
+        tempC: live.tempC,
+        note: live.note,
+      );
+      fit.persistNow();
+    }
+
+    test('empezar se guarda al momento y vuelve igual', () {
+      final plan = recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2);
+      fit.startRecoveryLive('sauna', plan, tempC: 85, note: '  nota ');
+      killAndReopen();
+      final live = fit.recoveryLive!;
+      expect(live.kind, 'sauna');
+      expect(live.clock.plan, plan);
+      expect(live.clock.openEnd, isFalse);
+      expect(live.tempC, 85);
+      expect(live.note, 'nota');
+      expect(live.clock.elapsedAt(DateTime.now()), lessThan(3));
+    });
+
+    test('el frío no tiene final y sigue contando', () {
+      startedAgo('cold', recoveryPlan('cold', heat: 120), const Duration(seconds: 300));
+      killAndReopen();
+      expect(fit.recoveryLive!.clock.openEnd, isTrue);
+      expect(fit.recoveryLive!.clock.elapsedAt(DateTime.now()), closeTo(300, 2));
+    });
+
+    test('pausa, seguir y saltar sobreviven a reabrir', () {
+      final plan = recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2);
+      startedAgo('sauna', plan, const Duration(seconds: 100));
+      final now = DateTime.now();
+      fit.pauseRecoveryLive(at: now);
+      killAndReopen();
+      expect(fit.recoveryLive!.clock.paused, isTrue);
+      expect(fit.recoveryLive!.clock.elapsedAt(now.add(const Duration(minutes: 5))), closeTo(100, 1));
+      fit.resumeRecoveryLive(at: now.add(const Duration(seconds: 60)));
+      fit.skipRecoveryPhase(at: now.add(const Duration(seconds: 60)));
+      killAndReopen();
+      final clock = fit.recoveryLive!.clock;
+      expect(clock.paused, isFalse);
+      expect(clock.phase(now.add(const Duration(seconds: 60))).index, 1);
+    });
+
+    test('terminar guarda lo hecho y cierra la sesión', () {
+      startedAgo('cold', recoveryPlan('cold', heat: 120), const Duration(seconds: 150), tempC: 4);
+      final result = fit.finishRecoveryLive()!;
+      expect(result.done.cold, closeTo(150, 2));
+      expect(result.entry!.kind, 'cold');
+      expect(result.entry!.sec, closeTo(150, 2));
+      expect(result.entry!.tempC, 4);
+      expect(result.entry!.note, 'nota');
+      expect(fit.recoveryLive, isNull);
+      killAndReopen();
+      expect(fit.recoveryLive, isNull);
+      expect(fit.recovery.single.kind, 'cold');
+      expect(fit.finishRecoveryLive(), isNull);
+    });
+
+    test('la pantalla sigue encendida mientras corre, también tras pausar o saltar', () {
+      fit.keepScreenOn = false;
+      expect(fit.screenStaysOn, isFalse);
+      fit.startRecoveryLive('sauna', recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2));
+      expect(fit.screenStaysOn, isTrue);
+      fit.pauseRecoveryLive();
+      fit.resumeRecoveryLive();
+      fit.skipRecoveryPhase();
+      expect(fit.screenStaysOn, isTrue);
+      fit.finishRecoveryLive();
+      expect(fit.screenStaysOn, isFalse);
+      fit.keepScreenOn = true;
+    });
+
+    test('menos de 10 s no se guarda', () {
+      fit.startRecoveryLive('cold', recoveryPlan('cold', heat: 120));
+      expect(fit.finishRecoveryLive()!.entry, isNull);
+      expect(fit.recovery, isEmpty);
+      expect(fit.recoveryLive, isNull);
+    });
+
+    test('un plan que acabó con la app cerrada se guarda tal cual se planeó', () {
+      final plan = recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2);
+      startedAgo('sauna', plan, const Duration(hours: 1));
+      killAndReopen();
+      final result = fit.finishRecoveryLive()!;
+      expect(result.done.heat, 1200);
+      expect(result.done.rest, 120);
+      expect(result.done.rounds, 2);
+      expect(DateTime.now().difference(result.entry!.date).inMinutes, closeTo(38, 1));
+    });
+
+    test('una sesión de hace más de 6 h no vuelve, como el entreno', () {
+      startedAgo('cold', recoveryPlan('cold', heat: 120), const Duration(hours: 7));
+      killAndReopen();
+      expect(fit.recoveryLive, isNull);
+    });
+
+    test('una sesión guardada rota no rompe la carga', () {
+      fit.restoreRecoveryLive({'k': 'sauna', 'c': 'roto'});
+      expect(fit.recoveryLive, isNull);
+      final breath = {'s': '2026-01-01', 'p': [['heat', 60]]};
+      expect(RecoverySession.fromJson({'k': 'breath', 'c': breath}), isNull);
+    });
+
+    test('una copia de seguridad ni trae ni pisa la sesión en curso, como el entreno', () {
+      fit.startRecoveryLive('contrast', recoveryPlan('contrast', heat: 600, cold: 60, rounds: 3));
+      final saved = fit.toJson();
+      expect((saved['recovery'] as Map).containsKey('live'), isFalse);
+      fit.resetAllData();
+      fit.applyBackup(saved);
+      expect(fit.recoveryLive, isNull);
+      fit.startRecoveryLive('sauna', recoveryPlan('sauna', heat: 600));
+      fit.applyBackup(saved);
+      expect(fit.recoveryLive!.kind, 'sauna');
+    });
+
+    test('el reloj no recibe la sesión del móvil', () {
+      fit.startRecoveryLive('contrast', recoveryPlan('contrast', heat: 600, cold: 60, rounds: 3));
+      expect(fit.toJson()['recoveryLive'], isNotNull);
+      expect(mirrorPhone({}, fit.toJson()).containsKey('recoveryLive'), isFalse);
+    });
+  });
+
+  group('#565 la pantalla retoma el temporizador', () {
+    setUp(() {
+      ProgressReminder.instance.enabled = false;
+      setAppLanguage('es');
+    });
+    tearDown(() => ProgressReminder.instance.enabled = true);
+
+    void liveAgo(String kind, List<(String, int)> plan, int sec) {
+      fit.recoveryLive = RecoverySession(
+        kind: kind,
+        clock: PhaseClock(
+          plan: plan,
+          startedAt: DateTime.now().subtract(Duration(seconds: sec)),
+          openEnd: kind == 'cold',
+        ),
+      );
+      fit.persistNow();
+    }
+
+    Future<void> settle(WidgetTester tester, [int steps = 12]) async {
+      for (var i = 0; i < steps; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    Future<void> openSheet(WidgetTester tester, String kind) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      addTearDown(tester.view.resetPhysicalSize);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: Scaffold(body: Builder(builder: (context) {
+          return Center(
+            child: TextButton(onPressed: () => showRecoverySheet(context, kind), child: const Text('open')),
+          );
+        })),
+      ));
+      await tester.tap(find.text('open'));
+      await settle(tester);
+    }
+
+    Future<void> close(WidgetTester tester) async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    testWidgets('empezar crea la sesión en curso', (tester) async {
+      await openSheet(tester, 'cold');
+      await tester.ensureVisible(find.text(t.recoveryStart));
+      await tester.tap(find.text(t.recoveryStart));
+      await settle(tester, 3);
+      expect(fit.recoveryLive!.kind, 'cold');
+      expect(find.text(t.recoveryFinish), findsOneWidget);
+      await tester.tap(find.text(t.recoveryPause));
+      await settle(tester, 2);
+      expect(fit.recoveryLive!.clock.paused, isTrue);
+      expect(find.text(t.recoveryResume), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('al volver abre el temporizador donde iba, aunque se pida otro tipo', (tester) async {
+      liveAgo('sauna', recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2), 650);
+      await openSheet(tester, 'cold');
+      expect(find.text(t.recoveryFinish), findsOneWidget);
+      expect(find.text(t.recoveryRest.toUpperCase()), findsOneWidget);
+      expect(find.textContaining(RegExp(r'^1:(0\d|10)$')), findsOneWidget);
+      await tester.tap(find.text(t.recoveryNext));
+      await settle(tester, 2);
+      expect(fit.recoveryLive!.clock.phase(DateTime.now()).index, 2);
+      await close(tester);
+    });
+
+    testWidgets('si el plan acabó con la app cerrada, se guarda y enseña el resumen', (tester) async {
+      liveAgo('sauna', recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2), 3600);
+      await openSheet(tester, 'sauna');
+      expect(fit.recoveryLive, isNull);
+      expect(fit.recovery.single.sec, 1200);
+      expect(find.text(t.recoveryFinish), findsNothing);
+      expect(find.text(t.breathDone), findsWidgets);
+      await close(tester);
+    });
+
+    testWidgets('si el plan acaba con la app en segundo plano, espera a que vuelva', (tester) async {
+      liveAgo('sauna', recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2), 60);
+      await openSheet(tester, 'sauna');
+      for (final s in [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused]) {
+        tester.binding.handleAppLifecycleStateChanged(s);
+      }
+      liveAgo('sauna', recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2), 3600);
+      await settle(tester);
+      expect(fit.recoveryLive, isNotNull);
+      expect(fit.recovery, isEmpty);
+      for (final s in [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+        tester.binding.handleAppLifecycleStateChanged(s);
+      }
+      await settle(tester);
+      expect(fit.recoveryLive, isNull);
+      expect(fit.recovery.single.sec, 1200);
+      expect(find.text(t.breathDone), findsWidgets);
+      await close(tester);
+    });
+
+    testWidgets('al abrir la app vuelve sola al temporizador', (tester) async {
+      liveAgo('cold', recoveryPlan('cold', heat: 120), 30);
+      fit.resetRoute('home');
+      await tester.pumpWidget(const GymManeApp());
+      await settle(tester, 20);
+      expect(fit.route, 'recovery');
+      expect(find.text(t.recoveryFinish), findsOneWidget);
+      await close(tester);
     });
   });
 }

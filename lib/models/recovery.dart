@@ -1,4 +1,22 @@
+import '../l10n/l10n.dart';
+import 'phase_clock.dart';
+
+export 'phase_clock.dart' show PhaseClock, phaseAt;
+
 const List<String> kRecoveryKinds = ['sauna', 'cold', 'contrast', 'breath'];
+
+String recoveryKindName(String kind) => switch (kind) {
+      'sauna' => t.recoveryKindSauna,
+      'cold' => t.recoveryKindCold,
+      'contrast' => t.recoveryKindContrast,
+      _ => t.recoveryKindBreath,
+    };
+
+String recoveryPhaseName(String kind) => switch (kind) {
+      'heat' => t.recoveryHeat,
+      'cold' => t.recoveryCold,
+      _ => t.recoveryRest,
+    };
 
 const List<String> kHeatKinds = ['sauna', 'contrast'];
 
@@ -146,14 +164,39 @@ List<(String, int)> recoveryPlan(String kind, {required int heat, int cold = 0, 
       _ => [('cold', heat)],
     };
 
-({int index, int left, int into}) recoveryPhaseAt(List<(String, int)> plan, int elapsed) {
-  var at = 0;
-  for (var i = 0; i < plan.length; i++) {
-    final len = plan[i].$2;
-    if (elapsed < at + len) return (index: i, left: at + len - elapsed, into: elapsed - at);
-    at += len;
+class RecoverySession {
+  const RecoverySession({required this.kind, required this.clock, this.tempC, this.note = ''});
+
+  RecoverySession.start(this.kind, List<(String, int)> plan, DateTime at, {this.tempC, this.note = ''})
+      : clock = PhaseClock(plan: plan, startedAt: at, openEnd: kind == 'cold');
+
+  final String kind;
+  final PhaseClock clock;
+  final double? tempC;
+  final String note;
+
+  RecoverySession withClock(PhaseClock c) => RecoverySession(kind: kind, clock: c, tempC: tempC, note: note);
+
+  Map<String, dynamic> toJson() => {
+        'k': kind,
+        'c': clock.toJson(),
+        if (tempC != null) 't': tempC,
+        if (note.isNotEmpty) 'n': note,
+      };
+
+  static RecoverySession? fromJson(Map<String, dynamic> j) {
+    final kind = j['k'];
+    final c = j['c'];
+    if (kind is! String || kind == 'breath' || !kRecoveryKinds.contains(kind) || c is! Map) return null;
+    final clock = PhaseClock.fromJson(c.cast<String, dynamic>());
+    if (clock == null) return null;
+    return RecoverySession(
+      kind: kind,
+      clock: clock,
+      tempC: switch (j['t']) { final num v => v.toDouble(), _ => null },
+      note: switch (j['n']) { final String v => v, _ => '' },
+    );
   }
-  return (index: plan.length, left: 0, into: elapsed - at);
 }
 
 ({int heat, int cold, int rest, int rounds}) recoveryDone(List<(String, int)> plan, int elapsed) {

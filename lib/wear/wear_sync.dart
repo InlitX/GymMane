@@ -20,6 +20,7 @@ const Set<String> _watchOwn = {
   'liveStart',
   'liveElapsed',
   'livePaused',
+  'recoveryLive',
   'alarmSound',
   'alarmSoundName',
 };

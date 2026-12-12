@@ -6949,6 +6949,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notifFastLiveChannelWhy => 'Ein ruhiger Countdown, während du fastest.';
 
   @override
+  String get notifRecoveryChannel => 'Erholungs-Timer';
+
+  @override
+  String get notifRecoveryChannelWhy => 'Informiert dich, wenn eine Sauna- oder Eisbad-Phase vorbei ist';
+
+  @override
+  String get notifRecoveryLiveChannel => 'Erholung läuft';
+
+  @override
+  String get notifRecoveryLiveChannelWhy => 'Zeigt den laufenden Sauna- oder Eisbad-Timer.';
+
+  @override
+  String notifRecoveryGoalAt(String time) {
+    return 'Ziel um $time';
+  }
+
+  @override
+  String get notifRecoveryGoal => 'Ziel erreicht';
+
+  @override
+  String notifRecoveryPhaseNow(String done, String next) {
+    return '$done vorbei · jetzt $next';
+  }
+
+  @override
   String get notifFastChannel => 'Fasten';
 
   @override

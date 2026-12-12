@@ -52,6 +52,7 @@ Future<void> main() async {
   fit.syncPhotoReminder();
   fit.syncMeasureReminder();
   fit.syncTrainReminder();
+  fit.syncRecoveryNotice();
 
   final watch = await watchCheck;
   _onWatch = watch;
@@ -82,8 +83,8 @@ bool _onWatch = false;
 
 void _sessionSideEffects() {
   if (!_onWatch) LiveWorkout.sync();
-  final live = fit.isSessionActive && fit.session?.manual == false;
-  ScreenAwake.keepOn(fit.keepScreenOn && live);
+  final live = fit.trackingWorkout;
+  ScreenAwake.keepOn(fit.screenStaysOn);
   if (_onWatch) {
     ScreenAwake.ongoing(live ? (fit.session!.name ?? 'GymMane') : null);
     _syncHeart();

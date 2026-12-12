@@ -137,6 +137,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     fit.refreshSteps();
     fit.refreshHealth();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      _resumeRecovery();
       final text = await IncomingShare.take();
       if (text != null) _receive(text);
       await NutritionWidgets.takePending();
@@ -180,6 +181,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     fit.applyBackup(data);
     if (!mounted) return;
     showNotchToast(context, fromPhone ? t.webSyncedPhone : t.webSynced, icon: PhosphorIconsFill.arrowsClockwise, accent: context.gc.sage);
+  }
+
+  void _resumeRecovery() {
+    final live = fit.recoveryLive;
+    if (live == null || !mounted || !fit.onboarded || fit.isSessionActive) return;
+    fit.goRecovery();
+    showRecoverySheet(context, live.kind);
   }
 
   void _openSupplements(List<String> ids) {
