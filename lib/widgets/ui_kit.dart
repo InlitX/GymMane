@@ -366,25 +366,41 @@ class TinySwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 140),
-      width: 44,
-      height: 26,
-      padding: const EdgeInsets.all(3),
-      alignment: on ? Alignment.centerRight : Alignment.centerLeft,
-      decoration: BoxDecoration(
-        color: on ? gc.ember : gc.bgRaised2,
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: on ? gc.ember : gc.border),
-      ),
-      child: Container(
-        width: 20,
-        height: 20,
-        decoration: BoxDecoration(
-          color: on ? gc.onEmber : gc.textTertiary,
-          shape: BoxShape.circle,
-        ),
-      ),
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: on ? 1 : 0),
+      duration: Duration(milliseconds: still ? 0 : 420),
+      curve: const Cubic(0.34, 1.36, 0.64, 1),
+      builder: (context, v, _) {
+        final p = v.clamp(0.0, 1.0);
+        final stretch = (4 * p * (1 - p)).clamp(0.0, 1.0);
+        final w = 18 + 10 * stretch;
+        final h = 18 - 2.2 * stretch;
+        final track = Color.lerp(gc.bgRaised2, gc.ember, p)!;
+        return Container(
+          width: 44,
+          height: 26,
+          decoration: BoxDecoration(
+            color: track,
+            borderRadius: BorderRadius.circular(100),
+            border: Border.all(color: Color.lerp(gc.border, gc.ember, p)!),
+          ),
+          child: Stack(children: [
+            Positioned(
+              left: 3 + (36 - w) * v,
+              top: (24 - h) / 2,
+              child: Container(
+                width: w,
+                height: h,
+                decoration: BoxDecoration(
+                  color: Color.lerp(gc.textTertiary, gc.onEmber, p),
+                  borderRadius: BorderRadius.circular(h / 2),
+                ),
+              ),
+            ),
+          ]),
+        );
+      },
     );
   }
 }
