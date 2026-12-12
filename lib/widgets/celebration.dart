@@ -4,6 +4,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../state/fit_state.dart';
+import 'snow.dart';
+
 void celebrate(BuildContext context, {required List<Color> colors}) {
   HapticFeedback.heavyImpact();
   Timer(const Duration(milliseconds: 110), HapticFeedback.lightImpact);
@@ -12,9 +15,12 @@ void celebrate(BuildContext context, {required List<Color> colors}) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return;
   late final OverlayEntry entry;
+  final snow = fit.festive;
   entry = OverlayEntry(
     builder: (_) => IgnorePointer(
-      child: Confetti(colors: colors, onDone: () => entry.remove()),
+      child: snow
+          ? Snowfall(color: colors.last, onDone: () => entry.remove())
+          : Confetti(colors: colors, onDone: () => entry.remove()),
     ),
   );
   overlay.insert(entry);
@@ -160,4 +166,141 @@ class _ConfettiPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ConfettiPainter old) => false;
+}
+
+class Snowfall extends StatefulWidget {
+  const Snowfall({super.key, required this.color, required this.onDone});
+
+  final Color color;
+  final VoidCallback onDone;
+
+  @override
+  State<Snowfall> createState() => _SnowfallState();
+}
+
+class _SnowfallState extends State<Snowfall> with SingleTickerProviderStateMixin {
+  static const _seconds = 4.6;
+
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: (_seconds * 1000).round()),
+  )
+    ..addStatusListener((s) {
+      if (s == AnimationStatus.completed) widget.onDone();
+    })
+    ..forward();
+
+  late final List<_Flake> _flakes = _spawn();
+
+  List<_Flake> _spawn() {
+    final r = math.Random();
+    final out = <_Flake>[];
+    void layer(int n, double depth) {
+      for (var i = 0; i < n; i++) {
+        out.add(_Flake(
+          x: r.nextDouble(),
+          y: r.nextDouble() < 0.4 ? r.nextDouble() * 0.55 : -0.04 - r.nextDouble() * 0.4,
+          depth: depth,
+          size: (0.75 + r.nextDouble() * 0.5),
+          delay: r.nextDouble() * 0.7,
+          phase: r.nextDouble() * math.pi * 2,
+          sway: 0.6 + r.nextDouble() * 0.8,
+          drift: (r.nextDouble() - 0.35) * 0.05,
+        ));
+      }
+    }
+
+    layer(60, 0);
+    layer(34, 1);
+    layer(10, 2);
+    return out;
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: CustomPaint(
+        size: Size.infinite,
+        painter: _SnowPainter(_flakes, _c, widget.color),
+      ),
+    );
+  }
+}
+
+class _Flake {
+  _Flake({
+    required this.x,
+    required this.y,
+    required this.depth,
+    required this.size,
+    required this.delay,
+    required this.phase,
+    required this.sway,
+    required this.drift,
+  });
+
+  final double x, y, depth, size, delay, phase, sway, drift;
+}
+
+class _SnowPainter extends CustomPainter {
+  _SnowPainter(this.flakes, this.anim, this.color) : super(repaint: anim);
+
+  final List<_Flake> flakes;
+  final Animation<double> anim;
+  final Color color;
+
+  static const _radius = [1.3, 2.4, 6.5];
+  static const _speed = [0.2, 0.32, 0.5];
+  static const _alpha = [0.5, 0.92, 0.6];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final total = anim.value * _SnowfallState._seconds;
+    final fadeIn = (total / 0.5).clamp(0.0, 1.0);
+    final fadeOut = ((_SnowfallState._seconds - total) / 1.3).clamp(0.0, 1.0);
+    final glow = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [color.withValues(alpha: 0.07 * fadeIn * fadeOut), color.withValues(alpha: 0)],
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height * 0.4));
+    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height * 0.4), glow);
+    final xf = <RSTransform>[];
+    final rects = <Rect>[];
+    final colors = <Color>[];
+    for (var i = 0; i < flakes.length; i++) {
+      final f = flakes[i];
+      final t = total - f.delay;
+      if (t <= 0) continue;
+      final d = f.depth.toInt();
+      final ease = 1 - math.exp(-t * 2.2);
+      final y = (f.y + _speed[d] * (t - (1 - ease) * 0.35)) * size.height;
+      if (y > size.height + 20) continue;
+      final x = (f.x + f.drift * t) * size.width + math.sin(t * (1.1 + d * 0.25) + f.phase) * 14 * f.sway * (d + 1) * 0.5;
+      final a = _alpha[d] * fadeIn * fadeOut * (t / 0.6).clamp(0.0, 1.0);
+      final r = _radius[d] * f.size * 1.5;
+      xf.add(RSTransform.fromComponents(
+        rotation: f.phase + t * (f.sway - 0.5),
+        scale: r * 2 / FlakeSprites.cell,
+        anchorX: FlakeSprites.cell / 2,
+        anchorY: FlakeSprites.cell / 2,
+        translateX: x,
+        translateY: y,
+      ));
+      rects.add(FlakeSprites.rect(r < 3.2 ? i % 3 : 3 + i % (FlakeSprites.count - 3)));
+      colors.add(color.withValues(alpha: color.a * a));
+    }
+    if (xf.isNotEmpty) {
+      canvas.drawAtlas(FlakeSprites.atlas, xf, rects, colors, BlendMode.modulate, null, Paint()..filterQuality = FilterQuality.medium);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SnowPainter old) => false;
 }
