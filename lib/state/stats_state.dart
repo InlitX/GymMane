@@ -1000,6 +1000,48 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       ? (isAssisted(r.id) ? t.assistedRecordHint : t.oneRmEst(weightLabel(r.oneRm)))
       : t.prBestSet;
 
+  ({int workouts, double kg, int hours, int records, int bestMonth, int bestCount}) yearRecap(int year) =>
+      _remember(('yearRecap', year), () {
+        final from = DateTime(year);
+        final to = DateTime(year + 1);
+        var workouts = 0, seconds = 0;
+        var kg = 0.0;
+        final perMonth = <int, int>{};
+        for (final s in sessions) {
+          if (s.day.isBefore(from) || !s.day.isBefore(to)) continue;
+          workouts++;
+          seconds += s.durationSec;
+          kg += s.volume;
+          perMonth[s.day.month] = (perMonth[s.day.month] ?? 0) + 1;
+        }
+        var bestMonth = 0, bestCount = 0;
+        perMonth.forEach((m, n) {
+          if (n > bestCount) {
+            bestMonth = m;
+            bestCount = n;
+          }
+        });
+        final kinds = {for (final r in personalRecords) r.id: r.kind};
+        final best = <String, double>{};
+        var records = 0;
+        final ordered = [...sessions]..sort((a, b) => a.date.compareTo(b.date));
+        for (final s in ordered) {
+          for (final e in s.exercises) {
+            final kind = kinds[e.id];
+            if (kind == null) continue;
+            var top = 0.0;
+            for (final x in e.workingSets) {
+              top = math.max(top, kind == PrKind.weight ? liftScore(e.id, x) : kind.score(x));
+            }
+            if (top <= 0) continue;
+            final before = best[e.id];
+            if (before != null && top > before && !s.day.isBefore(from) && s.day.isBefore(to)) records++;
+            if (before == null || top > before) best[e.id] = top;
+          }
+        }
+        return (workouts: workouts, kg: kg, hours: (seconds / 3600).round(), records: records, bestMonth: bestMonth, bestCount: bestCount);
+      });
+
   int get prsThisWeek => _remember('prsThisWeek', _prsThisWeek, _weekStart);
 
   int _prsThisWeek() {
