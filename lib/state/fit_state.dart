@@ -320,6 +320,7 @@ class FitState extends FitCore
     levelHints = data['levelHints'] as bool? ?? true;
     toastSound = data['toastSound'] as bool? ?? true;
     restGlow = data['restGlow'] == true;
+    festiveOn = data['festiveOff'] != true;
     librePodsHrm = data['librePodsHrm'] == true;
     streakByGoal = data['streakGoal'] == true;
     final auto = data['autoProgress'] as String? ?? 'off';
@@ -637,6 +638,7 @@ class FitState extends FitCore
         'levelHints': levelHints,
         'toastSound': toastSound,
         if (restGlow) 'restGlow': true,
+        if (!festiveOn) 'festiveOff': true,
         if (librePodsHrm) 'librePodsHrm': true,
         if (streakByGoal) 'streakGoal': true,
         if (autoProgress != 'off') 'autoProgress': autoProgress,
@@ -915,6 +917,7 @@ class FitState extends FitCore
     levelHints = true;
     toastSound = true;
     restGlow = false;
+    festiveOn = true;
     librePodsHrm = false;
     streakByGoal = false;
     strapId = '';

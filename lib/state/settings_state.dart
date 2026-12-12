@@ -44,6 +44,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool levelHints = true;
   bool toastSound = true;
   bool restGlow = false;
+  bool festiveOn = true;
   bool librePodsHrm = false;
   bool streakByGoal = false;
   String autoProgress = 'off';
@@ -547,6 +548,14 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
       await HealthMetrics.requestKeys(['workoutHr']);
     }
   }
+
+  void toggleFestive() {
+    festiveOn = !festiveOn;
+    _persist();
+    notifyListeners();
+  }
+
+  bool get festive => festiveOn && festiveSeasonOf(seasonNow()) != null;
 
   static const textSizes = ['small', 'normal', 'large'];
 

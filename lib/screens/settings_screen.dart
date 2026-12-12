@@ -260,6 +260,13 @@ class SettingsScreen extends StatelessWidget {
                       ),
                     ),
 
+            if (fit.festiveSeason)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: fit.toggleFestive,
+                child: _prefRow(gc, PhosphorIconsRegular.snowflake, t.festiveSetting,
+                    TinySwitch(on: fit.festiveOn), hint: t.festiveSettingHint),
+              ),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _performanceSheet(context),
@@ -1053,6 +1060,7 @@ class SettingsScreen extends StatelessWidget {
         (t.weekStartSetting, PhosphorIconsRegular.calendarBlank),
         (t.streakByGoalSetting, PhosphorIconsRegular.flame),
         (t.heatRangeSetting, PhosphorIconsRegular.calendarDots),
+        if (fit.festiveSeason) (t.festiveSetting, PhosphorIconsRegular.snowflake),
         (t.heatmapLabelsSetting, PhosphorIconsRegular.gridNine),
         (t.background, PhosphorIconsRegular.image),
         if (AppIcon.available) (t.appIcon, PhosphorIconsRegular.appWindow),
@@ -3022,6 +3030,10 @@ class _SettingsHomeState extends State<_SettingsHome> {
                           key: const ValueKey('cats'),
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (fit.festiveSeason) ...[
+                              _festiveCard(gc),
+                              const SizedBox(height: 18),
+                            ],
                             for (final (g, label) in [
                               (const {'general', 'training', 'alerts'}, t.settingsGroupApp),
                               (const {'home', 'widgets', 'beta'}, t.settingsGroupHome),
@@ -3034,7 +3046,10 @@ class _SettingsHomeState extends State<_SettingsHome> {
                                         weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
                               ),
                               for (final c in cats.where((c) => g.contains(c.id))) ...[
-                                Rise(index: cats.indexOf(c) + 2, child: _bubble(gc, c)),
+                                Rise(
+                                  index: cats.indexOf(c) + 2,
+                                  child: _bubble(gc, c),
+                                ),
                                 const SizedBox(height: 10),
                               ],
                               const SizedBox(height: 12),
@@ -3197,6 +3212,44 @@ class _SettingsHomeState extends State<_SettingsHome> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _festiveCard(GymColors gc) {
+    return Pressable(
+      onTap: fit.toggleFestive,
+      scale: 0.975,
+      child: Container(
+        height: 64,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        child: Row(
+          children: [
+            _circle(gc, PhosphorIconsRegular.snowflake),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(t.festiveSetting,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
+                  const SizedBox(height: 2),
+                  Text(t.festiveSettingHint,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            TinySwitch(on: fit.festiveOn),
+            const SizedBox(width: 4),
+          ],
+        ),
       ),
     );
   }
