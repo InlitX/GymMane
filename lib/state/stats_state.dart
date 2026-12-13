@@ -1529,11 +1529,21 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   MonthRecap recapFor(DateTime month) => _remember(('recap', month.year, month.month), () => _recap(month));
 
-  MonthRecap _recap(DateTime month) {
-    final from = DateTime(month.year, month.month);
-    final to = DateTime(month.year, month.month + 1);
+  MonthRecap recapForYear(int year) => _remember(('recapYear', year), () => _recap(DateTime(year), year: true));
+
+  MonthRecap _recap(DateTime month, {bool year = false}) {
+    final from = year ? DateTime(month.year) : DateTime(month.year, month.month);
+    final to = year ? DateTime(month.year + 1) : DateTime(month.year, month.month + 1);
     final inMonth = [for (final s in sessions) if (!s.dayKey.isBefore(from) && s.dayKey.isBefore(to)) s];
-    final days = <int>{for (final s in inMonth) s.dayKey.day};
+    final days = <int>{for (final s in inMonth) year ? daysBetween(from, s.dayKey) + 1 : s.dayKey.day};
+    final months = List<int>.filled(year ? 12 : 0, 0);
+    final monthMinutes = List<int>.filled(year ? 12 : 0, 0);
+    if (year) {
+      for (final s in inMonth) {
+        months[s.dayKey.month - 1]++;
+        monthMinutes[s.dayKey.month - 1] += s.durationSec ~/ 60;
+      }
+    }
     var seconds = 0, sets = 0;
     var volume = 0.0;
     LoggedSession? longest;
@@ -1614,6 +1624,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     }
     return MonthRecap(
       month: from,
+      year: year,
+      months: months,
       workouts: inMonth.length,
       days: days,
       seconds: seconds,
@@ -1638,7 +1650,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
               bestKg: bestOf[liftId] ?? 0,
               volumeKg: byExercise[liftId] ?? 0,
             ),
-      sessionMinutes: [for (final s in inMonth) s.durationSec ~/ 60],
+      sessionMinutes: year ? monthMinutes : [for (final s in inMonth) s.durationSec ~/ 60],
       topLifts: ([
         for (final e in setsOf.entries)
           if (exerciseById(e.key) != null && !isCardio(e.key)) (id: e.key, sets: e.value),

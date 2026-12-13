@@ -462,9 +462,13 @@ class MonthRecap {
     required this.sessionMinutes,
     required this.topLifts,
     required this.exerciseIds,
+    this.year = false,
+    this.months = const [],
   });
 
   final DateTime month;
+  final bool year;
+  final List<int> months;
   final int workouts;
   final Set<int> days;
   final int seconds;
@@ -486,6 +490,8 @@ class MonthRecap {
   final List<String> exerciseIds;
 
   int get avgMinutes => workouts == 0 ? 0 : seconds ~/ 60 ~/ workouts;
+
+  DateTime get end => year ? DateTime(month.year + 1) : DateTime(month.year, month.month + 1);
 
   bool get empty => workouts == 0;
 }

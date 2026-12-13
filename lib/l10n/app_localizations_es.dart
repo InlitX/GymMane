@@ -7492,6 +7492,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recapTickFresh => 'Nuevo';
 
   @override
+  String get recapYearWorkoutsKicker => 'Este año entrenaste';
+
+  @override
+  String get recapYearMuscleKicker => 'Tu músculo del año';
+
+  @override
+  String get recapYearShareKicker => 'Tu año, listo para compartir';
+
+  @override
+  String get recapYearLiftKicker => 'Tu ejercicio del año';
+
+  @override
+  String get recapYearFreshKicker => 'Lo probaste por primera vez este año';
+
+  @override
+  String get recapYearFoodStarKicker => 'Tu comida del año';
+
+  @override
+  String recapBestMonth(String month, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n entrenos', one: '1 entreno');
+    return 'Tu mejor mes: $month, con $_temp0';
+  }
+
+  @override
   String recapStreak(int n) {
     return '$n días seguidos, tu racha más larga';
   }

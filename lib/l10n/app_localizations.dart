@@ -13202,6 +13202,48 @@ abstract class AppLocalizations {
   /// **'New'**
   String get recapTickFresh;
 
+  /// No description provided for @recapYearWorkoutsKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'This year you trained'**
+  String get recapYearWorkoutsKicker;
+
+  /// No description provided for @recapYearMuscleKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscle of the year'**
+  String get recapYearMuscleKicker;
+
+  /// No description provided for @recapYearShareKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your year, ready to share'**
+  String get recapYearShareKicker;
+
+  /// No description provided for @recapYearLiftKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise of the year'**
+  String get recapYearLiftKicker;
+
+  /// No description provided for @recapYearFreshKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'First time this year'**
+  String get recapYearFreshKicker;
+
+  /// No description provided for @recapYearFoodStarKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your food of the year'**
+  String get recapYearFoodStarKicker;
+
+  /// No description provided for @recapBestMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Best month: {month}, with {n, plural, =1{1 workout} other{{n} workouts}}'**
+  String recapBestMonth(String month, int n);
+
   /// No description provided for @recapStreak.
   ///
   /// In en, this message translates to:

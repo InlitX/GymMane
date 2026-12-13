@@ -214,3 +214,10 @@ autoBackupKeepSyncHint
 dayStartSetting
 dayStartMidnight
 dayStartHint
+recapBestMonth
+recapYearWorkoutsKicker
+recapYearMuscleKicker
+recapYearShareKicker
+recapYearLiftKicker
+recapYearFreshKicker
+recapYearFoodStarKicker
