@@ -87,6 +87,7 @@ Future<ui.Image> _backImage(String? handle, String title, String? date) {
   const width = px * 0.66;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
+  canvas.drawRect(const Rect.fromLTWH(0, 0, 6, 6), Paint()..color = const Color(0xFFFFFFFF));
 
   TextPainter paint(String text, double size, FontWeight weight, double spacing) => TextPainter(
         text: TextSpan(
