@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_colors.dart';
 import 'package:gymmane/widgets/home_widget_views.dart';
 
@@ -73,5 +74,28 @@ void main() {
   testWidgets('the muscle map widget survives an empty history', (tester) async {
     await draw(tester,
         const BodyWidgetView(gc: GymColors.dark, days: 7, intensity: {}));
+  });
+
+  testWidgets('con fondo translúcido en Android la imagen no pinta una segunda tarjeta', (tester) async {
+    final before = fit.widgetGlass;
+    addTearDown(() => fit.widgetGlass = before);
+    fit.widgetGlass = true;
+    final gc = glassWidgetColors(GymColors.dark).copyWith(bgRaised: const Color(0x00000000));
+    for (final view in <Widget>[
+      WeekWidgetView(gc: gc, done: List.filled(7, false), goal: 4),
+      HeatmapWidgetView(gc: gc, levels: List.filled(182, 2), streak: 3),
+      StatsWidgetView(gc: gc, streak: 3, sessionsThisWeek: 2, goalPct: 50),
+      TodayWidgetView(gc: gc, done: true, planned: true, streak: 3),
+      BodyWidgetView(gc: gc, days: 7, intensity: const {'chest': 1.0}),
+    ]) {
+      await draw(tester, view);
+      final cards = tester
+          .widgetList<Container>(find.byType(Container))
+          .map((c) => c.decoration)
+          .whereType<BoxDecoration>()
+          .where((d) => d.borderRadius != null && d.color != null);
+      expect(cards, isNotEmpty);
+      expect(cards.first.color!.a, 0);
+    }
   });
 }
