@@ -13,6 +13,7 @@ import android.graphics.Color
 import android.os.Build
 import android.view.View
 import android.widget.RemoteViews
+import es.antonborri.home_widget.HomeWidgetPlugin
 import es.antonborri.home_widget.HomeWidgetProvider
 import java.util.Calendar
 import java.util.Locale
@@ -75,6 +76,13 @@ fun dayStamp(day: Calendar): String = String.format(
 
 fun weekdayIndex(day: Calendar) = (day.get(Calendar.DAY_OF_WEEK) + 5) % 7
 
+fun dayCutoff(data: SharedPreferences): Int = data.getString("day_cutoff", null)?.toIntOrNull()?.coerceIn(0, 6) ?: 0
+
+fun logicalDay(data: SharedPreferences, ms: Long = System.currentTimeMillis()): Calendar = Calendar.getInstance().apply {
+    timeInMillis = ms
+    if (get(Calendar.HOUR_OF_DAY) < dayCutoff(data)) add(Calendar.DAY_OF_YEAR, -1)
+}
+
 abstract class DayWidgetProvider : HomeWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action in rollover) {
@@ -93,12 +101,13 @@ abstract class DayWidgetProvider : HomeWidgetProvider() {
 
     protected fun scheduleNewDay(context: Context) {
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return
+        val now = System.currentTimeMillis()
         val next = Calendar.getInstance().apply {
-            add(Calendar.DAY_OF_YEAR, 1)
-            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.HOUR_OF_DAY, dayCutoff(HomeWidgetPlugin.getData(context)))
             set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 5)
             set(Calendar.MILLISECOND, 0)
+            if (timeInMillis <= now) add(Calendar.DAY_OF_YEAR, 1)
         }
         alarms.setAndAllowWhileIdle(AlarmManager.RTC, next.timeInMillis, newDayIntent(context))
     }

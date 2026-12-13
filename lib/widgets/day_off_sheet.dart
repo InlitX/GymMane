@@ -22,8 +22,7 @@ String dayOffLabel(String reason) => switch (reason) {
     };
 
 void showDayOffSheet(BuildContext context, DateTime day) {
-  final today = DateTime.now();
-  final future = DateTime(day.year, day.month, day.day).isAfter(DateTime(today.year, today.month, today.day));
+  final future = dayOf(day).isAfter(todayDate());
   showAppSheet<void>(
     context: context,
     backgroundColor: Colors.transparent,

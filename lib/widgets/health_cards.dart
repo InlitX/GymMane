@@ -101,8 +101,7 @@ String healthUnit(HealthMetric m) => switch (m) {
     };
 
 String healthWhen(DateTime day) {
-  final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
+  final today = todayDate();
   final d = today.difference(DateTime(day.year, day.month, day.day)).inDays;
   return d == 0
       ? t.noteToday
@@ -459,9 +458,9 @@ class _StepsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final tone = healthTone(gc, HealthGroup.activity);
-    final now = DateTime.now();
+    final today0 = todayDate();
     final series = [
-      for (var i = 13; i >= 0; i--) fit.stepsOnDay(DateTime(now.year, now.month, now.day - i)).toDouble(),
+      for (var i = 13; i >= 0; i--) fit.stepsOnDay(shiftDays(today0, -i)).toDouble(),
     ];
     final today = fit.stepsToday;
     return Pressable(

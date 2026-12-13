@@ -1234,7 +1234,7 @@ String _suppDays(Supplement s) {
 
 String _suppSchedule(BuildContext context, Supplement s, {bool daily = true}) {
   final at = fit.supplementTime(s);
-  final today = DateTime.now();
+  final today = todayDate();
   final from = s.from;
   return [
     if (daily || !s.everyDay) _suppDays(s),
@@ -1553,10 +1553,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
   late DateTime? _until = widget.supp?.until;
   bool _saving = false;
 
-  static DateTime get _today {
-    final n = DateTime.now();
-    return DateTime(n.year, n.month, n.day);
-  }
+  static DateTime get _today => todayDate();
 
   @override
   String get _photoKind => 'supp';
@@ -2130,8 +2127,7 @@ class _WeekTile extends StatelessWidget {
     final gc = context.gc;
     final w = fit.weekNutrition();
     final days = fit.nutritionWeek;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = todayDate();
     final goal = fit.energyOf(fit.kcalBudgetOn(fit.nutritionDay)).toDouble();
     return _ChartCard(
       icon: PhosphorIconsFill.chartLineUp,

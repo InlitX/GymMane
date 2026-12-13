@@ -3041,5 +3041,9 @@
   "filterPinHint": "Mantén pulsado un filtro para fijarlo en la barra",
   "filterUnpinned": "Quitado de la barra",
 
-  "voicePointStart": "Al empezar te dice la primera serie. Si no descansas, te dice la siguiente al momento."
+  "voicePointStart": "Al empezar te dice la primera serie. Si no descansas, te dice la siguiente al momento.",
+
+  "dayStartSetting": "El día empieza",
+  "dayStartMidnight": "Medianoche",
+  "dayStartHint": "Lo que apuntes antes de esta hora (entrenos, comidas, agua) cuenta para el día anterior. Útil si te acuestas tarde."
 }

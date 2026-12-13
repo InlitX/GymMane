@@ -23,7 +23,6 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetPlugin
-import java.util.Calendar
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max
@@ -103,7 +102,7 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
     private fun decode(path: String?): Bitmap? = path?.let { runCatching { BitmapFactory.decodeFile(it) }.getOrNull() }
 
     private fun current(data: SharedPreferences): Int {
-        val today = dayStamp(Calendar.getInstance())
+        val today = dayStamp(logicalDay(data))
         val saved = if (data.getString("nutri_day", null) == today) {
             data.getString("${prefix}_value", null)?.toIntOrNull() ?: 0
         } else {
@@ -116,7 +115,7 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
             val p = item.split(',')
             if (p.size != 3 || p[0] != kind) continue
             val ms = p[1].toLongOrNull() ?: continue
-            if (dayStamp(Calendar.getInstance().apply { timeInMillis = ms }) != today) continue
+            if (dayStamp(logicalDay(data, ms)) != today) continue
             extra += if (kind == "w") p[2].toIntOrNull() ?: 0 else step
         }
         return saved + extra
@@ -347,7 +346,7 @@ class KcalWidgetProvider : DayWidgetProvider() {
         appWidgetIds: IntArray,
         widgetData: SharedPreferences
     ) {
-        val today = dayStamp(Calendar.getInstance())
+        val today = dayStamp(logicalDay(widgetData))
         val key = if (widgetData.getString("nutri_day", null) == today) "kcal_img" else "kcal_fresh_img"
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_kcal).apply {

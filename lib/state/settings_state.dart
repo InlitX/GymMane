@@ -76,9 +76,9 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   int get deloadWeekIndex {
     final from = deloadFrom;
     if (deloadEvery <= 0 || from == null) return -1;
-    final start = DateTime(from.year, from.month, from.day - (from.weekday - 1));
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final day = dayOf(from);
+    final start = shiftDays(day, -(day.weekday - 1));
+    final today = todayDate();
     return (today.difference(start).inDays / 7).floor();
   }
 
@@ -829,6 +829,17 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void setWeekStart(int weekday) {
     if (!weekStarts.contains(weekday)) return;
     weekStartDay = weekday;
+    _persist();
+    _refreshWidgets();
+    notifyListeners();
+  }
+
+  void setDayCutoff(int hour) {
+    final h = hour.clamp(0, kMaxDayCutoff);
+    if (h == dayCutoffHour) return;
+    final was = todayDate();
+    dayCutoffHour = h;
+    _dayMoved(was);
     _persist();
     _refreshWidgets();
     notifyListeners();

@@ -113,7 +113,7 @@ mixin RoutinesState on FitCore, LibraryState {
           if (exerciseById(slotExercise(slot)) case final ex?) (slot: slot, ex: ex),
       ];
 
-  Routine? get todayRoutine => routineOn(DateTime.now());
+  Routine? get todayRoutine => routineOn(todayDate());
 
   DateTime? lastDoneOf(String routineId) {
     DateTime? last;
@@ -126,8 +126,7 @@ mixin RoutinesState on FitCore, LibraryState {
   int? daysSinceDone(String routineId) {
     final last = lastDoneOf(routineId);
     if (last == null) return null;
-    final now = DateTime.now();
-    return DateTime(now.year, now.month, now.day).difference(DateTime(last.year, last.month, last.day)).inDays;
+    return daysBetween(dayOf(last), todayDate());
   }
 
   List<Routine> get activeRoutines => [for (final r in routines) if (!r.archived) r];
@@ -238,9 +237,12 @@ mixin RoutinesState on FitCore, LibraryState {
   static String _moveKey(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
-  List<String> planIdsFor(DateTime day) => planMoves[_moveKey(day)] ?? planIdsOn(day.weekday);
+  List<String> planIdsFor(DateTime day) {
+    final key = _dayKey(day);
+    return planMoves[_moveKey(key)] ?? planIdsOn(key.weekday);
+  }
 
-  bool movedOn(DateTime day) => planMoves.containsKey(_moveKey(day));
+  bool movedOn(DateTime day) => planMoves.containsKey(_moveKey(_dayKey(day)));
 
   Routine? routineById(String id) => _routine(id);
 
@@ -280,7 +282,7 @@ mixin RoutinesState on FitCore, LibraryState {
     var i = steps.indexOf(rotationNextId);
     if (i < 0) i = 0;
     if (!isRestStep(steps[i])) return (index: i, rest: null);
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     var day = _dayKey(rotationRestDay ?? today);
     while (isRestStep(steps[i]) && day.isBefore(today)) {
       i = (i + 1) % steps.length;
@@ -307,12 +309,12 @@ mixin RoutinesState on FitCore, LibraryState {
 
   int get rotationStep => rotationRoutines.isEmpty ? 0 : _rotationCursor.index;
 
-  bool get restingToday => restOn(DateTime.now());
+  bool get restingToday => restOn(todayDate());
 
   bool restOn(DateTime day) {
     if (rotating) return rotationRestOn(day);
     final key = _dayKey(day);
-    if (key.isBefore(_dayKey(DateTime.now())) || _sessionsOnDay(key).isNotEmpty) return false;
+    if (key.isBefore(todayDate()) || _sessionsOnDay(key).isNotEmpty) return false;
     return routinesOn(key).isEmpty && nextPlannedAfter(key) != null;
   }
 
@@ -328,13 +330,13 @@ mixin RoutinesState on FitCore, LibraryState {
   bool rotationRestOn(DateTime day) {
     if (!rotating) return false;
     final key = _dayKey(day);
-    if (key.isBefore(_dayKey(DateTime.now())) || _sessionsOnDay(key).isNotEmpty) return false;
+    if (key.isBefore(todayDate()) || _sessionsOnDay(key).isNotEmpty) return false;
     return _rotationOn(day).isEmpty;
   }
 
   List<Routine> _rotationOn(DateTime day) {
     final key = _dayKey(day);
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     final done = [
       for (final s in _sessionsOnDay(key))
         if (s.routineId != null && inRotation(s.routineId!)) ?_routine(s.routineId!),
@@ -402,7 +404,7 @@ mixin RoutinesState on FitCore, LibraryState {
 
   void _pointRotation(String id, [DateTime? rest]) {
     rotationNextId = id;
-    rotationRestDay = isRestStep(id) ? _dayKey(rest ?? DateTime.now()) : null;
+    rotationRestDay = isRestStep(id) ? _dayKey(rest ?? todayDate()) : null;
   }
 
   void toggleRotationRoutine(String id) {
@@ -519,7 +521,7 @@ mixin RoutinesState on FitCore, LibraryState {
   }
 
   void _pruneMoves() {
-    final cutoff = _moveKey(_dayKey(DateTime.now()).subtract(const Duration(days: 14)));
+    final cutoff = _moveKey(todayDate().subtract(const Duration(days: 14)));
     planMoves.removeWhere((k, _) => k.compareTo(cutoff) < 0);
   }
 

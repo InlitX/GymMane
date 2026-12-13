@@ -4,7 +4,6 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.widget.RemoteViews
-import java.util.Calendar
 
 class TodayWidgetProvider : DayWidgetProvider() {
     override fun onUpdate(
@@ -13,7 +12,7 @@ class TodayWidgetProvider : DayWidgetProvider() {
         appWidgetIds: IntArray,
         widgetData: SharedPreferences
     ) {
-        val now = Calendar.getInstance()
+        val now = logicalDay(widgetData)
         val saved = widgetData.getString("today_stamp", null)
         val week = widgetData.getString("today_week", null).orEmpty()
         val key = when {

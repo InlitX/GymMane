@@ -1246,11 +1246,10 @@ class _EntrySheet extends StatefulWidget {
 class _EntrySheetState extends State<_EntrySheet> {
   late double _servings = widget.entry.servings;
   late Meal _meal = widget.entry.meal;
-  late DateTime _day = DateTime(widget.entry.at.year, widget.entry.at.month, widget.entry.at.day);
+  late DateTime _day = dayOf(widget.entry.at);
 
   String _dayName(DateTime d) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = todayDate();
     if (d == today) return t.nutritionToday;
     if (d == shiftDays(today, -1)) return t.nutritionYesterday;
     return t.longDate(d);
@@ -1262,7 +1261,7 @@ class _EntrySheetState extends State<_EntrySheet> {
       context: context,
       initialDate: _day,
       firstDate: DateTime(now.year - 5),
-      lastDate: DateTime(now.year, now.month, now.day + NutritionState.kNutritionDaysAhead),
+      lastDate: shiftDays(todayDate(), NutritionState.kNutritionDaysAhead),
     );
     if (picked != null && mounted) setState(() => _day = DateTime(picked.year, picked.month, picked.day));
   }
@@ -1353,7 +1352,7 @@ class _EntrySheetState extends State<_EntrySheet> {
             HapticFeedback.heavyImpact();
             return;
           }
-          final was = DateTime(e.at.year, e.at.month, e.at.day);
+          final was = dayOf(e.at);
           fit.updateEntry(e.id, servings: _servings, meal: _meal);
           if (_day != was) fit.moveEntryToDay(e.id, _day);
           Navigator.of(context).pop();

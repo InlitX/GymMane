@@ -108,7 +108,7 @@ class _MonthCard extends StatelessWidget {
     final gc = context.gc;
     final now = fit.monthSummary(month);
     final before = fit.monthSummary(DateTime(month.year, month.month - 1));
-    final trained = {for (final s in fit.sessionsInMonth(month)) s.day.day};
+    final trained = {for (final s in fit.sessionsInMonth(month)) s.dayKey.day};
     final hours = now.seconds ~/ 3600;
     final minutes = (now.seconds % 3600) ~/ 60;
     return Container(
@@ -186,7 +186,7 @@ class _MonthCard extends StatelessWidget {
       );
 
   Widget _calendar(BuildContext context, GymColors gc, Set<int> trained) {
-    final today = DateTime.now();
+    final today = todayDate();
     final first = DateTime(month.year, month.month);
     final days = DateTime(month.year, month.month + 1, 0).day;
     final lead = (first.weekday - fit.weekStartDay + 7) % 7;
@@ -279,9 +279,9 @@ class WorkoutHistoryCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 6),
               decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
               child: Column(children: [
-                Text(t.weekdayShort(s.day.weekday).toUpperCase(),
+                Text(t.weekdayShort(s.dayKey.weekday).toUpperCase(),
                     style: AppTheme.f(9, weight: FontWeight.w800, color: gc.accent, letterSpacing: 0.8)),
-                Text('${s.day.day}', style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.15)),
+                Text('${s.dayKey.day}', style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.15)),
               ]),
             ),
             const SizedBox(width: 12),
@@ -295,7 +295,7 @@ class WorkoutHistoryCard extends StatelessWidget {
                 Text(meta, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
                 const SizedBox(height: 6),
                 Text(
-                    [t.exerciseCount(s.exercises.length), t.setCount(s.setCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
+                    [t.exerciseCount(s.exercises.length), t.setCount(s.shownSetCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
                         .join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -343,7 +343,7 @@ class WorkoutHistoryCard extends StatelessWidget {
       child: Row(children: [
         SizedBox(
           width: 30,
-          child: Text('${e.workingSets.length}×',
+          child: Text('${e.shownSetCount}×',
               style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary)),
         ),
         Expanded(

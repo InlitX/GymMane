@@ -65,8 +65,7 @@ class _ReportSheetState extends State<ReportSheet> {
   }
 
   static DateTimeRange _last(int days) {
-    final now = DateTime.now();
-    final end = DateTime(now.year, now.month, now.day);
+    final end = todayDate();
     return DateTimeRange(start: end.subtract(Duration(days: days - 1)), end: end);
   }
 
@@ -83,7 +82,7 @@ class _ReportSheetState extends State<ReportSheet> {
     final picked = await showDateRangePicker(
       context: context,
       firstDate: DateTime(first.year, first.month, first.day).subtract(const Duration(days: 365)),
-      lastDate: DateTime(now.year, now.month, now.day),
+      lastDate: todayDate(),
       initialDateRange: _range,
       helpText: t.reportPickRange,
     );

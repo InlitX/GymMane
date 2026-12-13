@@ -43,7 +43,7 @@ class NotesScreen extends StatelessWidget {
                   filled: true,
                   onTap: () => fit.openNoteEditor(
                     exerciseId: fit.noteScope,
-                    date: all ? DateTime.now() : fit.noteDay,
+                    date: all ? todayDate() : fit.noteDay,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -111,7 +111,7 @@ class NotesScreen extends StatelessWidget {
     final out = <Widget>[];
     final groups = <(DateTime, List<GymNote>)>[];
     for (final n in notes) {
-      final d = DateTime(n.date.year, n.date.month, n.date.day);
+      final d = dayOf(n.date);
       if (groups.isEmpty || groups.last.$1 != d) groups.add((d, []));
       groups.last.$2.add(n);
     }
@@ -335,7 +335,7 @@ class NotesScreen extends StatelessWidget {
     final out = <Widget>[];
     DateTime? day;
     for (final n in notes) {
-      final d = DateTime(n.date.year, n.date.month, n.date.day);
+      final d = dayOf(n.date);
       if (day == null || d != day) {
         day = d;
         out.add(Padding(

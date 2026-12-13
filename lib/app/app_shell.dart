@@ -694,7 +694,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   String? _compactTitle() => switch (fit.route) {
-        'home' => t.longDate(DateTime.now()),
+        'home' => t.longDate(todayDate()),
         'progress' => t.progress,
         'exercises' => t.exercises,
         'preferences' => t.settings,

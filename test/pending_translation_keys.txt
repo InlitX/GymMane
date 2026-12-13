@@ -211,3 +211,6 @@ openExerciseSettings
 autoBackupShareHint
 autoBackupKeepSync
 autoBackupKeepSyncHint
+dayStartSetting
+dayStartMidnight
+dayStartHint

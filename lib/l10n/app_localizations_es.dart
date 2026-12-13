@@ -9877,4 +9877,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get voicePointStart =>
       'Al empezar te dice la primera serie. Si no descansas, te dice la siguiente al momento.';
+
+  @override
+  String get dayStartSetting => 'El día empieza';
+
+  @override
+  String get dayStartMidnight => 'Medianoche';
+
+  @override
+  String get dayStartHint =>
+      'Lo que apuntes antes de esta hora (entrenos, comidas, agua) cuenta para el día anterior. Útil si te acuestas tarde.';
 }

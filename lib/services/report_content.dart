@@ -54,7 +54,7 @@ List<ReportBlock> reportBlocks(RangeReport r, ReportKind kind, {DateTime? now}) 
         b.add(RepSection(t.reportWorkoutLog));
         for (final s in picked) {
           b
-            ..add(RepDay(t.longDate(s.day), _sessionLine(s)))
+            ..add(RepDay(t.longDate(s.dayKey), _sessionLine(s)))
             ..addAll(_sessionGroups(s));
         }
       }
@@ -324,7 +324,7 @@ List<ReportBlock> _healthSummary(RangeReport r) {
 
 List<LoggedSession> _sessionsIn(DateTime from, DateTime to) {
   final end = shiftDays(to, 1);
-  return [for (final s in fit.sessions) if (!s.day.isBefore(from) && s.day.isBefore(end)) s]
+  return [for (final s in fit.sessions) if (!s.dayKey.isBefore(from) && s.dayKey.isBefore(end)) s]
     ..sort((a, b) => a.date.compareTo(b.date));
 }
 
@@ -397,7 +397,7 @@ List<ReportBlock> _mealGroups(DateTime d) {
 
 List<String> _healthLines(DateTime d) {
   final out = <String>[];
-  final weights = [for (final w in fit.bodyweight) if (w.date.year == d.year && w.date.month == d.month && w.date.day == d.day) w];
+  final weights = [for (final w in fit.bodyweight) if (dayOf(w.date) == dayOf(d)) w];
   if (weights.isNotEmpty) out.add('${t.bodyweightLabel} ${fit.weightLabel(weights.last.kg)}');
   if (fit.stepsOn && fit.stepsOnDay(d) > 0) out.add('${t.homeCardSteps} ${fit.stepsOnDay(d)}');
   final shown = fit.healthMetrics;

@@ -667,14 +667,14 @@ class _RecapScreenState extends State<RecapScreen> {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           alignment: AlignmentDirectional.centerStart,
-          child: Text(t.shortDate(s.day),
+          child: Text(t.shortDate(s.dayKey),
               style: AppTheme.f(80, weight: FontWeight.w900, color: gc.text, letterSpacing: -3, height: 1)),
         ),
       ),
       const SizedBox(height: 6),
       _Enter(
         delay: 250,
-        child: Text(name.isEmpty ? t.weekday(s.day.weekday) : '${t.weekday(s.day.weekday)} · $name',
+        child: Text(name.isEmpty ? t.weekday(s.dayKey.weekday) : '${t.weekday(s.dayKey.weekday)} · $name',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTheme.f(20, weight: FontWeight.w800, color: gc.textSecondary)),
@@ -1256,7 +1256,7 @@ List<String> recapWallIds(MonthRecap recap) {
   final ids = <String>[...recap.exerciseIds.where((id) => fit.exerciseById(id) != null)];
   if (ids.length < 8) {
     for (final s in fit.sessions.reversed) {
-      if (!s.day.isBefore(recap.month)) continue;
+      if (!s.dayKey.isBefore(recap.month)) continue;
       for (final e in s.exercises) {
         if (!ids.contains(e.id) && fit.exerciseById(e.id) != null) ids.add(e.id);
       }
@@ -1276,7 +1276,7 @@ List<String> recapWallIds(MonthRecap recap) {
 RecapExtras recapExtras(MonthRecap recap) {
   final from = recap.month;
   final to = DateTime(from.year, from.month + 1);
-  final today = DateTime.now();
+  final today = todayDate();
   final days = [
     for (var d = from; d.isBefore(to) && !d.isAfter(today); d = DateTime(d.year, d.month, d.day + 1)) d,
   ];
@@ -1285,7 +1285,7 @@ RecapExtras recapExtras(MonthRecap recap) {
   var sec = 0, count = 0;
   final byCardio = <String, int>{};
   for (final s in fit.sessions) {
-    if (s.day.isBefore(from) || !s.day.isBefore(to)) continue;
+    if (s.dayKey.isBefore(from) || !s.dayKey.isBefore(to)) continue;
     var any = false;
     for (final e in s.exercises) {
       if (!fit.isCardio(e.id)) continue;
@@ -1374,7 +1374,7 @@ RecapExtras recapExtras(MonthRecap recap) {
             if (fit.awardWonAt(id) case final at? when !at.isBefore(from) && at.isBefore(to)) id,
         ];
 
-  final inMonth = [for (final s in fit.sessions) if (!s.day.isBefore(from) && s.day.isBefore(to)) s];
+  final inMonth = [for (final s in fit.sessions) if (!s.dayKey.isBefore(from) && s.dayKey.isBefore(to)) s];
   LoggedSession? peak;
   if (inMonth.length >= 3) {
     for (final s in inMonth) {
@@ -1382,7 +1382,7 @@ RecapExtras recapExtras(MonthRecap recap) {
     }
   }
 
-  final before = fit.sessions.any((s) => s.day.isBefore(from));
+  final before = fit.sessions.any((s) => s.dayKey.isBefore(from));
   final fresh = !before
       ? <String>[]
       : [

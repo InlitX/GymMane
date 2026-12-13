@@ -47,7 +47,7 @@ class ShareCard extends StatelessWidget {
             children: [
               Text('GymMane', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
               const Spacer(),
-              Text(t.shortDateYear(DateTime.now()),
+              Text(t.shortDateYear(todayDate()),
                   style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
             ],
           ),

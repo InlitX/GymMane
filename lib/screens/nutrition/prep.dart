@@ -398,8 +398,7 @@ class _DayStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = todayDate();
     final days = [
       if (value.isBefore(today)) value,
       for (var i = 0; i < 7; i++) shiftDays(today, i),

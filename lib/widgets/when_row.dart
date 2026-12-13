@@ -23,25 +23,25 @@ class WhenRow extends StatelessWidget {
   final ValueChanged<DateTime> onChanged;
 
   String _dayName(DateTime d) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final day = DateTime(d.year, d.month, d.day);
+    final today = todayDate();
+    final day = dayOf(d);
     if (day == today) return t.nutritionToday;
     if (day == shiftDays(today, -1)) return t.nutritionYesterday;
-    return t.shortDate(d);
+    return t.shortDate(day);
   }
 
   Future<DateTime?> _pickDay(BuildContext context) async {
-    final now = DateTime.now();
-    final floor = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 90));
+    final day = dayOf(at);
+    final today = todayDate();
+    final floor = shiftDays(today, -90);
     final picked = await showDatePicker(
       context: context,
-      initialDate: at,
-      firstDate: at.isBefore(floor) ? at : floor,
-      lastDate: now,
+      initialDate: day,
+      firstDate: day.isBefore(floor) ? day : floor,
+      lastDate: today,
     );
     if (picked == null) return null;
-    return DateTime(picked.year, picked.month, picked.day, at.hour, at.minute);
+    return atClock(picked, at.hour, at.minute);
   }
 
   Future<DateTime?> _pickTime(BuildContext context) async {
@@ -52,7 +52,7 @@ class WhenRow extends StatelessWidget {
       helpText: help,
     );
     if (picked == null) return null;
-    return DateTime(at.year, at.month, at.day, picked.hour, picked.minute);
+    return atClock(dayOf(at), picked.hour, picked.minute);
   }
 
   @override

@@ -36,14 +36,16 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   int? supplementReminderMin;
   String shakeFoodId = '';
   final List<String> shakeFoods = [];
-  DateTime nutritionDay = _dayKey(DateTime.now());
-  DateTime _nutritionSetOn = _dayKey(DateTime.now());
+  DateTime nutritionDay = todayDate();
+  DateTime _nutritionSetOn = todayDate();
   int _foodSeq = 0;
 
-  static String _dk(DateTime d) =>
-      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  static String _dk(DateTime at) {
+    final d = dayOf(at);
+    return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  }
 
-  bool get nutritionOnToday => _dayKey(DateTime.now()) == nutritionDay;
+  bool get nutritionOnToday => todayDate() == nutritionDay;
 
   String _newId(String prefix) => '$prefix${DateTime.now().microsecondsSinceEpoch}-${_foodSeq++}';
 
@@ -104,7 +106,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   bool isTrainingDay(DateTime day) {
     final key = _dayKey(day);
     if (_sessionsOnDay(key).isNotEmpty || _sessionsOnDay(shiftDays(key, -1)).any((s) => _dayKey(s.date) == key)) return true;
-    if (key != _dayKey(DateTime.now())) return false;
+    if (key != todayDate()) return false;
     return hasPlanOn(key);
   }
 
@@ -237,8 +239,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   ({int days, int kcal, int protein, int kcalMet, int proteinMet})? weekNutrition([DateTime? anyDay]) {
     final ref = anyDay ?? nutritionDay;
-    final start = shiftDays(_dayKey(ref), -((ref.weekday - weekStartDay + 7) % 7));
-    final today = _dayKey(DateTime.now());
+    final start = weekStartOf(ref);
+    final today = todayDate();
     var days = 0, kcalMet = 0, proteinMet = 0;
     var kcal = 0.0, protein = 0.0;
     for (var i = 0; i < 7; i++) {
@@ -590,7 +592,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final i = foodLog.indexWhere((e) => e.id == id);
     if (i < 0) return;
     final old = foodLog[i].at;
-    final at = DateTime(day.year, day.month, day.day, old.hour, old.minute, old.second);
+    final at = atClock(day, old.hour, old.minute).add(Duration(seconds: old.second));
     if (_dayKey(at) == _dayKey(old)) return;
     foodLog[i] = foodLog[i].copyWith(at: at);
     _foodByDay = null;
@@ -679,7 +681,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     if (b == null || grams <= 0 || b.totalGrams <= 0) return null;
     final take = math.min(grams, b.leftGrams);
     if (take <= 0) return null;
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     var on = _dayKey(day ?? nutritionDay);
     final last = shiftDays(today, kNutritionDaysAhead);
     if (on.isAfter(last)) on = last;
@@ -733,7 +735,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   int takeWidgetLog(String pending) {
     var n = 0;
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     for (final item in pending.split(';')) {
       final p = item.split(',');
       if (p.length != 3) continue;
@@ -1054,7 +1056,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return null;
   }
 
-  MealPlan? planOn(DateTime day) => mealPlanById(mealWeek[day.weekday] ?? '');
+  MealPlan? planOn(DateTime day) => mealPlanById(mealWeek[_dayKey(day).weekday] ?? '');
 
   List<int> planDays(String id) => [for (final e in mealWeek.entries) if (e.value == id) e.key]..sort();
 
@@ -1520,7 +1522,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       at: at,
       days: days,
       every: every,
-      from: from ?? (every > 1 ? _dayKey(DateTime.now()) : null),
+      from: from ?? (every > 1 ? todayDate() : null),
       until: until,
     );
     supplements.add(s);
@@ -1568,9 +1570,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       until: until,
       clearUntil: clearUntil,
     );
-    if (next.every > 1 && next.from == null) next = next.copyWith(from: _dayKey(DateTime.now()));
+    if (next.every > 1 && next.from == null) next = next.copyWith(from: todayDate());
     if (next.days != old.days || next.every != old.every) {
-      final yesterday = shiftDays(_dayKey(DateTime.now()), -1);
+      final yesterday = shiftDays(todayDate(), -1);
       if (old.past.isEmpty || old.past.last.until.isBefore(yesterday)) {
         next = next.copyWith(past: [...old.past, (until: yesterday, days: old.days, every: old.every)]);
       }
@@ -1610,7 +1612,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final stock = s.stock;
     if (stock == null) return null;
     var takes = (stock / s.perTake + 1e-9).floor();
-    final today = _dayKey(from ?? DateTime.now());
+    final today = _dayKey(from ?? todayDate());
     final takenToday = takenOn(today).contains(s.id);
     for (var i = 0; i < 1000; i++) {
       final day = shiftDays(today, i);
@@ -1664,7 +1666,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   ({int due, int taken}) suppDayCount(DateTime day, {String? id}) => _suppDay(_dayKey(day), _suppStarts(id));
 
   ({int current, int best}) suppStreak({String? id, DateTime? today}) {
-    final now = _dayKey(today ?? DateTime.now());
+    final now = _dayKey(today ?? todayDate());
     final starts = _suppStarts(id);
     if (starts.isEmpty) return (current: 0, best: 0);
     var run = 0, best = 0;
@@ -1682,7 +1684,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   ({int due, int taken}) suppAdherence({String? id, int days = 30, DateTime? today}) {
-    final now = _dayKey(today ?? DateTime.now());
+    final now = _dayKey(today ?? todayDate());
     final starts = _suppStarts(id);
     var due = 0, taken = 0;
     for (var i = 0; i < days; i++) {
@@ -1694,7 +1696,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   ({int due, int taken}) suppMonth(DateTime month, {String? id, DateTime? today}) {
-    final now = _dayKey(today ?? DateTime.now());
+    final now = _dayKey(today ?? todayDate());
     final starts = _suppStarts(id);
     var due = 0, taken = 0;
     for (var d = DateTime(month.year, month.month, 1); d.month == month.month && !d.isAfter(now); d = shiftDays(d, 1)) {
@@ -1863,7 +1865,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final s = supplements.where((s) => s.id == id).firstOrNull;
     final from = s?.from;
     if (s == null || from == null) return 0;
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     var n = 0;
     for (var d = _dayKey(from); d.isBefore(today); d = shiftDays(d, 1)) {
       if (s.dueOn(d) && !takenOn(d).contains(id)) n++;
@@ -1875,7 +1877,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final s = supplements.where((s) => s.id == id).firstOrNull;
     final from = s?.from;
     if (s == null || from == null) return const [];
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     final added = <String>[];
     for (var d = _dayKey(from); d.isBefore(today); d = shiftDays(d, 1)) {
       final key = _dk(d);
@@ -1958,7 +1960,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         byTime.putIfAbsent(at, () => []).add(s);
       }
       for (final e in byTime.entries) {
-        final when = DateTime(day.year, day.month, day.day, e.key ~/ 60, e.key % 60);
+        final when = atClock(day, e.key ~/ 60, e.key % 60);
         if (when.isAfter(now)) due.add((at: when, items: e.value));
       }
     }
@@ -1988,7 +1990,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   String? _lowOn(Supplement s, DateTime at) {
     final left = suppDaysLeft(s);
     if (left == null) return null;
-    final ahead = _dayKey(at).difference(_dayKey(DateTime.now())).inDays;
+    final ahead = _dayKey(at).difference(todayDate()).inDays;
     final then = left - ahead;
     if (then > 7) return null;
     return then <= 0 ? t.suppRanOut : t.suppLeftFor(then);
@@ -2011,7 +2013,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   void setNutritionDay(DateTime day) {
     final key = _dayKey(day);
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     final last = shiftDays(today, kNutritionDaysAhead);
     nutritionDay = key.isAfter(last) ? last : key;
     _nutritionSetOn = today;
@@ -2019,7 +2021,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   void rollNutritionDay() {
-    final today = _dayKey(DateTime.now());
+    final today = todayDate();
     if (_nutritionSetOn == today) return;
     if (nutritionDay == _nutritionSetOn) nutritionDay = today;
     _nutritionSetOn = today;
@@ -2036,7 +2038,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   void goNutrition() {
     if (!nutritionBeta) return;
-    nutritionDay = _dayKey(DateTime.now());
+    nutritionDay = todayDate();
     _nutritionSetOn = nutritionDay;
     FoodLibrary.load().then((_) => notifyListeners());
     pushRoute('nutrition');
@@ -2175,7 +2177,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     if (ramadan == on) return;
     ramadan = on;
     if (on) {
-      ramadanFrom ??= _dayKey(DateTime.now());
+      ramadanFrom ??= todayDate();
       fastStart = null;
       _syncFast();
     }
@@ -2191,7 +2193,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   void restartRamadan() {
-    ramadanFrom = _dayKey(DateTime.now());
+    ramadanFrom = todayDate();
     ramadanSkipped.clear();
     _persist();
     notifyListeners();
@@ -2211,7 +2213,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   int get ramadanDay {
     final from = ramadanFrom;
     if (from == null) return 1;
-    return _dayKey(DateTime.now()).difference(from).inDays + 1;
+    return todayDate().difference(from).inDays + 1;
   }
 
   ({int fasted, int owed}) get ramadanCount {
@@ -2448,7 +2450,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         for (final d in (ram['skip'] as List?) ?? const [])
           if (d is String && DateTime.tryParse(d) != null) _dayKey(DateTime.parse(d)),
       ]);
-    nutritionDay = _dayKey(DateTime.now());
+    nutritionDay = todayDate();
     _nutritionSetOn = nutritionDay;
     syncSupplementReminder();
     _syncFast();

@@ -135,7 +135,7 @@ class _WeekCard extends StatelessWidget {
     final week = fit.recoveryWeek;
     final days = fit.recoveryWeekDays;
     final top = days.fold(0, math.max);
-    final today = DateTime.now().difference(fit.weekStartDate).inDays;
+    final today = todayDate().difference(fit.weekStartDate).inDays;
     final bestCold = fit.bestColdSec;
     final bestHold = fit.bestHoldSec;
 

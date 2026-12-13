@@ -460,8 +460,8 @@ class _TrendScreenState extends State<TrendScreen> {
 
   String _day(DateTime d) {
     final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final day = DateTime(d.year, d.month, d.day);
+    final today = todayDate();
+    final day = dayOf(d);
     if (day == today) return t.noteToday;
     if (day == DateTime(today.year, today.month, today.day - 1)) return t.noteYesterday;
     return d.year == now.year ? t.shortDate(d) : t.shortDateYear(d);

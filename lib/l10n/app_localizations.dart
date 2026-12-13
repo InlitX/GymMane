@@ -17323,6 +17323,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When you start, it tells you the first set. If you don\'t rest, it tells you the next one right away.'**
   String get voicePointStart;
+
+  /// No description provided for @dayStartSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Day starts'**
+  String get dayStartSetting;
+
+  /// No description provided for @dayStartMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get dayStartMidnight;
+
+  /// No description provided for @dayStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.'**
+  String get dayStartHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -365,7 +365,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
   Widget _year(GymColors gc) {
     final months = fit.sessionsByMonth;
     final peak = months.fold(1, math.max);
-    final thisMonth = DateTime.now().month;
+    final thisMonth = todayDate().month;
     final best = fit.bestMonthThisYear;
     final lifted = fit.liftedSpanOf(fit.volumeThisYearKg);
 

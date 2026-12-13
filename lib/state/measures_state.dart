@@ -194,7 +194,7 @@ mixin MeasuresState on FitCore {
     for (final m in measures) {
       if (last == null || m.date.isAfter(last)) last = m.date;
     }
-    return last == null ? null : DateTime(last.year, last.month, last.day);
+    return last == null ? null : dayOf(last);
   }
 
   DateTime? get nextMeasureDue {
@@ -207,8 +207,7 @@ mixin MeasuresState on FitCore {
   int? get daysUntilMeasure {
     final due = nextMeasureDue;
     if (due == null) return null;
-    final now = DateTime.now();
-    return due.difference(DateTime(now.year, now.month, now.day)).inDays;
+    return daysBetween(todayDate(), due);
   }
 
   void setMeasureEvery(int days) {

@@ -27,7 +27,7 @@ class QuickTiles {
   }
 
   static Map<String, String> state() {
-    final now = DateTime.now();
+    final now = todayDate();
     final names = [
       for (final r in fit.routinesOn(now))
         if (r.exerciseIds.isNotEmpty) r.name,
