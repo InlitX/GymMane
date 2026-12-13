@@ -429,6 +429,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     }
     if (state == AppLifecycleState.paused) AutoBackup.instance.onLeave();
     if (state == AppLifecycleState.resumed) {
+      AutoBackup.instance.onBack();
       fit.rollNutritionDay();
       NutritionWidgets.takePending();
       SupplementReminder.instance.takePending();

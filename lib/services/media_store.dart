@@ -64,6 +64,22 @@ class MediaStore {
     }
   }
 
+  static final RegExp _plainName = RegExp(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,160}$');
+
+  static Future<String?> saveNamed(String base, Uint8List bytes) async {
+    if (!_plainName.hasMatch(base) || base.contains('..')) return null;
+    if (remote) return await ServerLink.instance.putMedia(base, bytes) ? base : null;
+    if (_dir == null) return null;
+    try {
+      final file = File('$_dir/$base');
+      if (await file.exists()) return null;
+      await file.writeAsBytes(bytes, flush: true);
+      return base;
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<Uint8List?> readBytes(String basename) async {
     if (remote) return basename.isEmpty ? null : ServerLink.instance.getMedia(basename);
     final p = pathFor(basename);

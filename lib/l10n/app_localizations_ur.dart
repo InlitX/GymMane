@@ -8180,8 +8180,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get autoBackupMerged => 'تمہارے دوسرے آلات کی تبدیلیاں آ گئیں';
 
   @override
-  String get autoBackupSyncHint =>
-      'اس فولڈر کو Syncthing سے شیئر کرو اور ہر آلہ وہ لے آئے گا جو دوسرے یہاں چھوڑیں۔ ضم کرنے سے کبھی کچھ حذف نہیں ہوتا۔';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'شیئر فولڈر';

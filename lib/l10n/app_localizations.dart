@@ -14516,11 +14516,23 @@ abstract class AppLocalizations {
   /// **'Changes from your other devices are in'**
   String get autoBackupMerged;
 
-  /// No description provided for @autoBackupSyncHint.
+  /// No description provided for @autoBackupShareHint.
   ///
   /// In en, this message translates to:
-  /// **'Share this folder with Syncthing and each device brings in what the others leave here. Merging never deletes anything.'**
-  String get autoBackupSyncHint;
+  /// **'Share this folder with Syncthing and each device brings in what the others leave here.'**
+  String get autoBackupShareHint;
+
+  /// No description provided for @autoBackupKeepSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep devices in sync'**
+  String get autoBackupKeepSync;
+
+  /// No description provided for @autoBackupKeepSyncHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves after each change and checks the folder every few minutes'**
+  String get autoBackupKeepSyncHint;
 
   /// No description provided for @webPhoneFolder.
   ///

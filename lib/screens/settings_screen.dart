@@ -1542,6 +1542,9 @@ class SettingsScreen extends StatelessWidget {
     );
     if (!ok) return;
     fit.resetAllData();
+    final sync = AutoBackup.instance;
+    if (sync.mode == AutoBackupMode.sync) sync.setMode(AutoBackupMode.off);
+    sync.forgetHistory();
     if (context.mounted) _snack(context, t.resetDone);
   }
 
@@ -1583,6 +1586,7 @@ class SettingsScreen extends StatelessWidget {
     final success = looksLikeZip(bytes)
         ? await restoreBackupZip(bytes)
         : fit.importJson(utf8.decode(bytes, allowMalformed: true));
+    if (success) AutoBackup.instance.forgetHistory();
     if (context.mounted) {
       _snack(context, success ? t.backupImported : t.backupFailed);
     }

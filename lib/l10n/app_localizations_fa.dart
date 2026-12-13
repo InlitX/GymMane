@@ -8154,8 +8154,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get autoBackupMerged => 'تغییرات دستگاه‌های دیگرت رسید';
 
   @override
-  String get autoBackupSyncHint =>
-      'این پوشه را با Syncthing به اشتراک بگذار تا هر دستگاه آنچه دیگران اینجا می‌گذارند را بیاورد. ادغام هرگز چیزی را پاک نمی‌کند.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'پوشه مشترک';

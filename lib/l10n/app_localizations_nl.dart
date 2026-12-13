@@ -8284,8 +8284,14 @@ class AppLocalizationsNl extends AppLocalizations {
   String get autoBackupMerged => 'De wijzigingen van je andere apparaten zijn binnen';
 
   @override
-  String get autoBackupSyncHint =>
-      'Deel deze map met Syncthing en elk apparaat haalt op wat de andere hier achterlaten. Samenvoegen verwijdert nooit iets.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'Gedeelde map';

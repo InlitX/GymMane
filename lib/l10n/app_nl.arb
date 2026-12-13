@@ -2239,7 +2239,6 @@
   "waterExplain": "Ongeveer 35 ml per kilo lichaamsgewicht, plus wat extra voor elke minuut training. Drink meer op warme dagen.",
   "autoBackupSync": "Nu synchroniseren",
   "autoBackupMerged": "De wijzigingen van je andere apparaten zijn binnen",
-  "autoBackupSyncHint": "Deel deze map met Syncthing en elk apparaat haalt op wat de andere hier achterlaten. Samenvoegen verwijdert nooit iets.",
   "webPhoneFolder": "Gedeelde map",
   "webPhoneFolderHow": "Wordt gekozen bij het installeren van de server. Om hem te wijzigen, zet je GYMMANE_SYNC in het .env-bestand van de server en herstart je hem.",
   "webPhoneOffHow": "Om het aan te zetten, haal je GYMMANE_SYNC=off uit het .env-bestand van de server en herstart je hem.",

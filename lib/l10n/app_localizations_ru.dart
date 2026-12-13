@@ -8559,8 +8559,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get autoBackupMerged => 'Изменения с других устройств уже здесь';
 
   @override
-  String get autoBackupSyncHint =>
-      'Поделись этой папкой через Syncthing, и каждое устройство будет забирать то, что здесь оставляют другие. Объединение никогда ничего не удаляет.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'Общая папка';

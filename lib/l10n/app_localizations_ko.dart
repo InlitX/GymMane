@@ -8001,7 +8001,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get autoBackupMerged => '다른 기기의 변경 사항이 들어왔어요';
 
   @override
-  String get autoBackupSyncHint => '이 폴더를 Syncthing으로 공유하면 각 기기가 다른 기기가 남긴 것을 가져가요. 합칠 때 아무것도 지우지 않아요.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => '공유 폴더';

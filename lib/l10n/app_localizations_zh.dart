@@ -7927,7 +7927,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get autoBackupMerged => '其他设备上的更改已同步';
 
   @override
-  String get autoBackupSyncHint => '用 Syncthing 共享这个文件夹，每台设备都会取回其他设备留在这里的内容。合并时绝不会删除任何东西。';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => '共享文件夹';
@@ -17145,9 +17152,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get autoBackupMerged => '其他裝置上的變更已同步';
-
-  @override
-  String get autoBackupSyncHint => '用 Syncthing 共用這個資料夾，每台裝置都會取回其他裝置留在這裡的內容。合併時絕不會刪除任何東西。';
 
   @override
   String get webPhoneFolder => '共用資料夾';

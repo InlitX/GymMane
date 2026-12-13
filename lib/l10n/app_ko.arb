@@ -2239,7 +2239,6 @@
   "waterExplain": "체중 1 kg당 약 35 ml, 여기에 운동 1분마다 조금씩 더. 더운 날엔 더 마시세요.",
   "autoBackupSync": "지금 동기화",
   "autoBackupMerged": "다른 기기의 변경 사항이 들어왔어요",
-  "autoBackupSyncHint": "이 폴더를 Syncthing으로 공유하면 각 기기가 다른 기기가 남긴 것을 가져가요. 합칠 때 아무것도 지우지 않아요.",
   "webPhoneFolder": "공유 폴더",
   "webPhoneFolderHow": "서버를 설치할 때 정해져요. 바꾸려면 서버의 .env 파일에 GYMMANE_SYNC를 지정하고 다시 시작하세요.",
   "webPhoneOffHow": "켜려면 서버의 .env 파일에서 GYMMANE_SYNC=off를 지우고 다시 시작하세요.",

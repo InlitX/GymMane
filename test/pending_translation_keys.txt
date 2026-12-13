@@ -208,3 +208,6 @@ historyAsRoutine
 historyAllWarmup
 historyUnmarkWarmup
 openExerciseSettings
+autoBackupShareHint
+autoBackupKeepSync
+autoBackupKeepSyncHint

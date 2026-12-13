@@ -8303,8 +8303,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get autoBackupMerged => 'Die Änderungen deiner anderen Geräte sind da';
 
   @override
-  String get autoBackupSyncHint =>
-      'Teile diesen Ordner mit Syncthing, und jedes Gerät holt sich, was die anderen hier ablegen. Beim Zusammenführen wird nie etwas gelöscht.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'Geteilter Ordner';

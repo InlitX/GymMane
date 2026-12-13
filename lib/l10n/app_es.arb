@@ -2496,7 +2496,9 @@
 
   "autoBackupSync": "Sincronizar ahora",
   "autoBackupMerged": "Ya tienes los cambios de tus otros dispositivos",
-  "autoBackupSyncHint": "Comparte esta carpeta con Syncthing y cada dispositivo trae lo que dejan los otros. Al juntar nunca se borra nada.",
+  "autoBackupShareHint": "Comparte esta carpeta con Syncthing y cada dispositivo trae lo que dejan los otros.",
+  "autoBackupKeepSync": "Mantener sincronizados",
+  "autoBackupKeepSyncHint": "Guarda tras cada cambio y mira la carpeta cada pocos minutos",
 
   "webPhoneFolder": "Carpeta compartida",
   "webPhoneFolderHow": "Se elige al instalar el servidor. Para cambiarla, pon GYMMANE_SYNC en el archivo .env del servidor y reinícialo.",

@@ -2848,7 +2848,9 @@
 
   "autoBackupSync": "Sync now",
   "autoBackupMerged": "Changes from your other devices are in",
-  "autoBackupSyncHint": "Share this folder with Syncthing and each device brings in what the others leave here. Merging never deletes anything.",
+  "autoBackupShareHint": "Share this folder with Syncthing and each device brings in what the others leave here.",
+  "autoBackupKeepSync": "Keep devices in sync",
+  "autoBackupKeepSyncHint": "Saves after each change and checks the folder every few minutes",
 
   "webPhoneFolder": "Shared folder",
   "webPhoneFolderHow": "Chosen when you install the server. To change it, set GYMMANE_SYNC in the server's .env file and restart it.",

@@ -8110,8 +8110,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get autoBackupMerged => 'Đã có thay đổi từ các thiết bị khác của bạn';
 
   @override
-  String get autoBackupSyncHint =>
-      'Chia sẻ thư mục này bằng Syncthing và mỗi thiết bị sẽ lấy những gì các thiết bị khác để lại. Việc gộp không bao giờ xóa gì cả.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'Thư mục chung';

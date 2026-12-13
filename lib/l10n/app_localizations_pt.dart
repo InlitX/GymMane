@@ -8291,8 +8291,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get autoBackupMerged => 'As mudanças dos seus outros dispositivos chegaram';
 
   @override
-  String get autoBackupSyncHint =>
-      'Compartilhe esta pasta com o Syncthing e cada dispositivo traz o que os outros deixam aqui. Juntar nunca apaga nada.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'Pasta compartilhada';

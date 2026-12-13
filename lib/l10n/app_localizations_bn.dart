@@ -8248,8 +8248,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get autoBackupMerged => 'তোমার অন্য ডিভাইসের পরিবর্তন এসে গেছে';
 
   @override
-  String get autoBackupSyncHint =>
-      'এই ফোল্ডার Syncthing দিয়ে শেয়ার করো, প্রতিটা ডিভাইস অন্যরা এখানে যা রাখে তা নিয়ে আসবে। মেলানোর সময় কিছুই মোছে না।';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'শেয়ার করা ফোল্ডার';
