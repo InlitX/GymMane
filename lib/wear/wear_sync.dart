@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:archive/archive_io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:sync/detailed_muscles.dart';
 import 'package:sync/sync.dart';
 
 import '../models/note.dart';
@@ -26,6 +27,7 @@ const Set<String> _watchOwn = {
 };
 
 const Set<String> _phoneOnly = {
+  detailedMusclesKey,
   'notes',
   'exNotes',
   'shots',

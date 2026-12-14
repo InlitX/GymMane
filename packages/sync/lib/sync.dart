@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'detailed_muscles.dart';
+
 const String syncPrefix = 'gymmane-auto-';
 
 const Set<String> _localOnly = {
@@ -263,6 +265,17 @@ SyncMerge mergeTracked(Map<String, dynamic> local, Map<String, dynamic> incoming
       continue;
     }
     if (mediaGroups.contains(k)) continue;
+    if (k == detailedMusclesKey) {
+      final l = normalizeDetailedMuscles(local[k]);
+      final r = normalizeDetailedMuscles(incoming[k]);
+      final merged = m.node('.$k', k, l.isNotEmpty, l, r.isNotEmpty, r);
+      final detail = normalizeDetailedMuscles({
+        if (merged.value case final Map map) ...map,
+        'deletedLabels': [...?(l['deletedLabels'] as List?), ...?(r['deletedLabels'] as List?)],
+      });
+      if (detail.isNotEmpty) out[k] = detail;
+      continue;
+    }
     final r = m.node('.$k', k, local.containsKey(k), local[k], incoming.containsKey(k), incoming[k]);
     if (r.has) out[k] = r.value;
   }

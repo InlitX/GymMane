@@ -48,6 +48,26 @@ void main() {
     }
   });
 
+  test('detail strings fall back to English and existing locale strings are retained', () {
+    setAppLanguage('en');
+    final english = (
+      t.detailTargets,
+      t.detailTargetDeltoidLateral,
+      t.detailClearSearch,
+      t.detailDuplicateName('Grip', '2'),
+    );
+    for (final code in appLanguages) {
+      setAppLanguage(code);
+      expect(
+        (t.detailTargets, t.detailTargetDeltoidLateral, t.detailClearSearch, t.detailDuplicateName('Grip', '2')),
+        english,
+        reason: code,
+      );
+    }
+    setAppLanguage('es');
+    expect(t.muscle('quads'), 'Cuádriceps');
+  });
+
   test('the screens that show an exercise ask the catalogue for its name', () {
     setAppLanguage('es');
     final logged = kExercises.take(30).where((e) => kExerciseNameEs.containsKey(e.id)).toList();

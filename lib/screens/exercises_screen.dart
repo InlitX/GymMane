@@ -8,6 +8,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../app/desktop.dart';
 import '../catalog/exercise_catalog.dart';
+import '../widgets/detailed_targets.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../services/media_store.dart';
@@ -604,6 +605,9 @@ void showCreateExerciseSheet(BuildContext context,
     {void Function(String id)? onCreated, Exercise? editing, Exercise? copyOf, String initialName = ''}) {
   final gc = context.gc;
   final src = editing ?? copyOf;
+  DetailedMuscleSelection? detail = copyOf == null
+      ? null
+      : (targets: fit.detailedTargetsOf(copyOf.id), labels: const {}, inherit: false);
   final nameCtrl = TextEditingController(
       text: editing?.name ?? (copyOf != null ? t.exerciseCopyName(exerciseName(copyOf)) : initialName.trim()));
   final stepsCtrl = TextEditingController(
@@ -635,6 +639,7 @@ void showCreateExerciseSheet(BuildContext context,
       padding: EdgeInsets.only(bottom: MediaQuery.of(sheetCtx).viewInsets.bottom),
       child: StatefulBuilder(
         builder: (sheetCtx, setSheet) {
+          final canEditDetail = !const {'cardio', 'sport', 'stretch'}.contains(kind.isEmpty ? mode : kind);
           final mediaIsVideo = mediaPath != null && MediaStore.isVideo(mediaPath!);
           Future<void> pickMedia() async {
             try {
@@ -917,6 +922,24 @@ void showCreateExerciseSheet(BuildContext context,
                                   ),
                             ]),
                             const SizedBox(height: 18),
+                            if (canEditDetail) ...[
+                              DetailedTargetField(
+                                targets: detail?.targets ?? (src == null ? const [] : fit.detailedTargetsOf(src.id)),
+                                labels: {...fit.detailedLabels, ...?detail?.labels},
+                                onTap: () async {
+                                  final selection = await showDetailedTargets(
+                                    sheetCtx,
+                                    targets: detail?.targets ??
+                                        (src == null ? const [] : fit.detailedTargetsOf(src.id)),
+                                    stagedLabels: detail?.labels ?? const {},
+                                  );
+                                  if (sheetCtx.mounted) {
+                                    setSheet(() => detail = selection ?? detail);
+                                  }
+                                },
+                              ),
+                              const SizedBox(height: 18),
+                            ],
                             _filterLabel(gc, t.levelFilter),
                             const SizedBox(height: 8),
                             SegToggle([
@@ -1098,7 +1121,8 @@ void showCreateExerciseSheet(BuildContext context,
                             mode: mode,
                             secondary: secondary.toList(),
                             aliases: aliases,
-                            kind: kind);
+                            kind: kind,
+                            detail: canEditDetail ? detail : null);
                         Navigator.pop(sheetCtx);
                         return;
                       }
@@ -1112,7 +1136,8 @@ void showCreateExerciseSheet(BuildContext context,
                           secondary: secondary.toList(),
                           aliases: aliases,
                           kind: kind,
-                          art: copyOf?.art ?? '');
+                          art: copyOf?.art ?? '',
+                          detail: canEditDetail ? detail : null);
                       if (mediaPath != null) {
                         await fit.attachExerciseMedia(id, mediaPath!);
                       }

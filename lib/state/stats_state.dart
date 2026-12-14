@@ -1158,6 +1158,47 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     return kind != 'cardio' && kind != 'sport' && kind != 'stretch';
   }
 
+  DetailedMuscleStats detailedMuscleStats({required bool week, DateTime? now}) {
+    final today = _dayKey(now ?? DateTime.now());
+    final start = week ? weekStartOf(today) : shiftDays(today, -29);
+    return _remember(('detailedMuscleStats', week), () {
+      final targetsByExercise = <String, List<String>?>{};
+      final exact = <String, int>{};
+      var explicitlyTagged = 0;
+      var groupClassifiedOnly = 0;
+      var unclassified = 0;
+      for (final session in sessions) {
+        final day = session.dayKey;
+        if (day.isBefore(start) || (week && day.isAfter(today))) continue;
+        for (final exercise in session.exercises) {
+          final count = exercise.workingSets.length;
+          if (count == 0) continue;
+          final targets = targetsByExercise.putIfAbsent(exercise.id, () {
+            if (!countsForMuscles(exercise.id)) return null;
+            return detailedTargetsOf(exercise.id).where(_detailedMuscles.resolves).toList();
+          });
+          if (targets == null) continue;
+          if (targets.isEmpty) {
+            unclassified += count;
+          } else if (targets.any((id) => DetailedTarget.byId[id]?.type != DetailedTargetType.group)) {
+            explicitlyTagged += count;
+          } else {
+            groupClassifiedOnly += count;
+          }
+          for (final target in targets) {
+            exact.update(target, (previous) => previous + count, ifAbsent: () => count);
+          }
+        }
+      }
+      return (
+        explicitlyTagged: explicitlyTagged,
+        groupClassifiedOnly: groupClassifiedOnly,
+        unclassified: unclassified,
+        exact: Map<String, int>.unmodifiable(exact),
+      );
+    }, (start, today));
+  }
+
   Map<String, double> muscleSetsOver(int days) {
     final today = todayDate();
     return Map.of(_remember(('setsOver', days), () => _muscleSetsFrom(shiftDays(today, -(days - 1))), today));

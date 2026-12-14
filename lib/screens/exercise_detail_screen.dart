@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../app/desktop.dart';
+import '../catalog/detailed_muscles.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
@@ -14,6 +15,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/charts.dart';
+import '../widgets/detailed_targets.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
@@ -189,6 +191,24 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           _meta(gc, t.equipmentLabel, t.equipment(ex.equipment)),
         ],
       ),
+      if (fit.countsForMuscles(ex.id)) ...[
+        const SizedBox(height: 8),
+        DetailedTargetField(
+          targets: fit.detailedTargetsOf(ex.id),
+          labels: fit.detailedLabels,
+          onTap: () async {
+            final defaults = kDetailedDefaults[ex.id];
+            final selection = await showDetailedTargets(
+              context,
+              targets: fit.detailedTargetsOf(ex.id),
+              defaults: !fit.isCustom(ex.id) && (defaults != null || fit.hasDetailedOverride(ex.id))
+                  ? [for (final target in defaults ?? const <DetailedTarget>[]) target.id]
+                  : null,
+            );
+            if (selection != null && context.mounted) fit.setDetailedTargets(ex.id, selection);
+          },
+        ),
+      ],
       const SizedBox(height: 18),
       if (fit.kindOf(ex) == 'stretch') ...[
         _startNowRow(gc, ex),

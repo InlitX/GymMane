@@ -1,7 +1,13 @@
+import 'package:sync/detailed_muscles.dart';
+
 import '../catalog/merged_exercises.dart';
 
-Map<String, dynamic> withMergedExercises(Map<String, dynamic> data) =>
-    kMergedExercises.isEmpty ? data : _remap(data) as Map<String, dynamic>;
+Map<String, dynamic> withMergedExercises(Map<String, dynamic> data) {
+  if (kMergedExercises.isEmpty) return data;
+  if (!data.containsKey(detailedMusclesKey)) return _remap(data) as Map<String, dynamic>;
+  final legacy = Map<String, dynamic>.of(data)..remove(detailedMusclesKey);
+  return (_remap(legacy) as Map<String, dynamic>)..[detailedMusclesKey] = data[detailedMusclesKey];
+}
 
 String? _moved(String s) {
   final direct = kMergedExercises[s];

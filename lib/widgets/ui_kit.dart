@@ -552,10 +552,11 @@ class OptionItem {
 }
 
 class OptionGroup extends StatelessWidget {
-  const OptionGroup(this.items, {super.key, this.scroll = false});
+  const OptionGroup(this.items, {super.key, this.scroll = false, this.keyboard = false});
 
   final List<OptionItem> items;
   final bool scroll;
+  final bool keyboard;
 
   @override
   Widget build(BuildContext context) {
@@ -567,14 +568,14 @@ class OptionGroup extends StatelessWidget {
             padding: EdgeInsets.zero,
             itemCount: items.length,
             separatorBuilder: (_, _) => divider,
-            itemBuilder: (_, i) => _OptionRow(items[i]),
+            itemBuilder: (_, i) => _OptionRow(items[i], keyboard: keyboard),
           )
         : Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               for (var i = 0; i < items.length; i++) ...[
                 if (i > 0) divider,
-                _OptionRow(items[i]),
+                _OptionRow(items[i], keyboard: keyboard),
               ],
             ],
           );
@@ -586,60 +587,80 @@ class OptionGroup extends StatelessWidget {
 }
 
 class _OptionRow extends StatelessWidget {
-  const _OptionRow(this.o);
+  const _OptionRow(this.o, {required this.keyboard});
 
   final OptionItem o;
+  final bool keyboard;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final tone = o.danger ? gc.danger : (o.selected ? gc.ember : gc.text);
+    final row = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 50),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: o.detail == null ? 0 : 11),
+        child: Row(
+          children: [
+            if (o.leading != null) ...[
+              o.leading!,
+              const SizedBox(width: 12),
+            ] else if (o.icon != null) ...[
+              Icon(
+                o.icon,
+                size: 19,
+                color: o.danger ? gc.danger : (o.selected ? gc.ember : gc.textSecondary),
+              ),
+              const SizedBox(width: 14),
+            ],
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    o.label,
+                    style: AppTheme.f(
+                      14.5,
+                      weight: o.selected ? FontWeight.w800 : FontWeight.w600,
+                      color: tone,
+                    ),
+                  ),
+                  if (o.detail != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      o.detail!,
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (o.selected) ...[
+              const SizedBox(width: 10),
+              Icon(PhosphorIconsFill.checkCircle, size: 18, color: gc.ember),
+            ],
+            if (o.trailing != null) ...[const SizedBox(width: 6), o.trailing!],
+          ],
+        ),
+      ),
+    );
     return Semantics(
       button: true,
       selected: o.selected,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: o.onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 50),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: o.detail == null ? 0 : 11),
-            child: Row(children: [
-              if (o.leading != null) ...[
-                o.leading!,
-                const SizedBox(width: 12),
-              ] else if (o.icon != null) ...[
-                Icon(o.icon, size: 19, color: o.danger ? gc.danger : (o.selected ? gc.ember : gc.textSecondary)),
-                const SizedBox(width: 14),
-              ],
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(o.label,
-                        style: AppTheme.f(14.5,
-                            weight: o.selected ? FontWeight.w800 : FontWeight.w600, color: tone)),
-                    if (o.detail != null) ...[
-                      const SizedBox(height: 2),
-                      Text(o.detail!,
-                          style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-                    ],
-                  ],
-                ),
+      child: keyboard
+          ? Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTap: o.onTap,
+                focusColor: gc.mutedFill,
+                hoverColor: gc.mutedFill,
+                highlightColor: gc.mutedFill,
+                splashColor: gc.border,
+                child: row,
               ),
-              if (o.selected) ...[
-                const SizedBox(width: 10),
-                Icon(PhosphorIconsFill.checkCircle, size: 18, color: gc.ember),
-              ],
-              if (o.trailing != null) ...[
-                const SizedBox(width: 6),
-                o.trailing!,
-              ],
-            ]),
-          ),
-        ),
-      ),
+            )
+          : GestureDetector(behavior: HitTestBehavior.opaque, onTap: o.onTap, child: row),
     );
   }
 }
