@@ -37,7 +37,7 @@ class WorkoutViewScreen extends StatelessWidget {
       once: false,
       child: SheetPage(
         title: fit.sessionHeading(s),
-        eyebrow: t.longDate(s.day),
+        eyebrow: t.longDate(s.dayKey),
         badge: fit.routesOn && s.route != null ? BetaTag(t.sectionBeta, small: true) : null,
         onBack: fit.popRoute,
         actions: [
@@ -97,11 +97,16 @@ class _Totals extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final s = session;
-    final big = s.volume > 0 ? fit.volumeLabel(s.volume) : '${(s.durationSec / 60).round()} min';
+    final setsBig = s.volume <= 0 && s.durationSec < 60;
+    final big = s.volume > 0
+        ? fit.volumeLabel(s.volume)
+        : setsBig
+            ? '${s.shownSetCount}'
+            : '${(s.durationSec / 60).round()} min';
     final meta = [
       if (s.volume > 0 && s.durationSec >= 60) '${(s.durationSec / 60).round()} min',
       t.exerciseCount(s.exercises.length),
-      t.setCount(s.setCount),
+      if (!setsBig) t.setCount(s.shownSetCount),
       if (s.hrAvg != null) '♥ ${s.hrAvg}',
     ].join(' · ');
     return SoftCard(
@@ -109,7 +114,7 @@ class _Totals extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(s.volume > 0 ? t.volume : t.timeCaps,
+            Text(s.volume > 0 ? t.volume : setsBig ? t.setsCaps : t.timeCaps,
                 style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
             const SizedBox(height: 6),
             FitText(big, style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, letterSpacing: -1, height: 1)),

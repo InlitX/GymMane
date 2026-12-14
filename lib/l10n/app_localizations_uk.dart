@@ -7600,6 +7600,30 @@ class AppLocalizationsUk extends AppLocalizations {
   String get recapTickFresh => 'Нове';
 
   @override
+  String get recapYearWorkoutsKicker => 'This year you trained';
+
+  @override
+  String get recapYearMuscleKicker => 'Muscle of the year';
+
+  @override
+  String get recapYearShareKicker => 'Your year, ready to share';
+
+  @override
+  String get recapYearLiftKicker => 'Exercise of the year';
+
+  @override
+  String get recapYearFreshKicker => 'First time this year';
+
+  @override
+  String get recapYearFoodStarKicker => 'Your food of the year';
+
+  @override
+  String recapBestMonth(String month, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '1 workout');
+    return 'Best month: $month, with $_temp0';
+  }
+
+  @override
   String recapStreak(int n) {
     return 'Днів поспіль: $n, твоя найдовша серія';
   }
@@ -8449,8 +8473,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get autoBackupMerged => 'Зміни з інших пристроїв уже тут';
 
   @override
-  String get autoBackupSyncHint =>
-      'Поділися цією папкою через Syncthing, і кожен пристрій забиратиме те, що тут залишають інші. Об\'єднання ніколи нічого не видаляє.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'Спільна папка';
@@ -10104,6 +10134,16 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get voicePointStart =>
       'Коли починаєш тренування, голосовий помічник озвучує перший підхід. Якщо не робиш перерви на відпочинок, він одразу озвучує наступний.';
+
+  @override
+  String get dayStartSetting => 'Day starts';
+
+  @override
+  String get dayStartMidnight => 'Midnight';
+
+  @override
+  String get dayStartHint =>
+      'Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.';
 
   @override
   String get detailTargetPectoralisMajor => 'Pectoralis major';

@@ -228,6 +228,32 @@ void main() {
     expect((month.explicitlyTagged, month.groupClassifiedOnly, month.unclassified), (3, 0, 0));
   });
 
+  test('detailed periods follow the configured training day and count working sets only', () {
+    dayCutoffHour = 4;
+    addTearDown(() => dayCutoffHour = 0);
+    final beforeCutoff = DateTime(2026, 12, 14, 2, 30);
+    final afterCutoff = DateTime(2026, 12, 14, 9);
+    fit.sessions.addAll([
+      LoggedSession(DateTime(2026, 12, 14, 4, 10), 1200, [_set('goJ6ezq')]),
+      LoggedSession(DateTime(2026, 12, 14, 5), 0, [
+        _set('plank-hold', sets: [LoggedSet(0, 0, sec: 30)]),
+        _set('goJ6ezq', sets: [LoggedSet(10, 5, kind: SetKind.warmup)]),
+      ]),
+      LoggedSession(DateTime(2026, 11, 15, 3), 0, [_set('goJ6ezq')]),
+    ]);
+    expect(fit.sessions.first.dayKey, DateTime(2026, 12, 13));
+    expect(fit.detailedMuscleStats(week: true, now: beforeCutoff).exact, {'muscle:deltoid-lateral': 1});
+    expect(fit.detailedMuscleStats(week: true, now: afterCutoff).exact, {'muscle:rectus-abdominis': 1});
+    expect(fit.detailedMuscleStats(week: false, now: beforeCutoff).exact, {
+      'muscle:deltoid-lateral': 2,
+      'muscle:rectus-abdominis': 1,
+    });
+    expect(fit.detailedMuscleStats(week: false, now: afterCutoff).exact, {
+      'muscle:deltoid-lateral': 1,
+      'muscle:rectus-abdominis': 1,
+    });
+  });
+
   test('normalizes old exercise IDs before atomic sync and keeps label text literal', () {
     final older = <String, dynamic>{
       'detailedMuscles': {
@@ -326,6 +352,39 @@ void main() {
     expect(fit.muscleSetsBetween(date, date), broad);
     expect(fit.toJson(), isNot(contains('detailedMuscles')));
     expect(fit.detailedTargetsOf('goJ6ezq'), ['muscle:deltoid-lateral']);
+  });
+
+  test('tracked folder ZIP merges keep deleted labels out and retain newer unrelated edits', () async {
+    const deleted = 'custom:removed';
+    const kept = 'custom:kept';
+    fit.setDetailedTargets(_legPress, _selection([deleted], labels: {deleted: 'Remove', kept: 'Keep'}));
+    fit.sessions.add(LoggedSession(DateTime(2026, 12, 10, 18), 0, [_set(_legPress)]));
+    final shared = localSyncState();
+    final phone = SyncLedger()..observe(shared, 1000);
+    final tablet = SyncLedger()..observe(shared, 1000);
+    fit.deleteDetailedLabel(deleted);
+    final local = localSyncState();
+    phone.observe(local, 2000);
+    tablet.observe(local, 2100);
+
+    fit.applyBackup(shared);
+    fit.renameDetailedLabel(deleted, 'Stale rename');
+    fit.renameDetailedLabel(kept, 'Newer name');
+    fit.setDetailedTargets('leg-extension', _selection([deleted, kept]));
+    tablet.observe(localSyncState(), 3000);
+    final deletionRecord = syncRecords(local).keys.singleWhere((key) => key.contains('.deletedLabels'));
+    expect(tablet.gone[deletionRecord], 3000);
+    final zip = await buildBackupZip(ledger: tablet.exportJson());
+
+    fit.applyBackup(local);
+    expect(await mergeBackupZip(zip, incomingNewer: true, ledger: phone), isTrue);
+    expect(fit.detailedLabels, {kept: 'Newer name'});
+    expect(fit.isDetailedLabelDeleted(deleted), isTrue);
+    expect(fit.hasDetailedOverride(_legPress), isTrue);
+    expect(fit.detailedTargetsOf(_legPress), isEmpty);
+    expect(fit.detailedTargetsOf('leg-extension'), [kept]);
+    expect(localSyncState()['sessions'], shared['sessions']);
+    expect(await mergeBackupZip(zip, incomingNewer: true, ledger: phone), isFalse);
   });
 
   testWidgets('picker stages a niche target and custom label with clear, cancel and reset', (tester) async {

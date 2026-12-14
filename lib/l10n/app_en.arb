@@ -2565,6 +2565,14 @@
   "recapFresh": "{n, plural, =1{new exercise} other{new exercises}}",
   "@recapFresh": {"placeholders": {"n": {"type": "int"}}},
   "recapTickFresh": "New",
+  "recapYearWorkoutsKicker": "This year you trained",
+  "recapYearMuscleKicker": "Muscle of the year",
+  "recapYearShareKicker": "Your year, ready to share",
+  "recapYearLiftKicker": "Exercise of the year",
+  "recapYearFreshKicker": "First time this year",
+  "recapYearFoodStarKicker": "Your food of the year",
+  "recapBestMonth": "Best month: {month}, with {n, plural, =1{1 workout} other{{n} workouts}}",
+  "@recapBestMonth": {"placeholders": {"month": {"type": "String"}, "n": {"type": "int"}}},
   "recapStreak": "{n} days in a row, your longest streak",
   "@recapStreak": {"placeholders": {"n": {"type": "int"}}},
   "recapYearAgo": "A year ago: {n, plural, =1{1 workout} other{{n} workouts}}",
@@ -2848,7 +2856,9 @@
 
   "autoBackupSync": "Sync now",
   "autoBackupMerged": "Changes from your other devices are in",
-  "autoBackupSyncHint": "Share this folder with Syncthing and each device brings in what the others leave here. Merging never deletes anything.",
+  "autoBackupShareHint": "Share this folder with Syncthing and each device brings in what the others leave here.",
+  "autoBackupKeepSync": "Keep devices in sync",
+  "autoBackupKeepSyncHint": "Saves after each change and checks the folder every few minutes",
 
   "webPhoneFolder": "Shared folder",
   "webPhoneFolderHow": "Chosen when you install the server. To change it, set GYMMANE_SYNC in the server's .env file and restart it.",
@@ -3444,6 +3454,10 @@
   "filterUnpinned": "Unpinned from the bar",
 
   "voicePointStart": "When you start, it tells you the first set. If you don't rest, it tells you the next one right away.",
+
+  "dayStartSetting": "Day starts",
+  "dayStartMidnight": "Midnight",
+  "dayStartHint": "Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.",
 
   "detailTargetPectoralisMajor": "Pectoralis major",
   "detailTargetPectoralisMajorClavicular": "Pectoralis major (clavicular part)",

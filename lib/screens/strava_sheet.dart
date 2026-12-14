@@ -34,7 +34,7 @@ class _StravaSheetState extends State<_StravaSheet> {
   late DateTime _month;
   DateTime? _day;
 
-  static DateTime _key(DateTime d) => DateTime(d.year, d.month, d.day);
+  static DateTime _key(DateTime d) => dayOf(d);
 
   @override
   void initState() {
@@ -44,7 +44,7 @@ class _StravaSheetState extends State<_StravaSheet> {
       (_byDay[_key(s.day)] ??= []).add(s);
     }
     _day = list.isEmpty ? null : _key(list.first.day);
-    final base = _day ?? DateTime.now();
+    final base = _day ?? todayDate();
     _month = DateTime(base.year, base.month);
   }
 
@@ -99,7 +99,7 @@ class _StravaSheetState extends State<_StravaSheet> {
   }
 
   Widget _calendar(GymColors gc) {
-    final today = _key(DateTime.now());
+    final today = _key(todayDate());
     final days = DateTime(_month.year, _month.month + 1, 0).day;
     final lead = (_month.weekday - fit.weekStartDay + 7) % 7;
     return Column(children: [
@@ -195,7 +195,7 @@ class _StravaSheetState extends State<_StravaSheet> {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.longDate(s.day),
+              Text(t.longDate(s.dayKey),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),

@@ -152,8 +152,7 @@ class _PlanWeek extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final days = fit.nutritionWeek;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = todayDate();
     return SoftCard(
       radius: 22,
       padding: const EdgeInsets.fromLTRB(10, 12, 10, 10),

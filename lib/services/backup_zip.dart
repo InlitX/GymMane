@@ -28,7 +28,7 @@ const String _alarmDir = 'alarm';
 bool looksLikeZip(Uint8List b) =>
     b.length > 4 && b[0] == 0x50 && b[1] == 0x4B && (b[2] == 0x03 || b[2] == 0x05 || b[2] == 0x07);
 
-Future<Uint8List> buildBackupZip() async {
+Future<Uint8List> buildBackupZip({Map<String, dynamic>? ledger}) async {
   final data = fit.toJson();
   final archive = Archive();
   final used = <String>{};
@@ -124,6 +124,7 @@ Future<Uint8List> buildBackupZip() async {
 
   archive.addFile(
       ArchiveFile.string(kBackupJsonEntry, const JsonEncoder.withIndent('  ').convert(Store.finite(data))));
+  if (ledger != null) archive.addFile(ArchiveFile.string(syncLedgerEntry, jsonEncode(ledger)));
   return ZipEncoder().encodeBytes(archive);
 }
 
@@ -273,9 +274,12 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   return true;
 }
 
-Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) async {
+Map<String, dynamic> localSyncState() => jsonDecode(jsonEncode(Store.finite(fit.toJson()))) as Map<String, dynamic>;
+
+Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer, SyncLedger? ledger}) async {
   final Archive archive;
   final Map<String, dynamic> incoming;
+  SyncLedger? theirs;
   try {
     archive = ZipDecoder().decodeBytes(zipBytes);
     final jsonFile = _findJson(archive);
@@ -283,28 +287,26 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
     final decoded = jsonDecode(utf8.decode(jsonFile.readBytes() ?? const []));
     if (decoded is! Map<String, dynamic>) return null;
     incoming = decoded;
+    final stamps = archive.findFile(syncLedgerEntry)?.readBytes();
+    if (ledger != null && stamps != null) theirs = SyncLedger.fromJson(jsonDecode(utf8.decode(stamps)));
   } catch (_) {
     return null;
   }
   fit.persistNow();
-  final local = jsonDecode(jsonEncode(Store.finite(fit.toJson()))) as Map<String, dynamic>;
-  final have = MediaStore.names();
-  final added = <String>[];
+  final local = localSyncState();
+  final before = _stateKey(local);
+  ledger?.observe(local, DateTime.now().millisecondsSinceEpoch);
 
   final localEx = (local['media'] as Map?) ?? const {};
-  final exMedia = <String, String>{};
+  final exPaths = <String, String>{};
   for (final e in ((incoming['media'] as Map?) ?? const {}).entries) {
     final id = e.key;
     final path = e.value;
     if (id is! String || path is! String || localEx.containsKey(id)) continue;
-    final bytes = archive.findFile(path)?.readBytes();
-    if (bytes == null) continue;
-    final base = await MediaStore.saveBytes(id, MediaStore.extOf(path), bytes);
-    if (base == null) continue;
-    exMedia[id] = base;
-    added.add(base);
+    if (archive.findFile(path) == null) continue;
+    exPaths[id] = path;
   }
-  incoming['media'] = exMedia;
+  incoming['media'] = Map<String, dynamic>.of(exPaths);
 
   final files = <String, String>{};
   for (final g in mediaGroups) {
@@ -315,8 +317,37 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
     });
   }
 
-  final merged = mergeStates(local, incoming, incomingNewer: incomingNewer);
-  if (sameState(local, merged) && added.isEmpty) return false;
+  final merge = mergeTracked(local, incoming, incomingNewer: incomingNewer, mine: ledger, theirs: theirs);
+  var merged = merge.state;
+  final media = Map<String, dynamic>.of((merged['media'] as Map?)?.cast<String, dynamic>() ?? const {});
+  final pending = {
+    for (final e in media.entries)
+      if (exPaths[e.key] != null && e.value == exPaths[e.key]) e.key: e.value as String,
+  };
+  if (sameState(local, merged) && pending.isEmpty) {
+    ledger?.adopt(merge, syncRecords(local));
+    return false;
+  }
+
+  final have = MediaStore.names();
+  final added = <String>[];
+  Future<void> undo() async {
+    for (final name in added) {
+      await MediaStore.delete(name);
+    }
+  }
+
+  for (final e in pending.entries) {
+    final bytes = archive.findFile(e.value)?.readBytes();
+    final base = bytes == null ? null : await MediaStore.saveBytes(e.key, MediaStore.extOf(e.value), bytes);
+    if (base == null) {
+      media.remove(e.key);
+      continue;
+    }
+    media[e.key] = base;
+    added.add(base);
+  }
+  merged['media'] = media;
 
   final legacy = Map<String, dynamic>.of(merged)..remove(detailedMusclesKey);
   final used = stringsIn(legacy);
@@ -325,19 +356,36 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
     if (have.contains(e.key) || !used.contains(e.key)) continue;
     final bytes = archive.findFile(e.value)?.readBytes();
     if (bytes == null) continue;
+    final same = await MediaStore.saveNamed(e.key, bytes);
+    if (same != null) {
+      added.add(same);
+      continue;
+    }
     final base = await MediaStore.saveBytes('sync', MediaStore.extOf(e.value), bytes);
     if (base == null) continue;
     renames[e.key] = base;
     added.add(base);
   }
-  final out = renameStrings(legacy, renames) as Map<String, dynamic>;
-  if (merged.containsKey(detailedMusclesKey)) out[detailedMusclesKey] = merged[detailedMusclesKey];
-  if (fit.tryApplyBackup(out)) return true;
-  for (final name in added) {
-    await MediaStore.delete(name);
+  final detail = merged[detailedMusclesKey];
+  merged = renameStrings(legacy, renames) as Map<String, dynamic>;
+  if (detail != null) merged[detailedMusclesKey] = detail;
+
+  if (_stateKey(localSyncState()) != before) {
+    await undo();
+    return null;
   }
-  return null;
+  if (!fit.tryApplyBackup(merged)) {
+    await undo();
+    return null;
+  }
+  ledger?.adopt(merge, syncRecords(localSyncState()));
+  return true;
 }
+
+String _stateKey(Map<String, dynamic> state) => jsonEncode({
+      for (final e in state.entries)
+        if (!syncLocalOnly(e.key)) e.key: e.value,
+    });
 
 ArchiveFile? _findJson(Archive a) {
   ArchiveFile? fallback;

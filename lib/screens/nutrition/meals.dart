@@ -504,8 +504,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
       final gc = context.gc;
       final days = fit.daysWithMeal(meal);
       final dayList = fit.entriesOn(fit.nutritionDay).isEmpty ? fit.daysWithMeal(null, max: 3) : const <DateTime>[];
-      final now = DateTime.now();
-      final today = DateTime(now.year, now.month, now.day);
+      final today = todayDate();
       final yesterday = shiftDays(today, -1);
       String dayName(DateTime d) => d == today
           ? t.nutritionToday

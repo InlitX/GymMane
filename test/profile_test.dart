@@ -140,6 +140,32 @@ void main() {
     expect(extras.yearAgo, 0);
   });
 
+  test('the year recap covers the whole year and compares with the one before', () {
+    fit.sessions.addAll([
+      lift(DateTime(2025, 6, 10, 19), [('EIeI8Vf', 50)]),
+      lift(DateTime(2026, 1, 5, 19), [('EIeI8Vf', 60)]),
+      lift(DateTime(2026, 3, 31, 19), [('EIeI8Vf', 70)]),
+      lift(DateTime(2026, 4, 1, 19), [('EIeI8Vf', 70), ('qXTaZnJ', 80)]),
+      lift(DateTime(2026, 11, 2, 19), [('EIeI8Vf', 90)]),
+      lift(DateTime(2026, 11, 20, 19), [('EIeI8Vf', 100)]),
+      lift(DateTime(2027, 1, 2, 19), [('EIeI8Vf', 120)]),
+    ]);
+    final year = fit.recapForYear(2026);
+    final extras = recapExtras(year);
+
+    expect(year.year, isTrue);
+    expect(year.end, DateTime(2027));
+    expect(year.workouts, 5, reason: 'ni junio de 2025 ni enero de 2027');
+    expect(year.months, [1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 2, 0]);
+    expect(year.sessionMinutes.length, 12, reason: 'las barras del tiempo van por meses');
+    expect(year.records.map((r) => r.id), ['EIeI8Vf'], reason: 'récord frente a lo de antes de enero');
+    expect(extras.streak, 2, reason: '31 de marzo y 1 de abril van seguidos aunque cambie el mes');
+    expect(extras.fresh, ['qXTaZnJ']);
+    expect(extras.yearAgo, 0);
+    expect(fit.recapForYear(2025).workouts, 1);
+    expect(recapTitle(year), '2026');
+  });
+
   test('one logged food day is enough for the food page of the recap', () {
     final now = DateTime.now();
     fit.sessions.add(lift(DateTime(now.year, now.month, 1, 19), [('EIeI8Vf', 60)]));

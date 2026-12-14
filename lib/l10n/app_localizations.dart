@@ -13202,6 +13202,48 @@ abstract class AppLocalizations {
   /// **'New'**
   String get recapTickFresh;
 
+  /// No description provided for @recapYearWorkoutsKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'This year you trained'**
+  String get recapYearWorkoutsKicker;
+
+  /// No description provided for @recapYearMuscleKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscle of the year'**
+  String get recapYearMuscleKicker;
+
+  /// No description provided for @recapYearShareKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your year, ready to share'**
+  String get recapYearShareKicker;
+
+  /// No description provided for @recapYearLiftKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise of the year'**
+  String get recapYearLiftKicker;
+
+  /// No description provided for @recapYearFreshKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'First time this year'**
+  String get recapYearFreshKicker;
+
+  /// No description provided for @recapYearFoodStarKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your food of the year'**
+  String get recapYearFoodStarKicker;
+
+  /// No description provided for @recapBestMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Best month: {month}, with {n, plural, =1{1 workout} other{{n} workouts}}'**
+  String recapBestMonth(String month, int n);
+
   /// No description provided for @recapStreak.
   ///
   /// In en, this message translates to:
@@ -14516,11 +14558,23 @@ abstract class AppLocalizations {
   /// **'Changes from your other devices are in'**
   String get autoBackupMerged;
 
-  /// No description provided for @autoBackupSyncHint.
+  /// No description provided for @autoBackupShareHint.
   ///
   /// In en, this message translates to:
-  /// **'Share this folder with Syncthing and each device brings in what the others leave here. Merging never deletes anything.'**
-  String get autoBackupSyncHint;
+  /// **'Share this folder with Syncthing and each device brings in what the others leave here.'**
+  String get autoBackupShareHint;
+
+  /// No description provided for @autoBackupKeepSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep devices in sync'**
+  String get autoBackupKeepSync;
+
+  /// No description provided for @autoBackupKeepSyncHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves after each change and checks the folder every few minutes'**
+  String get autoBackupKeepSyncHint;
 
   /// No description provided for @webPhoneFolder.
   ///
@@ -17311,6 +17365,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When you start, it tells you the first set. If you don\'t rest, it tells you the next one right away.'**
   String get voicePointStart;
+
+  /// No description provided for @dayStartSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Day starts'**
+  String get dayStartSetting;
+
+  /// No description provided for @dayStartMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get dayStartMidnight;
+
+  /// No description provided for @dayStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.'**
+  String get dayStartHint;
 
   /// No description provided for @detailTargetPectoralisMajor.
   ///

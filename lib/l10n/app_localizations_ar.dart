@@ -7511,6 +7511,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recapTickFresh => 'جديد';
 
   @override
+  String get recapYearWorkoutsKicker => 'This year you trained';
+
+  @override
+  String get recapYearMuscleKicker => 'Muscle of the year';
+
+  @override
+  String get recapYearShareKicker => 'Your year, ready to share';
+
+  @override
+  String get recapYearLiftKicker => 'Exercise of the year';
+
+  @override
+  String get recapYearFreshKicker => 'First time this year';
+
+  @override
+  String get recapYearFoodStarKicker => 'Your food of the year';
+
+  @override
+  String recapBestMonth(String month, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '1 workout');
+    return 'Best month: $month, with $_temp0';
+  }
+
+  @override
   String recapStreak(int n) {
     return '$n أيام متتالية، أطول سلسلة لك';
   }
@@ -8345,8 +8369,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get autoBackupMerged => 'وصلت تغييرات أجهزتك الأخرى';
 
   @override
-  String get autoBackupSyncHint =>
-      'شارك هذا المجلد عبر Syncthing وسيجلب كل جهاز ما تتركه الأجهزة الأخرى هنا. الدمج لا يحذف أي شيء أبدًا.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
+
+  @override
+  String get autoBackupKeepSync => 'Keep devices in sync';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Saves after each change and checks the folder every few minutes';
 
   @override
   String get webPhoneFolder => 'المجلد المشترك';
@@ -9937,6 +9967,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get voicePointStart =>
       'When you start, it tells you the first set. If you don\'t rest, it tells you the next one right away.';
+
+  @override
+  String get dayStartSetting => 'Day starts';
+
+  @override
+  String get dayStartMidnight => 'Midnight';
+
+  @override
+  String get dayStartHint =>
+      'Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.';
 
   @override
   String get detailTargetPectoralisMajor => 'Pectoralis major';

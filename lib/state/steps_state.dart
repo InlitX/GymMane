@@ -14,13 +14,13 @@ mixin StepsState on FitCore {
 
   bool get stepsAvailable => stepsAccess != HealthAccess.unsupported;
 
-  int get stepsToday => stepsOnDay(DateTime.now());
+  int get stepsToday => stepsOnDay(todayDate());
 
   int stepsOnDay(DateTime day) => stepsByDay[_sk(day)] ?? 0;
 
   List<DateTime> get stepsWeekDays {
-    final now = DateTime.now();
-    return [for (var i = 6; i >= 0; i--) DateTime(now.year, now.month, now.day - i)];
+    final today = todayDate();
+    return [for (var i = 6; i >= 0; i--) shiftDays(today, -i)];
   }
 
   void loadSteps(Map<String, dynamic>? j) {

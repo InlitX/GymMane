@@ -762,14 +762,14 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   bool get todayPlanDone {
-    final now = DateTime.now();
+    final now = todayDate();
     return routinesOn(now).length > 1 ? pendingRoutinesOn(now).isEmpty : isDayDone(todayIndex);
   }
 
   Routine? get nextRoutineToday {
     final s = session;
     if (s == null || s.manual) return null;
-    for (final r in pendingRoutinesOn(DateTime.now())) {
+    for (final r in pendingRoutinesOn(todayDate())) {
       if (r.id != s.routineId && r.exerciseIds.isNotEmpty) return r;
     }
     return null;
@@ -2769,7 +2769,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     _checkInBefore = _feltOf(ls);
     final s = WorkoutSession()
       ..loggedAt = ls.date
-      ..manual = _dayKey(ls.date) != _dayKey(DateTime.now())
+      ..manual = _dayKey(ls.date) != todayDate()
       ..routineId = ls.routineId
       ..name = ls.name
       ..exercises = ls.exercises

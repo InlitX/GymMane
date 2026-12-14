@@ -114,7 +114,7 @@ class _PressureScreenState extends State<PressureScreen> {
 
   List<BpReading> _since(List<BpReading> all, int days, DateTime now) {
     if (days <= 0) return all;
-    final from = DateTime(now.year, now.month, now.day - (days - 1));
+    final from = shiftDays(dayOf(now), -(days - 1));
     return [for (final r in all) if (!r.at.isBefore(from)) r];
   }
 
@@ -142,8 +142,8 @@ class _PressureScreenState extends State<PressureScreen> {
 
   String _day(DateTime d, {bool time = false}) {
     final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final day = DateTime(d.year, d.month, d.day);
+    final today = todayDate();
+    final day = dayOf(d);
     final name = day == today
         ? t.noteToday
         : day == DateTime(today.year, today.month, today.day - 1)

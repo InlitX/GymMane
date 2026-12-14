@@ -164,7 +164,7 @@ Future<void> showWorkoutNotesSheet(BuildContext context, String exerciseId, {Str
                           child: Text(
                               n.pinned
                                   ? t.workoutNoteEvery
-                                  : DateUtils.isSameDay(n.date, DateTime.now())
+                                  : dayOf(n.date) == todayDate()
                                       ? t.workoutNoteNext
                                       : t.workoutNoteFromLast(t.shortDate(n.date)),
                               style: AppTheme.f(11, weight: FontWeight.w700, color: gc.accent, letterSpacing: 0.3)),

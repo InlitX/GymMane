@@ -147,7 +147,7 @@ class _MomentsScreenState extends State<MomentsScreen> {
   Widget _stats(GymColors gc, List<Moment> shots) {
     final now = DateTime.now();
     final month = shots.where((m) => m.date.year == now.year && m.date.month == now.month).length;
-    final days = {for (final m in shots) DateTime(m.date.year, m.date.month, m.date.day)}.length;
+    final days = {for (final m in shots) dayOf(m.date)}.length;
     Widget cell(String value, String label) => Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             RollIn(value, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1.05)),
@@ -184,8 +184,8 @@ class _MomentsScreenState extends State<MomentsScreen> {
 
   String _bucket(DateTime d) {
     final now = DateTime.now();
-    final day = DateTime(d.year, d.month, d.day);
-    final today = DateTime(now.year, now.month, now.day);
+    final day = dayOf(d);
+    final today = todayDate();
     final days = today.difference(day).inDays;
     if (days <= 0) return titleCase(t.today);
     if (days < 7) return titleCase(t.thisWeek);

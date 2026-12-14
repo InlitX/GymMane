@@ -6,6 +6,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart' as clock;
 import 'notif_sound.dart';
 import 'train_reminder.dart';
 
@@ -59,8 +60,7 @@ class SupplementReminder {
     if (parts.length < 2) return null;
     final ms = int.tryParse(parts[1]);
     if (ms == null) return null;
-    final at = DateTime.fromMillisecondsSinceEpoch(ms);
-    return DateTime(at.year, at.month, at.day);
+    return clock.dayOf(DateTime.fromMillisecondsSinceEpoch(ms));
   }
 
   static String payloadFor(DateTime at, List<String> ids) =>
@@ -95,8 +95,7 @@ class SupplementReminder {
   void _apply(String payload) {
     final ids = idsOf(payload);
     if (ids == null || ids.isEmpty) return;
-    final now = DateTime.now();
-    onTaken?.call(dayOf(payload) ?? DateTime(now.year, now.month, now.day), ids);
+    onTaken?.call(dayOf(payload) ?? clock.todayDate(), ids);
   }
 
   Future<List<String>?> launchIds() async {

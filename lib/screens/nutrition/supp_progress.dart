@@ -18,7 +18,7 @@ class _SuppProgressSheet extends StatefulWidget {
 
 class _SuppProgressSheetState extends State<_SuppProgressSheet> {
   late String? _id = widget.initial;
-  late DateTime _month = DateTime(DateTime.now().year, DateTime.now().month);
+  late DateTime _month = DateTime(todayDate().year, todayDate().month);
 
   void _pick(String? id) {
     if (id == _id) return;
@@ -43,7 +43,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
     final streak = fit.suppStreak(id: _id);
     final month = fit.suppMonth(_month, id: _id);
     final pct = month.due == 0 ? null : (month.taken * 100 / month.due).round();
-    final now = DateTime.now();
+    final now = todayDate();
     final thisMonth = _month.year == now.year && _month.month == now.month;
     return _sheetFrame(context, [
       SheetTitle(t.suppProgressTitle, subtitle: one?.name ?? t.suppProgressAll),
@@ -140,8 +140,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
     final days = fit.suppMonthDays(_month, id: _id);
     final start = fit.weekStartDay;
     final lead = (DateTime(_month.year, _month.month, 1).weekday - start + 7) % 7;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = todayDate();
     final cells = <Widget>[
       for (var i = 0; i < 7; i++)
         Center(

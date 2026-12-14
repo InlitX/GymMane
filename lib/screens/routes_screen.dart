@@ -131,8 +131,8 @@ class _Month extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final now = DateTime.now();
-    bool inMonth(LoggedSession s, DateTime d) => s.day.year == d.year && s.day.month == d.month;
+    final now = todayDate();
+    bool inMonth(LoggedSession s, DateTime d) => s.dayKey.year == d.year && s.dayKey.month == d.month;
     final ref = all.isEmpty || all.any((s) => inMonth(s, now)) ? now : all.first.day;
     final month = [for (final s in all) if (inMonth(s, ref)) s];
     final miles = fit.distanceUnit == 'mi';
@@ -215,7 +215,7 @@ class _Bests extends StatelessWidget {
                   child: Text(routeClock(sec),
                       style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text).copyWith(fontFeatures: tabular)),
                 ),
-                Text(t.shortDate(s.day), style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                Text(t.shortDate(s.dayKey), style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary)),
                 const SizedBox(width: 6),
                 Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
               ]),
@@ -261,7 +261,7 @@ class _RouteRow extends StatelessWidget {
               const SizedBox(height: 2),
               Row(children: [
                 Flexible(
-                  child: Text(t.shortDate(session.day),
+                  child: Text(t.shortDate(session.dayKey),
                       maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
                 ),
                 if (session.stars case final stars?) ...[
@@ -479,10 +479,10 @@ class _GridPainter extends CustomPainter {
 String routesHomeDetail() {
   final all = routeSessions();
   if (all.isEmpty) return t.importRouteHint;
-  final now = DateTime.now();
+  final now = todayDate();
   var km = 0.0, n = 0;
   for (final s in all) {
-    if (s.day.year != now.year || s.day.month != now.month) continue;
+    if (s.dayKey.year != now.year || s.dayKey.month != now.month) continue;
     km += RouteStats.of(s).km;
     n++;
   }

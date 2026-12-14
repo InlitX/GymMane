@@ -2241,6 +2241,13 @@
   "recapFreshKicker": "Lo probaste por primera vez",
   "recapFresh": "{n, plural, =1{ejercicio nuevo} other{ejercicios nuevos}}",
   "recapTickFresh": "Nuevo",
+  "recapYearWorkoutsKicker": "Este año entrenaste",
+  "recapYearMuscleKicker": "Tu músculo del año",
+  "recapYearShareKicker": "Tu año, listo para compartir",
+  "recapYearLiftKicker": "Tu ejercicio del año",
+  "recapYearFreshKicker": "Lo probaste por primera vez este año",
+  "recapYearFoodStarKicker": "Tu comida del año",
+  "recapBestMonth": "Tu mejor mes: {month}, con {n, plural, =1{1 entreno} other{{n} entrenos}}",
   "recapStreak": "{n} días seguidos, tu racha más larga",
   "recapYearAgo": "Hace un año: {n, plural, =1{1 entreno} other{{n} entrenos}}",
   "recapForgot": "Este mes se quedó fuera: {muscle}",
@@ -2496,7 +2503,9 @@
 
   "autoBackupSync": "Sincronizar ahora",
   "autoBackupMerged": "Ya tienes los cambios de tus otros dispositivos",
-  "autoBackupSyncHint": "Comparte esta carpeta con Syncthing y cada dispositivo trae lo que dejan los otros. Al juntar nunca se borra nada.",
+  "autoBackupShareHint": "Comparte esta carpeta con Syncthing y cada dispositivo trae lo que dejan los otros.",
+  "autoBackupKeepSync": "Mantener sincronizados",
+  "autoBackupKeepSyncHint": "Guarda tras cada cambio y mira la carpeta cada pocos minutos",
 
   "webPhoneFolder": "Carpeta compartida",
   "webPhoneFolderHow": "Se elige al instalar el servidor. Para cambiarla, pon GYMMANE_SYNC en el archivo .env del servidor y reinícialo.",
@@ -3039,5 +3048,9 @@
   "filterPinHint": "Mantén pulsado un filtro para fijarlo en la barra",
   "filterUnpinned": "Quitado de la barra",
 
-  "voicePointStart": "Al empezar te dice la primera serie. Si no descansas, te dice la siguiente al momento."
+  "voicePointStart": "Al empezar te dice la primera serie. Si no descansas, te dice la siguiente al momento.",
+
+  "dayStartSetting": "El día empieza",
+  "dayStartMidnight": "Medianoche",
+  "dayStartHint": "Lo que apuntes antes de esta hora (entrenos, comidas, agua) cuenta para el día anterior. Útil si te acuestas tarde."
 }

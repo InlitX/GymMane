@@ -18,7 +18,7 @@ class WeekWidgetProvider : DayWidgetProvider() {
         appWidgetIds: IntArray,
         widgetData: SharedPreferences
     ) {
-        val now = Calendar.getInstance()
+        val now = logicalDay(widgetData)
         val first = widgetData.getString("week_first", null)?.toIntOrNull() ?: 1
         val today = (weekdayIndex(now) - (first - 1) + 7) % 7
         val start = (now.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -today) }

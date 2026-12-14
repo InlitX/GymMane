@@ -12,7 +12,7 @@ double _roundWeight(double n) {
 }
 double _round3(double n) => (n * 1000).round() / 1000;
 double _roundTo(double n, double step) => (n / step).round() * step;
-DateTime _dayKey(DateTime d) => DateTime(d.year, d.month, d.day);
+DateTime _dayKey(DateTime d) => dayOf(d);
 
 DateTime shiftDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
 
@@ -232,6 +232,8 @@ abstract class FitCore extends ChangeNotifier {
 
   void refreshAwards({bool silent = false}) {}
 
+  void _dayMoved(DateTime was) {}
+
   int _dataRev = 0;
   final Map<Object, (Object?, Object?)> _memo = {};
 
@@ -245,6 +247,7 @@ abstract class FitCore extends ChangeNotifier {
       sessions.isEmpty ? 0 : identityHashCode(sessions.last),
       checkins.length,
       daysOff.length,
+      dayCutoffHour,
       extra,
     );
     final hit = _memo[key];

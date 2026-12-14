@@ -27,7 +27,7 @@ class YearPill extends StatelessWidget {
       label: t.yearCardTitle('$year'),
       excludeSemantics: true,
       child: Pressable(
-        onTap: () => openRecap(context),
+        onTap: () => openRecap(context, year: year),
         scale: 0.94,
         child: Stack(clipBehavior: Clip.none, children: [
           Container(

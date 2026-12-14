@@ -18,6 +18,7 @@ import '../models/exercise.dart';
 import '../models/gym_pass.dart';
 import '../models/live_session.dart';
 import '../models/circuit.dart';
+import '../models/day_clock.dart';
 import '../models/measure.dart';
 import '../models/note.dart';
 import '../models/nutrition.dart';
@@ -45,6 +46,8 @@ import '../services/supplement_reminder.dart';
 import '../services/train_reminder.dart';
 import '../services/voice_coach.dart';
 import '../services/workout_import.dart';
+
+export '../models/day_clock.dart';
 
 part 'awards_state.dart';
 part 'circuit_state.dart';
@@ -341,6 +344,7 @@ class FitState extends FitCore
     if (!savedPlans.any((p) => p.id == currentPlanId)) currentPlanId = '';
     final weekStart = data['weekStart'];
     weekStartDay = SettingsState.weekStarts.contains(weekStart) ? weekStart as int : DateTime.monday;
+    dayCutoffHour = ((data['dayCutoff'] as num?)?.toInt() ?? 0).clamp(0, kMaxDayCutoff);
     autoAdvance = data['autoAdvance'] as bool? ?? true;
     autoHold = data['autoHold'] as bool? ?? false;
     keepScreenOn = data['keepAwake'] as bool? ?? true;
@@ -649,6 +653,7 @@ class FitState extends FitCore
         'heatLabels': heatmapLabels,
         if (hideShots) 'hideShots': true,
         'weekStart': weekStartDay,
+        if (dayCutoffHour > 0) 'dayCutoff': dayCutoffHour,
         'autoAdvance': autoAdvance,
         if (autoHold) 'autoHold': true,
         'keepAwake': keepScreenOn,
@@ -807,6 +812,14 @@ class FitState extends FitCore
     notifyListeners();
   }
 
+  @override
+  void _dayMoved(DateTime was) {
+    final now = todayDate();
+    if (now == was) return;
+    if (nutritionDay == was) nutritionDay = now;
+    if (noteDay == was) noteDay = now;
+  }
+
   void resetAllData() {
     _saveDebounce?.cancel();
     _sessionTimer?.cancel();
@@ -933,6 +946,7 @@ class FitState extends FitCore
     heatmapLabels = true;
     hideShots = false;
     weekStartDay = DateTime.monday;
+    dayCutoffHour = 0;
     autoAdvance = true;
     autoHold = false;
     startCountdown = true;

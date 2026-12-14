@@ -26,7 +26,7 @@ class StartSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final planned = fit.routinesOn(day ?? DateTime.now()).where((r) => r.exerciseIds.isNotEmpty).toList();
+    final planned = fit.routinesOn(day ?? todayDate()).where((r) => r.exerciseIds.isNotEmpty).toList();
     final others = [
       for (final group in fit.routineGroups) ...fit.routinesInGroup(group),
       ...fit.routinesInGroup(''),
@@ -44,7 +44,7 @@ class StartSheet extends StatelessWidget {
           Text(day == null ? t.startTitle : t.logTitle,
               style: AppTheme.f(21, weight: FontWeight.w700, color: gc.text)),
           const SizedBox(height: 4),
-          Text(t.longDate(day ?? DateTime.now()),
+          Text(t.longDate(day ?? todayDate()),
               style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
           if (day != null) ...[
             const SizedBox(height: 12),

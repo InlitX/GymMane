@@ -2239,7 +2239,6 @@
   "waterExplain": "每公斤體重約 35 ml，每訓練一分鐘再多喝一點。天氣熱時多喝。",
   "autoBackupSync": "立即同步",
   "autoBackupMerged": "其他裝置上的變更已同步",
-  "autoBackupSyncHint": "用 Syncthing 共用這個資料夾，每台裝置都會取回其他裝置留在這裡的內容。合併時絕不會刪除任何東西。",
   "webPhoneFolder": "共用資料夾",
   "webPhoneFolderHow": "在安裝伺服器時選定。要更改，請在伺服器的 .env 檔案中設定 GYMMANE_SYNC 並重新啟動。",
   "webPhoneOffHow": "要開啟，請從伺服器的 .env 檔案中刪除 GYMMANE_SYNC=off 並重新啟動。",

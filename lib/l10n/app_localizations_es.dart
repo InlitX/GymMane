@@ -7492,6 +7492,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recapTickFresh => 'Nuevo';
 
   @override
+  String get recapYearWorkoutsKicker => 'Este año entrenaste';
+
+  @override
+  String get recapYearMuscleKicker => 'Tu músculo del año';
+
+  @override
+  String get recapYearShareKicker => 'Tu año, listo para compartir';
+
+  @override
+  String get recapYearLiftKicker => 'Tu ejercicio del año';
+
+  @override
+  String get recapYearFreshKicker => 'Lo probaste por primera vez este año';
+
+  @override
+  String get recapYearFoodStarKicker => 'Tu comida del año';
+
+  @override
+  String recapBestMonth(String month, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n entrenos', one: '1 entreno');
+    return 'Tu mejor mes: $month, con $_temp0';
+  }
+
+  @override
   String recapStreak(int n) {
     return '$n días seguidos, tu racha más larga';
   }
@@ -8273,8 +8297,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get autoBackupMerged => 'Ya tienes los cambios de tus otros dispositivos';
 
   @override
-  String get autoBackupSyncHint =>
-      'Comparte esta carpeta con Syncthing y cada dispositivo trae lo que dejan los otros. Al juntar nunca se borra nada.';
+  String get autoBackupShareHint =>
+      'Comparte esta carpeta con Syncthing y cada dispositivo trae lo que dejan los otros.';
+
+  @override
+  String get autoBackupKeepSync => 'Mantener sincronizados';
+
+  @override
+  String get autoBackupKeepSyncHint => 'Guarda tras cada cambio y mira la carpeta cada pocos minutos';
 
   @override
   String get webPhoneFolder => 'Carpeta compartida';
@@ -9871,6 +9901,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get voicePointStart =>
       'Al empezar te dice la primera serie. Si no descansas, te dice la siguiente al momento.';
+
+  @override
+  String get dayStartSetting => 'El día empieza';
+
+  @override
+  String get dayStartMidnight => 'Medianoche';
+
+  @override
+  String get dayStartHint =>
+      'Lo que apuntes antes de esta hora (entrenos, comidas, agua) cuenta para el día anterior. Útil si te acuestas tarde.';
 
   @override
   String get detailTargetPectoralisMajor => 'Pectoralis major';

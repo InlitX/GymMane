@@ -2302,7 +2302,6 @@
   "waterExplain": "Khoảng 35 ml cho mỗi kg cân nặng, cộng thêm một chút cho mỗi phút tập. Uống nhiều hơn vào ngày nóng.",
   "autoBackupSync": "Đồng bộ ngay",
   "autoBackupMerged": "Đã có thay đổi từ các thiết bị khác của bạn",
-  "autoBackupSyncHint": "Chia sẻ thư mục này bằng Syncthing và mỗi thiết bị sẽ lấy những gì các thiết bị khác để lại. Việc gộp không bao giờ xóa gì cả.",
   "webPhoneFolder": "Thư mục chung",
   "webPhoneFolderHow": "Được chọn khi cài máy chủ. Để đổi, đặt GYMMANE_SYNC trong tệp .env của máy chủ rồi khởi động lại.",
   "webPhoneOffHow": "Để bật, xóa GYMMANE_SYNC=off khỏi tệp .env của máy chủ rồi khởi động lại.",

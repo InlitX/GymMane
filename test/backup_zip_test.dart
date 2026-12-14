@@ -7,12 +7,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
 import 'package:gymmane/models/exercise.dart';
 import 'package:gymmane/models/note.dart';
+import 'package:gymmane/services/auto_backup.dart';
 import 'package:gymmane/services/backup_zip.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/media_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sync/sync.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -224,5 +226,103 @@ void main() {
     final back = fit.supplements.single.photo;
     expect(back, isNotEmpty);
     expect(await MediaStore.readBytes(back), png);
+  });
+
+  group('carpeta compartida entre dos aparatos', () {
+    int now() => DateTime.now().millisecondsSinceEpoch;
+
+    Map<String, dynamic> load(Map<String, dynamic> state) {
+      expect(fit.tryApplyBackup(jsonDecode(jsonEncode(state)) as Map<String, dynamic>), isTrue);
+      return localSyncState();
+    }
+
+    Future<Uint8List> write(SyncLedger ledger) {
+      ledger.observe(localSyncState(), now());
+      return buildBackupZip(ledger: ledger.exportJson());
+    }
+
+    test('lo que se borra en un aparato se borra en el otro y no vuelve', () async {
+      fit.createRoutine('Push');
+      final pull = fit.createRoutine('Pull');
+      final start = localSyncState();
+      final phone = SyncLedger()..observe(start, now());
+      final tablet = SyncLedger()..observe(start, now());
+
+      load(start);
+      fit.deleteRoutine(pull);
+      final fromTablet = await write(tablet);
+      final tabletState = localSyncState();
+
+      load(start);
+      expect(await mergeBackupZip(fromTablet, incomingNewer: true, ledger: phone), isTrue);
+      expect(fit.routines.map((r) => r.name), ['Push']);
+
+      final fromPhone = await write(phone);
+      load(tabletState);
+      expect(await mergeBackupZip(fromPhone, incomingNewer: true, ledger: tablet), isFalse);
+      expect(fit.routines.map((r) => r.name), ['Push']);
+    });
+
+    test('lo nuevo de cada aparato llega al otro sin pisar nada', () async {
+      fit.createRoutine('Push');
+      final start = localSyncState();
+      final phone = SyncLedger()..observe(start, now());
+      final tablet = SyncLedger()..observe(start, now());
+
+      load(start);
+      fit.createRoutine('Legs');
+      final fromTablet = await write(tablet);
+      final tabletState = localSyncState();
+
+      load(start);
+      fit.addSupplement('Creatina');
+      expect(await mergeBackupZip(fromTablet, incomingNewer: true, ledger: phone), isTrue);
+      expect(fit.routines.map((r) => r.name).toSet(), {'Push', 'Legs'});
+      expect(fit.supplements.map((x) => x.name), ['Creatina']);
+
+      final fromPhone = await write(phone);
+      load(tabletState);
+      expect(await mergeBackupZip(fromPhone, incomingNewer: true, ledger: tablet), isTrue);
+      expect(fit.routines.map((r) => r.name).toSet(), {'Push', 'Legs'});
+      expect(fit.supplements.map((x) => x.name), ['Creatina']);
+    });
+
+    test('una foto llega con el mismo nombre y no se copia otra vez al volver', () async {
+      final phoneDir = tmp.path;
+      final tabletDir = (await Directory.systemTemp.createTemp('gymmane_tablet')).path;
+      addTearDown(() => Directory(tabletDir).delete(recursive: true));
+
+      fit.saveNote(
+          exerciseId: pushUp.id,
+          date: DateTime(2026, 12, 1),
+          kind: NoteKind.done,
+          text: 'Foto',
+          media: [(await MediaStore.importFor('note', await source('shot.png', png)))!]);
+      final photo = fit.notes.single.media.single;
+      final phone = SyncLedger();
+      final fromPhone = await write(phone);
+      final phoneState = localSyncState();
+
+      MediaStore.directory = tabletDir;
+      fit.resetAllData();
+      final tablet = SyncLedger()..observe(localSyncState(), now());
+      expect(await mergeBackupZip(fromPhone, incomingNewer: true, ledger: tablet), isTrue);
+      expect(fit.notes.single.media.single, photo);
+      expect(await MediaStore.readBytes(photo), png);
+      final fromTablet = await write(tablet);
+
+      MediaStore.directory = phoneDir;
+      final files = MediaStore.names();
+      load(phoneState);
+      expect(await mergeBackupZip(fromTablet, incomingNewer: true, ledger: phone), isFalse);
+      expect(MediaStore.names(), files);
+      expect(fit.notes.single.media.single, photo);
+    });
+  });
+
+  test('un aparato que nunca usó la copia ya tiene nombre para la carpeta', () {
+    AutoBackup.instance.init();
+    expect(AutoBackup.instance.device, matches(RegExp(r'^[a-z]{6}$')));
+    expect(SyncFile.parse(syncName(AutoBackup.instance.device, DateTime.utc(2026, 12, 13))), isNotNull);
   });
 }

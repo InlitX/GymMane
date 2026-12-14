@@ -31,10 +31,11 @@ const float SDF_RANGE = 0.12;
 const float TEXT_SPAN = 0.72;
 const float VIEW = 0.30;
 
+float mapFlip = 0.0;
+float textFlip = 0.0;
+
 vec4 sampleAt(sampler2D s, vec2 uv) {
-#ifdef IMPELLER_TARGET_OPENGLES
-  uv.y = 1.0 - uv.y;
-#endif
+  uv.y = mix(uv.y, 1.0 - uv.y, mapFlip);
   return texture(s, uv);
 }
 
@@ -226,7 +227,9 @@ vec3 shade(vec3 p, vec3 d, mat3 toObj, mat3 toView, inout float edgy) {
   float ink = 0.0;
   if (!front && sideW < 0.5) {
     vec2 q = vec2(0.5 - p.x / TEXT_SPAN * 0.5, 0.5 - p.y / TEXT_SPAN * 0.5);
-    if (q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) ink = sampleAt(uText, q).a;
+    if (q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0 && (q.x > 0.03 || q.y > 0.03)) {
+      ink = texture(uText, vec2(q.x, mix(q.y, 1.0 - q.y, textFlip))).a;
+    }
   }
 
   bool locked = uLocked > 0.5;
@@ -320,6 +323,8 @@ vec4 trace(vec3 o, vec3 d, float tFrom, float tOut, float px, int steps, mat3 to
 }
 
 void main() {
+  mapFlip = step(0.75, texture(uFrontSurface, vec2(0.002, 0.002)).r);
+  textFlip = step(texture(uText, vec2(0.002, 0.002)).a, 0.5);
   vec2 fc = FlutterFragCoord().xy;
   float unit = 1.0 / (0.5 * min(uSize.x, uSize.y));
   vec2 uv = (fc - 0.5 * uSize) * unit;

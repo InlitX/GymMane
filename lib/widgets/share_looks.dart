@@ -693,10 +693,10 @@ class ShareLook extends StatelessWidget {
     final start = fit.weekStartOf(facts.start);
     final trained = <int>{};
     for (final x in fit.sessions) {
-      final d = DateTime(x.day.year, x.day.month, x.day.day).difference(start).inDays;
+      final d = x.dayKey.difference(start).inDays;
       if (d >= 0 && d < 7) trained.add(d);
     }
-    final today = DateTime(facts.start.year, facts.start.month, facts.start.day).difference(start).inDays;
+    final today = dayOf(facts.start).difference(start).inDays;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       Row(children: [
         Text(t.stickerWeek.toUpperCase(), style: _wide(9.5, weight: 700, alpha: 0.8, spacing: 1.4)),

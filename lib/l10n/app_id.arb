@@ -2236,7 +2236,6 @@
   "waterExplain": "Sekitar 35 ml per kilo berat badan, ditambah sedikit untuk tiap menit latihan. Minum lebih banyak saat cuaca panas.",
   "autoBackupSync": "Sinkronkan sekarang",
   "autoBackupMerged": "Perubahan dari perangkatmu yang lain sudah masuk",
-  "autoBackupSyncHint": "Bagikan folder ini dengan Syncthing dan tiap perangkat mengambil yang ditinggalkan perangkat lain di sini. Penggabungan tidak pernah menghapus apa pun.",
   "webPhoneFolder": "Folder bersama",
   "webPhoneFolderHow": "Dipilih saat memasang server. Untuk mengubahnya, atur GYMMANE_SYNC di file .env server lalu mulai ulang.",
   "webPhoneOffHow": "Untuk menyalakannya, hapus GYMMANE_SYNC=off dari file .env server lalu mulai ulang.",

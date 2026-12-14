@@ -89,7 +89,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
       var before = 0.0;
       var seen = false;
       for (final s in sessions) {
-        if (!s.day.isBefore(a)) break;
+        if (!s.dayKey.isBefore(a)) break;
         for (final e in s.exercises) {
           if (e.id != id) continue;
           seen = true;
@@ -145,7 +145,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
 
     final span = b.difference(a).inDays + 1;
     final pa = shiftDays(a, -span);
-    final previous = [for (final s in sessions) if (!s.day.isBefore(pa) && s.day.isBefore(a)) s];
+    final previous = [for (final s in sessions) if (!s.dayKey.isBefore(pa) && s.dayKey.isBefore(a)) s];
 
     return RangeReport(
       from: a,
@@ -184,7 +184,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
 
   Iterable<LoggedSession> _reportSessions(RangeReport r) {
     final end = shiftDays(r.to, 1);
-    return sessions.where((s) => !s.day.isBefore(r.from) && s.day.isBefore(end));
+    return sessions.where((s) => !s.dayKey.isBefore(r.from) && s.dayKey.isBefore(end));
   }
 
   Iterable<DateTime> _reportDates(RangeReport r) sync* {

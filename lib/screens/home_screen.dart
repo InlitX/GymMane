@@ -370,7 +370,7 @@ class HomeScreen extends StatelessWidget {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
-                child: Text(t.longDate(DateTime.now()),
+                child: Text(t.longDate(todayDate()),
                     maxLines: 1,
                     style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
               ),
@@ -418,7 +418,7 @@ class HomeScreen extends StatelessWidget {
   String _tc(String s) => titleCase(s);
 
   String get _nutritionDetail {
-    final now = DateTime.now();
+    final now = todayDate();
     final total = fit.totalOn(now);
     final water = fit.waterOn(now);
     if (total.isEmpty && water == 0) return t.nutritionHomeEmpty;
@@ -455,7 +455,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _hero(BuildContext context, GymColors gc) {
     final resting = fit.restingToday;
-    final next = resting && !fit.rotating ? fit.nextPlannedAfter(DateTime.now()) : null;
+    final next = resting && !fit.rotating ? fit.nextPlannedAfter(todayDate()) : null;
     final rest = !resting ? null : next?.routine ?? fit.rotationUpcoming;
     final routine = fit.rotating ? rest ?? fit.todayRoutine : fit.todayRoutine;
     final focus = fit.suggestedFocus;
@@ -470,8 +470,8 @@ class HomeScreen extends StatelessWidget {
         : isRoutine
             ? fit.routineTitle(routine)
             : focus.title;
-    final today = fit.routinesOn(DateTime.now());
-    final done = rest == null && isRoutine && fit.pendingRoutinesOn(DateTime.now()).isEmpty;
+    final today = fit.routinesOn(todayDate());
+    final done = rest == null && isRoutine && fit.pendingRoutinesOn(todayDate()).isEmpty;
     final subtitle = rest != null
         ? [
             t.rotationRestUpNext(fit.routineTitle(rest)),

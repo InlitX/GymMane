@@ -13,7 +13,7 @@ import '../state/fit_state.dart';
 import 'backup_zip.dart';
 import 'local_store.dart';
 
-enum AutoBackupMode { off, workout, daily, weekly }
+enum AutoBackupMode { off, workout, daily, weekly, sync }
 
 class AutoBackup extends ChangeNotifier {
   AutoBackup._();
@@ -21,6 +21,9 @@ class AutoBackup extends ChangeNotifier {
 
   static const _channel = MethodChannel('gymmane/backup');
   static const _key = 'autoBackup';
+  static const _ledgerKey = 'syncLedger';
+  static const _settle = Duration(seconds: 15);
+  static const _every = Duration(minutes: 2);
   static const prefix = syncPrefix;
   static const keepOptions = [1, 3, 5, 10, 20];
 
@@ -41,23 +44,113 @@ class AutoBackup extends ChangeNotifier {
   int pulledCount = 0;
   bool pulling = false;
   Timer? _afterWorkout;
+  SyncLedger ledger = SyncLedger();
+  String _ledgerSaved = '';
+  Timer? _soon;
+  Timer? _ticker;
+  bool _dirty = false;
+  bool _busy = false;
+  bool _again = false;
+  bool _away = false;
 
   bool get hasFolder => folderUri.isNotEmpty;
+
+  bool get keepsInSync => supported && hasFolder && mode == AutoBackupMode.sync;
+
+  bool get _liveBusy {
+    final live = fit.session;
+    return (live != null && !live.complete && !fit.sessionPaused) || fit.recoveryLive != null;
+  }
 
   void init() {
     _load();
     if (!supported) return;
     _seenSessions = fit.sessions.length;
     fit.addListener(_onFit);
-    unawaited(_checkFolder().then((_) => pull()));
-    Timer(const Duration(seconds: 8), onLeave);
+    _dirty = true;
+    unawaited(_checkFolder().then((_) async {
+      if (!keepsInSync) {
+        await pull();
+        return;
+      }
+      _startTicker();
+      await syncNow();
+    }));
+    Timer(const Duration(seconds: 8), () {
+      if (!keepsInSync) onLeave();
+    });
+  }
+
+  void _loadLedger() {
+    final raw = Store.instance.note(_ledgerKey);
+    if (raw == null || raw.isEmpty) return;
+    try {
+      ledger = SyncLedger.fromJson(jsonDecode(raw)) ?? SyncLedger();
+      _ledgerSaved = raw;
+    } catch (_) {
+      ledger = SyncLedger();
+    }
+  }
+
+  void _saveLedger() {
+    final raw = jsonEncode(ledger.toJson());
+    if (raw == _ledgerSaved) return;
+    _ledgerSaved = raw;
+    Store.instance.setNote(_ledgerKey, raw);
+  }
+
+  void forgetHistory() {
+    ledger.forget();
+    _saveLedger();
+    _pulled.clear();
+    _lastCrc = 0;
+    _save();
+    if (keepsInSync) unawaited(syncNow());
+  }
+
+  void _startTicker() {
+    _ticker?.cancel();
+    _ticker = null;
+    if (!keepsInSync || _away) return;
+    _ticker = Timer.periodic(_every, (_) => unawaited(syncNow()));
+  }
+
+  void onBack() {
+    _away = false;
+    if (!keepsInSync) return;
+    _startTicker();
+    unawaited(syncNow());
+  }
+
+  Future<void> syncNow() async {
+    if (!keepsInSync) return;
+    if (_busy) {
+      _again = true;
+      return;
+    }
+    _busy = true;
+    try {
+      if (!_liveBusy) await pull();
+      if (_dirty) {
+        _dirty = false;
+        if (!await run()) _dirty = true;
+      }
+    } catch (e) {
+      debugPrint('Folder sync failed: $e');
+    } finally {
+      _busy = false;
+      if (_again) {
+        _again = false;
+        unawaited(syncNow());
+      }
+    }
   }
 
   void _load() {
+    _loadLedger();
     final raw = Store.instance.note(_key);
-    if (raw == null || raw.isEmpty) return;
     try {
-      final j = jsonDecode(raw) as Map<String, dynamic>;
+      final j = raw == null || raw.isEmpty ? const <String, dynamic>{} : jsonDecode(raw) as Map<String, dynamic>;
       mode = AutoBackupMode.values.asNameMap()[j['mode']] ?? AutoBackupMode.off;
       folderUri = j['uri'] as String? ?? '';
       folderName = j['name'] as String? ?? '';
@@ -122,6 +215,11 @@ class AutoBackup extends ChangeNotifier {
       failed = false;
       _lastCrc = 0;
       _save();
+      _startTicker();
+      if (keepsInSync) {
+        _dirty = true;
+        unawaited(syncNow());
+      }
       return hasFolder;
     } catch (_) {
       return false;
@@ -131,6 +229,11 @@ class AutoBackup extends ChangeNotifier {
   void setMode(AutoBackupMode m) {
     mode = m;
     _save();
+    _startTicker();
+    if (keepsInSync) {
+      _dirty = true;
+      unawaited(syncNow());
+    }
   }
 
   void setKeep(int k) {
@@ -143,6 +246,12 @@ class AutoBackup extends ChangeNotifier {
     final count = fit.sessions.length;
     final grew = _seenSessions >= 0 && count > _seenSessions;
     _seenSessions = count;
+    if (keepsInSync) {
+      _dirty = true;
+      _soon?.cancel();
+      _soon = Timer(_settle, () => unawaited(syncNow()));
+      return;
+    }
     if (!grew || mode != AutoBackupMode.workout) return;
     _afterWorkout?.cancel();
     _afterWorkout = Timer(const Duration(seconds: 3), () => unawaited(run()));
@@ -153,13 +262,21 @@ class AutoBackup extends ChangeNotifier {
     final last = lastAt;
     final now = DateTime.now();
     return switch (mode) {
-      AutoBackupMode.off || AutoBackupMode.workout => false,
+      AutoBackupMode.off || AutoBackupMode.workout || AutoBackupMode.sync => false,
       AutoBackupMode.daily => last == null || DateTime(last.year, last.month, last.day) != DateTime(now.year, now.month, now.day),
       AutoBackupMode.weekly => last == null || now.difference(last) >= const Duration(days: 7),
     };
   }
 
   void onLeave() {
+    if (keepsInSync) {
+      _away = true;
+      _ticker?.cancel();
+      _ticker = null;
+      _soon?.cancel();
+      if (_dirty) unawaited(syncNow());
+      return;
+    }
     if (supported && due) unawaited(run());
   }
 
@@ -181,12 +298,18 @@ class AutoBackup extends ChangeNotifier {
 
   Future<bool> _write(bool force) async {
     fit.persistNow();
-    final crc = getCrc32(utf8.encode(jsonEncode(Store.finite(fit.toJson()))));
+    final state = localSyncState();
+    final crc = getCrc32(utf8.encode(jsonEncode({
+      for (final e in state.entries)
+        if (!syncLocalOnly(e.key)) e.key: e.value,
+    })));
     if (!force && crc == _lastCrc && lastAt != null) {
       lastAt = DateTime.now();
       return true;
     }
-    final zip = await buildBackupZip();
+    ledger.observe(state, DateTime.now().millisecondsSinceEpoch);
+    _saveLedger();
+    final zip = await buildBackupZip(ledger: ledger.exportJson());
     if (!isValidBackupZip(zip)) return false;
     final now = DateTime.now();
     final name = syncName(device, now);
@@ -213,7 +336,7 @@ class AutoBackup extends ChangeNotifier {
   }
 
   Future<int> pull() async {
-    if (!supported || !hasFolder || pulling) return 0;
+    if (!supported || !hasFolder || pulling || _liveBusy) return 0;
     pulling = true;
     notifyListeners();
     var merged = 0;
@@ -228,7 +351,9 @@ class AutoBackup extends ChangeNotifier {
           final ok = await _channel.invokeMethod<bool>('read', {'uri': folderUri, 'name': f.name, 'path': tmp.path}) ?? false;
           if (!ok) continue;
           final last = lastAt;
-          final result = await mergeBackupZip(await tmp.readAsBytes(), incomingNewer: last == null || f.at.isAfter(last));
+          final result = await mergeBackupZip(await tmp.readAsBytes(),
+              incomingNewer: last == null || f.at.isAfter(last), ledger: ledger);
+          _saveLedger();
           if (result == null) continue;
           _pulled[f.device] = f.at.millisecondsSinceEpoch;
           if (result) merged++;

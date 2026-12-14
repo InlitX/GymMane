@@ -2239,7 +2239,6 @@
   "waterExplain": "Około 35 ml na kilogram masy ciała, plus trochę za każdą minutę treningu. W upalne dni pij więcej.",
   "autoBackupSync": "Synchronizuj teraz",
   "autoBackupMerged": "Zmiany z innych urządzeń już są",
-  "autoBackupSyncHint": "Udostępnij ten folder przez Syncthing, a każde urządzenie pobierze to, co zostawią tu inne. Scalanie nigdy niczego nie usuwa.",
   "webPhoneFolder": "Wspólny folder",
   "webPhoneFolderHow": "Wybierany przy instalacji serwera. Aby go zmienić, ustaw GYMMANE_SYNC w pliku .env serwera i uruchom go ponownie.",
   "webPhoneOffHow": "Aby ją włączyć, usuń GYMMANE_SYNC=off z pliku .env serwera i uruchom go ponownie.",

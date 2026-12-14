@@ -2239,7 +2239,6 @@
   "waterExplain": "Vücut ağırlığının kilosu başına yaklaşık 35 ml, artı antrenmanın her dakikası için biraz daha. Sıcak günlerde daha fazla iç.",
   "autoBackupSync": "Şimdi eşitle",
   "autoBackupMerged": "Diğer cihazlarındaki değişiklikler geldi",
-  "autoBackupSyncHint": "Bu klasörü Syncthing ile paylaş, her cihaz diğerlerinin buraya bıraktığını alsın. Birleştirme hiçbir şeyi silmez.",
   "webPhoneFolder": "Paylaşılan klasör",
   "webPhoneFolderHow": "Sunucuyu kurarken seçilir. Değiştirmek için sunucunun .env dosyasında GYMMANE_SYNC değerini ayarla ve yeniden başlat.",
   "webPhoneOffHow": "Açmak için sunucunun .env dosyasından GYMMANE_SYNC=off satırını kaldır ve yeniden başlat.",

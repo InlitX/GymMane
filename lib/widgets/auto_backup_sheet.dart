@@ -43,6 +43,7 @@ void showAutoBackupSheet(BuildContext context) {
     (AutoBackupMode.workout, t.autoBackupWorkout, null),
     (AutoBackupMode.daily, t.autoBackupDaily, t.autoBackupOnLeave),
     (AutoBackupMode.weekly, t.autoBackupWeekly, t.autoBackupOnLeave),
+    (AutoBackupMode.sync, t.autoBackupKeepSync, t.autoBackupKeepSyncHint),
   ];
 
   showAppSheet<void>(
@@ -82,7 +83,7 @@ void showAutoBackupSheet(BuildContext context) {
               const SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Text(t.autoBackupSyncHint,
+                child: Text(t.autoBackupShareHint,
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
               ),
               const SizedBox(height: 16),

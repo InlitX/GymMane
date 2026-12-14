@@ -2458,7 +2458,7 @@ class SessionScreen extends StatelessWidget {
   }
 
   Widget _nextRoutineCard(GymColors gc, Routine next) {
-    final today = fit.routinesOn(DateTime.now());
+    final today = fit.routinesOn(todayDate());
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
       decoration: BoxDecoration(

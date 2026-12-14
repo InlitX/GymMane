@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart';
 import 'notif_sound.dart';
 
 class TrainReminder {
@@ -66,16 +67,18 @@ class TrainReminder {
     await _cancel();
     final mode = await reminderMode(_plugin);
     final now = DateTime.now();
+    final today = todayDate();
     var slot = 0;
     for (var i = skipToday ? 1 : 0; i < _horizonDays && slot < _slots; i++) {
-      final day = DateTime(now.year, now.month, now.day + i, minuteOfDay ~/ 60, minuteOfDay % 60);
+      final key = DateTime(today.year, today.month, today.day + i);
+      final day = atClock(key, minuteOfDay ~/ 60, minuteOfDay % 60);
       final again = againMinutes > 0 && minuteOfDay + againMinutes < 24 * 60
           ? day.add(Duration(minutes: againMinutes))
           : null;
       if (!day.isAfter(now) && !(again?.isAfter(now) ?? false)) continue;
-      if (weekdays.isNotEmpty && !weekdays.contains(day.weekday)) continue;
-      if (restOn?.call(day) ?? false) continue;
-      final midnight = DateTime(day.year, day.month, day.day + 1);
+      if (weekdays.isNotEmpty && !weekdays.contains(key.weekday)) continue;
+      if (restOn?.call(key) ?? false) continue;
+      final midnight = DateTime(key.year, key.month, key.day + 1, dayCutoffHour);
       try {
         if (again != null && again.isAfter(now)) {
           await _plugin.zonedSchedule(

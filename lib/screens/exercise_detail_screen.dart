@@ -735,7 +735,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   String _setsLine(LoggedExercise e) {
     final rpe = e.sets.map((s) => s.rpe).whereType<double>().toList();
-    final sets = t.setCount(e.sets.length);
+    final warm = e.sets.isNotEmpty && e.workingSets.isEmpty;
+    final sets = warm ? '${t.setCount(e.sets.length)} · ${t.setTypeWarmup}' : t.setCount(e.sets.length);
     if (rpe.isEmpty) return sets;
     return '$sets · ${fit.effortLabel(rpe.reduce((a, b) => a > b ? a : b))}';
   }
@@ -804,11 +805,16 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(fit.weightLabel(fit.headlineWeight(e)),
-                  style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
-              const SizedBox(height: 3),
-              Text(t.volumeSuffix(fit.volumeLabel(e.volume)),
-                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
+              if (e.sets.isNotEmpty && e.workingSets.isEmpty)
+                Text(fit.weightLabel(e.sets.fold(0.0, (m, s) => s.weight > m ? s.weight : m)),
+                    style: AppTheme.f(17, weight: FontWeight.w700, color: gc.textSecondary))
+              else ...[
+                Text(fit.weightLabel(fit.headlineWeight(e)),
+                    style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
+                const SizedBox(height: 3),
+                Text(t.volumeSuffix(fit.volumeLabel(e.volume)),
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
+              ],
             ],
           ),
         ],
@@ -1505,8 +1511,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final done = best >= goal.target;
     final share = goal.target <= 0 ? 1.0 : (best / goal.target).clamp(0.0, 1.0);
     final due = goal.due;
-    final today = DateTime.now();
-    final days = due == null ? null : DateTime(due.year, due.month, due.day).difference(DateTime(today.year, today.month, today.day)).inDays;
+    final days = due == null ? null : daysBetween(todayDate(), dayOf(due));
     final when = done || due == null
         ? null
         : days! < 0

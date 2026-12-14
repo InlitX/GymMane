@@ -63,7 +63,7 @@ class HomeWidgetBridge {
 
   static Future<void> _paint() async {
     try {
-      final today = _stamp(DateTime.now());
+      final today = _stamp(todayDate());
       final everyone = _allPainted != today;
       final placed = _ios
           ? null
@@ -107,7 +107,7 @@ class HomeWidgetBridge {
       final heat = fit.muscleHeatOver(bodyDays);
       final todayPlan = fit.todayRoutine;
       final plannedToday = todayPlan != null;
-      final tomorrow = DateTime.now().add(const Duration(days: 1));
+      final tomorrow = shiftDays(todayDate(), 1);
       final nextPlan = fit.routineOn(tomorrow);
 
       final views = <(String, String, Size, Widget Function(GymColors))>[
@@ -235,11 +235,12 @@ class HomeWidgetBridge {
       if (NutritionWidgets.providers.any(wants)) {
         await NutritionWidgets.paint(render: _render, wants: wants, day: nutritionDay, night: nutritionNight, framed: framed);
       }
-      final now = DateTime.now();
+      final now = todayDate();
       if (everyone) _allPainted = today;
+      await HomeWidget.saveWidgetData<String>('day_cutoff', '$dayCutoffHour');
       await HomeWidget.saveWidgetData<String>('today_stamp', _stamp(now));
       final plan = [
-        for (var d = 1; d <= 7; d++) fit.routineOn(now.add(Duration(days: d - now.weekday))) != null ? '1' : '0',
+        for (var d = 1; d <= 7; d++) fit.routineOn(shiftDays(now, d - now.weekday)) != null ? '1' : '0',
       ];
       await HomeWidget.saveWidgetData<String>('today_week', plan.join());
       await HomeWidget.saveWidgetData<String>('today_next_stamp', nextPlan == null ? null : _stamp(tomorrow));

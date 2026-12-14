@@ -1,3 +1,4 @@
+import 'day_clock.dart';
 import 'route_track.dart';
 
 enum SetKind { normal, warmup, drop, failure, restPause, cluster }
@@ -97,6 +98,10 @@ class LoggedExercise {
   DateTime? on;
 
   List<LoggedSet> get workingSets => sets.where((s) => s.counts).toList();
+  int get shownSetCount {
+    final n = sets.where((s) => s.counts).length;
+    return n > 0 ? n : sets.length;
+  }
 
   double get volume {
     final load = setLoad;
@@ -158,8 +163,13 @@ class LoggedSession {
   RouteTrack? route;
 
   DateTime get day => date.subtract(Duration(seconds: durationSec));
+  DateTime get dayKey => dayOf(day);
   double get volume => exercises.fold(0.0, (s, e) => s + (e..on ??= date).volume);
   int get setCount => exercises.fold(0, (s, e) => s + e.workingSets.length);
+  int get shownSetCount {
+    final n = setCount;
+    return n > 0 ? n : exercises.fold(0, (s, e) => s + e.sets.length);
+  }
 
   Map<String, dynamic> toJson() => {
         'd': date.toIso8601String(),
@@ -452,9 +462,13 @@ class MonthRecap {
     required this.sessionMinutes,
     required this.topLifts,
     required this.exerciseIds,
+    this.year = false,
+    this.months = const [],
   });
 
   final DateTime month;
+  final bool year;
+  final List<int> months;
   final int workouts;
   final Set<int> days;
   final int seconds;
@@ -476,6 +490,8 @@ class MonthRecap {
   final List<String> exerciseIds;
 
   int get avgMinutes => workouts == 0 ? 0 : seconds ~/ 60 ~/ workouts;
+
+  DateTime get end => year ? DateTime(month.year + 1) : DateTime(month.year, month.month + 1);
 
   bool get empty => workouts == 0;
 }
