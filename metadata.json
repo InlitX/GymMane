@@ -1,0 +1,8 @@
+{
+  "name": "GymMane",
+  "description": "Free, offline gym log and strength tracker for Android with interactive muscle body map, 470+ animated exercises, live rest timer, routines, records, body metrics, and nutrition tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

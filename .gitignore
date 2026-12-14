@@ -53,6 +53,17 @@ app.*.map.json
 # Python tooling
 __pycache__/
 
+# Android / Gradle build outputs & AI Studio caches
+.gradle/
+.kotlin/
+build/
+app/build/
+.build-outputs/
+.aistudio/
+public/assets/aistudio/
+local.properties
+*.aab
+
 # Release signing
 *.jks
 *.apk
