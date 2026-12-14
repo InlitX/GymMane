@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:sync/detailed_muscles.dart';
 import 'package:sync/sync.dart';
 
 import '../models/exercise.dart';
@@ -317,7 +318,8 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
   final merged = mergeStates(local, incoming, incomingNewer: incomingNewer);
   if (sameState(local, merged) && added.isEmpty) return false;
 
-  final used = stringsIn(merged);
+  final legacy = Map<String, dynamic>.of(merged)..remove(detailedMusclesKey);
+  final used = stringsIn(legacy);
   final renames = <String, String>{};
   for (final e in files.entries) {
     if (have.contains(e.key) || !used.contains(e.key)) continue;
@@ -328,7 +330,8 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
     renames[e.key] = base;
     added.add(base);
   }
-  final out = renameStrings(merged, renames) as Map<String, dynamic>;
+  final out = renameStrings(legacy, renames) as Map<String, dynamic>;
+  if (merged.containsKey(detailedMusclesKey)) out[detailedMusclesKey] = merged[detailedMusclesKey];
   if (fit.tryApplyBackup(out)) return true;
   for (final name in added) {
     await MediaStore.delete(name);

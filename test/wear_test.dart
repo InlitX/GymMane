@@ -15,7 +15,17 @@ import 'package:gymmane/wear/wear_shell.dart';
 import 'package:gymmane/wear/wear_sync.dart';
 import 'package:gymmane/wear/wear_weight_picker.dart';
 import 'package:gymmane/widgets/ui_kit.dart' show sentenceCase;
+import 'package:sync/detailed_muscles.dart';
 import 'package:sync/sync.dart';
+
+const _detailFixture = {
+  'assignments': [
+    {'id': 'bench', 'targets': ['custom:grip']},
+  ],
+  'labels': [
+    {'id': 'custom:grip', 'name': 'Grip emphasis'},
+  ],
+};
 
 void _reset() {
   fit.saveAndExit();
@@ -362,6 +372,7 @@ void main() {
           {'id': 'n5', 'x': '', 'k': 0, 't': 'Nota suelta', 'p': true},
         ],
         'nutrition': {'x': 1},
+        detailedMusclesKey: _detailFixture,
         'noteMedia': {'a.jpg': 'media/notes/a.jpg'},
       };
       final out = mirrorPhone(watch, phone);
@@ -376,6 +387,9 @@ void main() {
         {'id': 'n3', 'x': 'bench', 'k': 1, 't': 'Subir a 82,5'},
       ], reason: 'al reloj solo van las notas fijadas y las de la próxima vez, sin fotos');
       expect(out.containsKey('nutrition'), isFalse);
+      expect(out, isNot(contains(detailedMusclesKey)));
+      expect(slimForWatch(phone), isNot(contains(detailedMusclesKey)));
+      expect(phone[detailedMusclesKey], isNotNull);
       expect(out.containsKey('noteMedia'), isFalse);
       expect(out['onboarded'], true);
     });
@@ -400,6 +414,7 @@ void main() {
           {'id': 'r1', 'name': 'Push'},
         ],
         'sessions': [session('2026-11-10T10:00:00.000')],
+        detailedMusclesKey: _detailFixture,
       };
       final fromWatch = watchExport({
         'sessions': [session('2026-11-10T10:00:00.000'), session('2026-11-12T10:00:00.000')],
@@ -408,6 +423,7 @@ void main() {
         final merged = mergeStates(phone, fromWatch, incomingNewer: newer);
         expect((merged['sessions'] as List).map(sessionKey), ['2026-11-10T10:00:00.000', '2026-11-12T10:00:00.000']);
         expect(merged['units'], 'kg');
+        expect(merged[detailedMusclesKey], phone[detailedMusclesKey]);
         expect((merged['routines'] as List).single, {'id': 'r1', 'name': 'Push'});
       }
     });

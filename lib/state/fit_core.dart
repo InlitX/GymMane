@@ -70,6 +70,37 @@ abstract class FitCore extends ChangeNotifier {
   DateTime? rotationRestDay;
   final Map<String, List<String>> planMoves = {};
   final List<Exercise> customExercises = [];
+
+  final _detailedMuscles = _DetailedMuscles();
+  int _detailedLabelSeq = 0;
+
+  Map<String, String> get detailedLabels => _detailedMuscles.labels;
+
+  List<String> detailedTargetsOf(String id) => _detailedMuscles.targets(id);
+
+  bool hasDetailedOverride(String id) => _detailedMuscles.hasOverride(id);
+
+  bool isDetailedLabelDeleted(String id) => _detailedMuscles.isDeleted(id);
+
+  String newDetailedLabelId() => 'custom:c${DateTime.now().microsecondsSinceEpoch}-${_detailedLabelSeq++}';
+
+  void setDetailedTargets(String id, DetailedMuscleSelection selection) {
+    _detailedMuscles.set(id, selection);
+    _persist();
+    notifyListeners();
+  }
+
+  void renameDetailedLabel(String id, String name) {
+    if (!_detailedMuscles.rename(id, name)) return;
+    _persist();
+    notifyListeners();
+  }
+
+  void deleteDetailedLabel(String id) {
+    if (!_detailedMuscles.delete(id)) return;
+    _persist();
+    notifyListeners();
+  }
   final List<GymPlace> places = [];
 
   final Map<String, String> exerciseMedia = {};

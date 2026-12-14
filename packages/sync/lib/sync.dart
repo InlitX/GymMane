@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'detailed_muscles.dart';
+
 const String syncPrefix = 'gymmane-auto-';
 
 const Set<String> _localOnly = {'live', 'liveStart', 'liveElapsed', 'livePaused', 'alarmSound', 'alarmSoundName'};
@@ -60,6 +62,17 @@ Map<String, dynamic> mergeStates(Map<String, dynamic> local, Map<String, dynamic
   final newer = incomingNewer ? incoming : local;
   final older = incomingNewer ? local : incoming;
   final out = _mergeMap(newer, older);
+  if (out.containsKey(detailedMusclesKey)) {
+    final detail = normalizeDetailedMuscles(_mergeMap(
+      normalizeDetailedMuscles(newer[detailedMusclesKey]),
+      normalizeDetailedMuscles(older[detailedMusclesKey]),
+    ));
+    if (detail.isEmpty) {
+      out.remove(detailedMusclesKey);
+    } else {
+      out[detailedMusclesKey] = detail;
+    }
+  }
   for (final k in _localOnly) {
     if (local.containsKey(k)) {
       out[k] = local[k];

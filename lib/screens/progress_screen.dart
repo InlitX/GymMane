@@ -13,6 +13,7 @@ import '../models/workout.dart';
 import '../services/food_library.dart' show foldText;
 import '../services/media_store.dart';
 import '../state/fit_state.dart';
+import '../widgets/detailed_muscle_breakdown.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/snow.dart';
@@ -1559,6 +1560,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                   ),
           ),
           if (sets.isNotEmpty) ..._muscleList(gc, heat),
+          DetailedMuscleBreakdown(week: week),
         ],
       ),
     );
