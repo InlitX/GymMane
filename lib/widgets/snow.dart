@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -177,6 +178,32 @@ abstract class SnowCatcher {
   bool catchFlake(Rect r, double x, double amount);
 }
 
+abstract class SnowShakable {
+  void shakeSpan(double from, double to, double dir);
+}
+
+double shakeDrift(List<double> h, double step, double width, double from, double to, double dir,
+    double Function(double x) keep, void Function(int i, double amount, double dir, bool clump) emit, math.Random rand) {
+  if (h.isEmpty || width <= 0) return 0;
+  double at(double u) => dir > 0 ? -24 + u * (width + 48) : width + 24 - u * (width + 48);
+  final a = at(from), b = at(to);
+  final n = math.max(1, ((b - a).abs() / 7).ceil());
+  var removed = 0.0;
+  for (var k = 1; k <= n; k++) {
+    removed += plowDrift(h, step, a + (b - a) * k / n, dir * 9, keep, emit, rand);
+  }
+  if (to >= 1) {
+    for (var i = 0; i < h.length; i++) {
+      if (h[i] > 0.05) {
+        if (h[i] > 0.3) emit(i, h[i], dir, false);
+        removed += h[i];
+      }
+      h[i] = 0;
+    }
+  }
+  return removed;
+}
+
 class SnowController extends ChangeNotifier {
   final Set<SnowCatcher> catchers = {};
 
@@ -188,9 +215,35 @@ class SnowController extends ChangeNotifier {
   double width = 0, height = 0;
   Offset origin = Offset.zero;
   bool falling = true;
+  bool still = false;
   int failures = 0;
   double _t = 0;
   double _spawn = 0;
+  double _wave = -1;
+  double _waveDir = 1;
+
+  bool get shaking => _wave >= 0;
+
+  void shake(double dir) {
+    if (still || _wave >= 0) return;
+    _wave = 0;
+    _waveDir = dir < 0 ? -1 : 1;
+    HapticFeedback.lightImpact();
+  }
+
+  void _shakeStep(double dt) {
+    final from = _wave;
+    _wave = math.min(1.0, _wave + dt / 0.42);
+    for (final c in catchers.toList()) {
+      if (c is SnowShakable) (c as SnowShakable).shakeSpan(from, _wave, _waveDir);
+    }
+    final b = bar;
+    if (b != null && pile.isNotEmpty) {
+      shakeDrift(pile, step, b.width, from, _wave, _waveDir, (x) => _flat(b.left + x),
+          (i, amount, dir, clump) => burst(b.left + i * step, pileTop(i), amount, dir, clump, dir * 420), _rand);
+    }
+    if (_wave >= 1) _wave = -1;
+  }
   List<double> pile = const [];
   static const step = 2.0;
   static const maxPile = 7.0;
@@ -252,7 +305,9 @@ class SnowController extends ChangeNotifier {
         _spawn -= 1;
         _add();
       }
+      _spawn = math.min(_spawn, 1);
     }
+    if (_wave >= 0) _shakeStep(dt);
     final w = wind(_t);
     final b = bar;
     final nets = [
@@ -346,6 +401,22 @@ class SnowController extends ChangeNotifier {
     }
   }
 
+  void rest() {
+    var changed = flakes.isNotEmpty;
+    flakes.clear();
+    final b = bar;
+    if (b != null) {
+      for (var i = 0; i < pile.length; i++) {
+        final v = maxPile * _flat(b.left + i * step) * (0.62 + 0.14 * math.sin(i * 0.19) + 0.08 * math.sin(i * 0.47 + 1.1));
+        if (pile[i] < v - 0.05) {
+          pile[i] = v;
+          changed = true;
+        }
+      }
+    }
+    if (changed) notifyListeners();
+  }
+
   void shed(double x, double y, double vx, double vy) {
     if (flakes.length > 230) return;
     _shed(x, y, vx, vy);
@@ -396,7 +467,7 @@ class SnowController extends ChangeNotifier {
   void sweep(Offset global, double dx) {
     final p = global - origin;
     final b = bar;
-    if (b == null || pile.isEmpty) return;
+    if (still || b == null || pile.isEmpty) return;
     if (p.dy < b.top - 38 || p.dy > b.top + 26) return;
     final removed = plowDrift(pile, step, p.dx - b.left, dx, (x) => _flat(b.left + x),
         (i, amount, dir, clump) => burst(b.left + i * step, pileTop(i), amount, dir, clump, dx * 60), _rand);
@@ -406,9 +477,10 @@ class SnowController extends ChangeNotifier {
 }
 
 class SnowLayer extends StatefulWidget {
-  const SnowLayer({super.key, required this.active, required this.bar, required this.front});
+  const SnowLayer({super.key, required this.active, this.still = false, required this.bar, required this.front});
 
   final bool active;
+  final bool still;
   final Rect? bar;
   final bool front;
 
@@ -418,6 +490,20 @@ class SnowLayer extends StatefulWidget {
 
 class SnowLayerState extends State<SnowLayer> with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   static final SnowController controller = SnowController();
+  static const _shakes = MethodChannel('gymmane/shake');
+  bool _listening = false;
+
+  void _listen(bool on) {
+    if (on == _listening || kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    _listening = on;
+    if (on) {
+      _shakes.setMethodCallHandler((call) async {
+        if (call.method == 'shake' && mounted && widget.active) controller.shake(call.arguments is int && call.arguments < 0 ? -1 : 1);
+        return null;
+      });
+    }
+    _shakes.invokeMethod<bool>(on ? 'start' : 'stop').catchError((_) => false);
+  }
   Ticker? _ticker;
   Duration _last = Duration.zero;
   bool _driver = false;
@@ -441,7 +527,11 @@ class SnowLayerState extends State<SnowLayer> with SingleTickerProviderStateMixi
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _sync(force: true);
+    if (state == AppLifecycleState.resumed) {
+      _sync(force: true);
+    } else {
+      _listen(false);
+    }
   }
 
   @override
@@ -452,9 +542,16 @@ class SnowLayerState extends State<SnowLayer> with SingleTickerProviderStateMixi
 
   void _sync({bool force = false}) {
     if (!_driver || !mounted) return;
-    controller.falling = widget.active;
+    controller.still = widget.active && widget.still;
+    controller.falling = widget.active && !widget.still;
     controller.setBar(widget.active ? widget.bar : null);
+    _listen(controller.falling && WidgetsBinding.instance.lifecycleState != AppLifecycleState.paused);
     final ticker = _ticker!;
+    if (controller.still) {
+      if (ticker.isActive) ticker.stop();
+      controller.rest();
+      return;
+    }
     final want = widget.active || !controller.idle;
     if (want && ticker.isActive && !ticker.muted && (force || _clock.elapsedMilliseconds - _beat > 500)) ticker.stop();
     if (want && !ticker.isActive) {
@@ -486,6 +583,7 @@ class SnowLayerState extends State<SnowLayer> with SingleTickerProviderStateMixi
 
   @override
   void dispose() {
+    _listen(false);
     _watch?.cancel();
     if (_driver) WidgetsBinding.instance.removeObserver(this);
     _ticker?.dispose();
@@ -667,7 +765,7 @@ class _CapSnow {
   double room(int i) => target[i] * 1.12 + 0.15 - h[i];
 }
 
-class _SnowCapState extends State<SnowCap> implements SnowCatcher {
+class _SnowCapState extends State<SnowCap> implements SnowCatcher, SnowShakable {
   static const step = 2.0;
   static final Map<(int, int), _CapSnow> _store = {};
   final _repaint = ValueNotifier(0);
@@ -778,7 +876,7 @@ class _SnowCapState extends State<SnowCap> implements SnowCatcher {
 
   void _sweep(Offset p, double dx) {
     final h = _h;
-    if (p.dy > 34 || p.dy < -28 || h.isEmpty) return;
+    if (SnowLayerState.controller.still || p.dy > 34 || p.dy < -28 || h.isEmpty) return;
     final box = context.findRenderObject() as RenderBox?;
     if (box == null) return;
     final c = SnowLayerState.controller;
@@ -788,6 +886,21 @@ class _SnowCapState extends State<SnowCap> implements SnowCatcher {
       c.burst(g.dx, g.dy, amount, dir, clump, dx * 60);
     }, _rand);
     if (removed > 0.4) c.buzz();
+    if (removed > 0) _repaint.value++;
+  }
+
+  @override
+  void shakeSpan(double from, double to, double dir) {
+    final h = _h;
+    if (!_shown || !mounted || h.isEmpty) return;
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.attached || !box.hasSize) return;
+    final c = SnowLayerState.controller;
+    final removed = shakeDrift(h, step, _w, from, to, dir, _keep, (i, amount, d, clump) {
+      final x = i * step;
+      final g = box.localToGlobal(Offset(x, _edge(x) - h[i] * _keep(x))) - c.origin;
+      c.burst(g.dx, g.dy, amount, d, clump, d * 420);
+    }, _rand);
     if (removed > 0) _repaint.value++;
   }
 
@@ -809,6 +922,12 @@ class _SnowCapState extends State<SnowCap> implements SnowCatcher {
       },
       child: LayoutBuilder(builder: (context, box) {
         _shape(box.maxWidth);
+        final snow = _snow;
+        if (snow != null && (MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
+          for (var i = 0; i < snow.h.length; i++) {
+            snow.h[i] = math.max(snow.h[i], snow.target[i]);
+          }
+        }
         return Stack(clipBehavior: Clip.none, children: [
           widget.child,
           Positioned.fill(
