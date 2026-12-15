@@ -167,6 +167,19 @@ void main() {
       expect(fit.loadableTotal(100, 20), 80);
     });
 
+    test('#582 discos pequeños: 0,5 se puede tener y se usa', () {
+      expect(fit.plateSizes, containsAll([0.5, 1.0, 2.0]));
+      final id = fit.addPlace('Casa', equipment: {'Barbell'});
+      fit.setActivePlace(id);
+      for (final kg in [5.0, 2.5, 1.25, 0.5]) {
+        fit.setPlatePairs(id, kg, 2);
+      }
+      final parts = fit.platesPerSide(41, 20);
+      expect(parts.map((p) => (p.weight, p.count)), [(5.0, 2), (0.5, 1)]);
+      expect(fit.loadableTotal(41, 20), 41);
+      expect(fit.platesPerSide(40, 20).first.weight, 5, reason: 'sin discos de 20 no los propone');
+    });
+
     test('sin inventario sigue proponiendo de todo', () {
       final parts = fit.platesPerSide(100, 20);
       expect(parts.first.weight, 25);

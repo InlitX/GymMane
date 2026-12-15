@@ -317,6 +317,7 @@ class Routine {
       List<List<String>>? ladders,
       Map<String, List<String>>? alts,
       Map<String, String>? exerciseNotes,
+      Map<String, bool>? sides,
       this.group = '',
       this.color = -1,
       this.archived = false})
@@ -327,7 +328,8 @@ class Routine {
         rest = rest ?? {},
         ladders = ladders ?? [],
         alts = alts ?? {},
-        exerciseNotes = exerciseNotes ?? {};
+        exerciseNotes = exerciseNotes ?? {},
+        sides = sides ?? {};
   final String id;
   String name;
   String group;
@@ -342,6 +344,7 @@ class Routine {
   final List<List<String>> ladders;
   final Map<String, List<String>> alts;
   final Map<String, String> exerciseNotes;
+  final Map<String, bool> sides;
 
   List<String> slotsOf(String exId) => [for (final s in exerciseIds) if (slotExercise(s) == exId) s];
 
@@ -370,6 +373,7 @@ class Routine {
     jumped.remove(slot);
     alts.remove(slot);
     exerciseNotes.remove(slot);
+    sides.remove(slot);
   }
 
   Map<String, dynamic> toJson() => {
@@ -379,6 +383,7 @@ class Routine {
         if (alts.isNotEmpty) 'alt': alts,
         'ex': exerciseIds,
         if (exerciseNotes.isNotEmpty) 'notes': exerciseNotes,
+        if (sides.isNotEmpty) 'sd': sides,
         if (rest.isNotEmpty) 'r': rest,
         if (sets.isNotEmpty) 's': sets,
         if (chained.isNotEmpty) 'c': chained.toList(),
@@ -433,6 +438,10 @@ class Routine {
           for (final e in ((j['notes'] as Map?) ?? const {}).entries)
             if (e.key is String && e.value is String && (e.value as String).trim().isNotEmpty)
               e.key as String: (e.value as String).trim(),
+        },
+        sides: {
+          for (final e in ((j['sd'] as Map?) ?? const {}).entries)
+            if (e.key is String && e.value is bool) e.key as String: e.value as bool,
         },
         group: (j['g'] as String?) ?? '',
         color: (j['k'] as num?)?.toInt() ?? -1,

@@ -98,7 +98,10 @@ ExerciseFilter exerciseSearch(String query) {
     if (e.aliases.any((a) => _keyOf(a).contains(key))) return true;
     if (kExerciseAliases[e.name]?.any((a) => _keyOf(a).contains(key)) ?? false) return true;
     if (words.isEmpty) return false;
-    return _hasWords(words, e.name) || _hasWords(words, label) || e.aliases.any((a) => _hasWords(words, a));
+    return _hasWords(words, e.name) ||
+        _hasWords(words, label) ||
+        e.aliases.any((a) => _hasWords(words, a)) ||
+        (kExerciseAliases[e.name]?.any((a) => _hasWords(words, a)) ?? false);
   };
 }
 
