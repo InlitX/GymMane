@@ -415,7 +415,7 @@ class _PlanDoc {
     final warm = fit.plannedSets(r, slot).where((p) => p.kind == SetKind.warmup).length;
     return [
       t.muscle(ex.primary),
-      if (fit.isEachSide(ex.id)) t.eachSide,
+      if (fit.sidesInRoutine(r.id, slot)) t.eachSide,
       if (warm > 0) '+$warm ${t.setTypeWarmup.toLowerCase()}',
     ].join(' · ');
   }

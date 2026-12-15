@@ -6237,6 +6237,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthLinkHeartHint => '어떤 시계로 기록했든 각 운동의 평균·최대 심박수';
 
   @override
+  String get healthLinkWorkouts => 'Workouts from your watch';
+
+  @override
+  String get healthLinkWorkoutsHint =>
+      'Runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.';
+
+  @override
   String get healthLinkWeight => '다른 앱의 체중';
 
   @override
@@ -9629,6 +9636,131 @@ class AppLocalizationsKo extends AppLocalizations {
       'Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.';
 
   @override
+  String get voiceLangLabel => 'Voice language';
+
+  @override
+  String get voiceLangSame => 'Same as the app';
+
+  @override
+  String get voiceLangHint => 'It can differ from the app\'s';
+
+  @override
+  String platesFrom(String gym) {
+    return 'Plates at $gym';
+  }
+
+  @override
+  String get platesStandard => 'Standard plates';
+
+  @override
+  String get platesSetYours => 'Set yours';
+
+  @override
+  String get progScheme => 'Set scheme';
+
+  @override
+  String get progSchemeStraight => 'Straight';
+
+  @override
+  String get progSchemeTop => 'Top set';
+
+  @override
+  String get progSchemePyramid => 'Pyramid';
+
+  @override
+  String get progSchemeTopHint => 'One heavy set, then lighter ones. The heavy one decides when to go up.';
+
+  @override
+  String get progSchemePyramidHint =>
+      'Each set lighter with 2 more reps. The first one decides when to go up.';
+
+  @override
+  String get progSchemeDrop => 'Lighter sets';
+
+  @override
+  String get progSchemeNext => 'Next time';
+
+  @override
+  String get shareInstagramStory => 'Share to your Instagram story';
+
+  @override
+  String get progWave => '5/3/1';
+
+  @override
+  String get progWaveHint =>
+      '4 weeks: 5s, 3s, 5/3/1 and a light one, on a training max. Hit the last set and it goes up.';
+
+  @override
+  String get progWaveTm => 'Training max';
+
+  @override
+  String get progWaveStep => 'Up each cycle';
+
+  @override
+  String get progWaveExtra => 'Light extra sets';
+
+  @override
+  String get progWaveFail => 'Missed it? Lower by';
+
+  @override
+  String progWaveWeek(int n) {
+    return 'Week $n of 4';
+  }
+
+  @override
+  String get progWaveNoTm => 'Set your training max to start: about 90 % of your best single.';
+
+  @override
+  String nextWave(int n) {
+    return 'week $n of 4 · last set, all you can';
+  }
+
+  @override
+  String get nextWaveLight => 'light week: the cycle closes here';
+
+  @override
+  String repOfN(int n, int total) {
+    return 'Rep $n of $total';
+  }
+
+  @override
+  String get repHold => 'Hold each rep';
+
+  @override
+  String get repHoldHint => 'For rehab and control';
+
+  @override
+  String get repHoldOn => 'Counts every hold for you';
+
+  @override
+  String startRepHold(int reps, int s) {
+    return 'Start · $reps × $s s';
+  }
+
+  @override
+  String get rampUsed => 'Your automatic warm-ups use it';
+
+  @override
+  String get rampAdd => 'Add step';
+
+  @override
+  String rampStep(int n) {
+    return 'Warm-up step $n';
+  }
+
+  @override
+  String get rampPct => 'Of your working weight';
+
+  @override
+  String get rampReps => 'Reps';
+
+  @override
+  String get rampRemove => 'Remove step';
+
+  @override
+  String get rampReset => 'Back to the usual ramp';
+
+  @override
   String get detailTargetPectoralisMajor => 'Pectoralis major';
 
   @override
@@ -9920,75 +10052,58 @@ class AppLocalizationsKo extends AppLocalizations {
   String get detailRegionLegs => 'Glutes and legs';
 
   @override
-  String get detailTargets => 'Detailed muscle targets';
+  String get detailTargets => 'Muscles in detail';
 
   @override
-  String get detailSets => 'Detailed muscle sets';
+  String get detailSets => 'Muscles in detail';
 
   @override
-  String get detailEmptySelection => 'No targets selected';
+  String get detailEmptySelection => 'None yet';
 
   @override
-  String get detailSearchTargets => 'Search targets';
+  String get detailSearchTargets => 'Search muscles';
 
   @override
-  String get detailClear => 'Clear selection';
+  String get detailClear => 'Clear all';
 
   @override
-  String get detailReset => 'Use catalogue defaults';
+  String get detailReset => 'Restore default';
 
   @override
-  String get detailCreate => 'Add custom label';
+  String get detailCreate => 'Your own label';
 
   @override
-  String get detailLabelName => 'Label name';
+  String get detailLabelName => 'New label';
 
   @override
-  String get detailDuplicateLabel => 'This label is already available';
+  String get detailDuplicateLabel => 'That name is already in use';
 
   @override
-  String get detailLabelRequired => 'Enter a label name';
+  String get detailUnavailable => 'Removed label';
 
   @override
-  String get detailUnavailable => 'Unavailable target';
+  String get detailExplain => 'A set counts for every muscle it works.';
 
   @override
-  String get detailHistory =>
-      'Detailed stats use current exercise tags. Changing tags can update past detailed stats.';
+  String get detailAnatomy => 'Muscles';
 
   @override
-  String get detailExplain =>
-      'Each set counts once in the summary. Target rows can share sets, so don’t add their counts. Group tags don’t count toward individual muscles.';
+  String get detailGroups => 'Groups';
 
   @override
-  String get detailExplicit => 'Explicitly tagged';
+  String get detailCustom => 'Your labels';
 
   @override
-  String get detailGroupOnly => 'Group-classified only';
+  String get detailNoSets => 'No sets in this period yet';
 
   @override
-  String get detailUnclassified => 'Unclassified';
+  String get detailNoAssigned => 'Edit your exercises to sort these sets';
 
   @override
-  String get detailAnatomy => 'Muscles and regions';
+  String get detailShowZero => 'Show untrained ones';
 
   @override
-  String get detailGroups => 'Group tags';
-
-  @override
-  String get detailCustom => 'Custom labels';
-
-  @override
-  String get detailNoSets => 'No eligible working sets in this period';
-
-  @override
-  String get detailNoAssigned => 'Edit exercise tags to classify these sets.';
-
-  @override
-  String get detailShowZero => 'Show targets without tagged sets';
-
-  @override
-  String get detailZero => 'No sets tagged in this period';
+  String get detailZero => 'No sets';
 
   @override
   String get detailTargetNeckFlexors => 'Neck flexors';
@@ -10183,41 +10298,51 @@ class AppLocalizationsKo extends AppLocalizations {
   String get detailRegionFoot => 'Lower leg and foot';
 
   @override
-  String get detailNoMatches => 'No matching targets';
+  String get detailNoMatches => 'Nothing found';
 
   @override
-  String get detailApplyLabel => 'Add label';
-
-  @override
-  String get detailCoverage => 'Classification coverage';
-
-  @override
-  String get detailSelected => 'Selected targets';
-
-  @override
-  String get detailClearSearch => 'Clear search';
+  String get detailSelected => 'Selected';
 
   @override
   String get detailTargetGastrocnemius => 'Gastrocnemius';
 
   @override
-  String get detailManageLabel => 'Manage custom label';
+  String get detailManageLabel => 'Rename or delete';
 
   @override
-  String get detailDeleteLabel => 'Delete custom label?';
+  String get detailDeleteLabel => 'Delete label?';
 
   @override
   String detailDeleteLabelBody(String name) {
-    return 'This removes $name from every exercise that uses it and updates past detailed stats. Your workouts will stay in your history.';
+    return '$name is removed from every exercise that uses it. Your workouts stay as they are.';
   }
 
   @override
   String detailCustomName(String name) {
-    return '$name (custom label)';
+    return '$name (yours)';
   }
 
   @override
   String detailDuplicateName(String name, String index) {
     return '$name ($index)';
+  }
+
+  @override
+  String get detailLabelHint => 'Grip, mobility…';
+
+  @override
+  String detailCreateNamed(String name) {
+    return 'Add “$name”';
+  }
+
+  @override
+  String detailUnclassifiedSets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sets have no detail yet.',
+      one: '1 set has no detail yet.',
+    );
+    return '$_temp0';
   }
 }

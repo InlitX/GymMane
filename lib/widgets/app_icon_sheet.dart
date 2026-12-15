@@ -71,7 +71,7 @@ class _AppIconSheet extends StatelessWidget {
             SheetTitle(t.appIcon, subtitle: t.appIconHint),
             const SizedBox(height: 18),
             Flexible(
-              child: SingleChildScrollView(
+              child: SheetScroll(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

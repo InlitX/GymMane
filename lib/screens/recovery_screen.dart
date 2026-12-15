@@ -701,17 +701,13 @@ class _RecoverySheetState extends State<_RecoverySheet> {
         PrimaryButton(label: t.recoveryStart, onTap: _startTimer),
         const SizedBox(height: 4),
         Center(
-          child: TextButton(
-            onPressed: () {
+          child: LinkButton(t.recoveryJustLog, onTap: () {
               HapticFeedback.selectionClick();
               setState(() {
                 _logging = true;
                 _at = DateTime.now();
               });
-            },
-            child: Text(t.recoveryJustLog,
-                style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary)),
-          ),
+            }, color: gc.textSecondary, size: 13.5),
         ),
       ] else ...[
         PrimaryButton(label: t.save, onTap: _logNow),
@@ -771,7 +767,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             SheetHandle(margin: const EdgeInsets.symmetric(vertical: 12)),
             Flexible(
-              child: SingleChildScrollView(
+              child: SheetScroll(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   Row(children: [

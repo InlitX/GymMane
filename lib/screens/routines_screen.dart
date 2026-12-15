@@ -605,7 +605,7 @@ class RoutinesScreen extends StatelessWidget {
               fit.addRotationRest();
             }),
           if (list.length > 1) ...[
-            Divider(height: 1, thickness: 1, indent: 12, endIndent: 12, color: gc.border),
+            Divider(height: 1, thickness: 1, indent: 12, endIndent: 12, color: gc.border.withValues(alpha: 0.6)),
             Row(children: [
               Expanded(child: _rotationAction(gc, PhosphorIconsRegular.skipForward, t.rotationSkip, fit.skipRotation)),
               Container(width: 1, height: 18, color: gc.border),

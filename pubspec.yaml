@@ -1,7 +1,7 @@
 name: gymmane
 description: "GymMane — an offline, ad-free gym log for Android and iOS."
 publish_to: 'none'
-version: 2.8.0+19
+version: 2.9.0+20
 
 environment:
   sdk: ^3.11.5

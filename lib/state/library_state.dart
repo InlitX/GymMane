@@ -226,10 +226,13 @@ mixin LibraryState on FitCore {
 
   List<String> activeExerciseSteps(Exercise ex) => exerciseSteps(ex);
 
-  List<Exercise> similarExercises(Exercise ex, int n) => allExercises
-      .where((e) => e.id != ex.id && e.primary == ex.primary)
-      .take(n)
-      .toList();
+  List<Exercise> similarExercises(Exercise ex, int n) {
+    final all = allExercises;
+    return [...all.skip(kExercises.length).toList().reversed, ...all.take(kExercises.length)]
+        .where((e) => e.id != ex.id && e.primary == ex.primary && !isArchived(e.id))
+        .take(n)
+        .toList();
+  }
 
   String addCustomExercise({
     required String name,

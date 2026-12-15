@@ -36,6 +36,14 @@ void main() {
     expect(options.map((e) => e.id), isNot(contains(bench)));
   });
 
+  test('un ejercicio tuyo sale como similar del original y en cambiar #597', () {
+    final from = fit.exerciseById(bench)!;
+    final mine = fit.addCustomExercise(name: 'Press en casa', primary: from.primary, equipment: 'Dumbbell');
+    expect(fit.similarExercises(from, 4).map((e) => e.id), contains(mine));
+    expect(fit.swapOptions(bench).map((e) => e.id), contains(mine));
+    expect(fit.similarExercises(fit.exerciseById(mine)!, 4).map((e) => e.id), contains(bench));
+  });
+
   test('los favoritos y los ya hechos salen antes', () {
     final pool = fit.swapOptions(bench, n: 100);
     final fav = pool.last.id;

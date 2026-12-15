@@ -89,10 +89,10 @@ class _SheetScrollState extends State<SheetScroll> {
 }
 
 class ScrollFade extends StatefulWidget {
-  const ScrollFade({super.key, required this.child, required this.controller, this.fade = 36});
+  const ScrollFade({super.key, required this.child, this.controller, this.fade = 36});
 
   final Widget child;
-  final ScrollController controller;
+  final ScrollController? controller;
   final double fade;
 
   @override
@@ -108,7 +108,7 @@ class _ScrollFadeState extends State<ScrollFade> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final c = widget.controller;
-      if (mounted && c.hasClients && c.positions.length == 1 && c.position.hasContentDimensions) {
+      if (mounted && c != null && c.hasClients && c.positions.length == 1 && c.position.hasContentDimensions) {
         _measure(c.position);
       }
     });
@@ -485,6 +485,38 @@ class GhostButton extends StatelessWidget {
   }
 }
 
+class LinkButton extends StatelessWidget {
+  const LinkButton(this.label, {super.key, required this.onTap, this.color, this.size = 13});
+
+  final String label;
+  final VoidCallback onTap;
+  final Color? color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        child: Pressable(
+          onTap: onTap,
+          scale: 0.94,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Center(
+                widthFactor: 1,
+                child: Text(label,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(size, weight: FontWeight.w700, color: color ?? context.gc.accent, height: 1.25)),
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
 class SheetHandle extends StatelessWidget {
   const SheetHandle({super.key, this.color, this.margin});
 
@@ -561,15 +593,15 @@ class OptionGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final divider = Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border);
+    final divider = Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6));
     final Widget body = scroll
-        ? ListView.separated(
+        ? ScrollFade(child: ListView.separated(
             shrinkWrap: true,
             padding: EdgeInsets.zero,
             itemCount: items.length,
             separatorBuilder: (_, _) => divider,
             itemBuilder: (_, i) => _OptionRow(items[i], keyboard: keyboard),
-          )
+          ))
         : Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -844,7 +876,8 @@ class FitText extends StatelessWidget {
 
 String titleCase(String s) {
   if (s.isEmpty || s != s.toUpperCase()) return s;
-  if (s.length <= 4 && !s.contains(' ')) return s;
+  if (s.length <= 3 && !s.contains(' ')) return s;
+  if (const {'FFMI', 'HIIT', 'EMOM', 'BETA', 'DEMO', 'TDEE', 'KCAL'}.contains(s)) return s;
   if (RegExp(r'[0-9]').hasMatch(s)) return s;
   return s[0] + s.substring(1).toLowerCase();
 }
@@ -1091,7 +1124,7 @@ class ToolGroup extends StatelessWidget {
         color: gc.bgRaised,
         child: Column(children: [
           for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+            if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6)),
             rows[i]._line(context),
           ],
         ]),

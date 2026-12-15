@@ -122,7 +122,7 @@ class _RaceSheet extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               Flexible(
-                child: SingleChildScrollView(
+                child: SheetScroll(
                   child: Container(
                     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
                     clipBehavior: Clip.antiAlias,

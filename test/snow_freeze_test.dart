@@ -92,6 +92,46 @@ void main() {
     }
   });
 
+  test('shaking the phone knocks the snow off the bar to one side, crumbling like a sweep', () {
+    final c = SnowController()
+      ..width = 411
+      ..height = 914
+      ..falling = false;
+    c.setBar(const Rect.fromLTWH(24, 800, 363, 64));
+    for (var i = 0; i < c.pile.length; i++) {
+      c.pile[i] = 5;
+    }
+    c.shake(1);
+    expect(c.shaking, isTrue);
+    for (var i = 0; i < 12; i++) {
+      c.tick(0.05);
+    }
+    expect(c.shaking, isFalse);
+    expect(c.pile.every((h) => h <= 0.05), isTrue);
+    final thrown = c.flakes.where((f) => f.kind == 1).toList();
+    expect(thrown, isNotEmpty);
+    expect(thrown.where((f) => f.vx > 0).length, greaterThan(thrown.length * 0.6), reason: 'it goes the way you shook');
+    c.still = true;
+    c.shake(1);
+    expect(c.shaking, isFalse, reason: 'reduced motion: nothing moves');
+  });
+
+  test('a full sky does not save up flakes to drop them all at once later', () {
+    final c = SnowController()
+      ..width = 411
+      ..height = 914
+      ..falling = true;
+    for (var i = 0; i < 20 * 120; i++) {
+      c.tick(0.05);
+    }
+    expect(c.flakes.length, greaterThanOrEqualTo(140));
+    c.flakes.clear();
+    for (var i = 0; i < 10; i++) {
+      c.tick(0.05);
+    }
+    expect(c.flakes.length, lessThanOrEqualTo(10), reason: 'half a second of normal snow, not a wave from the top');
+  });
+
   test('snow keeps falling to the bottom and never piles up at the top', () {
     final c = SnowLayerState.controller;
     c.width = 412;

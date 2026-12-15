@@ -161,7 +161,8 @@ mixin ToolsState on FitCore {
 
   List<double> get barOptions => isLb ? const [45, 35, 15] : const [20, 15, 10];
 
-  List<double> get plateSizes => _plateSteps;
+  List<double> get plateSizes =>
+      isLb ? const [45, 35, 25, 10, 5, 2.5, 1.25] : const [25, 20, 15, 10, 5, 2.5, 2, 1.25, 1, 0.5];
 
   List<double> get _plateSteps =>
       isLb ? const [45, 35, 25, 10, 5, 2.5] : const [25, 20, 15, 10, 5, 2.5, 1.25];
@@ -236,8 +237,41 @@ mixin ToolsState on FitCore {
         .join(' · ');
   }
 
+  bool get customRamp =>
+      warmupRamp.length != kWarmupRamp.length || [for (var i = 0; i < warmupRamp.length; i++) warmupRamp[i] != kWarmupRamp[i]].any((x) => x);
+
+  void _setRamp(List<(int, int)> ramp) {
+    warmupRamp = [...ramp];
+    _persist();
+    notifyListeners();
+  }
+
+  void setRampStep(int i, {int? pct, int? reps}) {
+    if (i < 0 || i >= warmupRamp.length) return;
+    final r = [...warmupRamp];
+    final lo = i > 0 ? r[i - 1].$1 + 5 : 20;
+    final hi = i < r.length - 1 ? r[i + 1].$1 - 5 : 95;
+    r[i] = ((pct ?? r[i].$1).clamp(lo, math.max(lo, hi)), (reps ?? r[i].$2).clamp(1, 20));
+    _setRamp(r);
+  }
+
+  void addRampStep() {
+    if (warmupRamp.length >= 6) return;
+    final top = warmupRamp.isEmpty ? 30 : warmupRamp.last.$1;
+    final pct = math.min(95, top + 10);
+    if (pct <= top) return;
+    _setRamp([...warmupRamp, (pct, warmupRamp.isEmpty ? 5 : math.max(1, warmupRamp.last.$2 - 2))]);
+  }
+
+  void removeRampStep(int i) {
+    if (warmupRamp.length <= 1 || i < 0 || i >= warmupRamp.length) return;
+    _setRamp([...warmupRamp]..removeAt(i));
+  }
+
+  void resetRamp() => _setRamp(kWarmupRamp);
+
   List<({String pct, int reps, double weight})> get warmupSets {
-    const spec = [(40, 10), (60, 5), (80, 3), (90, 1)];
+    final spec = warmupRamp;
     final step = isLb ? 5.0 : 2.5;
     final target = toDisplayWeight(warmupTarget);
     return spec

@@ -74,7 +74,7 @@ class _MuscleGoalsSheetState extends State<_MuscleGoalsSheet> {
               Flexible(
                 child: FloatingActions(
                   actions: PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop()),
-                  child: SingleChildScrollView(
+                  child: SheetScroll(
                     padding: const EdgeInsets.only(bottom: 84),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       _allCard(gc),

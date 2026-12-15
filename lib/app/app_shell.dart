@@ -40,6 +40,7 @@ import '../screens/tool_detail_screen.dart';
 import '../screens/tools_screen.dart';
 import '../screens/train_screen.dart';
 import '../screens/workout_view_screen.dart';
+import '../widgets/timer_panel.dart' show clockLabel;
 import '../services/auto_backup.dart';
 import '../services/device_kind.dart';
 import '../services/health_steps.dart';
@@ -386,8 +387,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     super.dispose();
   }
 
-  bool _snowing(BuildContext context) =>
-      fit.festive && fit.showNav && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false) && MediaQuery.viewInsetsOf(context).bottom < 60;
+  bool _snowing(BuildContext context) => fit.festive && fit.showNav && MediaQuery.viewInsetsOf(context).bottom < 60;
+
+  bool _still(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   Rect _snowBar(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
@@ -540,7 +542,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                     child: EdgeBlur(
                         top: false, height: 128 + MediaQuery.viewPaddingOf(context).bottom + (parked ? _pillSpace : 0)),
                   ),
-                if (!wide) Positioned.fill(child: IgnorePointer(child: SnowLayer(active: _snowing(context), bar: _snowBar(context), front: false))),
+                if (!wide) Positioned.fill(child: IgnorePointer(child: SnowLayer(active: _snowing(context), still: _still(context), bar: _snowBar(context), front: false))),
                 if (fit.showNav && !wide && MediaQuery.viewInsetsOf(context).bottom < 60) ...[
                   Positioned(
                     left: 24,
@@ -550,7 +552,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                       child: Directionality(textDirection: TextDirection.ltr, child: _NavBar()),
                     ),
                   ),
-                  Positioned.fill(child: SnowSweeper(child: IgnorePointer(child: SnowLayer(active: _snowing(context), bar: _snowBar(context), front: true)))),
+                  Positioned.fill(child: SnowSweeper(child: IgnorePointer(child: SnowLayer(active: _snowing(context), still: _still(context), bar: _snowBar(context), front: true)))),
                   Positioned(
                     left: 24,
                     right: 24,
@@ -904,9 +906,18 @@ class _ParkedPill extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(t.paused,
-                        style: AppTheme.f(10.5,
-                            weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
+                    ValueListenableBuilder<int>(
+                      valueListenable: fit.clock,
+                      builder: (_, _, _) {
+                        final resting = !fit.sessionPaused && fit.session?.restRemaining != null;
+                        return Text(
+                            fit.sessionPaused ? t.paused : resting ? t.liveResting.toUpperCase() : t.inProgress,
+                            style: AppTheme.f(10.5,
+                                weight: FontWeight.w700,
+                                color: resting ? gc.accent : gc.textTertiary,
+                                letterSpacing: 1.2));
+                      },
+                    ),
                     const SizedBox(height: 2),
                     Text(ex == null ? '' : t.catalogName(ex.id, ex.name),
                         maxLines: 1,
@@ -918,8 +929,11 @@ class _ParkedPill extends StatelessWidget {
               const SizedBox(width: 12),
               ValueListenableBuilder<int>(
                 valueListenable: fit.clock,
-                builder: (_, _, _) =>
-                    Text(fit.elapsedLabel, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.textSecondary)),
+                builder: (_, _, _) {
+                  final left = fit.sessionPaused ? null : fit.session?.restRemaining;
+                  return Text(left == null ? fit.elapsedLabel : clockLabel(left),
+                      style: AppTheme.f(14, weight: FontWeight.w700, color: left == null ? gc.textSecondary : gc.text));
+                },
               ),
               const SizedBox(width: 12),
               Container(

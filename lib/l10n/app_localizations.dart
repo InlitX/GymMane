@@ -11486,6 +11486,18 @@ abstract class AppLocalizations {
   /// **'Average and peak heart rate of each workout, from whatever watch recorded it'**
   String get healthLinkHeartHint;
 
+  /// No description provided for @healthLinkWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts from your watch'**
+  String get healthLinkWorkouts;
+
+  /// No description provided for @healthLinkWorkoutsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.'**
+  String get healthLinkWorkoutsHint;
+
   /// No description provided for @healthLinkWeight.
   ///
   /// In en, this message translates to:
@@ -17390,6 +17402,228 @@ abstract class AppLocalizations {
   /// **'Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.'**
   String get dayStartHint;
 
+  /// No description provided for @voiceLangLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice language'**
+  String get voiceLangLabel;
+
+  /// No description provided for @voiceLangSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the app'**
+  String get voiceLangSame;
+
+  /// No description provided for @voiceLangHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It can differ from the app\'s'**
+  String get voiceLangHint;
+
+  /// No description provided for @platesFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Plates at {gym}'**
+  String platesFrom(String gym);
+
+  /// No description provided for @platesStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard plates'**
+  String get platesStandard;
+
+  /// No description provided for @platesSetYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Set yours'**
+  String get platesSetYours;
+
+  /// No description provided for @progScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Set scheme'**
+  String get progScheme;
+
+  /// No description provided for @progSchemeStraight.
+  ///
+  /// In en, this message translates to:
+  /// **'Straight'**
+  String get progSchemeStraight;
+
+  /// No description provided for @progSchemeTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top set'**
+  String get progSchemeTop;
+
+  /// No description provided for @progSchemePyramid.
+  ///
+  /// In en, this message translates to:
+  /// **'Pyramid'**
+  String get progSchemePyramid;
+
+  /// No description provided for @progSchemeTopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One heavy set, then lighter ones. The heavy one decides when to go up.'**
+  String get progSchemeTopHint;
+
+  /// No description provided for @progSchemePyramidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each set lighter with 2 more reps. The first one decides when to go up.'**
+  String get progSchemePyramidHint;
+
+  /// No description provided for @progSchemeDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighter sets'**
+  String get progSchemeDrop;
+
+  /// No description provided for @progSchemeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next time'**
+  String get progSchemeNext;
+
+  /// No description provided for @shareInstagramStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to your Instagram story'**
+  String get shareInstagramStory;
+
+  /// No description provided for @progWave.
+  ///
+  /// In en, this message translates to:
+  /// **'5/3/1'**
+  String get progWave;
+
+  /// No description provided for @progWaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'4 weeks: 5s, 3s, 5/3/1 and a light one, on a training max. Hit the last set and it goes up.'**
+  String get progWaveHint;
+
+  /// No description provided for @progWaveTm.
+  ///
+  /// In en, this message translates to:
+  /// **'Training max'**
+  String get progWaveTm;
+
+  /// No description provided for @progWaveStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Up each cycle'**
+  String get progWaveStep;
+
+  /// No description provided for @progWaveExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Light extra sets'**
+  String get progWaveExtra;
+
+  /// No description provided for @progWaveFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed it? Lower by'**
+  String get progWaveFail;
+
+  /// No description provided for @progWaveWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n} of 4'**
+  String progWaveWeek(int n);
+
+  /// No description provided for @progWaveNoTm.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your training max to start: about 90 % of your best single.'**
+  String get progWaveNoTm;
+
+  /// No description provided for @nextWave.
+  ///
+  /// In en, this message translates to:
+  /// **'week {n} of 4 · last set, all you can'**
+  String nextWave(int n);
+
+  /// No description provided for @nextWaveLight.
+  ///
+  /// In en, this message translates to:
+  /// **'light week: the cycle closes here'**
+  String get nextWaveLight;
+
+  /// No description provided for @repOfN.
+  ///
+  /// In en, this message translates to:
+  /// **'Rep {n} of {total}'**
+  String repOfN(int n, int total);
+
+  /// No description provided for @repHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold each rep'**
+  String get repHold;
+
+  /// No description provided for @repHoldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For rehab and control'**
+  String get repHoldHint;
+
+  /// No description provided for @repHoldOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts every hold for you'**
+  String get repHoldOn;
+
+  /// No description provided for @startRepHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Start · {reps} × {s} s'**
+  String startRepHold(int reps, int s);
+
+  /// No description provided for @rampUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your automatic warm-ups use it'**
+  String get rampUsed;
+
+  /// No description provided for @rampAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add step'**
+  String get rampAdd;
+
+  /// No description provided for @rampStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up step {n}'**
+  String rampStep(int n);
+
+  /// No description provided for @rampPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Of your working weight'**
+  String get rampPct;
+
+  /// No description provided for @rampReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get rampReps;
+
+  /// No description provided for @rampRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove step'**
+  String get rampRemove;
+
+  /// No description provided for @rampReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the usual ramp'**
+  String get rampReset;
+
   /// No description provided for @detailTargetPectoralisMajor.
   ///
   /// In en, this message translates to:
@@ -17975,139 +18209,109 @@ abstract class AppLocalizations {
   /// No description provided for @detailTargets.
   ///
   /// In en, this message translates to:
-  /// **'Detailed muscle targets'**
+  /// **'Muscles in detail'**
   String get detailTargets;
 
   /// No description provided for @detailSets.
   ///
   /// In en, this message translates to:
-  /// **'Detailed muscle sets'**
+  /// **'Muscles in detail'**
   String get detailSets;
 
   /// No description provided for @detailEmptySelection.
   ///
   /// In en, this message translates to:
-  /// **'No targets selected'**
+  /// **'None yet'**
   String get detailEmptySelection;
 
   /// No description provided for @detailSearchTargets.
   ///
   /// In en, this message translates to:
-  /// **'Search targets'**
+  /// **'Search muscles'**
   String get detailSearchTargets;
 
   /// No description provided for @detailClear.
   ///
   /// In en, this message translates to:
-  /// **'Clear selection'**
+  /// **'Clear all'**
   String get detailClear;
 
   /// No description provided for @detailReset.
   ///
   /// In en, this message translates to:
-  /// **'Use catalogue defaults'**
+  /// **'Restore default'**
   String get detailReset;
 
   /// No description provided for @detailCreate.
   ///
   /// In en, this message translates to:
-  /// **'Add custom label'**
+  /// **'Your own label'**
   String get detailCreate;
 
   /// No description provided for @detailLabelName.
   ///
   /// In en, this message translates to:
-  /// **'Label name'**
+  /// **'New label'**
   String get detailLabelName;
 
   /// No description provided for @detailDuplicateLabel.
   ///
   /// In en, this message translates to:
-  /// **'This label is already available'**
+  /// **'That name is already in use'**
   String get detailDuplicateLabel;
-
-  /// No description provided for @detailLabelRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a label name'**
-  String get detailLabelRequired;
 
   /// No description provided for @detailUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Unavailable target'**
+  /// **'Removed label'**
   String get detailUnavailable;
-
-  /// No description provided for @detailHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Detailed stats use current exercise tags. Changing tags can update past detailed stats.'**
-  String get detailHistory;
 
   /// No description provided for @detailExplain.
   ///
   /// In en, this message translates to:
-  /// **'Each set counts once in the summary. Target rows can share sets, so don’t add their counts. Group tags don’t count toward individual muscles.'**
+  /// **'A set counts for every muscle it works.'**
   String get detailExplain;
-
-  /// No description provided for @detailExplicit.
-  ///
-  /// In en, this message translates to:
-  /// **'Explicitly tagged'**
-  String get detailExplicit;
-
-  /// No description provided for @detailGroupOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Group-classified only'**
-  String get detailGroupOnly;
-
-  /// No description provided for @detailUnclassified.
-  ///
-  /// In en, this message translates to:
-  /// **'Unclassified'**
-  String get detailUnclassified;
 
   /// No description provided for @detailAnatomy.
   ///
   /// In en, this message translates to:
-  /// **'Muscles and regions'**
+  /// **'Muscles'**
   String get detailAnatomy;
 
   /// No description provided for @detailGroups.
   ///
   /// In en, this message translates to:
-  /// **'Group tags'**
+  /// **'Groups'**
   String get detailGroups;
 
   /// No description provided for @detailCustom.
   ///
   /// In en, this message translates to:
-  /// **'Custom labels'**
+  /// **'Your labels'**
   String get detailCustom;
 
   /// No description provided for @detailNoSets.
   ///
   /// In en, this message translates to:
-  /// **'No eligible working sets in this period'**
+  /// **'No sets in this period yet'**
   String get detailNoSets;
 
   /// No description provided for @detailNoAssigned.
   ///
   /// In en, this message translates to:
-  /// **'Edit exercise tags to classify these sets.'**
+  /// **'Edit your exercises to sort these sets'**
   String get detailNoAssigned;
 
   /// No description provided for @detailShowZero.
   ///
   /// In en, this message translates to:
-  /// **'Show targets without tagged sets'**
+  /// **'Show untrained ones'**
   String get detailShowZero;
 
   /// No description provided for @detailZero.
   ///
   /// In en, this message translates to:
-  /// **'No sets tagged in this period'**
+  /// **'No sets'**
   String get detailZero;
 
   /// No description provided for @detailTargetNeckFlexors.
@@ -18497,32 +18701,14 @@ abstract class AppLocalizations {
   /// No description provided for @detailNoMatches.
   ///
   /// In en, this message translates to:
-  /// **'No matching targets'**
+  /// **'Nothing found'**
   String get detailNoMatches;
-
-  /// No description provided for @detailApplyLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Add label'**
-  String get detailApplyLabel;
-
-  /// No description provided for @detailCoverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Classification coverage'**
-  String get detailCoverage;
 
   /// No description provided for @detailSelected.
   ///
   /// In en, this message translates to:
-  /// **'Selected targets'**
+  /// **'Selected'**
   String get detailSelected;
-
-  /// No description provided for @detailClearSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear search'**
-  String get detailClearSearch;
 
   /// No description provided for @detailTargetGastrocnemius.
   ///
@@ -18533,25 +18719,25 @@ abstract class AppLocalizations {
   /// No description provided for @detailManageLabel.
   ///
   /// In en, this message translates to:
-  /// **'Manage custom label'**
+  /// **'Rename or delete'**
   String get detailManageLabel;
 
   /// No description provided for @detailDeleteLabel.
   ///
   /// In en, this message translates to:
-  /// **'Delete custom label?'**
+  /// **'Delete label?'**
   String get detailDeleteLabel;
 
   /// No description provided for @detailDeleteLabelBody.
   ///
   /// In en, this message translates to:
-  /// **'This removes {name} from every exercise that uses it and updates past detailed stats. Your workouts will stay in your history.'**
+  /// **'{name} is removed from every exercise that uses it. Your workouts stay as they are.'**
   String detailDeleteLabelBody(String name);
 
   /// No description provided for @detailCustomName.
   ///
   /// In en, this message translates to:
-  /// **'{name} (custom label)'**
+  /// **'{name} (yours)'**
   String detailCustomName(String name);
 
   /// No description provided for @detailDuplicateName.
@@ -18559,6 +18745,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} ({index})'**
   String detailDuplicateName(String name, String index);
+
+  /// No description provided for @detailLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Grip, mobility…'**
+  String get detailLabelHint;
+
+  /// No description provided for @detailCreateNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add “{name}”'**
+  String detailCreateNamed(String name);
+
+  /// No description provided for @detailUnclassifiedSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 set has no detail yet.} other{{count} sets have no detail yet.}}'**
+  String detailUnclassifiedSets(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
