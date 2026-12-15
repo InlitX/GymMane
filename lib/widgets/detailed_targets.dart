@@ -7,8 +7,10 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../services/food_library.dart' show foldText;
 import 'dialogs.dart';
 import 'glass.dart';
+import 'liquid_notch.dart';
 import 'ui_kit.dart';
 
 Map<String, String> detailedCustomLabelNames(Map<String, String> labels) {
@@ -50,33 +52,80 @@ String detailedTargetLabel(String id, Map<String, String> labels) =>
     DetailedTarget.byId[id]?.label ?? labels[id] ?? t.detailUnavailable;
 
 class DetailedTargetField extends StatelessWidget {
-  const DetailedTargetField({super.key, required this.targets, required this.labels, required this.onTap});
+  const DetailedTargetField({
+    super.key,
+    required this.targets,
+    required this.labels,
+    required this.onTap,
+    this.boxed = false,
+  });
 
   final List<String> targets;
   final Map<String, String> labels;
   final VoidCallback onTap;
+  final bool boxed;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final names = detailedCustomLabelNames(labels);
-    final visibleTargets = targets.where((id) => !fit.isDetailedLabelDeleted(id));
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(
-        t.detailTargets,
-        style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text),
+    final visible = targets.where((id) => !fit.isDetailedLabelDeleted(id)).toList();
+    final value = Text(
+      visible.isEmpty ? t.detailEmptySelection : visible.map((id) => detailedTargetLabel(id, names)).join(', '),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: AppTheme.f(14.5, weight: FontWeight.w600, color: visible.isEmpty ? gc.textTertiary : gc.text, height: 1.3),
+    );
+    final kicker = Text(
+      t.detailTargets.toUpperCase(),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: kickerStyle(gc),
+    );
+    if (boxed) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          kicker,
+          const SizedBox(height: 8),
+          Semantics(
+            button: true,
+            child: Pressable(
+              onTap: onTap,
+              scale: 0.98,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 48),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                child: Row(children: [
+                  Expanded(child: value),
+                  const SizedBox(width: 8),
+                  Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                ]),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Flexible(child: kicker),
+              const SizedBox(width: 4),
+              Icon(PhosphorIconsRegular.pencilSimple, size: 11, color: gc.textTertiary),
+            ]),
+            const SizedBox(height: 5),
+            value,
+          ],
+        ),
       ),
-      subtitle: Text(
-        visibleTargets.isEmpty
-            ? t.detailEmptySelection
-            : visibleTargets.map((id) => detailedTargetLabel(id, names)).join(', '),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: AppTheme.s(12, color: gc.textSecondary),
-      ),
-      trailing: Icon(PhosphorIconsRegular.caretRight, color: gc.textTertiary, size: 16),
-      onTap: onTap,
     );
   }
 }
@@ -86,23 +135,33 @@ Future<DetailedMuscleSelection?> showDetailedTargets(
   required List<String> targets,
   Map<String, String> stagedLabels = const {},
   List<String>? defaults,
+  String? title,
 }) {
-  final gc = context.gc;
   return showAppSheet<DetailedMuscleSelection>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: gc.bgRaised,
-    shape: sheetShape(gc),
-    builder: (_) => _DetailedTargetPicker(targets: targets, stagedLabels: stagedLabels, defaults: defaults),
+    backgroundColor: Colors.transparent,
+    builder: (_) => _DetailedTargetPicker(
+      targets: targets,
+      stagedLabels: stagedLabels,
+      defaults: defaults,
+      title: title,
+    ),
   );
 }
 
 class _DetailedTargetPicker extends StatefulWidget {
-  const _DetailedTargetPicker({required this.targets, required this.stagedLabels, required this.defaults});
+  const _DetailedTargetPicker({
+    required this.targets,
+    required this.stagedLabels,
+    required this.defaults,
+    required this.title,
+  });
 
   final List<String> targets;
   final Map<String, String> stagedLabels;
   final List<String>? defaults;
+  final String? title;
 
   @override
   State<_DetailedTargetPicker> createState() => _DetailedTargetPickerState();
@@ -111,79 +170,78 @@ class _DetailedTargetPicker extends StatefulWidget {
 enum _LabelAction { rename, delete }
 
 class _DetailedTargetPickerState extends State<_DetailedTargetPicker> {
-  late final _selected = widget.targets.where((id) => !fit.isDetailedLabelDeleted(id)).toSet();
+  late final _selected = widget.targets.where((id) => !fit.isDetailedLabelDeleted(id)).toList();
+  late final _shown = List.of(_selected);
   late final _staged = Map<String, String>.of(widget.stagedLabels);
   final _search = TextEditingController();
-  final _label = TextEditingController();
-  bool _creating = false;
-  String? _renaming;
+  final _open = <DetailedRegion>{};
   bool _inherit = false;
   bool _changed = false;
-  final _scroll = ScrollController();
-  String? _labelError;
 
   @override
   void dispose() {
     _search.dispose();
-    _label.dispose();
-    _scroll.dispose();
     super.dispose();
   }
 
-  void _saveLabel(Map<String, String> labels) {
-    final name = normalizeDetailedLabel(_label.text);
-    final key = name.toLowerCase();
-    final used = [
-      for (final entry in labels.entries)
-        if (entry.key != _renaming) entry.value,
-      for (final target in DetailedTarget.values) target.label,
-    ].any((label) => normalizeDetailedLabel(label).toLowerCase() == key);
-    if (name.isEmpty || used) {
-      setState(() => _labelError = name.isEmpty ? t.detailLabelRequired : t.detailDuplicateLabel);
-      return;
-    }
-    final renamed = _renaming;
-    if (renamed != null) fit.renameDetailedLabel(renamed, name);
-    setState(() {
-      if (renamed == null) {
-        final id = fit.newDetailedLabelId();
-        _staged[id] = name;
-        _selected.add(id);
+  void _toggle(String id) => setState(() {
         _changed = true;
         _inherit = false;
-      }
-      _search.clear();
-      _closeLabelEditor();
-    });
+        if (!_selected.remove(id)) _selected.add(id);
+      });
+
+  String? _taken(String name, {String? except}) {
+    final key = normalizeDetailedLabel(name).toLowerCase();
+    for (final target in DetailedTarget.values) {
+      if (normalizeDetailedLabel(target.label).toLowerCase() == key) return target.id;
+    }
+    final labels = {...fit.detailedLabels, ..._staged};
+    for (final entry in labels.entries) {
+      if (entry.key != except && normalizeDetailedLabel(entry.value).toLowerCase() == key) return entry.key;
+    }
+    return null;
   }
 
-  void _closeLabelEditor() {
-    _label.clear();
-    _labelError = null;
-    _creating = false;
-    _renaming = null;
-  }
-
-  void _renameLabel(String id, String name) {
-    if (_scroll.hasClients) _scroll.jumpTo(0);
+  Future<void> _createLabel([String initial = '']) async {
+    final raw = await askText(context, title: t.detailLabelName, initial: initial, hint: t.detailLabelHint);
+    if (!mounted || raw == null) return;
+    final name = normalizeDetailedLabel(raw);
+    if (name.isEmpty) return;
+    final existing = _taken(name);
     setState(() {
-      _renaming = id;
-      _creating = true;
-      _label.value = TextEditingValue(
-        text: name,
-        selection: TextSelection(baseOffset: 0, extentOffset: name.length),
-      );
+      _changed = true;
+      _inherit = false;
+      final id = existing ?? fit.newDetailedLabelId();
+      if (existing == null) _staged[id] = name;
+      if (!_selected.contains(id)) _selected.add(id);
+      if (!_shown.contains(id)) _shown.add(id);
+      _search.clear();
     });
   }
 
-  Future<void> _showLabelMenu(String id, String name, String label) async {
+  Future<void> _renameLabel(String id, String name) async {
+    final raw = await askText(context, title: t.renameLabel, initial: name);
+    if (!mounted || raw == null) return;
+    final next = normalizeDetailedLabel(raw);
+    if (next.isEmpty || next == name) return;
+    if (_taken(next, except: id) != null) {
+      showNotchToast(context, t.detailDuplicateLabel, icon: PhosphorIconsRegular.warningCircle, accent: context.gc.danger, sound: false);
+      return;
+    }
+    fit.renameDetailedLabel(id, next);
+    setState(() {});
+  }
+
+  Future<void> _manageLabel(String id, String label) async {
+    final name = fit.detailedLabels[id];
+    if (name == null) return;
     final action = await showAppSheet<_LabelAction>(
       context: context,
       backgroundColor: Colors.transparent,
       builder: (sheet) => AppSheet(
         children: [
           SheetTitle(label),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           OptionGroup([
             OptionItem(
               t.renameLabel,
@@ -203,56 +261,24 @@ class _DetailedTargetPickerState extends State<_DetailedTargetPicker> {
     if (!mounted) return;
     switch (action) {
       case _LabelAction.rename:
-        _renameLabel(id, name);
+        await _renameLabel(id, name);
       case _LabelAction.delete:
-        await _deleteLabel(id, label);
+        final ok = await askConfirm(
+          context,
+          title: t.detailDeleteLabel,
+          body: t.detailDeleteLabelBody(label),
+          confirmLabel: t.delete,
+          danger: true,
+        );
+        if (!mounted || !ok) return;
+        fit.deleteDetailedLabel(id);
+        setState(() {
+          _selected.remove(id);
+          _shown.remove(id);
+        });
       case null:
         break;
     }
-  }
-
-  Future<void> _deleteLabel(String id, String name) async {
-    final confirmed = await askConfirm(
-      context,
-      title: t.detailDeleteLabel,
-      body: t.detailDeleteLabelBody(name),
-      confirmLabel: t.delete,
-      danger: true,
-    );
-    if (!mounted || !confirmed) return;
-    fit.deleteDetailedLabel(id);
-    setState(() => _selected.remove(id));
-  }
-
-  Widget _labelEditor(Map<String, String> labels) {
-    if (!_creating) {
-      return Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: TextButton(onPressed: () => setState(() => _creating = true), child: Text(t.detailCreate)),
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TextField(
-          controller: _label,
-          autofocus: true,
-          onChanged: (_) => setState(() => _labelError = null),
-          onSubmitted: (_) => _saveLabel(labels),
-          decoration: InputDecoration(labelText: t.detailLabelName, errorText: _labelError),
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            TextButton(onPressed: () => setState(_closeLabelEditor), child: Text(t.cancel)),
-            TextButton(
-              onPressed: () => _saveLabel(labels),
-              child: Text(_renaming == null ? t.detailApplyLabel : t.save),
-            ),
-          ],
-        ),
-      ],
-    );
   }
 
   void _finish() {
@@ -261,14 +287,30 @@ class _DetailedTargetPickerState extends State<_DetailedTargetPicker> {
       return;
     }
     Navigator.pop<DetailedMuscleSelection>(context, (
-      targets: _selected.toList(),
+      targets: List.of(_selected),
       labels: Map.of(_staged),
       inherit: _inherit,
     ));
   }
 
+  void _reset() => setState(() {
+        _selected
+          ..clear()
+          ..addAll(widget.defaults!);
+        for (final id in widget.defaults!) {
+          if (!_shown.contains(id)) _shown.add(id);
+        }
+        _changed = true;
+        _inherit = true;
+      });
+
+  bool get _atDefaults {
+    final d = widget.defaults;
+    return d != null && _selected.length == d.length && _selected.toSet().containsAll(d);
+  }
+
   static const _aliases = <DetailedTarget, List<String>>{
-    DetailedTarget.pectoralisMajor: ['pec', 'pecs', 'chest muscle', 'lower chest'],
+    DetailedTarget.pectoralisMajor: ['pec', 'pecs', 'chest muscle', 'lower chest', 'pecho', 'pectorales'],
     DetailedTarget.pectoralisMajorClavicular: ['upper chest', 'clavicular head', 'upper pecs'],
     DetailedTarget.pectoralisMajorSternocostal: ['lower chest', 'sternocostal head', 'sternal pecs'],
     DetailedTarget.deltoidAnterior: ['front delt', 'front delts', 'clavicular deltoid'],
@@ -280,23 +322,23 @@ class _DetailedTargetPickerState extends State<_DetailedTargetPicker> {
       'acromial deltoid',
     ],
     DetailedTarget.deltoidPosterior: ['rear delt', 'rear delts', 'spinal deltoid', 'scapular spinal deltoid'],
-    DetailedTarget.trapeziusUpper: ['traps', 'upper traps', 'descending trapezius'],
+    DetailedTarget.trapeziusUpper: ['traps', 'upper traps', 'descending trapezius', 'trapecios'],
     DetailedTarget.trapeziusMiddle: ['traps', 'mid traps', 'middle traps', 'transverse trapezius'],
     DetailedTarget.trapeziusLower: ['traps', 'lower traps', 'ascending trapezius'],
-    DetailedTarget.latissimusDorsi: ['lats'],
-    DetailedTarget.quadriceps: ['quads'],
-    DetailedTarget.kneeFlexingHamstrings: ['hams'],
-    DetailedTarget.hipExtendingHamstrings: ['hams'],
-    DetailedTarget.tricepsSurae: ['calves'],
-    DetailedTarget.gastrocnemius: ['calves', 'gastroc'],
+    DetailedTarget.latissimusDorsi: ['lats', 'dorsales'],
+    DetailedTarget.quadriceps: ['quads', 'cuadriceps'],
+    DetailedTarget.kneeFlexingHamstrings: ['hams', 'isquios', 'femoral'],
+    DetailedTarget.hipExtendingHamstrings: ['hams', 'isquios', 'femoral'],
+    DetailedTarget.tricepsSurae: ['calves', 'gemelos', 'pantorrilla'],
+    DetailedTarget.gastrocnemius: ['calves', 'gastroc', 'gemelos'],
     DetailedTarget.gastrocnemiusLateral: ['calves', 'outer calf'],
     DetailedTarget.gastrocnemiusMedial: ['calves', 'inner calf'],
     DetailedTarget.soleus: ['calves'],
-    DetailedTarget.supraspinatus: ['rotator cuff'],
-    DetailedTarget.infraspinatus: ['rotator cuff'],
-    DetailedTarget.teresMinor: ['rotator cuff'],
-    DetailedTarget.subscapularis: ['rotator cuff'],
-    DetailedTarget.rectusAbdominis: ['abs'],
+    DetailedTarget.supraspinatus: ['rotator cuff', 'manguito rotador'],
+    DetailedTarget.infraspinatus: ['rotator cuff', 'manguito rotador'],
+    DetailedTarget.teresMinor: ['rotator cuff', 'manguito rotador'],
+    DetailedTarget.subscapularis: ['rotator cuff', 'manguito rotador'],
+    DetailedTarget.rectusAbdominis: ['abs', 'abdominales'],
     DetailedTarget.transversusAbdominis: ['tra'],
     DetailedTarget.sternocleidomastoid: ['scm'],
     DetailedTarget.tensorFasciaeLatae: ['tfl'],
@@ -331,200 +373,240 @@ class _DetailedTargetPickerState extends State<_DetailedTargetPicker> {
     DetailedTarget.extensorDigitorumLongus: ['edl'],
   };
 
-  void _searchChanged() {
-    if (_scroll.hasClients) _scroll.jumpTo(0);
-    setState(() {});
+  bool _matches(DetailedTarget target, String query) {
+    if (foldText(target.label).contains(query)) return true;
+    return _aliases[target]?.any((alias) => alias.length <= 3 ? alias == query : foldText(alias).contains(query)) ??
+        false;
+  }
+
+  Widget _chip(GymColors gc, String id, String label, {bool inner = false, bool custom = false}) {
+    final on = _selected.contains(id);
+    return Semantics(
+      key: ValueKey(id),
+      selected: on,
+      onLongPressHint: custom ? t.detailManageLabel : null,
+      child: Pill(
+        label: label,
+        icon: on ? PhosphorIconsBold.check : null,
+        bg: on ? gc.ember : (inner ? gc.bgRaised : gc.bgRaised2),
+        fg: on ? gc.onEmber : gc.textSecondary,
+        vPad: 7,
+        fontSize: 12.5,
+        onTap: () => _toggle(id),
+        onLongPress: custom ? () => _manageLabel(id, label) : null,
+      ),
+    );
+  }
+
+  Widget _addChip(GymColors gc, String label, VoidCallback onTap) => Pill(
+        key: const ValueKey('detail:add'),
+        label: label,
+        icon: PhosphorIconsBold.plus,
+        bg: Colors.transparent,
+        fg: gc.accent,
+        vPad: 7,
+        fontSize: 12.5,
+        onTap: onTap,
+      );
+
+  Widget _wrap(List<Widget> chips) => Wrap(spacing: 8, runSpacing: 8, children: chips);
+
+  Widget _region(GymColors gc, DetailedRegion region, List<DetailedTarget> targets) {
+    final open = _open.contains(region);
+    final picked = targets.where((x) => _selected.contains(x.id)).length;
+    return Container(
+      key: PageStorageKey(region),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Semantics(
+          button: true,
+          expanded: open,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() => open ? _open.remove(region) : _open.add(region)),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 52),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 14, 10),
+                child: Row(children: [
+                  Expanded(
+                    child: Text(region.label,
+                        style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text, height: 1.25)),
+                  ),
+                  if (picked > 0) ...[
+                    const SizedBox(width: 8),
+                    Container(
+                      constraints: const BoxConstraints(minWidth: 22),
+                      height: 22,
+                      padding: const EdgeInsets.symmetric(horizontal: 7),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(100)),
+                      child: Text(groupedInt(picked),
+                          style: AppTheme.f(12, weight: FontWeight.w800, color: gc.accent)),
+                    ),
+                  ],
+                  const SizedBox(width: 10),
+                  AnimatedRotation(
+                    turns: open ? 0.5 : 0,
+                    duration: const Duration(milliseconds: 200),
+                    child: Icon(PhosphorIconsBold.caretDown, size: 13, color: gc.textTertiary),
+                  ),
+                ]),
+              ),
+            ),
+          ),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: !open
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
+                  child: _wrap([for (final x in targets) _chip(gc, x.id, x.label, inner: true)]),
+                ),
+        ),
+      ]),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final query = normalizeDetailedLabel(_search.text).toLowerCase();
-    final saved = fit.detailedLabels;
-    final labels = {...saved, ..._staged};
+    final media = MediaQuery.of(context);
+    final query = foldText(normalizeDetailedLabel(_search.text));
+    final labels = {...fit.detailedLabels, ..._staged};
     final names = detailedCustomLabelNames(labels);
-    bool matches(String label) => label.toLowerCase().contains(query);
-    Widget heading(String label) => Padding(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
-      child: Text(
-        label,
-        style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
-      ),
-    );
-    Widget option(String id, String label) {
-      final checkbox = CheckboxListTile(
-        key: ValueKey(id),
-        dense: true,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-        activeColor: gc.ember,
-        checkColor: gc.onEmber,
-        title: Text(label, style: AppTheme.s(13, color: gc.text)),
-        value: _selected.contains(id),
-        onChanged: (checked) => setState(() {
-          _changed = true;
-          _inherit = false;
-          if (checked == true) {
-            _selected.add(id);
-          } else {
-            _selected.remove(id);
-          }
-        }),
-      );
-      final name = saved[id];
-      if (name == null) return checkbox;
-      return Row(
-        children: [
-          Expanded(child: checkbox),
-          IconButton(
-            key: ValueKey('manage:$id'),
-            tooltip: t.detailManageLabel,
-            color: gc.textSecondary,
-            disabledColor: gc.textTertiary,
-            icon: const Icon(PhosphorIconsRegular.dotsThree),
-            onPressed: _creating ? null : () => _showLabelMenu(id, name, label),
-          ),
-        ],
-      );
+    final saved = fit.detailedLabels;
+    final content = <Widget>[];
+    if (query.isEmpty) {
+      if (_shown.isNotEmpty) {
+        content
+          ..add(Row(children: [
+            Expanded(child: SectionLabel('${t.detailSelected} · ${groupedInt(_selected.length)}')),
+            if (_selected.isNotEmpty)
+              GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => setState(() {
+                _selected.clear();
+                _changed = true;
+                _inherit = false;
+              }),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(t.detailClear, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent)),
+              ),
+            ),
+          ]))
+          ..add(const SizedBox(height: 10))
+          ..add(_wrap([
+            for (final id in _shown)
+              _chip(gc, id, detailedTargetLabel(id, names), custom: saved.containsKey(id)),
+          ]))
+          ..add(const SizedBox(height: 22));
+      }
+      for (final region in DetailedRegion.values) {
+        final targets = DetailedTarget.values.where((x) => x.region == region).toList();
+        if (targets.isEmpty) continue;
+        content
+          ..add(_region(gc, region, targets))
+          ..add(const SizedBox(height: 8));
+      }
+      final custom = names.entries.where((e) => !_shown.contains(e.key)).toList();
+      content
+        ..add(const SizedBox(height: 14))
+        ..add(SectionLabel(t.detailCustom))
+        ..add(const SizedBox(height: 10))
+        ..add(_wrap([
+          for (final e in custom) _chip(gc, e.key, e.value, custom: saved.containsKey(e.key)),
+          _addChip(gc, t.detailCreate, _createLabel),
+        ]));
+    } else {
+      var found = false;
+      for (final region in DetailedRegion.values) {
+        final hits = DetailedTarget.values.where((x) => x.region == region && _matches(x, query)).toList();
+        if (hits.isEmpty) continue;
+        found = true;
+        content
+          ..add(SectionLabel(region.label))
+          ..add(const SizedBox(height: 10))
+          ..add(_wrap([for (final x in hits) _chip(gc, x.id, x.label)]))
+          ..add(const SizedBox(height: 20));
+      }
+      final custom = names.entries
+          .where((e) => foldText(e.value).contains(query) || foldText(labels[e.key]!).contains(query))
+          .toList();
+      if (custom.isNotEmpty) {
+        found = true;
+        content
+          ..add(SectionLabel(t.detailCustom))
+          ..add(const SizedBox(height: 10))
+          ..add(_wrap([for (final e in custom) _chip(gc, e.key, e.value, custom: saved.containsKey(e.key))]))
+          ..add(const SizedBox(height: 20));
+      }
+      if (!found) {
+        content.add(Padding(
+          padding: const EdgeInsets.only(top: 14, bottom: 12),
+          child: Text(t.detailNoMatches,
+              textAlign: TextAlign.center, style: AppTheme.s(13.5, color: gc.textSecondary)),
+        ));
+      }
+      final typed = normalizeDetailedLabel(_search.text);
+      if (!found && _taken(typed) == null) {
+        content.add(Align(
+          alignment: Alignment.center,
+          child: _addChip(gc, t.detailCreateNamed(typed), () => _createLabel(typed)),
+        ));
+      }
     }
-
-    final sections = {
-      for (final region in DetailedRegion.values)
-        region: DetailedTarget.values
-            .where(
-              (target) =>
-                  target.region == region &&
-                  (query.isEmpty
-                      ? !_selected.contains(target.id)
-                      : matches(target.label) ||
-                            (_aliases[target]?.any(
-                                  (alias) => alias.length <= 3 ? alias == query : alias.contains(query),
-                                ) ??
-                                false)),
-            )
-            .toList(),
-    };
-    final custom = names.entries
-        .where(
-          (entry) => query.isEmpty
-              ? !_selected.contains(entry.key)
-              : matches(entry.value) || matches(labels[entry.key]!),
-        )
-        .toList();
-    final noMatches =
-        query.isNotEmpty && sections.values.every((targets) => targets.isEmpty) && custom.isEmpty;
-
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: MediaQuery.sizeOf(context).height * 0.83,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SheetHandle(margin: EdgeInsets.only(bottom: 10)),
-                SheetTitle(t.detailTargets),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: _search,
-                  onChanged: (_) => _searchChanged(),
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: gc.bgRaised2,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
-                    ),
-                    prefixIcon: const Icon(PhosphorIconsRegular.magnifyingGlass),
-                    labelText: t.detailSearchTargets,
-                    suffixIcon: query.isEmpty
-                        ? null
-                        : IconButton(
-                            tooltip: t.detailClearSearch,
-                            icon: const Icon(PhosphorIconsRegular.x),
-                            onPressed: () {
-                              _search.clear();
-                              _searchChanged();
-                            },
-                          ),
-                  ),
-                ),
-                Expanded(
-                  child: ListView(
-                    controller: _scroll,
-                    clipBehavior: Clip.hardEdge,
-                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                    children: [
-                      _labelEditor(labels),
-                      if (_selected.isNotEmpty && query.isEmpty) ...[
-                        heading(t.detailSelected),
-                        for (final id in _selected) option(id, detailedTargetLabel(id, names)),
-                      ],
-                      if (noMatches) heading(t.detailNoMatches),
-                      for (final entry in sections.entries)
-                        if (entry.value.isNotEmpty)
-                          if (query.isEmpty)
-                            ExpansionTile(
-                              key: PageStorageKey(entry.key),
-                              shape: const Border(),
-                              collapsedShape: const Border(),
-                              title: Text(entry.key.label, style: AppTheme.s(13, color: gc.text)),
-                              children: [for (final target in entry.value) option(target.id, target.label)],
-                            )
-                          else ...[
-                            heading(entry.key.label),
-                            for (final target in entry.value) option(target.id, target.label),
-                          ],
-                      if (custom.isNotEmpty) ...[
-                        heading(t.detailCustom),
-                        for (final entry in custom) option(entry.key, entry.value),
-                      ],
-                    ],
-                  ),
-                ),
-                Divider(color: gc.border, height: 12),
-                Text(t.detailHistory, style: AppTheme.s(11.5, color: gc.textSecondary)),
-                Wrap(
-                  alignment: WrapAlignment.end,
-                  children: [
-                    TextButton(
-                      onPressed: () => setState(() {
-                        _selected.clear();
-                        _changed = true;
-                        _inherit = false;
-                      }),
-                      child: Text(t.detailClear),
-                    ),
-                    if (widget.defaults != null)
-                      TextButton(
-                        onPressed: () => setState(() {
-                          _selected
-                            ..clear()
-                            ..addAll(widget.defaults!);
-                          _changed = true;
-                          _inherit = true;
-                        }),
-                        child: Text(t.detailReset),
-                      ),
-                    TextButton(onPressed: () => Navigator.pop(context), child: Text(t.cancel)),
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        backgroundColor: gc.ember,
-                        foregroundColor: gc.onEmber,
-                        disabledBackgroundColor: gc.mutedFill,
-                        disabledForegroundColor: gc.textSecondary,
-                      ),
-                      onPressed: _label.text.trim().isEmpty ? _finish : null,
-                      child: Text(t.done),
-                    ),
-                  ],
-                ),
-              ],
+    final canReset = widget.defaults != null && !_atDefaults;
+    final actions = Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        PrimaryButton(label: t.done, onTap: _finish),
+        if (canReset)
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _reset,
+            child: Container(
+              height: 44,
+              margin: const EdgeInsets.only(top: 4),
+              alignment: Alignment.center,
+              child: Text(t.detailReset, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.accent)),
             ),
           ),
-        ),
+      ]),
+    );
+    return Padding(
+      padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
+      child: Container(
+        height: media.size.height * 0.86 - media.viewInsets.bottom * 0.5,
+        padding: sheetPad(context, bottom: 16),
+        decoration: sheetDecoration(gc),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const SheetHandle(),
+          const SizedBox(height: 16),
+          SheetTitle(t.detailTargets, subtitle: widget.title),
+          const SizedBox(height: 16),
+          SearchField(
+            controller: _search,
+            hint: t.detailSearchTargets,
+            color: gc.bgRaised2,
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: FloatingActions(
+              fade: 40,
+              actions: actions,
+              child: SheetScroll(
+                padding: EdgeInsets.only(top: 6, bottom: canReset ? 130 : 84),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: content),
+              ),
+            ),
+          ),
+        ]),
       ),
     );
   }

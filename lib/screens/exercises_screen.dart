@@ -678,7 +678,7 @@ void showCreateExerciseSheet(BuildContext context,
           return ConstrainedBox(
             constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheetCtx).height * 0.88),
             child: SafeArea(
-            child: SingleChildScrollView(
+            child: SheetScroll(
               controller: scroll,
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
               child: Column(
@@ -924,6 +924,7 @@ void showCreateExerciseSheet(BuildContext context,
                             const SizedBox(height: 18),
                             if (canEditDetail) ...[
                               DetailedTargetField(
+                                boxed: true,
                                 targets: detail?.targets ?? (src == null ? const [] : fit.detailedTargetsOf(src.id)),
                                 labels: {...fit.detailedLabels, ...?detail?.labels},
                                 onTap: () async {
@@ -932,6 +933,7 @@ void showCreateExerciseSheet(BuildContext context,
                                     targets: detail?.targets ??
                                         (src == null ? const [] : fit.detailedTargetsOf(src.id)),
                                     stagedLabels: detail?.labels ?? const {},
+                                    title: nameCtrl.text.trim().isEmpty ? null : nameCtrl.text.trim(),
                                   );
                                   if (sheetCtx.mounted) {
                                     setSheet(() => detail = selection ?? detail);
@@ -1388,7 +1390,7 @@ Future<void> showBodyZones(BuildContext context) => showAppSheet<void>(
               Text(t.byZone, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
               const SizedBox(height: 6),
               Flexible(
-                child: SingleChildScrollView(
+                child: SheetScroll(
                   child: LayoutBuilder(builder: (context, box) {
                     final w = (box.maxWidth - 16) / 3;
                     final singles = [for (final z in kBodyZones.values) if (z.length == 1) z.single];
