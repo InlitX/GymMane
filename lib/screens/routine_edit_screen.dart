@@ -1008,7 +1008,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                   ],
                   if (mode.isEmpty || mode == 'time') ...[
                     const SizedBox(height: 8),
-                    _sidesRow(gc, ex, mode),
+                    _sidesRow(gc, routine, slot, mode),
                   ],
                   const SizedBox(height: 8),
                   _altsRow(sheet, gc, routine, slot, ex),
@@ -1029,12 +1029,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     );
   }
 
-  Widget _sidesRow(GymColors gc, Exercise ex, String mode) {
+  Widget _sidesRow(GymColors gc, Routine routine, String slot, String mode) {
     final timed = mode == 'time';
-    final on = timed ? fit.isEachSide(ex.id) : fit.isSidedReps(ex.id);
+    final on = fit.sidesInRoutine(routine.id, slot);
     return Pressable(
       scale: 0.98,
-      onTap: () => timed ? fit.toggleEachSide(ex.id) : fit.toggleSidedReps(ex.id),
+      onTap: () => fit.toggleRoutineSides(routine.id, slot),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
@@ -1059,7 +1059,6 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   }
 
   Widget _progressRow(BuildContext sheet, GymColors gc, Exercise ex) {
-    final kind = fit.progressRule(ex.id).kind;
     final on = fit.hasProgress(ex.id);
     return Pressable(
       scale: 0.98,
@@ -1074,8 +1073,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             child: Text(t.progSchemeTitle, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
           ),
           const SizedBox(width: 8),
-          Text(progressKindName(kind),
-              style: AppTheme.f(13, weight: FontWeight.w600, color: on ? gc.accent : gc.textSecondary)),
+          Flexible(
+            child: Text(progressRuleName(fit.progressRule(ex.id)),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(13, weight: FontWeight.w600, color: on ? gc.accent : gc.textSecondary)),
+          ),
           const SizedBox(width: 6),
           Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
         ]),

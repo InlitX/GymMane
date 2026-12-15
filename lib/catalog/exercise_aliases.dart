@@ -426,7 +426,7 @@ const Map<String, List<String>> kExerciseAliases = {
   'Split Squats': ['Suspended Split Squat'],
   'Squat to Overhead Reach': ['Squat Sky Reaches', 'Squat to Overhead Reach with Twist'],
   'Stair Climber': ['Stair Machine', 'Stairmaster'],
-  'Stationary Bike': ['Cycling (Indoor)', 'Indoor Cycling'],
+  'Stationary Bike': ['Cycling (Indoor)', 'Indoor Cycling', 'Spinning', 'Indoor Spinning', 'Spin Bike', 'Spin Class'],
   'Step-down': ['Box Jump Down with One Leg Stabilization'],
   'Swimming': ['Swim', 'Pool Swim'],
   'T-Bar Row': ['T Bar Row', 'T Bar Row (Machine)', 'Lever T Bar Row'],

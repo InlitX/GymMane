@@ -94,11 +94,7 @@ class SessionScreen extends StatelessWidget {
             ]),
           ),
           if (fit.canSkipDeload || !auto)
-            TextButton(
-              onPressed: fit.toggleLightSession,
-              child: Text(auto ? t.deloadSkip : t.lightSessionOff,
-                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent)),
-            ),
+            LinkButton(auto ? t.deloadSkip : t.lightSessionOff, onTap: fit.toggleLightSession, size: 12.5),
         ]),
       );
   }
@@ -189,7 +185,7 @@ class SessionScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(_rowPad, 0, _rowPad, 10),
-                  child: _setsHeader(gc, mode, repsOnly, ex != null && (fit.isEachSide(ex.id) || fit.isSidedReps(ex.id)), exId: ex?.id),
+                  child: _setsHeader(gc, mode, repsOnly, ex != null && (fit.eachSideIn(ex) || fit.sidedRepsIn(ex)), exId: ex?.id),
                 ),
                 for (int j = 0; j < (ex?.sets.length ?? 0); j++) ...[
                   _swipeSet(context, gc, exIdx, j, ex!.sets[j], locked,
@@ -481,7 +477,7 @@ class SessionScreen extends StatelessWidget {
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
-            child: _setsHeader(gc, mode, repsOnly, fit.isEachSide(ex.id) || fit.isSidedReps(ex.id), list: true, exId: ex.id),
+            child: _setsHeader(gc, mode, repsOnly, fit.eachSideIn(ex) || fit.sidedRepsIn(ex), list: true, exId: ex.id),
           ),
           for (var j = 0; j < ex.sets.length; j++)
             _swipeSet(context, gc, i, j, ex.sets[j], locked,
@@ -854,15 +850,20 @@ class SessionScreen extends StatelessWidget {
     final lead = fit.holdLead;
     final over = fit.holdOvertime;
     final left = over ? 0 : (lead > 0 ? lead : fit.holdRemaining ?? 0);
-    final total = lead > 0 ? WorkoutState.holdLeadIn : (fit.holdTotal <= 0 ? 1 : fit.holdTotal);
+    final total = lead > 0
+        ? (fit.holdReps > 0 && fit.holdRep > 0 ? WorkoutState.repMove : WorkoutState.holdLeadIn)
+        : (fit.holdTotal <= 0 ? 1 : fit.holdTotal);
     final ex = fit.session?.exercises[fit.holdEx];
+    final rep = fit.holdRepLabel;
     final label = over
         ? t.holdOvertime
         : lead > 0
-        ? (fit.switchingSides ? t.switchSides : t.getReady)
-        : fit.holdSides > 1
-            ? t.sideOfTwo('${fit.holdSide + 1}')
-            : t.holdLabel;
+        ? (fit.switchingSides ? t.switchSides : (rep != null && fit.holdRep > 0 ? rep : t.getReady))
+        : rep != null
+            ? (fit.holdSides > 1 ? '$rep · ${t.sideOfTwo('${fit.holdSide + 1}')}' : rep)
+            : fit.holdSides > 1
+                ? t.sideOfTwo('${fit.holdSide + 1}')
+                : t.holdLabel;
     return _dockFrame(
       gc,
       progress: 1 - left / total,
@@ -1515,7 +1516,7 @@ class SessionScreen extends StatelessWidget {
   List<Widget> _cells(GymColors gc, int exIdx, int j, SessionSet st, String mode, bool repsOnly, {bool list = false}) {
     final cardio = mode == 'cardio';
     final exId = fit.session!.exercises[exIdx].id;
-    final sided = fit.isSidedReps(exId);
+    final sided = fit.sidedRepsIn(fit.session!.exercises[exIdx]);
     final count = switch (mode) {
       'cardio' => 2,
       'time' => repsOnly ? 1 : 2,
@@ -2158,18 +2159,21 @@ class SessionScreen extends StatelessWidget {
     final count = fit.sessionSetCount;
     final lead = fit.holdLead;
     final over = fit.holdOvertime;
+    final rep = fit.holdRepLabel;
     return TimerPanel(
       label: over
           ? t.holdOvertime
           : lead > 0
-          ? (fit.switchingSides ? t.switchSides : t.getReady)
+          ? (fit.switchingSides ? t.switchSides : (rep != null && fit.holdRep > 0 ? rep : t.getReady))
+          : rep != null
+          ? (fit.holdSides > 1 ? '$rep · ${t.sideOfTwo('${fit.holdSide + 1}')}' : rep)
           : fit.modeOf(fit.session?.exercises[fit.holdEx].id ?? '') == 'cardio'
               ? t.kindCardio
               : fit.holdSides > 1
                   ? t.sideOfTwo('${fit.holdSide + 1}')
                   : t.holdLabel,
       remaining: over ? fit.holdTotal : (lead > 0 ? lead : fit.holdRemaining ?? 0),
-      total: lead > 0 ? WorkoutState.holdLeadIn : fit.holdTotal,
+      total: lead > 0 ? (fit.holdReps > 0 && fit.holdRep > 0 ? WorkoutState.repMove : WorkoutState.holdLeadIn) : fit.holdTotal,
       clock: over ? '+${clockLabel(fit.holdExtra)}' : null,
       elapsed: fit.elapsedLabel,
       elapsedLabel: t.elapsedCaps,
@@ -2243,9 +2247,24 @@ class SessionScreen extends StatelessWidget {
             ));
       }
       return PrimaryButton(
-        label: t.startHold(fit.holdLength(ex.id, ex.sets[pending].sec ?? 30)),
+        label: t.startHold(fit.holdLength(ex, ex.sets[pending].sec ?? 30)),
         icon: Ic.play,
         onTap: () => fit.startHold(exIdx, pending),
+        height: 52,
+      );
+    }
+    if (pending >= 0 && ex != null && fit.repHolds(ex.id) && ex.sets[pending].counts && ex.sets[pending].reps > 0) {
+      if (fit.holding && fit.holdEx == exIdx) {
+        return _ticking(() => PrimaryButton(
+              label: fit.holdPaused ? t.finishHoldNow : '${t.stopLabel} · ${fit.holdRepLabel ?? ''}',
+              onTap: fit.holdPaused ? fit.completeHold : fit.stopHold,
+              height: 52,
+            ));
+      }
+      return PrimaryButton(
+        label: t.startRepHold(ex.sets[pending].reps, fit.repHoldFor(ex.id)),
+        icon: Ic.play,
+        onTap: () => fit.startRepHold(exIdx, pending),
         height: 52,
       );
     }
@@ -2606,7 +2625,7 @@ class SessionScreen extends StatelessWidget {
                 style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
             content: ConstrainedBox(
               constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(dctx).height * 0.45),
-              child: SingleChildScrollView(
+              child: SheetScroll(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -3013,7 +3032,7 @@ void showAddToSessionSheet(BuildContext context) {
                     ),
                   ),
                   Flexible(
-                    child: ListView(
+                    child: ScrollFade(child: ListView(
                       padding: const EdgeInsets.fromLTRB(20, 10, 20, 8),
                       shrinkWrap: true,
                       children: [
@@ -3024,7 +3043,7 @@ void showAddToSessionSheet(BuildContext context) {
                           ),
                         for (final ex in list) _addRow(sheetCtx, gc, ex),
                       ],
-                    ),
+                    )),
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 4, 20, 18),
@@ -3106,7 +3125,7 @@ void showSwapExerciseSheet(BuildContext context, int exIdx) {
                     ),
                   ),
                   Flexible(
-                    child: ListView(
+                    child: ScrollFade(child: ListView(
                       padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
                       shrinkWrap: true,
                       children: [
@@ -3124,7 +3143,7 @@ void showSwapExerciseSheet(BuildContext context, int exIdx) {
                           ),
                         for (final ex in list) _swapRow(sheetCtx, gc, ex, () => pick(ex)),
                       ],
-                    ),
+                    )),
                   ),
                 ],
               ),

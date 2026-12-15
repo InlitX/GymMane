@@ -107,6 +107,12 @@ void main() {
         'Dumbbell Standing Overhead Press');
   });
 
+  test('#577 spinning finds the stationary bike', () {
+    for (final q in ['spinning', 'Spinning indoor', 'spin bike', 'spin class']) {
+      expect(_search(q).map((e) => e.name), contains('Stationary Bike'), reason: q);
+    }
+  });
+
   test('an empty search keeps the whole catalog', () {
     expect(_search('   ').length, kExercises.length);
   });

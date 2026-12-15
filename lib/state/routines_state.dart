@@ -662,6 +662,7 @@ mixin RoutinesState on FitCore, LibraryState {
     made.rest.addAll(source.rest);
     made.alts.addAll({for (final e in source.alts.entries) e.key: [...e.value]});
     made.exerciseNotes.addAll(source.exerciseNotes);
+    made.sides.addAll(source.sides);
     made.group = source.group;
     made.color = source.color;
     _persist();
@@ -776,6 +777,7 @@ mixin RoutinesState on FitCore, LibraryState {
       if (r.plan[like] case final p?) r.plan[slot] = List.unmodifiable(p);
       if (r.rest[like] case final v?) r.rest[slot] = v;
       if (r.alts[like] case final a?) r.alts[slot] = [...a];
+      if (r.sides[like] case final v?) r.sides[slot] = v;
     }
     _persist();
     notifyListeners();
@@ -841,6 +843,7 @@ mixin RoutinesState on FitCore, LibraryState {
     final rest = r.rest.remove(from);
     if (rest != null) r.rest[slot] = rest;
     r.exerciseNotes.remove(from);
+    r.sides.remove(from);
     if (r.chained.remove(from)) r.chained.add(slot);
     if (r.jumped.remove(from)) r.jumped.add(slot);
     final alts = r.alts.remove(from);
@@ -886,6 +889,7 @@ mixin RoutinesState on FitCore, LibraryState {
     final jumped = r.jumped.contains(exId);
     final alts = r.alts[exId];
     final note = r.exerciseNotes[exId];
+    final sides = r.sides[exId];
     r.dropSlot(exId);
     _persist();
     notifyListeners();
@@ -900,6 +904,7 @@ mixin RoutinesState on FitCore, LibraryState {
       if (jumped) back.jumped.add(exId);
       if (alts != null) back.alts[exId] = alts;
       if (note != null) back.exerciseNotes[exId] = note;
+      if (sides != null) back.sides[exId] = sides;
       _persist();
       notifyListeners();
     };

@@ -1399,7 +1399,7 @@ class WearSession extends StatelessWidget {
         return WearButton(label: t.stopLabel, icon: PhosphorIconsFill.stop, filled: true, onTap: fit.stopHold);
       }
       return WearButton(
-        label: t.startHold(fit.holdLength(ex.id, ex.sets[pending].sec ?? 30)),
+        label: t.startHold(fit.holdLength(ex, ex.sets[pending].sec ?? 30)),
         icon: PhosphorIconsFill.play,
         filled: true,
         onTap: () => fit.startHold(exIdx, pending),

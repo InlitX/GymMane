@@ -46,6 +46,21 @@ void main() {
       expect(heard.single, startsWith(t.voiceNext(t.catalogName(bench(), 'Barbell Bench Press'), '').split(',').first));
     });
 
+    test('#584 speaks its own language while the app stays in English', () {
+      fit.setVoiceLang('es');
+      addTearDown(() => fit.setVoiceLang(null));
+      fit.startCountdown = false;
+      fit.startRoutine(routine());
+      expect(heard.single, startsWith('Siguiente: Press de banca'));
+      expect(t.trainAgain, 'Train again', reason: 'the app keeps its language');
+      fit.setVoiceLang('en');
+      expect(fit.voiceLang, isNull, reason: 'the same as the app is not stored apart');
+      final saved = fit.toJson();
+      fit.setVoiceLang('es');
+      expect(fit.toJson()['voiceLang'], 'es');
+      expect(saved.containsKey('voiceLang'), isFalse);
+    });
+
     test('says the first set right away without a countdown', () {
       fit.startCountdown = false;
       fit.startRoutine(routine());
@@ -69,6 +84,19 @@ void main() {
       fit.toggleSet(0, 0);
       expect(heard, hasLength(1));
       expect(heard.single, startsWith(t.voiceRest(fit.voiceDuration(fit.restSeconds))));
+    });
+
+    test('the last set of the workout says nothing', () {
+      fit.startCountdown = false;
+      final id = fit.createRoutine('One');
+      fit.toggleRoutineExercise(id, bench());
+      fit.setRoutineSetCount(id, bench(), 1);
+      fit.startRoutine(fit.routines.firstWhere((r) => r.id == id));
+      heard.clear();
+      fit.toggleSet(0, 0);
+      expect(fit.session!.restEndsAt, isNotNull, reason: 'the rest timer still runs');
+      expect(heard, isEmpty);
+      expect(fit.voiceNext(), isNull, reason: 'the 3-2-1 and the go check this too');
     });
 
     test('logging a past day stays quiet', () {
@@ -325,5 +353,29 @@ void strengthTests() {
     expect(text, contains(t.catalogName(ex.id, ex.name)));
     expect(text, contains('8 repeticiones'));
     setAppLanguage('en');
+  });
+
+  test('picking exercises with no focus lists what you usually do, not an empty step', () {
+    fit.sessions.clear();
+    fit.favorites.clear();
+    fit.startPicking();
+    expect(fit.reviewExercises(), isNotEmpty);
+    final bench = fit.matchExerciseByName('Bench Press')!;
+    fit.sessions.add(LoggedSession(DateTime.now(), 600, [LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(8, 60)])]));
+    fit.startPicking();
+    expect(fit.reviewExercises().map((e) => e.id), [bench.id]);
+    fit.sessions.clear();
+  });
+
+  test('the last time line leaves warm-up sets out', () {
+    final bench = fit.matchExerciseByName('Bench Press')!;
+    fit.sessions.add(LoggedSession(DateTime.now(), 600, [
+      LoggedExercise(bench.id, bench.name, bench.primary, [
+        LoggedSet(10, 20, kind: SetKind.warmup),
+        LoggedSet(8, 60),
+      ]),
+    ]));
+    expect(fit.lastSummaryFor(bench.id), fit.setsSummary([LoggedSet(8, 60)]));
+    fit.sessions.clear();
   });
 }

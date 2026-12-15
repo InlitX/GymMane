@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -51,6 +52,33 @@ void main() {
         fit.sessions.add(done(r, 0));
         expect(fit.pendingRoutinesOn(DateTime.now()), isEmpty);
         expect(fit.todayRoutine?.id, r);
+      });
+
+      testWidgets('#593 tocar la tarjeta de la rutina hecha abre su registro', (tester) async {
+        final r = routineWith('Pecho', ids.take(2).toList());
+        fit.weeklyPlan[DateTime.now().weekday] = r;
+        final other = LoggedSession(DateTime.now().copyWith(hour: 12, minute: 30), 600,
+            [LoggedExercise(ids[3], 'y', 'back', [LoggedSet(5, 40)])]);
+        final mine = done(r, 0);
+        fit.sessions.addAll([mine, other]);
+        fit.resetRoute('home');
+        await tester.pumpWidget(const GymManeApp());
+        await tester.pump();
+
+        await tester.tap(find.text(t.routineDoneToday));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(fit.route, 'workout');
+        expect(fit.viewedSession, same(mine), reason: 'la de su rutina, no la última suelta');
+
+        fit.popRoute();
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        await tester.tap(find.text(t.trainAgain));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(fit.session, isNotNull, reason: 'el botón sigue empezando otra vez');
+        expect(fit.route, isNot('workout'));
+        fit.saveAndExit();
+        await tester.pump(const Duration(seconds: 2));
       });
     });
 
