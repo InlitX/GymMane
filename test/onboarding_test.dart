@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show titleCase;
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -28,7 +29,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byIcon(PhosphorIconsBold.arrowLeft), findsNothing);
-    await tester.tap(find.text(t.next));
+    await tester.tap(find.text(titleCase(t.next)));
     await tester.pumpAndSettle();
     expect(find.byIcon(PhosphorIconsBold.arrowLeft), findsOneWidget);
 

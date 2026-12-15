@@ -98,7 +98,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
             child: _modeToggle(gc, body),
           ),
           Expanded(
-            child: ListView(
+            child: ScrollFade(child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
               children: body
                   ? [
@@ -133,7 +133,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                                 ? 0
                                 : daysBetween(entries[i + 1].date, entries[i].date)),
                     ],
-            ),
+            )),
           ),
           if (!body)
             Padding(

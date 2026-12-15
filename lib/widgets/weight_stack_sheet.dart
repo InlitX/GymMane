@@ -174,13 +174,10 @@ class _WeightStackSheetState extends State<_WeightStackSheet> {
             PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop()),
             if (_kg.isNotEmpty)
               Center(
-                child: TextButton(
-                  onPressed: () {
+                child: LinkButton(t.stackClear, onTap: () {
                     HapticFeedback.selectionClick();
                     _save(const []);
-                  },
-                  child: Text(t.stackClear, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger)),
-                ),
+                  }, color: gc.danger),
               ),
           ],
         ),

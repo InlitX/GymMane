@@ -106,7 +106,7 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Flexible(
-                child: SingleChildScrollView(
+                child: SheetScroll(
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,

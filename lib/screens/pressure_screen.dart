@@ -271,7 +271,7 @@ class _PressureScreenState extends State<PressureScreen> {
                 ),
               ),
               Expanded(
-                child: ListView.builder(
+                child: ScrollFade(child: ListView.builder(
                   padding: EdgeInsets.only(bottom: 24 + MediaQuery.paddingOf(context).bottom),
                   itemCount: head.length + rows,
                   itemBuilder: (context, i) {
@@ -284,7 +284,7 @@ class _PressureScreenState extends State<PressureScreen> {
                           onTap: () => _setTouch(touch == idx ? null : idx)),
                     );
                   },
-                ),
+                )),
               ),
             ],
           ),

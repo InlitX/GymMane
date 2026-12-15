@@ -618,8 +618,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
         if (shown.isNotEmpty) ...[
           const SizedBox(height: 14),
           Center(
-            child: TextButton(
-              onPressed: () {
+            child: LinkButton(t.mealClear, onTap: () {
                 final gone = fit.clearMeal(meal);
                 Navigator.of(context).pop();
                 if (gone.isEmpty) return;
@@ -632,9 +631,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
                   action: t.undo,
                   onTap: () => fit.restoreEntries(gone),
                 );
-              },
-              child: Text(t.mealClear, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger)),
-            ),
+              }, color: gc.danger),
           ),
         ],
       ]);
@@ -810,22 +807,15 @@ class _RecipeSheetState extends State<_RecipeSheet> {
       const SizedBox(height: 8),
       if (!_own)
         Center(
-          child: TextButton(
-            onPressed: _saveCopy,
-            child: Text(t.saveAsMeal, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-          ),
+          child: LinkButton(t.saveAsMeal, onTap: _saveCopy, color: gc.textSecondary),
         )
       else
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          TextButton(
-            onPressed: () {
+          LinkButton(t.dishEdit, onTap: () {
               Navigator.of(context).pop();
               showDishEditor(context, recipe: _recipe, meal: _meal);
-            },
-            child: Text(t.dishEdit, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-          ),
-          TextButton(
-            onPressed: () {
+            }, color: gc.textSecondary),
+          LinkButton(fit.isRecipeArchived(r.id) ? t.dishUnarchive : t.dishArchive, onTap: () {
               final on = !fit.isRecipeArchived(r.id);
               fit.setRecipeArchived(r.id, on);
               Navigator.of(context).pop();
@@ -837,14 +827,8 @@ class _RecipeSheetState extends State<_RecipeSheet> {
                     action: t.undo,
                     onTap: () => fit.setRecipeArchived(r.id, false));
               }
-            },
-            child: Text(fit.isRecipeArchived(r.id) ? t.dishUnarchive : t.dishArchive,
-                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-          ),
-          TextButton(
-            onPressed: _delete,
-            child: Text(t.delete, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger)),
-          ),
+            }, color: gc.textSecondary),
+          LinkButton(t.delete, onTap: _delete, color: gc.danger),
         ]),
     ]);
   }
@@ -1233,7 +1217,7 @@ class _DishEditorState extends State<_DishEditor> {
             ]),
             const SizedBox(height: 12),
             Expanded(
-              child: ListView(padding: EdgeInsets.zero, children: [
+              child: ScrollFade(child: ListView(padding: EdgeInsets.zero, children: [
                 Center(
                   child: _PhotoPlate(
                     items: _items,
@@ -1308,7 +1292,7 @@ class _DishEditorState extends State<_DishEditor> {
                   ),
                 ),
                 const SizedBox(height: 16),
-              ]),
+              ])),
             ),
             const SizedBox(height: 10),
             PrimaryButton(label: t.dishSave, onTap: _save),

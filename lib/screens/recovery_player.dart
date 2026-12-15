@@ -45,10 +45,7 @@ class RecoveryTip extends StatelessWidget {
             style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
         Align(
           alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
-            onPressed: fit.seeRecoveryTip,
-            child: Text(t.recoveryTipOk, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
-          ),
+          child: LinkButton(t.recoveryTipOk, onTap: fit.seeRecoveryTip, color: gc.text, size: 13.5),
         ),
       ]),
     );

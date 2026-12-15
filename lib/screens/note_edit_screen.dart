@@ -146,7 +146,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
               ),
             ),
             Expanded(
-              child: ListView(
+              child: ScrollFade(child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                 children: [
                   _label(gc, t.noteKindLabel),
@@ -191,7 +191,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
                           shrink: true,
                           onTap: _pickDate,
                         ),
-                        Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+                        Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6)),
                         _row(
                           gc,
                           icon: PhosphorIconsRegular.barbell,
@@ -213,7 +213,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
                                 ),
                           onTap: _pickExercise,
                         ),
-                        Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+                        Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6)),
                         _row(
                           gc,
                           icon: PhosphorIconsRegular.folder,
@@ -223,7 +223,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
                           onTap: _pickFolder,
                         ),
                         if (exercise != null) ...[
-                          Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+                          Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6)),
                           _row(
                             gc,
                             icon: PhosphorIconsRegular.pushPin,
@@ -262,7 +262,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
                     fg: _canSave ? gc.onEmber : gc.textTertiary,
                   ),
                 ],
-              ),
+              )),
             ),
           ],
         ),

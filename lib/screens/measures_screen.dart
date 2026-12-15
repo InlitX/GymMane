@@ -530,7 +530,7 @@ class _MeasureSheetState extends State<_MeasureSheet> {
           children: [
             SheetHandle(margin: const EdgeInsets.symmetric(vertical: 12)),
             Flexible(
-              child: SingleChildScrollView(
+              child: SheetScroll(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -439,7 +439,7 @@ class _TrendScreenState extends State<TrendScreen> {
                 ),
               ),
               Expanded(
-                child: ListView.builder(
+                child: ScrollFade(child: ListView.builder(
                   padding: EdgeInsets.only(bottom: 24 + MediaQuery.paddingOf(context).bottom),
                   itemCount: head.length + shownRows,
                   itemBuilder: (context, i) {
@@ -449,7 +449,7 @@ class _TrendScreenState extends State<TrendScreen> {
                       child: historyAt(i - head.length),
                     );
                   },
-                ),
+                )),
               ),
             ],
           ),

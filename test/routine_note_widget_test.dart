@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show titleCase;
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/screens/plan_import_sheet.dart';
 import 'package:gymmane/screens/routine_edit_screen.dart';
@@ -42,7 +43,7 @@ void main() {
       await tester.pumpAndSettle();
       const cue = 'Log reps per arm.';
       await tester.enterText(find.byType(TextField).last, cue);
-      await tester.tap(find.widgetWithText(TextButton, t.save));
+      await tester.tap(find.widgetWithText(TextButton, titleCase(t.save)));
       await tester.pumpAndSettle();
       expect(find.text(cue), findsOneWidget);
 
@@ -156,7 +157,7 @@ void main() {
       await tester.tap(find.text(t.routineExerciseNote));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).last, 'Lighter');
-      await tester.tap(find.widgetWithText(TextButton, t.save));
+      await tester.tap(find.widgetWithText(TextButton, titleCase(t.save)));
       await tester.pumpAndSettle();
       expect(fit.routineExerciseNote(id, '${bench.id}#2'), 'Lighter');
       expect(fit.routineExerciseNote(id, bench.id), isNull);
