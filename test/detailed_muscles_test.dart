@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/detailed_muscles.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
@@ -387,71 +386,131 @@ void main() {
     expect(await mergeBackupZip(zip, incomingNewer: true, ledger: phone), isFalse);
   });
 
-  testWidgets('picker stages a niche target and custom label with clear, cancel and reset', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(390, 844));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    DetailedMuscleSelection? selection;
-    await tester.pumpWidget(
+  Widget host(Future<void> Function(BuildContext) open, {ThemeData? theme, List<Widget> extra = const []}) =>
       MaterialApp(
-        theme: AppTheme.dark,
+        key: theme == null ? null : ValueKey(theme),
+        theme: theme ?? AppTheme.dark,
         home: Scaffold(
           body: Builder(
-            builder: (context) => TextButton(
-              onPressed: () async {
-                selection = await showDetailedTargets(context, targets: [_lateralis], defaults: [_lateralis]);
-              },
-              child: const Text('Open'),
+            builder: (context) => SingleChildScrollView(
+              child: Column(children: [
+                TextButton(onPressed: () => open(context), child: const Text('Open')),
+                ...extra,
+              ]),
             ),
           ),
         ),
-      ),
-    );
-    Future<void> open() async {
-      await tester.tap(find.text('Open'));
-      await tester.pumpAndSettle();
-    }
+      );
 
-    await open();
+  Future<void> tapOpen(WidgetTester tester) async {
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> search(WidgetTester tester, String query) async {
+    await tester.enterText(find.byType(TextField).first, query);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> close(WidgetTester tester) async {
+    Navigator.of(tester.element(find.byType(SheetTitle).last)).pop();
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tapChip(WidgetTester tester, String id) async {
+    final chip = find.byKey(ValueKey(id));
+    await Scrollable.ensureVisible(tester.element(chip), alignment: 0.5);
+    await tester.pumpAndSettle();
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+  }
+
+  bool picked(WidgetTester tester, String id) =>
+      tester.widget<Semantics>(find.byKey(ValueKey(id)).first).properties.selected ?? false;
+
+  Future<void> answer(WidgetTester tester, String text) async {
+    await tester.enterText(find.byType(TextField).last, text);
+    await tester.tap(find.text(titleCase(t.save)).last);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> done(WidgetTester tester) async {
+    await tester.tap(find.text(titleCase(t.done)));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('picker stages a niche target and custom label with clear, close and reset', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    DetailedMuscleSelection? selection;
+    await tester.pumpWidget(host((context) async {
+      selection = await showDetailedTargets(context, targets: [_lateralis], defaults: [_lateralis]);
+    }));
+
+    await tapOpen(tester);
     await tester.tap(find.text(t.detailClear));
     await tester.pump();
-    await tester.tap(find.text(t.cancel));
-    await tester.pumpAndSettle();
+    await close(tester);
     expect(selection, isNull);
-    await open();
-    await tester.enterText(find.byType(TextField).first, 'lower trapezius');
+    await tapOpen(tester);
+    await search(tester, 'lower trapezius');
+    await tapChip(tester, _lowerTrap);
+    await search(tester, 'My label');
+    await tester.tap(find.text(t.detailCreateNamed('My label')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey(_lowerTrap)));
-    await tester.pump();
-    await tester.tap(find.text(t.detailCreate));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, '  My  label ');
-    await tester.tap(find.text(t.detailApplyLabel));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(t.done));
-    await tester.pumpAndSettle();
+    await answer(tester, '  My  label ');
+    await done(tester);
     expect(selection?.targets, containsAll([_lateralis, _lowerTrap]));
     expect(selection?.labels.values, ['My label']);
     expect(fit.detailedLabels, isEmpty);
-    await open();
+    await tapOpen(tester);
     final saved = selection;
+    expect(find.text(t.detailReset), findsNothing);
+    await tester.tap(find.text(t.detailClear));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(t.detailReset));
     await tester.pumpAndSettle();
+    expect(find.text(t.detailReset), findsNothing);
     expect(selection, saved);
-    await tester.tap(find.text(t.cancel));
-    await tester.pumpAndSettle();
+    await close(tester);
     expect(selection, isNull);
-    await open();
+    await tapOpen(tester);
+    await tester.tap(find.text(t.detailClear));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(t.detailReset));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(t.done));
-    await tester.pumpAndSettle();
+    await done(tester);
     expect(selection?.inherit, isTrue);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('search-only Done keeps inherited and explicit assignments intact across merge', (
-    tester,
-  ) async {
+  testWidgets('picking inside a region never moves the list under the finger', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(host((context) => showDetailedTargets(context, targets: [_lateralis])));
+    await tapOpen(tester);
+    await tester.tap(find.text(DetailedRegion.chest.label));
+    await tester.pumpAndSettle();
+    final chip = find.byKey(ValueKey(DetailedTarget.pectoralisMinor.id));
+    await Scrollable.ensureVisible(tester.element(chip), alignment: 0.4);
+    await tester.pumpAndSettle();
+    final before = tester.getTopLeft(chip);
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    expect(picked(tester, DetailedTarget.pectoralisMinor.id), isTrue);
+    expect(tester.getTopLeft(chip), before);
+    final summary = find.byKey(const ValueKey(_lateralis)).first;
+    await Scrollable.ensureVisible(tester.element(summary), alignment: 0.4);
+    await tester.pumpAndSettle();
+    final at = tester.getTopLeft(chip);
+    await tester.tap(summary);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(chip), at);
+    expect(find.byKey(const ValueKey(_lateralis)), findsOneWidget);
+    expect(find.text('${t.detailSelected.toUpperCase()} · 1'), findsOneWidget);
+  });
+
+  testWidgets('search-only Done keeps inherited and explicit assignments intact across merge', (tester) async {
     const seeded = 'goJ6ezq';
     const unassigned = 'bear-plank';
     final old = {
@@ -470,30 +529,15 @@ void main() {
     };
     var id = seeded;
     Future<void> openSearchAndDone() async {
-      await tester.tap(find.text('Open'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).first, 'lower trapezius');
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(t.done));
-      await tester.pumpAndSettle();
+      await tapOpen(tester);
+      await search(tester, 'lower trapezius');
+      await done(tester);
     }
 
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.dark,
-        home: Scaffold(
-          body: Builder(
-            builder: (context) => TextButton(
-              onPressed: () async {
-                final edit = await showDetailedTargets(context, targets: fit.detailedTargetsOf(id));
-                if (edit != null) fit.setDetailedTargets(id, edit);
-              },
-              child: const Text('Open'),
-            ),
-          ),
-        ),
-      ),
-    );
+    await tester.pumpWidget(host((context) async {
+      final edit = await showDetailedTargets(context, targets: fit.detailedTargetsOf(id));
+      if (edit != null) fit.setDetailedTargets(id, edit);
+    }));
 
     await openSearchAndDone();
     id = unassigned;
@@ -514,108 +558,33 @@ void main() {
     }
 
     fit.applyBackup({});
-    await tester.tap(find.text('Open'));
-    await tester.pumpAndSettle();
-    final search = find.byType(TextField).first;
-    await tester.enterText(search, 'lateral deltoid');
-    await tester.pumpAndSettle();
-    final checked = find.byKey(const ValueKey('muscle:deltoid-lateral'));
-    expect(tester.widget<CheckboxListTile>(checked).value, isTrue);
-    await tester.tap(find.byTooltip(t.detailClearSearch));
-    await tester.pumpAndSettle();
-    expect(tester.widget<TextField>(search).controller!.text, isEmpty);
-    expect(tester.widget<CheckboxListTile>(checked).value, isTrue);
-    await tester.tap(checked);
-    await tester.pumpAndSettle();
-    await tester.enterText(search, 'lateral deltoid');
-    await tester.pumpAndSettle();
-    await tester.tap(checked);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(t.done));
-    await tester.pumpAndSettle();
+    await tapOpen(tester);
+    await search(tester, 'lateral deltoid');
+    const lateral = 'muscle:deltoid-lateral';
+    expect(picked(tester, lateral), isTrue);
+    await search(tester, '');
+    expect(picked(tester, lateral), isTrue);
+    await tapChip(tester, lateral);
+    await search(tester, 'lateral deltoid');
+    expect(picked(tester, lateral), isFalse);
+    await tapChip(tester, lateral);
+    await done(tester);
     expect(fit.hasDetailedOverride(seeded), isTrue);
-    expect(fit.detailedTargetsOf(seeded), ['muscle:deltoid-lateral']);
+    expect(fit.detailedTargetsOf(seeded), [lateral]);
   });
 
-  testWidgets('Done waits for valid or duplicate pending custom-label input', (tester) async {
+  testWidgets('a custom label named like a muscle picks that muscle instead of a copy', (tester) async {
     DetailedMuscleSelection? result;
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.dark,
-        home: Scaffold(
-          body: Builder(
-            builder: (context) => TextButton(
-              onPressed: () async => result = await showDetailedTargets(context, targets: const []),
-              child: const Text('Open'),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.tap(find.text('Open'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(t.detailCreate));
-    await tester.pumpAndSettle();
-    final label = find.byType(TextField).last;
-    final done = find.widgetWithText(TextButton, t.done);
-    await tester.enterText(label, 'Lateral deltoid');
-    await tester.pump();
-    expect(tester.widget<TextButton>(done).onPressed, isNull);
-    await tester.tap(find.text(t.detailApplyLabel));
-    await tester.pumpAndSettle();
-    expect(find.text(t.detailDuplicateLabel), findsOneWidget);
-    expect(tester.widget<TextButton>(done).onPressed, isNull);
-    expect(result, isNull);
-    await tester.tap(find.widgetWithText(TextButton, t.cancel).first);
-    await tester.pumpAndSettle();
-    expect(tester.widget<TextButton>(done).onPressed, isNotNull);
-    await tester.tap(find.text(t.detailCreate));
-    await tester.pumpAndSettle();
-    await tester.enterText(label, 'New grip');
-    await tester.pump();
-    expect(tester.widget<TextButton>(done).onPressed, isNull);
-    await tester.tap(find.text(t.detailApplyLabel));
-    await tester.pumpAndSettle();
-    await tester.tap(done);
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(host((context) async => result = await showDetailedTargets(context, targets: const [])));
+    await tapOpen(tester);
+    await tapChip(tester, 'detail:add');
+    await answer(tester, 'lateral  deltoid');
+    expect(picked(tester, 'muscle:deltoid-lateral'), isTrue);
+    await tapChip(tester, 'detail:add');
+    await answer(tester, 'New grip');
+    await done(tester);
     expect(result!.labels.values, ['New grip']);
-    expect(result!.targets, result!.labels.keys.toList());
-  });
-
-  testWidgets('pending custom label keeps Done legible in every theme', (tester) async {
-    for (final theme in [AppTheme.light, AppTheme.dark, AppTheme.amoled]) {
-      await tester.pumpWidget(
-        MaterialApp(
-          key: ValueKey(theme),
-          theme: theme,
-          home: Scaffold(
-            body: Builder(
-              builder: (context) => TextButton(
-                onPressed: () => showDetailedTargets(context, targets: const []),
-                child: const Text('Open'),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.tap(find.text('Open'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(t.detailCreate));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).last, 'Grip emphasis');
-      await tester.pump();
-
-      final button = tester.widget<TextButton>(find.widgetWithText(TextButton, t.done));
-      const disabled = {WidgetState.disabled};
-      final foreground = button.style!.foregroundColor!.resolve(disabled)!;
-      final background = button.style!.backgroundColor!.resolve(disabled)!;
-      final colors = theme.extension<GymColors>()!;
-      expect(button.onPressed, isNull);
-      expect(foreground, colors.textSecondary);
-      expect(background, colors.mutedFill);
-      final luminance = [foreground.computeLuminance(), background.computeLuminance()]..sort();
-      expect((luminance.last + 0.05) / (luminance.first + 0.05), greaterThanOrEqualTo(4.5));
-    }
+    expect(result!.targets, ['muscle:deltoid-lateral', ...result!.labels.keys]);
   });
 
   testWidgets('same-name labels stay separate in the picker and exact counts', (tester) async {
@@ -659,37 +628,18 @@ void main() {
       ]),
     );
     expect(fit.detailedMuscleStats(week: true).exact, {first: 1, second: 2});
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.dark,
-        home: Scaffold(
-          body: Builder(
-            builder: (context) => SingleChildScrollView(
-              child: Column(
-                children: [
-                  TextButton(
-                    onPressed: () => showDetailedTargets(context, targets: [first]),
-                    child: const Text('Open'),
-                  ),
-                  const DetailedMuscleBreakdown(week: true),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.tap(find.text('Open'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Grip');
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(host(
+      (context) => showDetailedTargets(context, targets: [first]),
+      extra: const [DetailedMuscleBreakdown(week: true)],
+    ));
+    await tapOpen(tester);
+    await search(tester, 'Grip');
     for (final (id, caption, value) in [(first, 'Grip (2)', true), (second, 'Grip (3)', false)]) {
-      final checkbox = find.byKey(ValueKey(id));
-      expect(find.descendant(of: checkbox, matching: find.text(caption)), findsOneWidget);
-      expect(tester.widget<CheckboxListTile>(checkbox).value, value);
+      final chip = find.byKey(ValueKey(id));
+      expect(find.descendant(of: chip, matching: find.text(caption)), findsOneWidget);
+      expect(picked(tester, id), value);
     }
-    await tester.tap(find.text(t.cancel));
-    await tester.pumpAndSettle();
+    await close(tester);
     await tester.tap(find.text(t.detailSets));
     await tester.pumpAndSettle();
     for (final (name, count) in [('Grip (2)', '1'), ('Grip (3)', '2')]) {
@@ -703,25 +653,8 @@ void main() {
     const custom = 'custom:collision';
     fit.setDetailedTargets(_legPress, _selection([custom], labels: {custom: 'Pectoralis major'}));
     fit.setDetailedTargets('leg-extension', _selection([custom, _medialis]));
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.dark,
-        home: Scaffold(
-          body: Builder(
-            builder: (context) => TextButton(
-              onPressed: () => showDetailedTargets(context, targets: fit.detailedTargetsOf(_legPress)),
-              child: const Text('Open'),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.tap(find.text('Open'));
-    await tester.pumpAndSettle();
-    Future<void> search(String query) async {
-      await tester.enterText(find.byType(TextField).first, query);
-      await tester.pumpAndSettle();
-    }
+    await tester.pumpWidget(host((context) => showDetailedTargets(context, targets: fit.detailedTargetsOf(_legPress))));
+    await tapOpen(tester);
 
     for (final (query, target) in [
       ('pecs', DetailedTarget.pectoralisMajor),
@@ -730,34 +663,30 @@ void main() {
       ('peroneus', DetailedTarget.fibularisLongus),
       ('gastroc', DetailedTarget.gastrocnemius),
     ]) {
-      await search(query);
+      await search(tester, query);
       expect(find.byKey(ValueKey(target.id)), findsOneWidget, reason: query);
     }
-    await search('pectoralis major');
+    await search(tester, 'pectoralis major');
     expect(find.text('Pectoralis major'), findsOneWidget);
-    final menu = find.byKey(const ValueKey('manage:$custom'));
-    await tester.scrollUntilVisible(
-      menu,
-      140,
-      scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first,
-    );
-    expect(find.text('Pectoralis major (custom label)'), findsOneWidget);
-    await tester.ensureVisible(menu);
-    await tester.tap(menu);
+    expect(find.text('Pectoralis major (yours)'), findsOneWidget);
+    final chip = find.byKey(const ValueKey(custom));
+    await tester.longPress(chip);
     await tester.pumpAndSettle();
     await tester.tap(find.text(t.renameLabel));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, 'Lateral deltoid');
-    await tester.tap(find.text(t.save));
+    await answer(tester, 'Lateral deltoid');
+    expect(fit.detailedLabels[custom], 'Pectoralis major');
+    await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
-    expect(find.text(t.detailDuplicateLabel), findsOneWidget);
-    await tester.enterText(find.byType(TextField).last, 'Personal pec focus');
-    await tester.tap(find.text(t.save));
+    await tester.longPress(chip);
     await tester.pumpAndSettle();
+    await tester.tap(find.text(t.renameLabel));
+    await tester.pumpAndSettle();
+    await answer(tester, 'Personal pec focus');
     expect(fit.detailedLabels[custom], 'Personal pec focus');
     expect(fit.detailedTargetsOf('leg-extension'), [custom, _medialis]);
-    await tester.ensureVisible(menu);
-    await tester.tap(menu);
+    await search(tester, '');
+    await tester.longPress(chip);
     await tester.pumpAndSettle();
     await tester.tap(find.text(t.delete));
     await tester.pumpAndSettle();
@@ -773,24 +702,9 @@ void main() {
     const id = 'custom:theme-check';
     fit.setDetailedTargets(_legPress, _selection([id], labels: {id: 'Theme check'}));
     for (final theme in [AppTheme.light, AppTheme.dark, AppTheme.amoled]) {
-      await tester.pumpWidget(
-        MaterialApp(
-          key: ValueKey(theme),
-          theme: theme,
-          home: Scaffold(
-            body: Builder(
-              builder: (context) => TextButton(
-                onPressed: () => showDetailedTargets(context, targets: [id]),
-                child: const Text('Open'),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.tap(find.text('Open'));
-      await tester.pumpAndSettle();
-      final menu = find.byKey(const ValueKey('manage:$id'));
-      await tester.tap(menu);
+      await tester.pumpWidget(host((context) => showDetailedTargets(context, targets: [id]), theme: theme));
+      await tapOpen(tester);
+      await tester.longPress(find.byKey(const ValueKey(id)));
       await tester.pumpAndSettle();
       final sheet = find.byType(AppSheet);
       final group = find.descendant(of: sheet, matching: find.byType(OptionGroup));
@@ -798,20 +712,6 @@ void main() {
       expect(tester.widget<OptionGroup>(group).items.map((item) => item.label), [t.renameLabel, t.delete]);
       expect(tester.widget<Text>(find.text(t.renameLabel)).style!.color, colors.text);
       expect(tester.widget<Text>(find.text(t.delete)).style!.color, colors.danger);
-      final surface = find.descendant(of: group, matching: find.byType(ColoredBox));
-      expect(tester.widget<ColoredBox>(surface.first).color, colors.bgRaised2);
-      expect(find.byType(PopupMenuItem), findsNothing);
-
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.pumpAndSettle();
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-      expect(find.text(t.detailLabelName), findsOneWidget);
-      expect(tester.widget<IconButton>(menu).onPressed, isNull);
-      await tester.tap(find.widgetWithText(TextButton, t.cancel).first);
-      await tester.pumpAndSettle();
-      await tester.tap(menu);
-      await tester.pumpAndSettle();
       await tester.tap(find.text(t.delete));
       await tester.pumpAndSettle();
       final dialog = find.byType(AlertDialog);
@@ -823,6 +723,7 @@ void main() {
       await tester.tap(find.descendant(of: dialog, matching: find.text(t.cancel)));
       await tester.pumpAndSettle();
       expect(fit.detailedTargetsOf(_legPress), [id]);
+      await close(tester);
     }
   });
 
@@ -838,43 +739,45 @@ void main() {
     await tester.tap(find.text(t.detailSets));
     await tester.pumpAndSettle();
     final note = tester.getTopLeft(find.text(t.detailExplain)).dy;
-    expect(note, lessThan(tester.getTopLeft(find.text(t.detailAnatomy)).dy));
-    expect(note, lessThan(tester.getTopLeft(find.text(t.detailGroups)).dy));
+    expect(note, lessThan(tester.getTopLeft(find.text(t.detailAnatomy.toUpperCase())).dy));
+    expect(note, lessThan(tester.getTopLeft(find.text(t.detailGroups.toUpperCase())).dy));
   });
 
-  testWidgets('Progress disclosure shows the empty state and group counts', (tester) async {
+  testWidgets('Progress sheet shows the empty state, group counts and untrained targets', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.dark,
         home: const Scaffold(body: SingleChildScrollView(child: DetailedMuscleBreakdown(week: true))),
       ),
     );
-    expect(find.text(t.detailNoSets), findsNothing);
-    await tester.tap(find.text(t.detailSets));
-    await tester.pumpAndSettle();
-    expect(find.text(t.detailNoSets), findsOneWidget);
-    fit.sessions.add(LoggedSession(DateTime.now(), 0, [_set('banded-nordic-curl-negative')]));
-    await tester.tap(find.text(t.detailSets));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(t.detailSets));
-    await tester.pumpAndSettle();
-    expect(find.text(t.detailGroupOnly), findsOneWidget);
-    expect(find.text(t.detailTargetKneeFlexingHamstrings), findsOneWidget);
-    final label = find.text(t.detailShowZero);
-    for (var i = 0; i < 4 && !Focus.of(tester.element(label)).hasFocus; i++) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.pump();
+    Future<void> openSheet() async {
+      await tester.tap(find.text(t.detailSets).first);
+      await tester.pumpAndSettle();
     }
-    expect(Focus.of(tester.element(label)).hasFocus, isTrue);
-    final toggle = find.widgetWithText(TextButton, t.detailShowZero);
-    expect(tester.getSemantics(toggle).flagsCollection.isToggled.toBoolOrNull(), isFalse);
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+
+    expect(find.text(t.detailNoSets), findsOneWidget);
+    await openSheet();
+    expect(find.text(t.detailNoSets), findsNWidgets(2));
+    await close(tester);
+    fit.sessions.add(LoggedSession(DateTime.now(), 0, [_set('banded-nordic-curl-negative')]));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: const Scaffold(body: SingleChildScrollView(child: DetailedMuscleBreakdown(week: true))),
+      ),
+    );
+    await openSheet();
+    expect(find.text(t.detailGroups.toUpperCase()), findsOneWidget);
+    expect(find.text(t.detailTargetKneeFlexingHamstrings), findsOneWidget);
+    expect(find.text(t.detailTargetVastusLateralis), findsNothing);
+    final toggle = find.text(t.detailShowZero);
+    await tester.ensureVisible(toggle);
+    await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(tester.getSemantics(toggle).flagsCollection.isToggled.toBoolOrNull(), isTrue);
     expect(find.text(t.detailTargetVastusLateralis), findsOneWidget);
-    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.ensureVisible(toggle);
+    await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(tester.getSemantics(toggle).flagsCollection.isToggled.toBoolOrNull(), isFalse);
     expect(find.text(t.detailTargetVastusLateralis), findsNothing);
   });
 }

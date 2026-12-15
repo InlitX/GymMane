@@ -1559,8 +1559,10 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                     style: AppTheme.s(13, color: gc.textSecondary),
                   ),
           ),
-          if (sets.isNotEmpty) ..._muscleList(gc, heat),
-          DetailedMuscleBreakdown(week: week),
+          if (sets.isNotEmpty) ...[
+            ..._muscleList(gc, heat),
+            DetailedMuscleBreakdown(week: week),
+          ],
         ],
       ),
     );
@@ -1573,7 +1575,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     String n(double v) => fmt((v * 2).round() / 2);
     return [
       const SizedBox(height: 10),
-      Divider(height: 1, thickness: 1, color: gc.border),
+      Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
       GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => setState(() => _list = !_list),
@@ -2421,7 +2423,7 @@ class _DaySheet extends StatelessWidget {
     return Container(
       decoration: sheetDecoration(gc),
       clipBehavior: Clip.antiAlias,
-      child: SingleChildScrollView(
+      child: SheetScroll(
         padding: sheetPad(context),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -2944,7 +2946,7 @@ void showEditLoggedSheet(BuildContext context, LoggedSession s, LoggedExercise e
           padding: EdgeInsets.only(bottom: MediaQuery.of(sheetCtx).viewInsets.bottom),
           decoration: sheetDecoration(gc),
           child: SafeArea(
-            child: SingleChildScrollView(
+            child: SheetScroll(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
