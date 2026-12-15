@@ -332,14 +332,14 @@ void showHealthPins(BuildContext context) {
                 Flexible(
                   child: FloatingActions(
                     actions: PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
-                    child: SingleChildScrollView(
+                    child: SheetScroll(
                     padding: const EdgeInsets.only(bottom: 84),
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
                       child: Column(children: [
                         for (final (i, m) in fit.healthMetrics.indexed) ...[
-                          if (i > 0) Divider(height: 1, thickness: 1, color: gc.border),
+                          if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: () => fit.toggleHealthPin(m),
@@ -580,7 +580,7 @@ void showHealthPicker(BuildContext context) {
                     const SizedBox(width: 10),
                     SizedBox(width: 112, child: PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop())),
                   ]),
-                  child: SingleChildScrollView(
+                  child: SheetScroll(
                   padding: const EdgeInsets.only(bottom: 84),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -598,10 +598,10 @@ void showHealthPicker(BuildContext context) {
                           child: Column(children: [
                             if (g == HealthGroup.activity && fit.stepsAvailable) ...[
                               _stepsPickRow(gc),
-                              Divider(height: 1, thickness: 1, color: gc.border),
+                              Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
                             ],
                             for (final (i, m) in HealthMetric.values.where((m) => m.group == g).indexed) ...[
-                              if (i > 0) Divider(height: 1, thickness: 1, color: gc.border),
+                              if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
                               _pickRow(gc, m),
                             ],
                           ]),
@@ -876,16 +876,17 @@ class _HealthLinksState extends State<_HealthLinks> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
-        child: Text(t.healthLinksTitle.toUpperCase(),
-            style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.9)),
+        child: SectionLabel(t.healthLinksTitle),
       ),
       Container(
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
         child: Column(children: [
           row(PhosphorIconsRegular.heartbeat, t.healthLinkHeart, t.healthLinkHeartHint, fit.hcHeart, fit.setHcHeart),
-          Divider(height: 1, thickness: 1, color: gc.border, indent: 14, endIndent: 14),
+          Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6), indent: 14, endIndent: 14),
+          row(PhosphorIconsRegular.watch, t.healthLinkWorkouts, t.healthLinkWorkoutsHint, fit.hcWorkouts, fit.setHcWorkouts),
+          Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6), indent: 14, endIndent: 14),
           row(PhosphorIconsRegular.scales, t.healthLinkWeight, t.healthLinkWeightHint, fit.hcWeights, fit.setHcWeights),
-          Divider(height: 1, thickness: 1, color: gc.border, indent: 14, endIndent: 14),
+          Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6), indent: 14, endIndent: 14),
           row(PhosphorIconsRegular.barbell, t.healthLinkWrite, health(t.healthLinkWriteHint), fit.hcWrite, fit.setHcWrite),
         ]),
       ),
