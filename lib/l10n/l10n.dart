@@ -61,6 +61,26 @@ String languageNameOf(String code) => lookupAppLocalizations(localeOf(code)).lan
 
 String get intlLocale => appLanguage == 'zh_Hant' ? 'zh_TW' : appLanguage;
 
+String? voiceLanguage;
+AppLocalizations? _voiceText;
+String? _voiceTextCode;
+
+String get voiceCode => voiceLanguage != null && appLanguages.contains(voiceLanguage) ? voiceLanguage! : appLanguage;
+
+AppLocalizations get vt {
+  final code = voiceCode;
+  if (code == appLanguage) return t;
+  if (_voiceTextCode != code) {
+    _voiceText = lookupAppLocalizations(localeOf(code));
+    _voiceTextCode = code;
+  }
+  return _voiceText!;
+}
+
+String get voiceLocale => voiceCode == 'zh_Hant' ? 'zh_TW' : voiceCode;
+
+String voiceCatalogName(String id, String fallback) => _catalogNames[voiceCode]?[id] ?? fallback;
+
 String resolveLanguage(String code) {
   if (appLanguages.contains(code)) return code;
   final parts = code.toLowerCase().split(RegExp('[-_]'));

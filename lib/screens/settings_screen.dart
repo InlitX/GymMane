@@ -582,6 +582,24 @@ class SettingsScreen extends StatelessWidget {
                         hint: t.voiceSettingHint,
                         badge: BetaTag(t.sectionBeta, small: true)),
                   ),
+                  if (fit.voiceCoach)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _editVoiceLanguage(context),
+                      child: _prefRow(
+                        gc,
+                        PhosphorIconsRegular.translate,
+                        t.voiceLangLabel,
+                        Row(mainAxisSize: MainAxisSize.min, children: [
+                          Text(
+                            fit.voiceLang == null ? t.voiceLangSame : languageNameOf(fit.voiceLang!),
+                            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
+                          ),
+                          const SizedBox(width: 6),
+                          Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                        ]),
+                      ),
+                    ),
                   if (NfcTags.available)
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -1686,7 +1704,7 @@ class SettingsScreen extends StatelessWidget {
                       if (fit.routesOn) ('GPX', 'OpenTracks · Strava · Komoot'),
                       ('CSV', ''),
                     ].indexed) ...[
-                      if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+                      if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6)),
                       _appRow(gc, name, what.isEmpty ? t.importOtherCsv : what),
                     ],
                   ]),
@@ -2201,7 +2219,16 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _LanguageSheet(),
+      builder: (_) => const _LanguageSheet(),
+    );
+  }
+
+  void _editVoiceLanguage(BuildContext context) {
+    showAppSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => const _LanguageSheet(voice: true),
     );
   }
 
@@ -2451,8 +2478,17 @@ class _PhoneSoundSheetState extends State<_PhoneSoundSheet> {
 }
 
 class _LanguageSheet extends StatelessWidget {
+  const _LanguageSheet({this.voice = false});
+
+  final bool voice;
+
   @override
   Widget build(BuildContext context) {
+    void pick(String? code) {
+      voice ? fit.setVoiceLang(code) : fit.setLanguage(code!);
+      Navigator.of(context).pop();
+    }
+
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.66),
       padding: sheetPad(context),
@@ -2463,20 +2499,19 @@ class _LanguageSheet extends StatelessWidget {
         children: [
           const SheetHandle(),
           const SizedBox(height: 16),
-          SheetTitle(t.languageLabel),
+          SheetTitle(voice ? t.voiceLangLabel : t.languageLabel, subtitle: voice ? t.voiceLangHint : null),
           const SizedBox(height: 14),
           Flexible(
             child: OptionGroup(
               scroll: true,
               [
+                if (voice)
+                  OptionItem(t.voiceLangSame, selected: fit.voiceLang == null, onTap: () => pick(null)),
                 for (final code in appLanguages)
                   OptionItem(
                     languageNameOf(code),
-                    selected: fit.language == code,
-                    onTap: () {
-                      fit.setLanguage(code);
-                      Navigator.of(context).pop();
-                    },
+                    selected: voice ? fit.voiceLang == code : fit.language == code,
+                    onTap: () => pick(code),
                   ),
               ],
             ),

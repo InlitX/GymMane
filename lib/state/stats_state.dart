@@ -1504,13 +1504,21 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   Set<LoggedExercise> get _lightExercises => _remember('lightEx', () => Set<LoggedExercise>.identity()
     ..addAll([for (final s in sessions) if (s.deload) ...s.exercises]));
 
+  List<({DateTime date, LoggedExercise ex})> _sidedHistory(String id) {
+    final h = exerciseHistory(id);
+    final want = pickSided ?? sessionSided(id);
+    if (want == null) return h;
+    final same = [for (final e in h) if (e.ex.sets.any((s) => s.sided) == want) e];
+    return same.isEmpty ? h : same;
+  }
+
   List<({DateTime date, LoggedExercise ex})> progressHistory(String id) {
     final light = _lightExercises;
-    return [for (final h in exerciseHistory(id)) if (!light.contains(h.ex)) h];
+    return [for (final h in _sidedHistory(id)) if (!light.contains(h.ex)) h];
   }
 
   List<LoggedSet> lastSetsFor(String id, [int nth = 0]) {
-    final h = exerciseHistory(id);
+    final h = _sidedHistory(id);
     if (h.isEmpty) return const [];
     final light = _lightExercises;
     var at = h.indexWhere((e) => !light.contains(e.ex));
@@ -1523,7 +1531,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   String? lastSummaryFor(String id, [int nth = 0]) {
     final sets = lastSetsFor(id, nth);
     if (sets.isEmpty) return null;
-    return setsSummary(sets);
+    final work = sets.where((s) => s.kind != SetKind.warmup).toList();
+    return setsSummary(work.isEmpty ? sets : work);
   }
 
   String setsSummary(List<LoggedSet> sets) =>
