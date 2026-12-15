@@ -298,6 +298,148 @@ void main() {
       fit.resetAllData();
       expect(fit.progressRule(id).kind, ProgressKind.linear);
     });
+
+    group('5/3/1 sobre un máximo de entreno', () {
+      void wave(String id, {double tm = 100, int extra = 0}) {
+        use(id, ProgressRule(kind: ProgressKind.wave, tm: tm, extra: extra, since: ago(30).millisecondsSinceEpoch));
+        if (!fit.hasProgress(id)) fit.toggleProgress(id);
+        fit.progressStep[id] = 2.5;
+      }
+
+      List<LoggedSet> week(int w, {int last = 0}) => [
+            for (var i = 0; i < 3; i++)
+              LoggedSet(i == 2 && last > 0 ? last : kWaveReps[w][i], 100.0 * kWavePct[w][i] / 100),
+          ];
+
+      test('la semana 1 sale de los porcentajes y la última serie pide todas las que puedas', () {
+        final id = bench();
+        wave(id);
+        expect(opening(id), [(5, 65.0), (5, 75.0), (5, 85.0)]);
+        final r = fit.createRoutine('G');
+        fit.toggleRoutineExercise(r, id);
+        fit.startRoutine(fit.routines.firstWhere((x) => x.id == r));
+        expect(fit.session!.exercises.single.sets.last.goal, '5+');
+        fit.saveAndExit();
+        expect(fit.nextTargetLabel(id), contains('5+'));
+        expect(fit.nextWhy(id), t.nextWave(1));
+      });
+
+      test('cada entreno avanza una semana y la cuarta es suave', () {
+        final id = bench();
+        wave(id);
+        logged(id, 9, week(0));
+        expect(opening(id), [(3, 70.0), (3, 80.0), (3, 90.0)]);
+        logged(id, 6, week(1));
+        expect(opening(id), [(5, 75.0), (3, 85.0), (1, 95.0)]);
+        logged(id, 3, week(2));
+        expect(opening(id), [(5, 40.0), (5, 50.0), (5, 60.0)]);
+        expect(fit.nextWhy(id), t.nextWaveLight);
+        expect(fit.needsDeload(id), isFalse);
+      });
+
+      test('al cerrar el ciclo cumpliendo, el máximo sube; si fallas, baja un 10 %', () {
+        final id = bench();
+        wave(id);
+        for (final (i, d) in [12, 9, 6, 3].indexed) {
+          logged(id, d, week(i));
+        }
+        expect(fit.waveState(id), (tm: 102.5, week: 0));
+
+        final other = fit.matchExerciseByName('Squat')!.id;
+        wave(other);
+        for (final (i, d) in [12, 9, 6, 3].indexed) {
+          logged(other, d, week(i, last: i == 1 ? 2 : 0));
+        }
+        expect(fit.waveState(other), (tm: 90.0, week: 0));
+      });
+
+      test('series extra ligeras y cambiar el máximo no pierde la semana', () {
+        final id = bench();
+        wave(id, extra: 2);
+        logged(id, 5, week(0));
+        expect(opening(id), [(3, 70.0), (3, 80.0), (3, 90.0), (3, 70.0), (3, 70.0)]);
+        fit.bumpWaveTm(id, 1);
+        expect(fit.waveState(id), (tm: 102.5, week: 1));
+      });
+
+      test('elegirlo propone el máximo desde lo que ya levantas', () {
+        final id = bench();
+        logged(id, 3, [LoggedSet(5, 100)]);
+        if (!fit.hasProgress(id)) fit.toggleProgress(id);
+        fit.startWave(id);
+        final st = fit.waveState(id)!;
+        expect(st.week, 0);
+        expect(st.tm, closeTo(105, 0.01));
+      });
+    });
+
+    group('#374 esquemas de series', () {
+      void on(String id, ProgressRule r) {
+        use(id, r);
+        if (!fit.hasProgress(id)) fit.toggleProgress(id);
+      }
+
+      test('serie top y descargas: sale de unas series iguales y solo la top manda', () {
+        final id = bench();
+        on(id, const ProgressRule(kind: ProgressKind.double, low: 6, high: 10, scheme: SetScheme.topSet));
+        logged(id, 3, [LoggedSet(8, 100), LoggedSet(8, 100), LoggedSet(8, 100)]);
+        expect(opening(id), [(9, 100.0), (9, 90.0), (9, 90.0)]);
+
+        logged(id, 1, [LoggedSet(10, 100), LoggedSet(10, 90), LoggedSet(6, 90)]);
+        expect(opening(id), [(6, 102.5), (6, 92.5), (6, 92.5)],
+            reason: 'una descarga floja no frena la subida de la top');
+        expect(fit.nextTargetLabel(id), contains('× 6'));
+      });
+
+      test('pirámide inversa lineal: cada serie baja un 10 % y sube 2 repes', () {
+        final id = bench();
+        on(id, const ProgressRule(kind: ProgressKind.linear, scheme: SetScheme.pyramid));
+        logged(id, 5, [LoggedSet(6, 100), LoggedSet(8, 90), LoggedSet(10, 80)]);
+        logged(id, 2, [LoggedSet(6, 100), LoggedSet(7, 90), LoggedSet(9, 80)]);
+        expect(opening(id), [(6, 102.5), (8, 92.5), (10, 82.5)]);
+      });
+
+      test('lineal: si la top se queda corta, repite y cuenta para descargar', () {
+        final id = bench();
+        on(id, const ProgressRule(kind: ProgressKind.linear, scheme: SetScheme.topSet, fails: 2));
+        logged(id, 5, [LoggedSet(6, 100), LoggedSet(6, 90)]);
+        logged(id, 2, [LoggedSet(5, 100), LoggedSet(6, 90)]);
+        expect(opening(id), [(5, 100.0), (5, 90.0), (5, 90.0)], reason: 'la rutina trae 3 series');
+        expect(fit.stallStreak(id), 1);
+      });
+
+      test('la bajada se elige y una rutina con más series las rellena siguiendo el esquema', () {
+        final id = bench();
+        on(id, const ProgressRule(kind: ProgressKind.double, low: 6, high: 10, scheme: SetScheme.pyramid, dropPct: 5));
+        logged(id, 2, [LoggedSet(8, 100), LoggedSet(8, 100)]);
+        final r = fit.createRoutine('R4');
+        fit.toggleRoutineExercise(r, id);
+        fit.setRoutineSetCount(r, id, 4);
+        fit.startRoutine(fit.routines.firstWhere((x) => x.id == r));
+        final sets = [for (final s in fit.session!.exercises.single.sets.where((s) => s.kind != SetKind.warmup)) (s.reps, s.weight)];
+        fit.saveAndExit();
+        expect(sets, [(9, 100.0), (11, 95.0), (13, 90.0), (15, 85.0)]);
+      });
+
+      test('solo vale con lineal y doble, y se guarda', () {
+        const r = ProgressRule(kind: ProgressKind.double, scheme: SetScheme.pyramid, dropPct: 15);
+        final back = ProgressRule.fromJson(r.toJson());
+        expect((back.scheme, back.dropPct), (SetScheme.pyramid, 15));
+        expect(const ProgressRule().toJson().containsKey('sc'), isFalse);
+        expect(r.copyWith(kind: ProgressKind.volume).activeScheme, SetScheme.straight);
+        expect(r.copyWith(kind: ProgressKind.amrap).activeScheme, SetScheme.straight);
+        expect(r.copyWith(dropPct: 90).dropPct, 25);
+      });
+
+      test('sin progresión aplicada respeta lo que hiciste', () {
+        final id = bench();
+        use(id, const ProgressRule(kind: ProgressKind.linear, scheme: SetScheme.topSet));
+        if (fit.hasProgress(id)) fit.toggleProgress(id);
+        logged(id, 2, [LoggedSet(8, 60), LoggedSet(8, 60)]);
+        expect(opening(id), [(8, 60.0), (8, 60.0), (8, 60.0)]);
+        expect(fit.schemePreview(id), isNotNull, reason: 'la hoja enseña igual cómo quedaría');
+      });
+    });
   });
 
   group('progresión automática', () {
@@ -607,6 +749,35 @@ void main() {
       expect(sets.first.logged.reps, 6);
       fit.toggleSidedReps('EIeI8Vf');
       expect(sets.every((st) => st.repsR == null), isTrue);
+    });
+
+    test('cada lado se guarda en la rutina y no en el ejercicio #599', () {
+      const id = 'EIeI8Vf';
+      final both = fit.createRoutine('Dos brazos');
+      fit.toggleRoutineExercise(both, id);
+      final one = fit.createRoutine('Un brazo');
+      fit.toggleRoutineExercise(one, id);
+      fit.toggleRoutineSides(one, id);
+      expect(fit.sidesInRoutine(one, id), isTrue);
+      expect(fit.sidesInRoutine(both, id), isFalse);
+      expect(fit.isSidedReps(id), isFalse);
+
+      final n = DateTime.now();
+      fit.sessions.add(LoggedSession(DateTime(n.year, n.month, n.day - 3, 18), 1200,
+          [LoggedExercise(id, id, 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)])]));
+      fit.sessions.add(LoggedSession(DateTime(n.year, n.month, n.day - 2, 18), 1200,
+          [LoggedExercise(id, id, 'chest', [LoggedSet(10, 25, left: 10, right: 10)])]));
+
+      fit.startRoutine(fit.routines.firstWhere((r) => r.id == one));
+      final single = fit.session!.exercises.first;
+      expect(fit.sidedRepsIn(single), isTrue);
+      expect(single.sets.where((st) => st.counts).every((st) => st.repsR != null && st.weight == 25), isTrue);
+      fit.saveAndExit();
+
+      fit.startRoutine(fit.routines.firstWhere((r) => r.id == both));
+      final pair = fit.session!.exercises.first;
+      expect(fit.sidedRepsIn(pair), isFalse);
+      expect(pair.sets.where((st) => st.counts).every((st) => st.repsR == null && st.weight == 60), isTrue);
     });
   });
 }
