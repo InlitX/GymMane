@@ -9057,6 +9057,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get recoveryNoteHint => 'Як відчуття? (необов\'язково)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Засікти час';
 
   @override

@@ -3071,6 +3071,7 @@
   "recoveryRounds": "Rounds",
   "recoveryAdd": "Add",
   "recoveryNoteHint": "How did it feel? (optional)",
+  "recoveryTooShort": "Under 10 seconds, so it wasn't saved",
   "recoveryTimer": "Time it",
   "recoveryTimerStop": "Stop",
   "recoveryDeleteTitle": "Delete this entry?",

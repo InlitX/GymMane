@@ -8585,6 +8585,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get recoveryNoteHint => 'どうでしたか？（任意）';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => '計測する';
 
   @override

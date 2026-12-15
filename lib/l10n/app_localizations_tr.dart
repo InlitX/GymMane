@@ -8855,6 +8855,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get recoveryNoteHint => 'Nasıl hissettirdi? (isteğe bağlı)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Süre tut';
 
   @override

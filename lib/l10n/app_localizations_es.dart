@@ -8878,6 +8878,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recoveryNoteHint => '¿Qué tal? (opcional)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Cronometrar';
 
   @override

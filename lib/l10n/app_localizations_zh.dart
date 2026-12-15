@@ -8518,6 +8518,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recoveryNoteHint => '感觉如何？（可选）';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => '计时';
 
   @override

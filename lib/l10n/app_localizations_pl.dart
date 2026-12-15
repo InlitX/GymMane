@@ -9057,6 +9057,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get recoveryNoteHint => 'Jak było? (opcjonalnie)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Mierz czas';
 
   @override

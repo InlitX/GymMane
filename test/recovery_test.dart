@@ -531,13 +531,14 @@ void main() {
       await openSheet(tester, 'sauna');
       expect(find.text(t.breathDone), findsWidgets);
       expect(find.text(t.recoveryNoteHint), findsOneWidget);
+      expect(find.text(t.recoveryTooShort), findsNothing);
       await tester.enterText(find.byType(TextField), 'Muy bien');
       await settle(tester, 6);
       expect(fit.recovery.single.note, 'Muy bien');
       await close(tester);
     });
 
-    testWidgets('si la sesión fue demasiado corta para guardarse, no pide la nota', (tester) async {
+    testWidgets('si la sesión fue demasiado corta para guardarse, lo dice y no pide nada', (tester) async {
       liveAgo('cold', recoveryPlan('cold', heat: 120), 5);
       await openSheet(tester, 'cold');
       await tester.tap(find.text(t.recoveryFinish));
@@ -545,6 +546,8 @@ void main() {
       expect(fit.recovery, isEmpty);
       expect(find.text(t.breathDone), findsWidgets);
       expect(find.text(t.recoveryNoteHint), findsNothing);
+      expect(find.text(t.recoveryFeel), findsNothing);
+      expect(find.text(t.recoveryTooShort), findsOneWidget);
       await close(tester);
     });
   });

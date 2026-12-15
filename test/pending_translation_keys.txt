@@ -416,3 +416,4 @@ detailManageLabel
 detailDeleteLabel
 detailDeleteLabelBody
 detailCustomName
+recoveryTooShort

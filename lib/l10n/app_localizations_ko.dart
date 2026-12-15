@@ -8597,6 +8597,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recoveryNoteHint => '어땠나요? (선택)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => '시간 재기';
 
   @override

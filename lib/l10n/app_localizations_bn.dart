@@ -8850,6 +8850,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get recoveryNoteHint => 'কেমন লাগল? (ঐচ্ছিক)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'সময় মাপুন';
 
   @override

@@ -8830,6 +8830,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryNoteHint => 'How did it feel? (optional)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Time it';
 
   @override

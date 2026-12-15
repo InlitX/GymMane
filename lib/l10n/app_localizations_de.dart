@@ -8912,6 +8912,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recoveryNoteHint => 'Wie hat es sich angefühlt? (optional)';
 
   @override
+  String get recoveryTooShort => 'Unter 10 Sekunden, daher nicht gespeichert';
+
+  @override
   String get recoveryTimer => 'Zeit messen';
 
   @override
