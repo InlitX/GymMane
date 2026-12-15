@@ -132,4 +132,45 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
   });
+
+  testWidgets('with reduced motion the snow is already settled and still', (tester) async {
+    setAppLanguage('es');
+    fit.setCalmMotion(true);
+    fit.resetRoute('home');
+    final c = SnowLayerState.controller;
+    tester.view.devicePixelRatio = 2.625;
+    tester.view.physicalSize = const Size(1080, 2400);
+    addTearDown(tester.view.reset);
+
+    Future<void> run(double seconds) async {
+      for (var i = 0; i < seconds * 20; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await tester.pumpWidget(const GymManeApp());
+    await run(3);
+    expect(c.still, isTrue);
+    expect(c.flakes, isEmpty);
+    expect(c.pile.where((h) => h > 2).length, greaterThan(20));
+    final caps = [
+      for (final k in c.catchers)
+        if (k.catchRect case final r?) k.catchTop(r, r.center.dx) < r.top - 1
+    ];
+    expect(caps, isNotEmpty);
+    expect(caps, everyElement(isTrue));
+
+    await tester.dragFrom(Offset(200, c.bar!.top - 6), const Offset(120, 0));
+    await run(2);
+    expect(c.flakes, isEmpty);
+    expect(c.pile.where((h) => h > 2).length, greaterThan(20));
+
+    fit.setCalmMotion(false);
+    await run(10);
+    expect(c.still, isFalse);
+    expect(c.flakes.where((f) => f.kind == 0), isNotEmpty);
+    expect(c.failures, 0);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
 }
