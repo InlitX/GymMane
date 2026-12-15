@@ -654,11 +654,11 @@ class _PlanEditorState extends State<_PlanEditor> {
                   ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       SizedBox(
                         width: 330,
-                        child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [...headPart, ...logPart]),
+                        child: ScrollFade(child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [...headPart, ...logPart])),
                       ),
                       const SizedBox(width: 26),
                       Expanded(
-                        child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [
+                        child: ScrollFade(child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [
                           for (var i = 0; i < fit.mealSlots.length; i += 2) ...[
                             if (i > 0) const SizedBox(height: 18),
                             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -667,15 +667,15 @@ class _PlanEditorState extends State<_PlanEditor> {
                               Expanded(child: i + 1 < fit.mealSlots.length ? slotOf(fit.mealSlots[i + 1]) : const SizedBox.shrink()),
                             ]),
                           ],
-                        ]),
+                        ])),
                       ),
                     ])
-                  : ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [
+                  : ScrollFade(child: ListView(clipBehavior: Clip.hardEdge, padding: EdgeInsets.zero, children: [
                       ...headPart,
                       for (final slot in fit.mealSlots) ...[const SizedBox(height: 18), slotOf(slot)],
                       ...logPart,
                       const SizedBox(height: 16),
-                    ]),
+                    ])),
             ),
             const SizedBox(height: 10),
             PrimaryButton(label: _isNew ? t.planSave : t.save, onTap: _save),

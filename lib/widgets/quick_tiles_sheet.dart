@@ -51,7 +51,7 @@ class _QuickTilesSheetState extends State<_QuickTilesSheet> {
           const SheetHandle(),
           const SizedBox(height: 16),
           Flexible(
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,

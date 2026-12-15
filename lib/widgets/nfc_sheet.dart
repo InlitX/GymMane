@@ -619,7 +619,7 @@ class _NfcSheetState extends State<_NfcSheet> with WidgetsBindingObserver {
           const SheetHandle(),
           const SizedBox(height: 16),
           Flexible(
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: AnimatedSize(
                 duration: const Duration(milliseconds: 420),
                 curve: Curves.easeInOutCubic,
@@ -1009,7 +1009,7 @@ class _TodaySheetState extends State<_TodaySheet> {
           if (exercises.isNotEmpty) ...[
             const SizedBox(height: 16),
             Flexible(
-              child: SingleChildScrollView(
+              child: SheetScroll(
                 child: Container(
                   decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
                   clipBehavior: Clip.antiAlias,

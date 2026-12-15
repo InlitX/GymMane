@@ -336,7 +336,7 @@ class _CircuitEditorState extends State<_CircuitEditor> {
           const SizedBox(height: 10),
           const SheetHandle(),
           Expanded(
-            child: ReorderableListView.builder(
+            child: ScrollFade(child: ReorderableListView.builder(
               padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
               buildDefaultDragHandles: false,
               proxyDecorator: (child, _, _) => Material(color: Colors.transparent, child: child),
@@ -417,7 +417,7 @@ class _CircuitEditorState extends State<_CircuitEditor> {
                 _keys.insert(to, k);
               }),
               itemBuilder: (_, i) => _stepRow(gc, i),
-            ),
+            )),
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(20, 4, 20, 12 + MediaQuery.paddingOf(context).bottom),
@@ -498,7 +498,7 @@ class _ExercisePickState extends State<_ExercisePick> {
           ),
           const SizedBox(height: 12),
           Expanded(
-            child: ListView.builder(
+            child: ScrollFade(child: ListView.builder(
               itemCount: results.length,
               itemBuilder: (_, i) {
                 final ex = results[i];
@@ -522,7 +522,7 @@ class _ExercisePickState extends State<_ExercisePick> {
                   ),
                 );
               },
-            ),
+            )),
           ),
         ]),
       ),

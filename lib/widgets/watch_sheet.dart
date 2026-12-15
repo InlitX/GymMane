@@ -49,7 +49,7 @@ class _WatchSheetState extends State<_WatchSheet> {
           const SheetHandle(),
           const SizedBox(height: 16),
           Flexible(
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: ListenableBuilder(
                 listenable: WatchLink.instance,
                 builder: (context, _) => Column(

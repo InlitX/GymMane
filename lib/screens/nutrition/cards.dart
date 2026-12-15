@@ -757,7 +757,7 @@ Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (cont
                 child: SoftCard(
                   radius: 22,
                   padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: ListView(shrinkWrap: true, padding: EdgeInsets.zero, children: [
+                  child: ScrollFade(child: ListView(shrinkWrap: true, padding: EdgeInsets.zero, children: [
                     for (final e in drinks)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 14, 20, 14),
@@ -796,7 +796,7 @@ Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (cont
                           ),
                         ]),
                       ),
-                  ]),
+                  ])),
                 ),
               ),
             const SizedBox(height: 16),
@@ -1968,15 +1968,8 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       if (widget.supp != null) ...[
         const SizedBox(height: 8),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          TextButton(
-            onPressed: _archive,
-            child: Text(fit.archivedSupps.contains(widget.supp!.id) ? t.dishUnarchive : t.dishArchive,
-                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-          ),
-          TextButton(
-            onPressed: _remove,
-            child: Text(t.delete, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger)),
-          ),
+          LinkButton(fit.archivedSupps.contains(widget.supp!.id) ? t.dishUnarchive : t.dishArchive, onTap: _archive, color: gc.textSecondary),
+          LinkButton(t.delete, onTap: _remove, color: gc.danger),
         ]),
       ],
     ]);

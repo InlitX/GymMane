@@ -714,8 +714,7 @@ class _FoodInfoSheet extends StatelessWidget {
       if (!picking && !f.isLibrary && fit.foods.any((x) => x.id == f.id)) ...[
         const SizedBox(height: 6),
         Center(
-          child: TextButton(
-            onPressed: () {
+          child: LinkButton(fit.archivedFoods.contains(f.id) ? t.dishUnarchive : t.dishArchive, onTap: () {
               final on = !fit.archivedFoods.contains(f.id);
               fit.setFoodArchived(f.id, on);
               Navigator.of(context).pop();
@@ -727,10 +726,7 @@ class _FoodInfoSheet extends StatelessWidget {
                     action: t.undo,
                     onTap: () => fit.setFoodArchived(f.id, false));
               }
-            },
-            child: Text(fit.archivedFoods.contains(f.id) ? t.dishUnarchive : t.dishArchive,
-                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-          ),
+            }, color: gc.textSecondary),
         ),
       ],
     ]);
@@ -1218,13 +1214,10 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
       if (!picking && !food.isLibrary) ...[
         const SizedBox(height: 8),
         Center(
-          child: TextButton(
-            onPressed: () {
+          child: LinkButton(t.editFood, onTap: () {
               Navigator.of(context).pop();
               showFoodEditor(context, food: food);
-            },
-            child: Text(t.editFood, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-          ),
+            }, color: gc.textSecondary),
         ),
       ],
     ]);
@@ -1371,28 +1364,21 @@ class _EntrySheetState extends State<_EntrySheet> {
       ),
       const SizedBox(height: 8),
       Wrap(alignment: WrapAlignment.center, children: [
-        TextButton(
-          onPressed: () {
+        LinkButton(t.repeatEntry, onTap: () {
             final copy = fit.repeatEntry(e.copyWith(servings: _servings));
             Navigator.of(context).pop();
             if (copy != null) _loggedToast(context, copy);
-          },
-          child: Text(t.repeatEntry, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-        ),
+          }, color: gc.textSecondary),
         if (e.foodId.isEmpty && e.name.trim().isNotEmpty)
-          TextButton(
-            onPressed: () {
+          LinkButton(t.saveToMyFoods, onTap: () {
               final food = fit.promoteEntry(e.id);
               Navigator.of(context).pop();
               if (food == null) return;
               HapticFeedback.lightImpact();
               showNotchToast(context, t.savedToMyFoods,
                   subtitle: food.name, icon: PhosphorIconsFill.bookmarkSimple, accent: gc.sage);
-            },
-            child: Text(t.saveToMyFoods, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-          ),
-        TextButton(
-          onPressed: () {
+            }, color: gc.textSecondary),
+        LinkButton(t.delete, onTap: () {
             final gone = fit.removeEntry(e.id);
             Navigator.of(context).pop();
             if (gone == null) return;
@@ -1405,9 +1391,7 @@ class _EntrySheetState extends State<_EntrySheet> {
               action: t.undo,
               onTap: () => fit.restoreEntry(gone),
             );
-          },
-          child: Text(t.delete, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger)),
-        ),
+          }, color: gc.danger),
       ]),
     ]);
   }
@@ -2486,10 +2470,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
         Text(t.fatTypesHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
       ] else
         Center(
-          child: TextButton(
-            onPressed: () => setState(() => _extras = true),
-            child: Text(t.moreNutrients, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent)),
-          ),
+          child: LinkButton(t.moreNutrients, onTap: () => setState(() => _extras = true), size: 12.5),
         ),
       if (fit.trackerOn(Tracker.animal)) ...[
         const SizedBox(height: 6),
@@ -2530,15 +2511,8 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
       if (widget.food != null) ...[
         const SizedBox(height: 8),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          TextButton(
-            onPressed: _archive,
-            child: Text(fit.archivedFoods.contains(widget.food!.id) ? t.dishUnarchive : t.dishArchive,
-                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-          ),
-          TextButton(
-            onPressed: _delete,
-            child: Text(t.delete, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger)),
-          ),
+          LinkButton(fit.archivedFoods.contains(widget.food!.id) ? t.dishUnarchive : t.dishArchive, onTap: _archive, color: gc.textSecondary),
+          LinkButton(t.delete, onTap: _delete, color: gc.danger),
         ]),
       ],
     ]);

@@ -336,10 +336,7 @@ class _WorkoutNoteEditorState extends State<_WorkoutNoteEditor> {
       if (widget.note != null) ...[
         const SizedBox(height: 6),
         Center(
-          child: TextButton(
-            onPressed: _delete,
-            child: Text(t.delete, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger)),
-          ),
+          child: LinkButton(t.delete, onTap: _delete, color: gc.danger),
         ),
       ],
     ]);

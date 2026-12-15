@@ -90,7 +90,7 @@ class _LadderSheetState extends State<_LadderSheet> {
               style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
           const SizedBox(height: 14),
           Flexible(
-            child: ReorderableListView.builder(
+            child: ScrollFade(child: ReorderableListView.builder(
               shrinkWrap: true,
               buildDefaultDragHandles: false,
               itemCount: _steps.length,
@@ -102,7 +102,7 @@ class _LadderSheetState extends State<_LadderSheet> {
                 _commit(next);
               },
               itemBuilder: (context, i) => _row(gc, i, current),
-            ),
+            )),
           ),
           const SizedBox(height: 10),
           GhostButton(label: t.ladderAdd, icon: PhosphorIconsRegular.plus, onTap: _add),
@@ -231,7 +231,7 @@ Future<Exercise?> _pickStep(BuildContext context, Exercise base, List<String> ta
               ),
               const SizedBox(height: 12),
               Flexible(
-                child: ListView.builder(
+                child: ScrollFade(child: ListView.builder(
                   shrinkWrap: true,
                   itemCount: list.length,
                   itemBuilder: (_, i) {
@@ -259,7 +259,7 @@ Future<Exercise?> _pickStep(BuildContext context, Exercise base, List<String> ta
                       ),
                     );
                   },
-                ),
+                )),
               ),
             ],
           ),

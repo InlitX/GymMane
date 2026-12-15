@@ -262,7 +262,7 @@ class _TrainScreenState extends State<TrainScreen> {
           const SizedBox(height: 14),
         ] else if (musclesHere.length > 1)
           const SizedBox(height: 6),
-        if (!searching && all.isNotEmpty) ...[
+        if (!searching && all.isNotEmpty && (fit.trainKind != null || fit.selectedMuscles.isNotEmpty)) ...[
           Text(t.pickedHint(all.length),
               style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
           const SizedBox(height: 12),
