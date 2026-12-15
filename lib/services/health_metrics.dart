@@ -95,6 +95,7 @@ class HealthMetrics {
     required String title,
     String notes = '',
     bool manual = false,
+    List<Map<String, Object>> segments = const [],
   }) async {
     if (!onMobile) return false;
     try {
@@ -106,6 +107,7 @@ class HealthMetrics {
             'title': title,
             'notes': notes,
             'manual': manual,
+            'segments': segments,
           }) ??
           false;
     } on PlatformException {

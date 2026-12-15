@@ -21,6 +21,8 @@ import android.health.connect.datatypes.BloodPressureRecord
 import android.health.connect.datatypes.BodyTemperatureRecord
 import android.health.connect.datatypes.DistanceRecord
 import android.health.connect.datatypes.ElevationGainedRecord
+import android.health.connect.datatypes.ExerciseSegment
+import android.health.connect.datatypes.ExerciseSegmentType
 import android.health.connect.datatypes.ExerciseSessionRecord
 import android.health.connect.datatypes.ExerciseSessionType
 import android.health.connect.datatypes.FloorsClimbedRecord
@@ -69,6 +71,7 @@ object HealthBridge {
         "temperature" to "android.permission.health.READ_BODY_TEMPERATURE",
         "sleep" to "android.permission.health.READ_SLEEP",
         "distance" to "android.permission.health.READ_DISTANCE",
+        "workouts" to "android.permission.health.READ_EXERCISE",
         "floors" to "android.permission.health.READ_FLOORS_CLIMBED",
         "elevation" to "android.permission.health.READ_ELEVATION_GAINED",
         "activeKcal" to "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
@@ -77,6 +80,75 @@ object HealthBridge {
         "writeWorkouts" to "android.permission.health.WRITE_EXERCISE",
         "writeNutrition" to "android.permission.health.WRITE_NUTRITION",
         "steps" to "android.permission.health.READ_STEPS",
+    )
+
+    private val segmentTypes = mapOf(
+        "weightlifting" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_WEIGHTLIFTING,
+        "unknown" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_UNKNOWN,
+        "deadlift" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_DEADLIFT,
+        "hipThrust" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_HIP_THRUST,
+        "legPress" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_LEG_PRESS,
+        "legCurl" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_LEG_CURL,
+        "legExtension" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_LEG_EXTENSION,
+        "legRaise" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_LEG_RAISE,
+        "lunge" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_LUNGE,
+        "burpee" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_BURPEE,
+        "squat" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_SQUAT,
+        "benchPress" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_BENCH_PRESS,
+        "latPullDown" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_LAT_PULL_DOWN,
+        "pullUp" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_PULL_UP,
+        "singleArmTricepsExtension" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_SINGLE_ARM_TRICEPS_EXTENSION,
+        "doubleArmTricepsExtension" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_DOUBLE_ARM_TRICEPS_EXTENSION,
+        "dumbbellLateralRaise" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_DUMBBELL_LATERAL_RAISE,
+        "lateralRaise" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_LATERAL_RAISE,
+        "dumbbellFrontRaise" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_DUMBBELL_FRONT_RAISE,
+        "frontRaise" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_FRONT_RAISE,
+        "armCurl" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_ARM_CURL,
+        "barbellShoulderPress" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_BARBELL_SHOULDER_PRESS,
+        "shoulderPress" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_SHOULDER_PRESS,
+        "dumbbellRow" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_DUMBBELL_ROW,
+        "plank" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_PLANK,
+        "crunch" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_CRUNCH,
+        "sitUp" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_SIT_UP,
+        "kettlebellSwing" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_KETTLEBELL_SWING,
+        "backExtension" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_BACK_EXTENSION,
+        "mountainClimber" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_MOUNTAIN_CLIMBER,
+        "jumpingJack" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_JUMPING_JACK,
+        "jumpRope" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_JUMP_ROPE,
+        "ballSlam" to ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_BALL_SLAM,
+    )
+
+    private val importKinds = listOf(
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_RUNNING to "outdoor-run",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_RUNNING_TREADMILL to "running",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_WALKING to "outdoor-walk",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_HIKING to "outdoor-hike",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_BIKING to "outdoor-cycling",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_BIKING_STATIONARY to "cycling",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_ROWING to "rowing",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_ROWING_MACHINE to "rowing",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_ELLIPTICAL to "elliptical",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_STAIR_CLIMBING to "stair-climber",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_STAIR_CLIMBING_MACHINE to "stair-climber",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_SWIMMING_POOL to "swim",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_SWIMMING_OPEN_WATER to "swim",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_ROCK_CLIMBING to "climbing",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_SOCCER to "football",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_BASKETBALL to "basketball",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_VOLLEYBALL to "volleyball",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_TENNIS to "tennis",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_RACQUETBALL to "padel",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_BADMINTON to "badminton",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_SQUASH to "squash",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_TABLE_TENNIS to "table-tennis",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_HANDBALL to "handball",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_RUGBY to "rugby",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_BOXING to "boxing",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_MARTIAL_ARTS to "martial-arts",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_SKIING to "skiing",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_SURFING to "surfing",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_DANCING to "dance",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_GOLF to "golf",
     )
 
     private val sessionTypes = mapOf(
@@ -147,6 +219,7 @@ object HealthBridge {
                     call.argument<String>("title").orEmpty(),
                     call.argument<String>("notes").orEmpty(),
                     call.argument<Boolean>("manual") ?: false,
+                    call.argument<List<Map<String, Any?>>>("segments").orEmpty(),
                     result,
                 )
                 "deleteWorkout" -> deleteWorkout(activity, call.argument<String>("id").orEmpty(), result)
@@ -208,6 +281,18 @@ object HealthBridge {
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun segment(raw: Map<String, Any?>, start: Long, end: Long): ExerciseSegment? {
+        val from = (raw["start"] as? Number)?.toLong() ?: return null
+        val to = (raw["end"] as? Number)?.toLong() ?: return null
+        if (from < start || to > end || to <= from) return null
+        val type = segmentTypes[raw["type"] as? String] ?: ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_WEIGHTLIFTING
+        val reps = (raw["reps"] as? Number)?.toInt() ?: 0
+        return ExerciseSegment.Builder(Instant.ofEpochMilli(from), Instant.ofEpochMilli(to), type).apply {
+            if (reps in 1..100_000) setRepetitionsCount(reps)
+        }.build()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     private fun writeWorkout(
         activity: Activity,
         id: String,
@@ -217,39 +302,57 @@ object HealthBridge {
         title: String,
         notes: String,
         manual: Boolean,
+        segments: List<Map<String, Any?>>,
         result: MethodChannel.Result,
     ) {
         val manager = canWrite(activity)
         if (manager == null || id.isEmpty() || end <= start) return result.success(false)
-        try {
-            val metadata = Metadata.Builder()
-                .setClientRecordId(id)
-                .setClientRecordVersion(System.currentTimeMillis())
-                .setRecordingMethod(
-                    if (manual) Metadata.RECORDING_METHOD_MANUAL_ENTRY else Metadata.RECORDING_METHOD_ACTIVELY_RECORDED,
-                )
-                .build()
-            val record = ExerciseSessionRecord.Builder(
-                metadata,
-                Instant.ofEpochMilli(start),
-                Instant.ofEpochMilli(end),
-                sessionTypes[type] ?: ExerciseSessionType.EXERCISE_SESSION_TYPE_OTHER_WORKOUT,
-            ).apply {
-                if (title.isNotEmpty()) setTitle(title)
-                if (notes.isNotEmpty()) setNotes(notes)
-            }.build()
-            manager.insertRecords(
-                listOf(record),
-                activity.mainExecutor,
-                object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
-                    override fun onResult(response: InsertRecordsResponse) = result.success(true)
+        val parts = segments.mapNotNull { runCatching { segment(it, start, end) }.getOrNull() }
+            .sortedBy { it.startTime }
+            .fold(mutableListOf<ExerciseSegment>()) { kept, next ->
+                if (kept.isEmpty() || !next.startTime.isBefore(kept.last().endTime)) kept.add(next)
+                kept
+            }
+        fun insert(withParts: List<ExerciseSegment>) {
+            val record = try {
+                val metadata = Metadata.Builder()
+                    .setClientRecordId(id)
+                    .setClientRecordVersion(System.currentTimeMillis())
+                    .setRecordingMethod(
+                        if (manual) Metadata.RECORDING_METHOD_MANUAL_ENTRY else Metadata.RECORDING_METHOD_ACTIVELY_RECORDED,
+                    )
+                    .build()
+                ExerciseSessionRecord.Builder(
+                    metadata,
+                    Instant.ofEpochMilli(start),
+                    Instant.ofEpochMilli(end),
+                    sessionTypes[type] ?: ExerciseSessionType.EXERCISE_SESSION_TYPE_OTHER_WORKOUT,
+                ).apply {
+                    if (title.isNotEmpty()) setTitle(title)
+                    if (notes.isNotEmpty()) setNotes(notes)
+                    if (withParts.isNotEmpty()) setSegments(withParts)
+                }.build()
+            } catch (e: Exception) {
+                if (withParts.isNotEmpty()) return insert(emptyList())
+                return result.success(false)
+            }
+            try {
+                manager.insertRecords(
+                    listOf(record),
+                    activity.mainExecutor,
+                    object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
+                        override fun onResult(response: InsertRecordsResponse) = result.success(true)
 
-                    override fun onError(error: HealthConnectException) = result.success(false)
-                },
-            )
-        } catch (e: Exception) {
-            result.success(false)
+                        override fun onError(error: HealthConnectException) {
+                            if (withParts.isNotEmpty()) insert(emptyList()) else result.success(false)
+                        }
+                    },
+                )
+            } catch (e: Exception) {
+                if (withParts.isNotEmpty()) insert(emptyList()) else result.success(false)
+            }
         }
+        insert(parts)
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -389,6 +492,20 @@ object HealthBridge {
             }
             "workoutHr" -> reader.flat(HeartRateRecord::class.java) { record ->
                 record.samples.map { listOf(it.time.toEpochMilli().toDouble(), it.beatsPerMinute.toDouble()) }
+            }
+            "workouts" -> reader.flat(ExerciseSessionRecord::class.java) { record ->
+                val kind = importKinds.indexOfFirst { it.first == record.exerciseType }
+                if (kind < 0 || record.metadata.dataOrigin.packageName == activity.packageName) {
+                    emptyList()
+                } else {
+                    listOf(
+                        listOf(
+                            record.startTime.toEpochMilli().toDouble(),
+                            record.endTime.toEpochMilli().toDouble(),
+                            kind.toDouble(),
+                        ),
+                    )
+                }
             }
             "weight" -> reader.records(WeightRecord::class.java) {
                 listOf(it.time.toEpochMilli().toDouble(), it.weight.inGrams / 1000.0)
