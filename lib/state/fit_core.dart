@@ -10,6 +10,8 @@ double _roundWeight(double n) {
   final quarter = (n * 4).round() / 4;
   return (n - quarter).abs() < 0.005 ? quarter : _round1(n);
 }
+const kWarmupRamp = [(40, 10), (60, 5), (80, 3)];
+
 double _round3(double n) => (n * 1000).round() / 1000;
 double _roundTo(double n, double step) => (n / step).round() * step;
 DateTime _dayKey(DateTime d) => dayOf(d);
@@ -39,6 +41,8 @@ abstract class FitCore extends ChangeNotifier {
   Map<String, dynamic> toJson();
 
   void healthSave(LoggedSession s) {}
+
+  bool? sessionSided(String id) => null;
 
   void healthForget(LoggedSession s) {}
 
@@ -111,6 +115,8 @@ abstract class FitCore extends ChangeNotifier {
 
   final Map<String, double> progressStep = {};
   final Map<String, int> holdStep = {};
+  final Map<String, int> repHold = {};
+  List<(int, int)> warmupRamp = kWarmupRamp;
 
   final Map<String, ProgressRule> progressRules = {};
 
@@ -123,6 +129,7 @@ abstract class FitCore extends ChangeNotifier {
   final Set<String> eachSide = {};
 
   final Set<String> eachSideOff = {};
+  bool? pickSided;
   final Set<String> keepCounting = {};
   final Set<String> pairOn = pairedDumbbells;
   final Set<String> assistedOn = {};

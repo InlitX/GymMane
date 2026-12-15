@@ -68,6 +68,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool muscleTune = true;
 
   bool voiceCoach = false;
+  String? voiceLang;
   bool nfcTag = false;
   int deloadEvery = 0;
   DateTime? deloadFrom;
@@ -101,6 +102,13 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void setNfcTag(bool on) {
     if (nfcTag == on) return;
     nfcTag = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void setVoiceLang(String? code) {
+    voiceLang = code == null || code == language ? null : code;
+    voiceLanguage = voiceLang;
     _persist();
     notifyListeners();
   }
@@ -660,6 +668,22 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   }
 
   static const holdSteps = [0, 5, 10, 15];
+
+  static const repHolds = [0, 2, 3, 5, 10];
+
+  int repHoldFor(String exerciseId) => repHold[exerciseId] ?? 0;
+
+  void cycleRepHold(String exerciseId, int dir) {
+    final i = repHolds.indexOf(repHoldFor(exerciseId));
+    final next = repHolds[((i < 0 ? 0 : i) + dir).clamp(0, repHolds.length - 1)];
+    if (next == 0) {
+      repHold.remove(exerciseId);
+    } else {
+      repHold[exerciseId] = next;
+    }
+    _persist();
+    notifyListeners();
+  }
 
   int holdStepFor(String exerciseId) => holdStep[exerciseId] ?? 0;
 
