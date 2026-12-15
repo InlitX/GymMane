@@ -450,3 +450,4 @@ detailCreateNamed
 detailUnclassifiedSets
 healthLinkWorkouts
 healthLinkWorkoutsHint
+recoveryTooShort

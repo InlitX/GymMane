@@ -88,7 +88,7 @@ class RecoveryEntry {
 
   int get bestHold => holds.fold(0, (a, b) => a > b ? a : b);
 
-  RecoveryEntry withFeel(int? value) => RecoveryEntry(
+  RecoveryEntry withReview({required int? feel, required String note}) => RecoveryEntry(
         id: id,
         kind: kind,
         date: date,
@@ -100,7 +100,7 @@ class RecoveryEntry {
         pattern: pattern,
         note: note,
         restSec: restSec,
-        feel: value,
+        feel: feel,
         holds: holds,
       );
 
@@ -173,9 +173,9 @@ List<(String, int)> recoveryPlan(String kind, {required int heat, int cold = 0, 
     };
 
 class RecoverySession {
-  const RecoverySession({required this.kind, required this.clock, this.tempC, this.note = ''});
+  const RecoverySession({required this.kind, required this.clock, this.tempC});
 
-  RecoverySession.start(this.kind, List<(String, int)> plan, DateTime at, {this.tempC, this.note = ''})
+  RecoverySession.start(this.kind, List<(String, int)> plan, DateTime at, {this.tempC})
       : clock = PhaseClock(
           plan: plan,
           startedAt: DateTime.fromMillisecondsSinceEpoch(at.millisecondsSinceEpoch),
@@ -185,15 +185,13 @@ class RecoverySession {
   final String kind;
   final PhaseClock clock;
   final double? tempC;
-  final String note;
 
-  RecoverySession withClock(PhaseClock c) => RecoverySession(kind: kind, clock: c, tempC: tempC, note: note);
+  RecoverySession withClock(PhaseClock c) => RecoverySession(kind: kind, clock: c, tempC: tempC);
 
   Map<String, dynamic> toJson() => {
         'k': kind,
         'c': clock.toJson(),
         if (tempC != null) 't': tempC,
-        if (note.isNotEmpty) 'n': note,
       };
 
   static RecoverySession? fromJson(Map<String, dynamic> j) {
@@ -206,7 +204,6 @@ class RecoverySession {
       kind: kind,
       clock: clock,
       tempC: switch (j['t']) { final num v => v.toDouble(), _ => null },
-      note: switch (j['n']) { final String v => v, _ => '' },
     );
   }
 }

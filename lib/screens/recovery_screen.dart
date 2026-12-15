@@ -549,7 +549,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     fit.seeRecoveryTip();
     FocusScope.of(context).unfocus();
     HapticFeedback.mediumImpact();
-    fit.startRecoveryLive(_kind, _plan, tempC: _tempC, note: _note.text);
+    fit.startRecoveryLive(_kind, _plan, tempC: _tempC);
     setState(() => _mode = _Mode.running);
   }
 
@@ -605,6 +605,27 @@ class _RecoverySheetState extends State<_RecoverySheet> {
               ),
             ),
           ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _noteField(GymColors gc, {ValueChanged<String>? onChanged}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+      child: TextField(
+        controller: _note,
+        maxLength: 200,
+        textCapitalization: TextCapitalization.sentences,
+        cursorColor: gc.accent,
+        onChanged: onChanged,
+        style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text),
+        decoration: InputDecoration(
+          border: InputBorder.none,
+          hintText: t.recoveryNoteHint,
+          hintStyle: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textTertiary),
+          counterText: '',
         ),
       ),
     );
@@ -669,25 +690,9 @@ class _RecoverySheetState extends State<_RecoverySheet> {
               style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
         ),
       ],
-      const SizedBox(height: 14),
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
-        child: TextField(
-          controller: _note,
-          maxLength: 200,
-          textCapitalization: TextCapitalization.sentences,
-          cursorColor: gc.accent,
-          style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text),
-          decoration: InputDecoration(
-            border: InputBorder.none,
-            hintText: t.recoveryNoteHint,
-            hintStyle: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textTertiary),
-            counterText: '',
-          ),
-        ),
-      ),
       if (_form) ...[
+        const SizedBox(height: 14),
+        _noteField(gc),
         const SizedBox(height: 18),
         FeelPicker(value: _feel, onChanged: (v) => setState(() => _feel = v)),
       ],
@@ -723,13 +728,22 @@ class _RecoverySheetState extends State<_RecoverySheet> {
             textAlign: TextAlign.center, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.textSecondary)),
       ),
       const SizedBox(height: 22),
-      FeelPicker(
-        value: _feel,
-        onChanged: (v) {
-          setState(() => _feel = v);
-          if (_savedId != null) fit.setRecoveryFeel(_savedId!, v);
-        },
-      ),
+      if (_savedId case final id?) ...[
+        FeelPicker(
+          value: _feel,
+          onChanged: (v) {
+            setState(() => _feel = v);
+            fit.setRecoveryFeel(id, v);
+          },
+        ),
+        const SizedBox(height: 14),
+        _noteField(gc, onChanged: (v) => fit.setRecoveryNote(id, v)),
+      ] else
+        Center(
+          child: Text(t.recoveryTooShort,
+              textAlign: TextAlign.center,
+              style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.textTertiary)),
+        ),
       const SizedBox(height: 18),
       PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop()),
     ]);
