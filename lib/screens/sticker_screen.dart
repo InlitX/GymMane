@@ -15,6 +15,7 @@ import 'package:share_plus/share_plus.dart';
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../services/gallery.dart';
+import '../services/instagram_story.dart';
 import '../services/video_export.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -70,6 +71,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
   final _canvas = GlobalKey();
   final _close = GlobalKey();
   File? _photo;
+  bool _instagram = false;
   bool _streak = false;
   bool _date = true;
   static const _maxLayers = 3;
@@ -86,6 +88,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
   bool _ring = false;
   Timer? _ringOff;
   bool _busy = false;
+  (String, String)? _lastVideo;
   bool _glide = false;
   Timer? _glideOff;
 
@@ -200,6 +203,14 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
         const Color(0xFFE8E1D7),
       ];
 
+  @override
+  void initState() {
+    super.initState();
+    instagramInstalled().then((on) {
+      if (on && mounted) setState(() => _instagram = true);
+    });
+  }
+
   Future<void> _pick(ImageSource source) async {
     try {
       final shot = await ImagePicker()
@@ -273,6 +284,26 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
     }
   }
 
+  String get _videoKey => [
+        _photo?.path,
+        _streak,
+        _date,
+        _routeMotion,
+        _swatch,
+        _custom?.toARGB32(),
+        Theme.of(context).brightness,
+        for (final l in _layers) '${l.look}:${l.pos}:${l.scale}:${l.turn}',
+      ].join('|');
+
+  Future<String> _videoFile() async {
+    final key = _videoKey;
+    final last = _lastVideo;
+    if (last != null && last.$1 == key && File(last.$2).existsSync()) return last.$2;
+    final path = await _renderVideo();
+    _lastVideo = (key, path);
+    return path;
+  }
+
   Future<void> _runVideo(Future<void> Function(String path) job) async {
     if (_busy) return;
     setState(() {
@@ -280,7 +311,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
       _progress = 0;
     });
     try {
-      await job(await _renderVideo());
+      await job(await _videoFile());
     } catch (_) {
       if (mounted) {
         showNotchToast(context, t.shareFailed, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
@@ -320,6 +351,65 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<Uint8List?> _renderStickers() async {
+    await WidgetsBinding.instance.endOfFrame;
+    final boundary = _canvas.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    if (boundary == null) return null;
+    Rect? box;
+    for (final l in _layers) {
+      final part = l.key.currentContext?.findRenderObject() as RenderBox?;
+      if (part == null || !part.hasSize) continue;
+      for (final corner in [Offset.zero, part.size.topRight(Offset.zero), part.size.bottomLeft(Offset.zero), part.size.bottomRight(Offset.zero)]) {
+        final at = boundary.globalToLocal(part.localToGlobal(corner));
+        box = box == null ? Rect.fromPoints(at, at) : box.expandToInclude(Rect.fromPoints(at, at));
+      }
+    }
+    if (box == null) return null;
+    box = box.inflate(12).intersect(Offset.zero & boundary.size);
+    final ratio = 1080 / boundary.size.width;
+    final whole = await boundary.toImage(pixelRatio: ratio);
+    final src = Rect.fromLTRB(box.left * ratio, box.top * ratio, box.right * ratio, box.bottom * ratio);
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawImageRect(whole, src, Offset.zero & src.size, Paint());
+    final cut = await recorder.endRecording().toImage(src.width.round(), src.height.round());
+    whole.dispose();
+    final data = await cut.toByteData(format: ui.ImageByteFormat.png);
+    cut.dispose();
+    return data?.buffer.asUint8List();
+  }
+
+  Future<void> _story() async {
+    if (_video) {
+      return _runVideo((path) async {
+        if (!await shareInstagramStory(null, background: File(path))) throw StateError('story');
+      });
+    }
+    if (_busy) return;
+    setState(() => _busy = true);
+    var ok = false;
+    try {
+      if (_photo != null) {
+        final png = await _render();
+        if (png != null) {
+          final dir = await getTemporaryDirectory();
+          final file = File('${dir.path}/gymmane-story.png');
+          await file.writeAsBytes(png, flush: true);
+          ok = await shareInstagramStory(null, background: file);
+        }
+      } else {
+        final png = await _renderStickers();
+        if (png != null) {
+          ok = await shareInstagramStory(png, top: const Color(0xFF1C1A19), bottom: const Color(0xFF0E0E0E));
+        }
+      }
+    } catch (_) {
+      ok = false;
+    }
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!ok) showNotchToast(context, t.shareFailed, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
   }
 
   Future<void> _share() => _video
@@ -458,7 +548,8 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           if (_photo == null) CustomPaint(painter: _Checker(gc.bgRaised, gc.bgRaised2)),
           RepaintBoundary(
             key: _canvas,
-            child: Stack(
+            child: MediaQuery.withNoTextScaling(
+              child: Stack(
               fit: StackFit.expand,
               children: [
                 if (_photo != null)
@@ -555,7 +646,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
                     ),
                   ),
               ],
-            ),
+            )),
           ),
           if (_snapX)
             Align(child: IgnorePointer(child: SizedBox(width: 1, height: double.infinity, child: ColoredBox(color: guide)))),
@@ -721,6 +812,21 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           ),
           const SizedBox(height: 14),
           Row(children: [
+            AnimatedSize(
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutCubic,
+              child: _instagram
+                  ? Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 10),
+                      child: RoundAction(
+                        label: t.shareInstagramStory,
+                        size: 52,
+                        onTap: _story,
+                        child: Icon(PhosphorIconsRegular.instagramLogo, size: 24, color: context.gc.text),
+                      ),
+                    )
+                  : const SizedBox(height: 52),
+            ),
             Expanded(
               child: PrimaryButton(
                 label: t.save,
