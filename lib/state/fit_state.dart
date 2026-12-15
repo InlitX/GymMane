@@ -368,6 +368,9 @@ class FitState extends FitCore
     widgetOpacity = ((data['wOpacity'] as num?) ?? 35).toInt().clamp(0, 100);
     muscleTune = data['mTune'] as bool? ?? true;
     voiceCoach = data['voice'] as bool? ?? false;
+    final spoken = data['voiceLang'] as String?;
+    voiceLang = spoken != null && appLanguages.contains(spoken) ? spoken : null;
+    voiceLanguage = voiceLang;
     nfcTag = data['nfc'] as bool? ?? false;
     final every = (data['deload'] as num?)?.toInt() ?? 0;
     deloadEvery = SettingsState.deloadChoices.contains(every) ? every : 0;
@@ -392,6 +395,16 @@ class FitState extends FitCore
     holdStep
       ..clear()
       ..addAll(((data['holdStep'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as num).toInt().clamp(0, 60))));
+    warmupRamp = [
+      for (final r in (data['warmupRamp'] as List?) ?? const [])
+        if (r is List && r.length == 2 && r[0] is num && r[1] is num)
+          ((r[0] as num).toInt().clamp(20, 95), (r[1] as num).toInt().clamp(1, 20))
+    ];
+    if (warmupRamp.isEmpty) warmupRamp = kWarmupRamp;
+    repHold
+      ..clear()
+      ..addAll(((data['repHold'] as Map?) ?? const {})
           .map((k, v) => MapEntry(k as String, (v as num).toInt().clamp(0, 60))));
     progressRules
       ..clear()
@@ -674,6 +687,7 @@ class FitState extends FitCore
         if (widgetOpacity != 35) 'wOpacity': widgetOpacity,
         if (!muscleTune) 'mTune': false,
         if (voiceCoach) 'voice': true,
+        if (voiceLang != null) 'voiceLang': voiceLang,
         if (nfcTag) 'nfc': true,
         if (deloadEvery > 0) 'deload': deloadEvery,
         if (deloadFrom != null) 'deloadFrom': deloadFrom!.toIso8601String(),
@@ -743,6 +757,8 @@ class FitState extends FitCore
         if (groupNames.isNotEmpty) 'groupNames': groupNames,
         'progress': progressStep,
         if (holdStep.isNotEmpty) 'holdStep': holdStep,
+        if (repHold.isNotEmpty) 'repHold': repHold,
+        if (customRamp) 'warmupRamp': [for (final r in warmupRamp) [r.$1, r.$2]],
         if (progressRules.isNotEmpty)
           'progressRules': progressRules.map((k, v) => MapEntry(k, v.toJson())),
         'warmup': autoWarmup.toList(),
@@ -892,6 +908,8 @@ class FitState extends FitCore
     groupNames.clear();
     progressStep.clear();
     holdStep.clear();
+    repHold.clear();
+    warmupRamp = kWarmupRamp;
     progressRules.clear();
     autoWarmup.clear();
     noSuggest.clear();
