@@ -10,6 +10,7 @@ import '../models/live_session.dart';
 import '../models/workout.dart';
 import '../services/librepods_hrm.dart';
 import '../services/heart_rate.dart';
+import '../services/motion.dart';
 import '../services/peer_link.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -1325,6 +1326,28 @@ class SessionScreen extends StatelessWidget {
         },
       );
 
+  // Live workout steps (own sensor or watch).
+  Widget _liveSteps(GymColors gc) => ListenableBuilder(
+        listenable: Listenable.merge([Motion.instance.steps, Motion.peer.steps]),
+        builder: (_, _) {
+          final n = fit.workoutSteps;
+          return n == null
+              ? const SizedBox.shrink()
+              : Semantics(
+                  label: t.stepsCount(n),
+                  excludeSemantics: true,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 12),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(PhosphorIconsRegular.footprints, size: 15, color: gc.textSecondary),
+                      const SizedBox(width: 6),
+                      RollingText('$n', style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
+                    ]),
+                  ),
+                );
+        },
+      );
+
   Widget _peerLinked(GymColors gc) => ValueListenableBuilder<bool>(
         valueListenable: PeerLink.instance.connected,
         builder: (_, linked, _) => linked
@@ -1372,6 +1395,7 @@ class SessionScreen extends StatelessWidget {
         Row(children: [
           _peerLinked(gc),
           _liveBpm(gc),
+          _liveSteps(gc),
           _ticking(() => RollingText(fit.elapsedLabel,
               style: AppTheme.f(18,
                   weight: FontWeight.w700, color: fit.sessionPaused ? gc.textSecondary : gc.text))),
@@ -2381,6 +2405,24 @@ class SessionScreen extends StatelessWidget {
                       ],
                     ],
                   ),
+                ),
+              ),
+            ],
+            if ((fit.filedSession?.steps ?? 0) > 0) ...[
+              const SizedBox(height: 10),
+              Rise(
+                index: 1,
+                child: SoftCard(
+                  radius: 16,
+                  padding: const EdgeInsets.all(14),
+                  child: Row(children: [
+                    Icon(PhosphorIconsRegular.footprints, size: 18, color: gc.textSecondary),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: FitText(t.stepsCount(fit.filedSession!.steps!),
+                          style: AppTheme.f(18, weight: FontWeight.w700, color: gc.text)),
+                    ),
+                  ]),
                 ),
               ),
             ],

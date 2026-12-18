@@ -507,6 +507,12 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
+                    onTap: fit.toggleAutoFinish,
+                    child: _prefRow(gc, PhosphorIconsRegular.flagCheckered, t.autoFinish,
+                        TinySwitch(on: fit.autoFinish), hint: t.autoFinishHint),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: fit.toggleAutoHold,
                     child: _prefRow(gc, PhosphorIconsRegular.hourglassMedium, t.autoHold,
                         TinySwitch(on: fit.autoHold), hint: t.autoHoldHint),
@@ -1117,6 +1123,7 @@ class SettingsScreen extends StatelessWidget {
         if (NfcTags.available) (t.nfcRow, PhosphorIconsRegular.contactlessPayment),
         if (QuickTiles.available) (t.qsRow, PhosphorIconsRegular.squaresFour),
         (t.autoAdvance, PhosphorIconsRegular.skipForward),
+        (t.autoFinish, PhosphorIconsRegular.flagCheckered),
         (t.autoHold, PhosphorIconsRegular.hourglassMedium),
         (t.countdownSetting, PhosphorIconsRegular.timer),
         (t.keepScreenOn, PhosphorIconsRegular.sun),

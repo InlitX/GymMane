@@ -47,6 +47,7 @@
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
     <uses-feature android:name="android.software.companion_device_setup" android:required="false"/>
     <uses-feature android:name="android.hardware.sensor.heartrate" android:required="false"/>
+    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false"/>
 
     <application
         android:label="GymMane+"

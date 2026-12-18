@@ -101,6 +101,30 @@ Both devices need GymMane+ from the same release. Details:
 - On the phone, with Health Connect writing turned on, the workout is written
   with its active calories, including workouts that arrive from the watch.
 
+## Cardio, steps and finishing
+
+- **Track a cardio set on the watch:** on a walk, run, treadmill, bike,
+  elliptical, rowing or stairs set, tap **Track**. Time, steps and distance
+  are measured live; **Stop** writes them into the set, where you can still
+  adjust them before **Set done**.
+  - While tracking, the watch's Health Services exercise switches to that
+    activity (walking, treadmill running, stationary bike, …), so the watch
+    measures the distance itself when it can; heart rate and calories keep
+    going.
+  - Otherwise the distance is estimated from your steps and height (walking
+    and running only).
+  - GPS is not used.
+- **Steps:** the steps of the workout are counted with the step counter and
+  shown on the watch (under the header) and on the phone (next to the heart
+  rate). They are stored with the workout and shown in the summary, the
+  history and the workout view. The phone uses the larger of its own count
+  and the watch's.
+- **Finish automatically** (Settings, on both devices): on by default, as in
+  the original. Turn it off to keep the workout open after the last set, to
+  adjust a value or add something, and finish it yourself with "Finish
+  workout".
+- Spec: [CARDIO_STEPS.md](CARDIO_STEPS.md).
+
 ## Signing
 
 APKs are signed with the fork's own key, kept in the repository secrets

@@ -121,6 +121,10 @@ class WorkoutSession {
   int? lastDoneElapsed;
   String? liveId;
 
+  /// Stable identity of the workout: the live id, which survives the copies
+  /// made when the other device's changes are applied, else this object.
+  Object get liveKey => liveId ?? this;
+
   int? get restRemaining {
     final frozen = restFrozen;
     if (frozen != null) return frozen;

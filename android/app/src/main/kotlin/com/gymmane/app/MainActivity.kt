@@ -239,6 +239,7 @@ class MainActivity : FlutterActivity() {
         StoryBridge.attach(this, MethodChannel(messenger, StoryBridge.CHANNEL))
         ShakeBridge.attach(this, MethodChannel(messenger, ShakeBridge.CHANNEL))
         HeartBridge.attach(this, MethodChannel(messenger, HeartBridge.CHANNEL))
+        MotionBridge.attach(this, MethodChannel(messenger, MotionBridge.CHANNEL))
         StrapBridge.attach(this, MethodChannel(messenger, StrapBridge.CHANNEL))
         PeerBridge.attach(this, MethodChannel(messenger, PeerBridge.CHANNEL))
 
@@ -357,6 +358,7 @@ class MainActivity : FlutterActivity() {
         if (HealthBridge.onPermissionResult(requestCode, grantResults)) return
         if (WatchLinkBridge.onPermissionResult(requestCode, grantResults)) return
         if (HeartBridge.onPermissionResult(requestCode, grantResults)) return
+        if (MotionBridge.onPermissionResult(requestCode, grantResults)) return
         if (StrapBridge.onPermissionResult(requestCode, grantResults)) return
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
@@ -384,6 +386,7 @@ class MainActivity : FlutterActivity() {
         NfcBridge.detach(this)
         WatchLinkBridge.detach()
         PeerBridge.detach()
+        MotionBridge.detach(this)
         HealthBridge.channel = null
         keepEngine = LiveNotifier.anyActive
         if (keepEngine) kept = flutterEngine else LiveNotifier.all.forEach { it.dart = null }

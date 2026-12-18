@@ -39,6 +39,7 @@ import '../services/health_metrics.dart';
 import '../services/health_steps.dart';
 import '../services/local_store.dart';
 import '../services/media_store.dart';
+import '../services/motion.dart';
 import '../services/merged_ids.dart';
 import '../services/notif_sound.dart';
 import '../services/progress_reminder.dart';

@@ -36,6 +36,12 @@ object HeartBridge {
                     stop(activity)
                     result.success(null)
                 }
+                "activity" -> {
+                    // Argument is the kind string (a {"kind": ...} map is also accepted).
+                    val args = call.arguments
+                    val kind = (args as? String) ?: (args as? Map<*, *>)?.get("kind") as? String ?: "strength"
+                    HealthServicesHeart.activity(activity, kind) { ok -> result.success(ok) }
+                }
                 else -> result.notImplemented()
             }
         }
