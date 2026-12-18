@@ -598,7 +598,11 @@ class _WearBpm extends StatelessWidget {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             if (!fit.wearHeart) ...[
               const SizedBox(width: 8),
-              Text(t.wearHeartOff, style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary)),
+              Semantics(
+                label: t.wearHeartOff,
+                excludeSemantics: true,
+                child: Icon(PhosphorIconsRegular.heartBreak, size: 11, color: gc.warn),
+              ),
             ] else if (bpm == null) ...[
               const SizedBox(width: 8),
               Icon(PhosphorIconsFill.heart, size: 10, color: gc.textTertiary),
@@ -1146,23 +1150,28 @@ class WearSession extends StatelessWidget {
             onTap: fit.toggleSessionPause,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 10),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Text('${exIdx + 1}/${s.exercises.length}',
-                    style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
-                Container(
-                  width: 3,
-                  height: 3,
-                  margin: const EdgeInsets.symmetric(horizontal: 7),
-                  decoration: BoxDecoration(color: gc.textTertiary, shape: BoxShape.circle),
-                ),
-                Icon(fit.sessionPaused ? PhosphorIconsFill.play : PhosphorIconsFill.pause,
-                    size: 10, color: fit.sessionPaused ? gc.warn : gc.textTertiary),
-                const SizedBox(width: 4),
-                Text(fit.elapsedLabel,
-                    style: AppTheme.f(12,
-                        weight: FontWeight.w700, color: fit.sessionPaused ? gc.warn : gc.textSecondary)),
-                const _WearBpm(),
-              ]),
+              // Scales down instead of overflowing when the heart rate and
+              // phone icons are added on a small round screen.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Text('${exIdx + 1}/${s.exercises.length}',
+                      style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
+                  Container(
+                    width: 3,
+                    height: 3,
+                    margin: const EdgeInsets.symmetric(horizontal: 7),
+                    decoration: BoxDecoration(color: gc.textTertiary, shape: BoxShape.circle),
+                  ),
+                  Icon(fit.sessionPaused ? PhosphorIconsFill.play : PhosphorIconsFill.pause,
+                      size: 10, color: fit.sessionPaused ? gc.warn : gc.textTertiary),
+                  const SizedBox(width: 4),
+                  Text(fit.elapsedLabel,
+                      style: AppTheme.f(12,
+                          weight: FontWeight.w700, color: fit.sessionPaused ? gc.warn : gc.textSecondary)),
+                  const _WearBpm(),
+                ]),
+              ),
             ),
           ),
         ),

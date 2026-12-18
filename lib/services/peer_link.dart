@@ -44,7 +44,6 @@ class PeerLink with WidgetsBindingObserver {
   int _loggedUntil = 0;
 
   final List<List<int>> _hrBuffer = [];
-  Timer? _hrTimer;
   int _hrAt = 0;
 
   @visibleForTesting
@@ -81,7 +80,7 @@ class PeerLink with WidgetsBindingObserver {
     if (samples is List) {
       for (final pair in samples) {
         if (pair is List && pair.length >= 2) {
-          target.add((pair[1] as num).toInt(), at: (pair[0] as num).toInt());
+          target.feed((pair[1] as num).toInt(), at: (pair[0] as num).toInt());
           count++;
         }
       }
@@ -119,9 +118,9 @@ class PeerLink with WidgetsBindingObserver {
 
     if (_watch) {
       HeartRate.instance.onSample = _bufferSample;
-      _hrTimer = Timer.periodic(const Duration(seconds: 2), (_) => _flushHeart());
+      Timer.periodic(const Duration(seconds: 2), (_) => _flushHeart());
     } else {
-      _hrTimer = Timer.periodic(const Duration(seconds: 5), (_) => _checkHeartLost());
+      Timer.periodic(const Duration(seconds: 5), (_) => _checkHeartLost());
     }
 
     await _refreshPeers();

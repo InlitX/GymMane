@@ -5,10 +5,10 @@ import 'package:gymmane/models/heart_summary.dart';
 class HeartRate {
   HeartRate._(String name) : _channel = MethodChannel(name) {
     _channel.setMethodCallHandler((call) async {
-      if (call.method == 'bpm') add((call.arguments as num).toInt());
+      if (call.method == 'bpm') feed((call.arguments as num).toInt());
       if (call.method == 'hrs') {
         for (final pair in (call.arguments as List).cast<List<Object?>>()) {
-          add((pair[1] as num).toInt(), at: (pair[0] as num).toInt());
+          feed((pair[1] as num).toInt(), at: (pair[0] as num).toInt());
         }
       }
       if (call.method == 'kcal' && _owner != null) _kcal = (call.arguments as num).toDouble();
@@ -50,7 +50,11 @@ class HeartRate {
   }
 
   @visibleForTesting
-  void add(int value, {int? at}) {
+  void add(int value, {int? at}) => feed(value, at: at);
+
+  /// A reading measured at [at] (epoch ms), or now. Readings outside
+  /// 30–240 bpm are ignored.
+  void feed(int value, {int? at}) {
     if (value < 30 || value > 240) return;
     bpm.value = value;
     if (_owner != null) {
