@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import androidx.health.services.client.ExerciseUpdateCallback
 import androidx.health.services.client.HealthServices
@@ -58,7 +59,7 @@ object HealthServicesHeart {
     fun start(
         context: Context,
         calories: Boolean,
-        onBpm: (Int) -> Unit,
+        onSamples: (List<List<Long>>) -> Unit,
         onKcal: (Double) -> Unit,
         onLost: () -> Unit,
         done: (Boolean) -> Unit,
@@ -76,7 +77,7 @@ object HealthServicesHeart {
                 } else if (info.exerciseTrackedStatus == OTHER_APP_IN_PROGRESS) {
                     done(false)
                 } else {
-                    loadCapabilities(context, my, calories, onBpm, onKcal, onLost, done)
+                    loadCapabilities(context, my, calories, onSamples, onKcal, onLost, done)
                 }
             }
         } catch (e: Throwable) {
@@ -88,7 +89,7 @@ object HealthServicesHeart {
         context: Context,
         my: Int,
         calories: Boolean,
-        onBpm: (Int) -> Unit,
+        onSamples: (List<List<Long>>) -> Unit,
         onKcal: (Double) -> Unit,
         onLost: () -> Unit,
         done: (Boolean) -> Unit,
@@ -100,7 +101,7 @@ object HealthServicesHeart {
                 if (my != token || chosen == null) {
                     done(false)
                 } else {
-                    begin(context, my, chosen, onBpm, onKcal, onLost, done)
+                    begin(context, my, chosen, onSamples, onKcal, onLost, done)
                 }
             }
         } catch (e: Throwable) {
@@ -112,12 +113,12 @@ object HealthServicesHeart {
         context: Context,
         my: Int,
         chosen: Plan,
-        onBpm: (Int) -> Unit,
+        onSamples: (List<List<Long>>) -> Unit,
         onKcal: (Double) -> Unit,
         onLost: () -> Unit,
         done: (Boolean) -> Unit,
     ) {
-        val cb = makeCallback(onBpm, onKcal, onLost)
+        val cb = makeCallback(onSamples, onKcal, onLost)
         try {
             val client = HealthServices.getClient(context).exerciseClient
             val config = ExerciseConfig.builder(chosen.type)
@@ -196,7 +197,7 @@ object HealthServicesHeart {
     }
 
     private fun makeCallback(
-        onBpm: (Int) -> Unit,
+        onSamples: (List<List<Long>>) -> Unit,
         onKcal: (Double) -> Unit,
         onLost: () -> Unit,
     ): ExerciseUpdateCallback = object : ExerciseUpdateCallback {
@@ -206,14 +207,15 @@ object HealthServicesHeart {
 
         override fun onExerciseUpdateReceived(update: ExerciseUpdate) {
             val samples = update.latestMetrics.getData(DataType.HEART_RATE_BPM)
-            val values = ArrayList<Int>()
+            val boot = System.currentTimeMillis() - SystemClock.elapsedRealtime()
+            val values = ArrayList<List<Long>>()
             for (sample in samples) {
-                val bpm = Math.round(sample.value).toInt()
-                if (bpm > 0) values.add(bpm)
+                val bpm = Math.round(sample.value)
+                if (bpm > 0) values.add(listOf(boot + sample.timeDurationFromBoot.toMillis(), bpm))
             }
             val kcal = update.latestMetrics.getData(DataType.CALORIES_TOTAL)?.total
             main.post {
-                for (bpm in values) onBpm(bpm)
+                if (values.isNotEmpty()) onSamples(values)
                 if (kcal != null && kcal > 0.0 && kcal != lastKcal) {
                     lastKcal = kcal
                     onKcal(kcal)

@@ -6,6 +6,11 @@ class HeartRate {
   HeartRate._(String name) : _channel = MethodChannel(name) {
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'bpm') add((call.arguments as num).toInt());
+      if (call.method == 'hrs') {
+        for (final pair in (call.arguments as List).cast<List<Object?>>()) {
+          add((pair[1] as num).toInt(), at: (pair[0] as num).toInt());
+        }
+      }
       if (call.method == 'kcal' && _owner != null) _kcal = (call.arguments as num).toDouble();
       if (call.method == 'lost') bpm.value = null;
     });

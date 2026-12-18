@@ -181,6 +181,26 @@ void main() {
     heart.reset();
   });
 
+  test('heart rate batches keep the time each beat was measured', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final heart = HeartRate.instance..reset();
+    await heart.sync(owner: Object(), live: true, allowed: true);
+    await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.handlePlatformMessage(
+        'gymmane/heart',
+        const StandardMethodCodec().encodeMethodCall(const MethodCall('hrs', [
+          [1000, 100],
+          [2000, 110],
+          [3000, 20],
+          [4000, 120],
+        ])),
+        (_) {});
+    final summary = heart.summary!;
+    expect(summary.samples.map((x) => x.at), [1000, 2000, 4000]);
+    expect(summary.avg, 110);
+    expect(heart.bpm.value, 120);
+    heart.reset();
+  });
+
   test('the heart rate switch on the watch is saved', () {
     expect(fit.wearHeart, isTrue);
     fit.setWearHeart(false);
