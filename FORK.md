@@ -47,6 +47,24 @@ Con GymMane+ en el reloj no hace falta iniciar el entreno también en la app de
 Ejercicio del reloj; si lo haces, Health Connect tendrá dos entrenos
 superpuestos.
 
+## Pulso y calorías
+
+- En el reloj, el pulso se mide con **Health Services** de Wear OS dentro de
+  un servicio en primer plano, así sigue midiendo con la pantalla apagada. Si
+  Health Services no está o falla, usa el sensor como el original.
+- Al empezar el primer entreno en el reloj, GymMane+ pide el permiso de pulso
+  y el de **actividad física**. El de actividad física habilita las calorías
+  que calcula el reloj; sin él se estiman con tu pulso.
+- Al terminar se guarda la serie de pulso (cada 10 s) y las **calorías
+  activas** del entreno y de cada ejercicio:
+  - con el total del reloj menos tu gasto en reposo, o
+  - con tu pulso (ecuación de Keytel), edad, sexo y peso, menos el gasto en
+    reposo (Mifflin-St Jeor).
+- Se ven en el resumen al terminar, en el historial y en cada ejercicio, y
+  cuentan en "Sumar lo quemado" de nutrición en lugar de la estimación fija.
+- En el teléfono, con la escritura en Health Connect activada, el entreno se
+  escribe con sus calorías activas, también los que llegan del reloj.
+
 ## Firma
 
 Los APK se firman con una clave propia guardada en los secretos del
