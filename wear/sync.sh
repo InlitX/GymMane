@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-WATCH_DIR=/sdcard/Android/data/com.gymmane.app/files/sync
+WATCH_DIR=/sdcard/Android/data/com.gymmane.app.plus/files/sync
 PREFIX=gymmane-auto-
 
 if [ $# -lt 1 ] || [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
@@ -35,7 +35,7 @@ if [ -z "$SERIAL" ]; then
   fi
 fi
 
-adb_ shell pm path com.gymmane.app >/dev/null 2>&1 || { echo "GymMane is not installed on that device."; exit 1; }
+adb_ shell pm path com.gymmane.app.plus >/dev/null 2>&1 || { echo "GymMane is not installed on that device."; exit 1; }
 adb_ shell mkdir -p "$WATCH_DIR"
 
 if [ -d "$SOURCE" ]; then

@@ -4,7 +4,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$watchDir = '/sdcard/Android/data/com.gymmane.app/files/sync'
+$watchDir = '/sdcard/Android/data/com.gymmane.app.plus/files/sync'
 $prefix = 'gymmane-auto-'
 
 if (-not $Source -or $Source -in '-h', '--help') {
@@ -37,7 +37,7 @@ if (-not $Serial) {
   }
 }
 
-$installed = Invoke-Adb shell pm path com.gymmane.app 2>$null
+$installed = Invoke-Adb shell pm path com.gymmane.app.plus 2>$null
 if (-not $installed) { Write-Host 'GymMane is not installed on that device.'; exit 1 }
 Invoke-Adb shell mkdir -p $watchDir | Out-Null
 

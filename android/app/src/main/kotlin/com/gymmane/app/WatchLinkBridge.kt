@@ -27,10 +27,10 @@ import java.util.concurrent.TimeUnit
 object WatchLinkBridge {
     const val CHANNEL = "gymmane/watchlink"
     private const val REQUEST_CODE = 4391
-    private const val NAME = "GymMane"
+    private const val NAME = "GymMane+"
     private const val MAX = 48 * 1024 * 1024
-    private val SECURE: UUID = UUID.fromString("6a0f3c1e-5b7d-4e2a-9c41-8d2f7b1e6a53")
-    private val OPEN: UUID = UUID.fromString("6a0f3c1e-5b7d-4e2a-9c41-8d2f7b1e6a54")
+    private val SECURE: UUID = UUID.fromString("9ad2a378-c9eb-4b60-b27d-57d5b5982a42")
+    private val OPEN: UUID = UUID.fromString("9ad2a378-c9eb-4b60-b27d-57d5b5982a43")
     private val main = Handler(Looper.getMainLooper())
     private var channel: MethodChannel? = null
     private var pending: MethodChannel.Result? = null
