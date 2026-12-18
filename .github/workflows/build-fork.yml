@@ -34,6 +34,7 @@ env:
 jobs:
   build:
     name: Build APK
+    needs: checks
     if: github.repository != 'InlitX/GymMane'
     runs-on: ubuntu-latest
     env:
@@ -166,8 +167,25 @@ jobs:
       - name: Generate translations
         run: flutter gen-l10n
 
+      # On failure the first errors are re-printed as a workflow annotation,
+      # which the public API exposes without signing in.
       - name: Analyze
-        run: flutter analyze --no-fatal-infos
+        run: |
+          set -o pipefail
+          if ! flutter analyze --no-fatal-infos 2>&1 | tee analyze.txt; then
+            msg=$(grep -E '^ *(error|warning) ' analyze.txt | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            [ -n "$msg" ] || msg=$(tail -25 analyze.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=flutter analyze::${msg}"
+            exit 1
+          fi
 
       - name: Test
-        run: flutter test
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          if ! flutter test --reporter expanded 2>&1 | tee test.txt; then
+            msg=$(grep -E '\[E\]|Expected:|Actual:|Error:|error:|Failed to load' test.txt | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            [ -n "$msg" ] || msg=$(tail -25 test.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=flutter test::${msg}"
+            exit 1
+          fi
