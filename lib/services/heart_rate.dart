@@ -5,10 +5,10 @@ import 'package:gymmane/models/heart_summary.dart';
 class HeartRate {
   HeartRate._(String name) : _channel = MethodChannel(name) {
     _channel.setMethodCallHandler((call) async {
-      if (call.method == 'bpm') add((call.arguments as num).toInt());
+      if (call.method == 'bpm') feed((call.arguments as num).toInt());
       if (call.method == 'hrs') {
         for (final pair in (call.arguments as List).cast<List<Object?>>()) {
-          add((pair[1] as num).toInt(), at: (pair[0] as num).toInt());
+          feed((pair[1] as num).toInt(), at: (pair[0] as num).toInt());
         }
       }
       if (call.method == 'kcal' && _owner != null) _kcal = (call.arguments as num).toDouble();
@@ -18,6 +18,7 @@ class HeartRate {
 
   static final HeartRate instance = HeartRate._('gymmane/heart');
   static final HeartRate strap = HeartRate._('gymmane/strap');
+  static final HeartRate peer = HeartRate._('gymmane/peer_heart');
 
   final MethodChannel _channel;
 
@@ -29,11 +30,38 @@ class HeartRate {
   bool _asking = false;
   Object? _deniedFor;
 
+  void Function(HeartSample sample)? onSample;
+
+  double? get kcal => _kcal;
+
+  bool ownedBy(Object? owner) => owner != null && identical(owner, _owner);
+
+  void own(Object? owner) {
+    if (identical(owner, _owner)) return;
+    if (owner != null) {
+      _samples.clear();
+      _kcal = null;
+    }
+    _owner = owner;
+  }
+
+  void setKcal(double value) {
+    if (_owner != null) _kcal = value;
+  }
+
   @visibleForTesting
-  void add(int value, {int? at}) {
+  void add(int value, {int? at}) => feed(value, at: at);
+
+  /// A reading measured at [at] (epoch ms), or now. Readings outside
+  /// 30–240 bpm are ignored.
+  void feed(int value, {int? at}) {
     if (value < 30 || value > 240) return;
     bpm.value = value;
-    if (_owner != null) _samples.add(HeartSample(at ?? DateTime.now().millisecondsSinceEpoch, value));
+    if (_owner != null) {
+      final sample = HeartSample(at ?? DateTime.now().millisecondsSinceEpoch, value);
+      _samples.add(sample);
+      onSample?.call(sample);
+    }
   }
 
   ({int avg, int max})? get stats {

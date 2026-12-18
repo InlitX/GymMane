@@ -10,6 +10,7 @@ import '../l10n/l10n.dart';
 import '../models/live_session.dart';
 import '../models/workout.dart';
 import '../services/heart_rate.dart';
+import '../services/peer_link.dart';
 import '../services/screen_awake.dart';
 import '../services/watch_link.dart';
 import '../state/fit_state.dart';
@@ -584,22 +585,46 @@ class _WearBpm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return ValueListenableBuilder<int?>(
-      valueListenable: HeartRate.instance.bpm,
-      builder: (context, bpm, _) => AnimatedSize(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutCubic,
-        child: bpm == null
-            ? const SizedBox.shrink()
-            : Row(mainAxisSize: MainAxisSize.min, children: [
-                const SizedBox(width: 8),
-                Icon(PhosphorIconsFill.heart, size: 10, color: gc.textTertiary),
-                const SizedBox(width: 3),
-                Text('$bpm',
-                    style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)
-                        .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
-              ]),
-      ),
+    return ListenableBuilder(
+      listenable: Listenable.merge([fit, HeartRate.instance.bpm, PeerLink.instance.connected]),
+      builder: (context, _) {
+        final bpm = HeartRate.instance.bpm.value;
+        final linked = PeerLink.instance.connected.value;
+        final tabular = AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)
+            .copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+        return AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (!fit.wearHeart) ...[
+              const SizedBox(width: 8),
+              Semantics(
+                label: t.wearHeartOff,
+                excludeSemantics: true,
+                child: Icon(PhosphorIconsRegular.heartBreak, size: 11, color: gc.warn),
+              ),
+            ] else if (bpm == null) ...[
+              const SizedBox(width: 8),
+              Icon(PhosphorIconsFill.heart, size: 10, color: gc.textTertiary),
+              const SizedBox(width: 3),
+              Text('--', style: tabular.copyWith(color: gc.textTertiary)),
+            ] else ...[
+              const SizedBox(width: 8),
+              Icon(PhosphorIconsFill.heart, size: 10, color: gc.textTertiary),
+              const SizedBox(width: 3),
+              Text('$bpm', style: tabular),
+            ],
+            if (linked) ...[
+              const SizedBox(width: 8),
+              Semantics(
+                label: t.peerPhoneLinked,
+                excludeSemantics: true,
+                child: Icon(PhosphorIconsRegular.deviceMobile, size: 11, color: gc.textTertiary),
+              ),
+            ],
+          ]),
+        );
+      },
     );
   }
 }
@@ -1125,23 +1150,28 @@ class WearSession extends StatelessWidget {
             onTap: fit.toggleSessionPause,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 10),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Text('${exIdx + 1}/${s.exercises.length}',
-                    style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
-                Container(
-                  width: 3,
-                  height: 3,
-                  margin: const EdgeInsets.symmetric(horizontal: 7),
-                  decoration: BoxDecoration(color: gc.textTertiary, shape: BoxShape.circle),
-                ),
-                Icon(fit.sessionPaused ? PhosphorIconsFill.play : PhosphorIconsFill.pause,
-                    size: 10, color: fit.sessionPaused ? gc.warn : gc.textTertiary),
-                const SizedBox(width: 4),
-                Text(fit.elapsedLabel,
-                    style: AppTheme.f(12,
-                        weight: FontWeight.w700, color: fit.sessionPaused ? gc.warn : gc.textSecondary)),
-                const _WearBpm(),
-              ]),
+              // Scales down instead of overflowing when the heart rate and
+              // phone icons are added on a small round screen.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Text('${exIdx + 1}/${s.exercises.length}',
+                      style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
+                  Container(
+                    width: 3,
+                    height: 3,
+                    margin: const EdgeInsets.symmetric(horizontal: 7),
+                    decoration: BoxDecoration(color: gc.textTertiary, shape: BoxShape.circle),
+                  ),
+                  Icon(fit.sessionPaused ? PhosphorIconsFill.play : PhosphorIconsFill.pause,
+                      size: 10, color: fit.sessionPaused ? gc.warn : gc.textTertiary),
+                  const SizedBox(width: 4),
+                  Text(fit.elapsedLabel,
+                      style: AppTheme.f(12,
+                          weight: FontWeight.w700, color: fit.sessionPaused ? gc.warn : gc.textSecondary)),
+                  const _WearBpm(),
+                ]),
+              ),
             ),
           ),
         ),

@@ -3303,5 +3303,8 @@
   "kcalByWatch": "Medidas por el reloj",
   "kcalByHeart": "Según tu pulso",
   "kcalApprox": "≈ {kcal} kcal",
-  "@kcalApprox": {"placeholders": {"kcal": {"type": "int"}}}
+  "@kcalApprox": {"placeholders": {"kcal": {"type": "int"}}},
+  "peerWatchLinked": "Reloj conectado",
+  "peerPhoneLinked": "Teléfono conectado",
+  "wearHeartOff": "Pulso apagado"
 }

@@ -25,9 +25,12 @@ updates its row in this table.
 | 8 | Nutrition: burned calories use measured calories | [`b0b9e47`](https://github.com/fernando-pcg/GymMane/commit/b0b9e47) | ✓ | pending |
 | 9 | Calories on the finish screen, history and each exercise | [`b0b9e47`](https://github.com/fernando-pcg/GymMane/commit/b0b9e47) | ✓ | pending |
 | 10 | MCP: max heart rate and active calories | [`b0b9e47`](https://github.com/fernando-pcg/GymMane/commit/b0b9e47) | ✓ | — |
-| 11 | Real time of each watch heart-rate sample | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | — | pending |
-| 12 | Pull requests build and test, without a release | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | — | — |
-| 13 | Documentation in English | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | — | — |
+| 11 | Real time of each watch heart-rate sample | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | ✓ | pending |
+| 12 | Pull requests build and test, without a release | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | ✓ | — |
+| 13 | Documentation in English | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | ✓ | — |
+| 14 | Live phone ↔ watch workout sync, always connected | this PR | — | pending |
+| 15 | Watch heart rate shown live on the phone | this PR | — | pending |
+| 16 | Heart-rate and connection status on the session screens | this PR | — | pending |
 
 ## Details
 
@@ -127,3 +130,31 @@ updates its row in this table.
 ### 13. Documentation in English
 - `FORK.md`, `IMPROVEMENTS.md` (formerly `MEJORAS.md`), the workflow comments
   and job names, and the release notes are in English.
+
+### 14. Live phone ↔ watch workout sync, always connected
+- Uses the Wear OS Data Layer (`play-services-wearable`), which the system
+  keeps connected between the phone and the watch and which wakes the app
+  when a message arrives. Spec: [PEER_SYNC.md](PEER_SYNC.md).
+- Starting a workout on either device opens it on the other; ticking sets,
+  rest, the current exercise, pause and finishing are mirrored within about a
+  second. The finished workout reaches the other device's history right away.
+- Snapshots carry relative times (elapsed, rest left), so clock differences
+  between devices do not matter; a Lamport revision keeps the latest change
+  and stops echoes.
+- If the other app is closed, a notification ("Workout in progress") opens it
+  and it catches up from the stored latest state.
+- Native: `PeerBridge.kt`, `PeerListenerService.kt`; Dart:
+  `lib/services/peer_link.dart`, `FitState.peerSnapshot`/`applyPeerSnapshot`/
+  `endPeerSession`/`upsertPeerLogged`. The Bluetooth RFCOMM sync of history
+  and routines is unchanged.
+
+### 15. Watch heart rate on the phone
+- While a workout runs, the watch streams its heart-rate samples (with their
+  measurement times) and its calories to the phone every ~2 s. The phone shows
+  them live and files them when it finishes the workout.
+
+### 16. Status on the session screens
+- Phone: a watch icon while the watch is connected.
+- Watch: a phone icon while the phone is connected, and a visible heart-rate
+  state ("Heart rate off" when the setting is off, "♥ --" while searching).
+

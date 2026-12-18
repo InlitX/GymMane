@@ -454,3 +454,6 @@ kcalSession
 kcalByWatch
 kcalByHeart
 kcalApprox
+peerWatchLinked
+peerPhoneLinked
+wearHeartOff

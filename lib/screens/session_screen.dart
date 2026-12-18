@@ -10,6 +10,7 @@ import '../models/live_session.dart';
 import '../models/workout.dart';
 import '../services/librepods_hrm.dart';
 import '../services/heart_rate.dart';
+import '../services/peer_link.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -1304,9 +1305,9 @@ class SessionScreen extends StatelessWidget {
   }
 
   Widget _liveBpm(GymColors gc) => ListenableBuilder(
-        listenable: Listenable.merge([HeartRate.strap.bpm, LiveHeartRate.bpm]),
+        listenable: Listenable.merge([HeartRate.strap.bpm, HeartRate.peer.bpm, LiveHeartRate.bpm]),
         builder: (_, _) {
-          final bpm = HeartRate.strap.bpm.value ?? LiveHeartRate.bpm.value;
+          final bpm = HeartRate.strap.bpm.value ?? HeartRate.peer.bpm.value ?? LiveHeartRate.bpm.value;
           return bpm == null
             ? const SizedBox.shrink()
             : Semantics(
@@ -1322,6 +1323,19 @@ class SessionScreen extends StatelessWidget {
                 ),
               );
         },
+      );
+
+  Widget _peerLinked(GymColors gc) => ValueListenableBuilder<bool>(
+        valueListenable: PeerLink.instance.connected,
+        builder: (_, linked, _) => linked
+            ? Tooltip(
+                message: t.peerWatchLinked,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 10),
+                  child: Icon(PhosphorIconsRegular.watch, size: 15, color: gc.textSecondary),
+                ),
+              )
+            : const SizedBox.shrink(),
       );
 
   Widget _liveBar(GymColors gc, bool locked) {
@@ -1356,6 +1370,7 @@ class SessionScreen extends StatelessWidget {
             ]),
           ),
         Row(children: [
+          _peerLinked(gc),
           _liveBpm(gc),
           _ticking(() => RollingText(fit.elapsedLabel,
               style: AppTheme.f(18,

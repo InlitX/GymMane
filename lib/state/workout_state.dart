@@ -843,6 +843,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     sessionLocked = false;
     countdownUntil = startCountdown && !s.manual ? DateTime.now().add(countdownLength) : null;
     _startTicking(from: countdownUntil);
+    s.liveId ??= _newLiveId();
     session = s;
     for (final e in s.exercises) {
       syncSides(e);
@@ -2976,6 +2977,99 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     notifyListeners();
   }
 
+  static String _newLiveId() {
+    final r = math.Random.secure();
+    return List.generate(16, (_) => r.nextInt(16).toRadixString(16)).join();
+  }
+
+  Map<String, dynamic>? peerSnapshot() {
+    final s = session;
+    if (s == null || s.complete || s.manual) return null;
+    s.liveId ??= _newLiveId();
+    return {
+      'lid': s.liveId,
+      'session': s.toJson(),
+      'elapsed': sessionElapsed,
+      'paused': sessionPaused,
+      'restLeft': s.restRemaining,
+    };
+  }
+
+  bool applyPeerSnapshot(Map<String, dynamic> snap) {
+    final WorkoutSession incoming;
+    try {
+      incoming = WorkoutSession.fromJson((snap['session'] as Map).cast<String, dynamic>());
+    } catch (_) {
+      return false;
+    }
+    incoming.liveId ??= snap['lid'] as String?;
+    final local = session;
+    if (local != null && !local.complete && local.liveId != incoming.liveId) return false;
+    final fresh = local == null || local.liveId != incoming.liveId;
+    final elapsed = (snap['elapsed'] as num?)?.toInt() ?? 0;
+    final paused = snap['paused'] == true;
+    final restLeft = (snap['restLeft'] as num?)?.toInt();
+    _restTimer?.cancel();
+    _advanceTimer?.cancel();
+    _holdTimer?.cancel();
+    holdEndsAt = null;
+    holdOverFrom = null;
+    holdEx = -1;
+    holdSet = -1;
+    RestAlarm.instance.cancel();
+    countdownUntil = null;
+    session = incoming;
+    _elapsedBefore = elapsed;
+    sessionPaused = paused;
+    if (paused) {
+      _runningSince = null;
+      _sessionTimer?.cancel();
+    } else {
+      _startTicking(from: DateTime.now());
+    }
+    if (!paused && restLeft != null && restLeft > 0) {
+      restTotal = math.max(restTotal, restLeft);
+      _armRest(restLeft);
+    } else if (paused && restLeft != null && restLeft > 0) {
+      incoming.restFrozen = restLeft;
+      incoming.restEndsAt = null;
+    } else {
+      incoming.clearRest();
+    }
+    if (fresh && route != 'session') resetRoute('session');
+    persistNow();
+    notifyListeners();
+    return true;
+  }
+
+  void endPeerSession(String liveId) {
+    final s = session;
+    if (s == null || s.complete || s.liveId != liveId) return;
+    saveAndExit();
+  }
+
+  void upsertPeerLogged(Map<String, dynamic> logged) {
+    final LoggedSession entry;
+    try {
+      entry = LoggedSession.fromJson(logged);
+    } catch (_) {
+      return;
+    }
+    final at = entry.date.millisecondsSinceEpoch;
+    final i = sessions.indexWhere((x) => x.date.millisecondsSinceEpoch == at);
+    if (i >= 0) {
+      sessions[i] = entry;
+    } else {
+      sessions.add(entry);
+    }
+    final filed = _filed;
+    if (filed != null && filed.date.millisecondsSinceEpoch == at) _filed = entry;
+    sessions.sort((a, b) => a.date.compareTo(b.date));
+    persistNow();
+    healthSave(entry);
+    notifyListeners();
+  }
+
   void fileEnergy(LoggedSession s, {double? watchKcal}) {
     if (s.kcalActive != null) return;
     final p = profile;
@@ -3126,6 +3220,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     sessionPaused = false;
     sessionLocked = false;
     _startTicking();
+    s.liveId ??= _newLiveId();
     session = s;
     resetRoute('session');
     persistNow();

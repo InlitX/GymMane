@@ -3715,5 +3715,8 @@
   "kcalByWatch": "Measured by the watch",
   "kcalByHeart": "From your heart rate",
   "kcalApprox": "≈ {kcal} kcal",
-  "@kcalApprox": {"placeholders": {"kcal": {"type": "int"}}}
+  "@kcalApprox": {"placeholders": {"kcal": {"type": "int"}}},
+  "peerWatchLinked": "Watch connected",
+  "peerPhoneLinked": "Phone connected",
+  "wearHeartOff": "Heart rate off"
 }

@@ -17,6 +17,7 @@ import 'services/local_store.dart';
 import 'services/media_store.dart';
 import 'services/app_icon.dart';
 import 'services/nfc_tags.dart';
+import 'services/peer_link.dart';
 import 'services/graphics_mode.dart';
 import 'services/heart_rate.dart';
 import 'services/rest_alarm.dart';
@@ -60,6 +61,7 @@ Future<void> main() async {
   _onWatch = watch;
   fit.addListener(_sessionSideEffects);
   _sessionSideEffects();
+  unawaited(PeerLink.instance.init(watch: watch));
 
   if (watch) {
     WearSurfaces.watch();
@@ -97,6 +99,7 @@ void _sessionSideEffects() {
     _syncHeart();
   } else {
     _syncStrap();
+    _syncPeerHeart();
   }
 }
 
@@ -111,6 +114,12 @@ void _syncHeart() {
   );
   final summary = heart.summary;
   if (summary != null && s != null && s.complete) fit.fileHeart(summary);
+}
+
+void _syncPeerHeart() {
+  final s = fit.session;
+  final summary = HeartRate.peer.summary;
+  if (summary != null && s != null && s.complete && HeartRate.peer.ownedBy(s)) fit.fileHeart(summary);
 }
 
 void _syncStrap() {
