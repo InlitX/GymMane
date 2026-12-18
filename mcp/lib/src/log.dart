@@ -44,7 +44,7 @@ class Move {
 }
 
 class Workout {
-  Workout(this.date, this.seconds, this.moves, {this.name, this.sleep, this.energy, this.stars, this.hrAvg});
+  Workout(this.date, this.seconds, this.moves, {this.name, this.sleep, this.energy, this.stars, this.hrAvg, this.hrMax, this.kcalActive});
 
   final DateTime date;
   final int seconds;
@@ -54,6 +54,8 @@ class Workout {
   final int? energy;
   final int? stars;
   final int? hrAvg;
+  final int? hrMax;
+  final int? kcalActive;
 
   int get sets => moves.fold(0, (a, m) => a + m.work.length);
 
@@ -72,6 +74,8 @@ class Workout {
       energy: (raw['en'] as num?)?.toInt(),
       stars: (raw['stars'] as num?)?.toInt(),
       hrAvg: (raw['hra'] as num?)?.toInt(),
+      hrMax: (raw['hrm'] as num?)?.toInt(),
+      kcalActive: (raw['ka'] as num?)?.toInt(),
     );
   }
 }
@@ -180,6 +184,8 @@ class TrainingLog {
       _count(w.sets, 'set'),
       if (w.volume > 0) 'volume ${mass(w.volume)} $unit',
       if (w.hrAvg != null) 'avg HR ${w.hrAvg}',
+      if (w.hrMax != null) 'max HR ${w.hrMax}',
+      if (w.kcalActive != null) 'active kcal ${w.kcalActive}',
       if (w.sleep != null) 'sleep ${w.sleep}/5',
       if (w.energy != null) 'energy ${w.energy}/5',
       if (w.stars != null) 'rating ${w.stars}/5',

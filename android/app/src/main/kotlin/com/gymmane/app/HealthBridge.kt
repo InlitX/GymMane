@@ -79,6 +79,7 @@ object HealthBridge {
         "weight" to "android.permission.health.READ_WEIGHT",
         "writeWorkouts" to "android.permission.health.WRITE_EXERCISE",
         "writeNutrition" to "android.permission.health.WRITE_NUTRITION",
+        "writeActiveKcal" to "android.permission.health.WRITE_ACTIVE_CALORIES_BURNED",
         "steps" to "android.permission.health.READ_STEPS",
     )
 
@@ -220,6 +221,7 @@ object HealthBridge {
                     call.argument<String>("notes").orEmpty(),
                     call.argument<Boolean>("manual") ?: false,
                     call.argument<List<Map<String, Any?>>>("segments").orEmpty(),
+                    call.argument<Number>("kcal")?.toDouble() ?: 0.0,
                     result,
                 )
                 "deleteWorkout" -> deleteWorkout(activity, call.argument<String>("id").orEmpty(), result)
@@ -303,10 +305,40 @@ object HealthBridge {
         notes: String,
         manual: Boolean,
         segments: List<Map<String, Any?>>,
+        kcal: Double,
         result: MethodChannel.Result,
     ) {
         val manager = canWrite(activity)
         if (manager == null || id.isEmpty() || end <= start) return result.success(false)
+        fun insertKcal() {
+            if (!kcal.isFinite() || kcal <= 0.0 || kcal > 100_000.0) return
+            if (canWrite(activity, "writeActiveKcal") == null) return
+            try {
+                val metadata = Metadata.Builder()
+                    .setClientRecordId("$id-kcal")
+                    .setClientRecordVersion(System.currentTimeMillis())
+                    .setRecordingMethod(
+                        if (manual) Metadata.RECORDING_METHOD_MANUAL_ENTRY else Metadata.RECORDING_METHOD_ACTIVELY_RECORDED,
+                    )
+                    .build()
+                val record = ActiveCaloriesBurnedRecord.Builder(
+                    metadata,
+                    Instant.ofEpochMilli(start),
+                    Instant.ofEpochMilli(end),
+                    Energy.fromCalories(kcal * 1000.0),
+                ).build()
+                manager.insertRecords(
+                    listOf(record),
+                    activity.mainExecutor,
+                    object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
+                        override fun onResult(response: InsertRecordsResponse) {}
+
+                        override fun onError(error: HealthConnectException) {}
+                    },
+                )
+            } catch (e: Exception) {
+            }
+        }
         val parts = segments.mapNotNull { runCatching { segment(it, start, end) }.getOrNull() }
             .sortedBy { it.startTime }
             .fold(mutableListOf<ExerciseSegment>()) { kept, next ->
@@ -341,7 +373,10 @@ object HealthBridge {
                     listOf(record),
                     activity.mainExecutor,
                     object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
-                        override fun onResult(response: InsertRecordsResponse) = result.success(true)
+                        override fun onResult(response: InsertRecordsResponse) {
+                            insertKcal()
+                            result.success(true)
+                        }
 
                         override fun onError(error: HealthConnectException) {
                             if (withParts.isNotEmpty()) insert(emptyList()) else result.success(false)
@@ -441,7 +476,12 @@ object HealthBridge {
         if (manager == null || id.isEmpty()) return result.success(false)
         try {
             manager.deleteRecords(
-                listOf(RecordIdFilter.fromClientRecordId(ExerciseSessionRecord::class.java, id)),
+                buildList {
+                    add(RecordIdFilter.fromClientRecordId(ExerciseSessionRecord::class.java, id))
+                    if (canWrite(activity, "writeActiveKcal") != null) {
+                        add(RecordIdFilter.fromClientRecordId(ActiveCaloriesBurnedRecord::class.java, "$id-kcal"))
+                    }
+                },
                 activity.mainExecutor,
                 object : OutcomeReceiver<Void, HealthConnectException> {
                     override fun onResult(response: Void?) = result.success(true)

@@ -3298,5 +3298,10 @@
   "detailCreateNamed": "Añadir «{name}»",
   "@detailCreateNamed": {"placeholders": {"name": {"type": "String"}}},
   "detailUnclassifiedSets": "{count, plural, =1{1 serie aún sin detalle.} other{{count} series aún sin detalle.}}",
-  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}}
+  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}},
+  "kcalSession": "Calorías activas",
+  "kcalByWatch": "Medidas por el reloj",
+  "kcalByHeart": "Según tu pulso",
+  "kcalApprox": "≈ {kcal} kcal",
+  "@kcalApprox": {"placeholders": {"kcal": {"type": "int"}}}
 }

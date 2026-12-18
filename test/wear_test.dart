@@ -2,9 +2,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/program_templates.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/heart_summary.dart';
 import 'package:gymmane/models/note.dart';
 import 'package:gymmane/services/heart_rate.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -143,26 +145,33 @@ void main() {
   });
 
   test('live heart rate keeps the workout average and peak, and files them once (#521)', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
     final heart = HeartRate.instance..reset();
     final id = _push();
     fit.startRoutine(fit.routineById(id)!);
     final s = fit.session!;
     await heart.sync(owner: s, live: true, allowed: true);
+    final later = DateTime.now().millisecondsSinceEpoch + 1000;
     for (final v in [12, 96, 110, 300, 124, 130]) {
-      heart.add(v);
+      heart.add(v, at: later);
     }
     expect(heart.bpm.value, 130);
     expect(heart.stats, (avg: 115, max: 130));
+    await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.handlePlatformMessage(
+        'gymmane/heart', const StandardMethodCodec().encodeMethodCall(const MethodCall('kcal', 42.5)), (_) {});
+    expect(heart.summary!.watchKcal, 42.5);
+    expect(heart.summary!.samples.length, 4);
 
     fit.toggleSet(0, 0);
     fit.skipRest();
     fit.finishSession();
     await heart.sync(owner: s, live: false, allowed: true);
     expect(heart.bpm.value, isNull);
-    fit.fileHeart(heart.stats!);
+    fit.fileHeart(heart.summary!);
     expect(fit.filedSession!.hrAvg, 115);
     expect(fit.filedSession!.hrMax, 130);
-    fit.fileHeart((avg: 1, max: 2));
+    expect(fit.filedSession!.hrSeries, isNotEmpty);
+    fit.fileHeart(const HeartSummary(avg: 1, max: 2));
     expect(fit.filedSession!.hrAvg, 115, reason: 'no pisa lo ya guardado');
     fit.saveAndExit();
     expect(fit.sessions.first.hrMax, 130);

@@ -96,10 +96,12 @@ class HealthMetrics {
     String notes = '',
     bool manual = false,
     List<Map<String, Object>> segments = const [],
+    int? kcal,
   }) async {
     if (!onMobile) return false;
     try {
       return await _channel.invokeMethod<bool>('writeWorkout', {
+            'kcal': kcal,
             'id': id,
             'start': start.millisecondsSinceEpoch,
             'end': end.millisecondsSinceEpoch,

@@ -264,6 +264,7 @@ class WorkoutHistoryCard extends StatelessWidget {
       clock,
       if (s.durationSec >= 60) '${(s.durationSec / 60).round()} min',
       if (s.hrAvg != null) '\u2665 ${s.hrAvg} · ${t.hrMaxShort(s.hrMax ?? s.hrAvg!)}',
+      if (s.kcalActive != null) t.kcalApprox(s.kcalActive!),
     ].join(' · ');
     final shown = s.exercises.take(4).toList();
     return Pressable(

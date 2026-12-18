@@ -108,6 +108,7 @@ class _Totals extends StatelessWidget {
       t.exerciseCount(s.exercises.length),
       if (!setsBig) t.setCount(s.shownSetCount),
       if (s.hrAvg != null) '♥ ${s.hrAvg}',
+      if (s.kcalActive != null) t.kcalApprox(s.kcalActive!),
     ].join(' · ');
     return SoftCard(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
@@ -175,6 +176,11 @@ class _ExerciseCard extends StatelessWidget {
         if (kcal != null) ...[
           const SizedBox(height: 2),
           Text('${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit} ${t.kcalActive}',
+              style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+        ],
+        if (kcal == null && e.kcalHr != null) ...[
+          const SizedBox(height: 2),
+          Text(t.kcalApprox(e.kcalHr!),
               style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
         ],
         const SizedBox(height: 8),

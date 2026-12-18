@@ -1100,6 +1100,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     }
     st.half = false;
     st.done = !st.done;
+    st.doneAt = st.done ? DateTime.now().millisecondsSinceEpoch : null;
     if (st.done) {
       session!
         ..lastDoneAt = DateTime.now()
@@ -2352,10 +2353,17 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
     if (done.isNotEmpty) {
       final logged = <LoggedExercise>[];
+      final lastDoneMs = <int?>[];
       for (final e in s.exercises) {
         final doneSets = e.sets.where((st) => st.done).map((st) => st.logged).toList();
         if (doneSets.isNotEmpty) {
           logged.add(LoggedExercise(e.id, e.name, e.primary, doneSets, incline: lastIncline(e.id)));
+          int? last;
+          for (final st in e.sets) {
+            final at = st.doneAt;
+            if (st.done && at != null && (last == null || at > last)) last = at;
+          }
+          lastDoneMs.add(last);
         }
       }
       final entry = LoggedSession(s.loggedAt ?? DateTime.now(), s.summaryDuration ?? 0, logged, routineId: s.routineId, name: s.name, deload: s.deload);
@@ -2367,6 +2375,18 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         entry.strain = rated.strain;
       }
       _checkInBefore = null;
+      final startMs = entry.day.millisecondsSinceEpoch;
+      final timed = [for (var i = 0; i < logged.length; i++) if (lastDoneMs[i] != null) i]
+        ..sort((a, b) => lastDoneMs[a]!.compareTo(lastDoneMs[b]!));
+      var prevSec = 0;
+      for (final i in timed) {
+        final to = ((lastDoneMs[i]! - startMs) / 1000).round().clamp(0, entry.durationSec);
+        final from = prevSec.clamp(0, to);
+        logged[i]
+          ..fromSec = from
+          ..toSec = to;
+        prevSec = to;
+      }
       sessions.add(entry);
       sessions.sort((a, b) => a.date.compareTo(b.date));
       for (final e in logged) {
@@ -2956,7 +2976,24 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     notifyListeners();
   }
 
-  void fileEnergy(LoggedSession s, {double? watchKcal}) {}
+  void fileEnergy(LoggedSession s, {double? watchKcal}) {
+    if (s.kcalActive != null) return;
+    final p = profile;
+    final est = estimateEnergy(
+      session: s,
+      weightKg: _weightOn(s.day),
+      heightCm: p.heightCm > 0 ? p.heightCm : null,
+      age: p.age > 0 ? p.age : null,
+      male: p.sex == 'female' ? false : (p.sex == 'male' ? true : null),
+      watchKcal: watchKcal,
+    );
+    if (est == null) return;
+    s.kcalActive = est.active;
+    s.kcalSource = est.source;
+    est.perExercise.forEach((i, kcal) {
+      if (i >= 0 && i < s.exercises.length) s.exercises[i].kcalHr = kcal;
+    });
+  }
 
   void renameSession(LoggedSession s, String name) {
     final clean = name.trim().isEmpty ? null : name.trim();

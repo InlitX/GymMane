@@ -450,3 +450,7 @@ detailCreateNamed
 detailUnclassifiedSets
 healthLinkWorkouts
 healthLinkWorkoutsHint
+kcalSession
+kcalByWatch
+kcalByHeart
+kcalApprox

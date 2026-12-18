@@ -3710,5 +3710,10 @@
   "detailCreateNamed": "Add “{name}”",
   "@detailCreateNamed": {"placeholders": {"name": {"type": "String"}}},
   "detailUnclassifiedSets": "{count, plural, =1{1 set has no detail yet.} other{{count} sets have no detail yet.}}",
-  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}}
+  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}},
+  "kcalSession": "Active calories",
+  "kcalByWatch": "Measured by the watch",
+  "kcalByHeart": "From your heart rate",
+  "kcalApprox": "≈ {kcal} kcal",
+  "@kcalApprox": {"placeholders": {"kcal": {"type": "int"}}}
 }

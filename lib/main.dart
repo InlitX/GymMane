@@ -109,8 +109,8 @@ void _syncHeart() {
     allowed: fit.wearHeart,
     onDenied: () => fit.setWearHeart(false),
   );
-  final stats = heart.stats;
-  if (stats != null && s != null && s.complete) fit.fileHeart(stats);
+  final summary = heart.summary;
+  if (summary != null && s != null && s.complete) fit.fileHeart(summary);
 }
 
 void _syncStrap() {
@@ -122,6 +122,6 @@ void _syncStrap() {
     allowed: fit.strapId.isNotEmpty,
     args: fit.strapId,
   );
-  final stats = heart.stats;
-  if (stats != null && s != null && s.complete) fit.fileHeart(stats);
+  final summary = heart.summary;
+  if (summary != null && s != null && s.complete) fit.fileHeart(summary);
 }

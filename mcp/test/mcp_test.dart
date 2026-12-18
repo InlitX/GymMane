@@ -106,6 +106,19 @@ void main() {
     expect(await call(mcp, 'body_weight'), contains('Change: -0.8 kg'));
   });
 
+  test('heart rate and active calories are printed on the workout line', () async {
+    final session = _session(DateTime(2026, 12, 3, 18), 'Bench Press', [
+      {'r': 8, 'w': 80},
+    ])
+      ..['hra'] = 112
+      ..['hrm'] = 158
+      ..['ka'] = 245;
+    File('${dir.path}/state.json').writeAsStringSync(jsonEncode(_state(sessions: [session])));
+    final mcp = server(DataSource(SourceKind.state, '${dir.path}/state.json'));
+    final week = await call(mcp, 'list_workouts');
+    expect(week, contains('avg HR 112 · max HR 158 · active kcal 245'));
+  });
+
   test('pounds are shown when the user picked pounds', () async {
     File('${dir.path}/state.json').writeAsStringSync(jsonEncode(_state(units: 'lb')));
     final mcp = server(DataSource(SourceKind.state, '${dir.path}/state.json'));

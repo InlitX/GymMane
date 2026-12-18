@@ -2345,6 +2345,30 @@ class SessionScreen extends StatelessWidget {
                 Expanded(child: _countUp(vol, (v) => _sumCard(gc, t.volume, fit.volumeLabel(v)))),
               ]),
             ),
+            if (fit.filedSession?.kcalActive case final kcal?) ...[
+              const SizedBox(height: 10),
+              Rise(
+                index: 1,
+                child: SoftCard(
+                  radius: 16,
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      FitText(t.kcalSession,
+                          style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 0.4)),
+                      const SizedBox(height: 4),
+                      FitText(t.kcalApprox(kcal), style: AppTheme.f(18, weight: FontWeight.w700, color: gc.text)),
+                      if (fit.filedSession?.kcalSource case final source?) ...[
+                        const SizedBox(height: 2),
+                        FitText(source == 'watch' ? t.kcalByWatch : t.kcalByHeart,
+                            style: AppTheme.f(10, weight: FontWeight.w500, color: gc.textTertiary)),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ],
             AnimatedSize(
               duration: const Duration(milliseconds: 280),
               curve: Curves.easeOutCubic,

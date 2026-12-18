@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:gymmane/models/heart_summary.dart';
 
 class HeartRate {
   HeartRate._(String name) : _channel = MethodChannel(name) {
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'bpm') add((call.arguments as num).toInt());
+      if (call.method == 'kcal' && _owner != null) _kcal = (call.arguments as num).toDouble();
       if (call.method == 'lost') bpm.value = null;
     });
   }
@@ -15,28 +17,36 @@ class HeartRate {
   final MethodChannel _channel;
 
   final ValueNotifier<int?> bpm = ValueNotifier(null);
-  final List<int> _samples = [];
+  final List<HeartSample> _samples = [];
+  double? _kcal;
   Object? _owner;
   bool _running = false;
   bool _asking = false;
   Object? _deniedFor;
 
   @visibleForTesting
-  void add(int value) {
+  void add(int value, {int? at}) {
     if (value < 30 || value > 240) return;
     bpm.value = value;
-    if (_owner != null) _samples.add(value);
+    if (_owner != null) _samples.add(HeartSample(at ?? DateTime.now().millisecondsSinceEpoch, value));
   }
 
   ({int avg, int max})? get stats {
     if (_samples.length < 3) return null;
-    final sum = _samples.fold<int>(0, (a, b) => a + b);
-    return (avg: (sum / _samples.length).round(), max: _samples.reduce((a, b) => a > b ? a : b));
+    final sum = _samples.fold<int>(0, (a, b) => a + b.bpm);
+    return (avg: (sum / _samples.length).round(), max: _samples.fold<int>(0, (a, b) => a > b.bpm ? a : b.bpm));
+  }
+
+  HeartSummary? get summary {
+    final s = stats;
+    if (s == null) return null;
+    return HeartSummary(avg: s.avg, max: s.max, samples: List.unmodifiable(_samples), watchKcal: _kcal);
   }
 
   @visibleForTesting
   void reset() {
     _samples.clear();
+    _kcal = null;
     _owner = null;
     _running = false;
     _asking = false;
@@ -47,7 +57,10 @@ class HeartRate {
   Future<void> sync(
       {required Object? owner, required bool live, required bool allowed, Object? args, VoidCallback? onDenied}) async {
     if (!identical(owner, _owner)) {
-      if (owner != null) _samples.clear();
+      if (owner != null) {
+        _samples.clear();
+        _kcal = null;
+      }
       _owner = owner;
     }
     if (!live || !allowed) {

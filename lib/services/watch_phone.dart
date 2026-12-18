@@ -44,6 +44,9 @@ class WatchPhone {
     final zip = ZipEncoder().encode(Archive()..addFile(ArchiveFile(kBackupJsonEntry, bytes.length, bytes)));
     try {
       await mergeBackupZip(Uint8List.fromList(zip), incomingNewer: false);
+      for (final s in fit.sessions) {
+        if (!known.contains(s.date.toIso8601String())) fit.healthSave(s);
+      }
     } catch (e) {
       debugPrint('WatchPhone merge: $e');
     }

@@ -50,8 +50,9 @@ mixin HealthState on FitCore, LibraryState {
   ];
 
   Future<bool> setHcWrite(bool on) async {
-    if (on && !(await HealthMetrics.grantedKeys()).contains('writeWorkouts')) {
-      await HealthMetrics.requestKeys(['writeWorkouts']);
+    final wanted = ['writeWorkouts', 'writeActiveKcal'];
+    if (on && !(await HealthMetrics.grantedKeys()).containsAll(wanted)) {
+      await HealthMetrics.requestKeys(wanted);
       if (!(await HealthMetrics.grantedKeys()).contains('writeWorkouts')) {
         notifyListeners();
         return false;
@@ -187,6 +188,7 @@ mixin HealthState on FitCore, LibraryState {
       title: title,
       notes: healthWorkoutNotes(s),
       segments: healthWorkoutSegments(s),
+      kcal: s.kcalActive,
     );
   }
 

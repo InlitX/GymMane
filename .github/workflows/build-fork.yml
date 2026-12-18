@@ -51,6 +51,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Generate translations
+        run: flutter gen-l10n
+
       # Misma clave en cada build: así el APK nuevo se instala encima del
       # anterior sin perder datos.
       - name: Set up signing
@@ -151,6 +154,9 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Generate translations
+        run: flutter gen-l10n
 
       - name: Analyze
         run: flutter analyze --no-fatal-infos

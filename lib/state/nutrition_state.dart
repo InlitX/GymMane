@@ -139,6 +139,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final key = _dayKey(day);
     var kcal = 0.0;
     for (final s in _sessionsOnDay(key)) {
+      final measured = s.kcalActive;
+      if (measured != null) {
+        kcal += measured;
+        continue;
+      }
       var cardioSec = 0;
       for (final e in s.exercises) {
         final c = cardioKcal(s, e);
