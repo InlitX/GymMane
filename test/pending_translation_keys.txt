@@ -457,3 +457,10 @@ kcalApprox
 peerWatchLinked
 peerPhoneLinked
 wearHeartOff
+autoFinish
+autoFinishHint
+cardioTrack
+stepsCount
+stepsLabel
+distanceBySteps
+distanceByWatch

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/services/heart_rate.dart';
+import 'package:gymmane/services/motion.dart';
 import 'package:gymmane/services/peer_link.dart';
 
 void main() {
@@ -74,5 +75,14 @@ void main() {
     expect(paused['elapsed'], 100);
     expect(paused['restLeft'], 30);
     expect(snap['elapsed'], 100, reason: 'the original is not modified');
+  });
+
+  test('the watch steps in an hr message feed the peer motion', () {
+    final motion = Motion.peer..reset();
+    expect(PeerLink.feedMotion(motion, {'kind': 'hr'}), isFalse);
+    expect(motion.steps.value, isNull);
+    expect(PeerLink.feedMotion(motion, {'kind': 'hr', 'steps': 321}), isTrue);
+    expect(motion.steps.value, 321);
+    motion.reset();
   });
 }

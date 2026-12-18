@@ -15,6 +15,7 @@ import 'services/librepods_hrm.dart';
 import 'services/live_workout.dart';
 import 'services/local_store.dart';
 import 'services/media_store.dart';
+import 'services/motion.dart';
 import 'services/app_icon.dart';
 import 'services/nfc_tags.dart';
 import 'services/peer_link.dart';
@@ -101,32 +102,51 @@ void _sessionSideEffects() {
     _syncStrap();
     _syncPeerHeart();
   }
+  _syncMotion();
 }
 
 void _syncHeart() {
   final heart = HeartRate.instance;
   final s = fit.session;
   heart.sync(
-    owner: s,
+    owner: s?.liveKey,
     live: s != null && !s.complete && s.manual == false,
     allowed: fit.wearHeart,
     onDenied: () => fit.setWearHeart(false),
   );
+  final live = s != null && !s.complete && s.manual == false;
+  if (live) unawaited(heart.activity(fit.heartActivity));
   final summary = heart.summary;
   if (summary != null && s != null && s.complete) fit.fileHeart(summary);
+}
+
+/// Counts the workout steps and files them when the workout is complete.
+void _syncMotion() {
+  final motion = Motion.instance;
+  final s = fit.session;
+  unawaited(motion.sync(
+    owner: s?.liveKey,
+    lid: s?.liveId,
+    live: s != null && !s.complete && s.manual == false,
+    allowed: true,
+  ));
+  final steps = fit.workoutSteps;
+  if (s != null && s.complete && steps != null && steps > 0 && (motion.ownedBy(s.liveKey) || Motion.peer.ownedBy(s.liveKey))) {
+    fit.fileSteps(steps);
+  }
 }
 
 void _syncPeerHeart() {
   final s = fit.session;
   final summary = HeartRate.peer.summary;
-  if (summary != null && s != null && s.complete && HeartRate.peer.ownedBy(s)) fit.fileHeart(summary);
+  if (summary != null && s != null && s.complete && HeartRate.peer.ownedBy(s.liveKey)) fit.fileHeart(summary);
 }
 
 void _syncStrap() {
   final heart = HeartRate.strap;
   final s = fit.session;
   heart.sync(
-    owner: s,
+    owner: s?.liveKey,
     live: s != null && !s.complete && s.manual == false,
     allowed: fit.strapId.isNotEmpty,
     args: fit.strapId,

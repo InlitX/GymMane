@@ -109,6 +109,7 @@ class _Totals extends StatelessWidget {
       if (!setsBig) t.setCount(s.shownSetCount),
       if (s.hrAvg != null) '♥ ${s.hrAvg}',
       if (s.kcalActive != null) t.kcalApprox(s.kcalActive!),
+      if ((s.steps ?? 0) > 0) t.stepsCount(s.steps!),
     ].join(' · ');
     return SoftCard(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),

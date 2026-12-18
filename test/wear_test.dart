@@ -144,6 +144,60 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a cardio set on the watch offers Track and then Stop', (tester) async {
+    final run = fit.addCustomExercise(name: 'Mi carrera', primary: 'quads', equipment: 'Bodyweight', mode: 'cardio');
+    final id = fit.createRoutine('Push');
+    fit.toggleRoutineExercise(id, run);
+    await _pump(tester);
+    await _openSession(tester);
+    expect(fit.modeOf(run), 'cardio');
+    expect(_label(t.cardioTrack), findsOneWidget);
+    expect(_label(t.setDone), findsOneWidget, reason: 'a hand-typed set can still be ticked');
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(_label(t.cardioTrack));
+    await tester.pump(const Duration(seconds: 1));
+    expect(fit.isTrackingSet(0, 0), isTrue);
+    expect(_label(t.stopLabel), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(_label(t.stopLabel));
+    await tester.pump(const Duration(seconds: 1));
+    expect(fit.cardioTracking, isFalse);
+    expect(_label(t.setDone), findsOneWidget);
+    expect(_label(t.cardioTrack), findsOneWidget, reason: 'it can be tracked again');
+    expect(tester.takeException(), isNull);
+
+    fit.discardSession();
+    fit.customExercises.clear();
+    await _settle(tester);
+  });
+
+  testWidgets('with auto finish off the workout stays open until it is finished by hand', (tester) async {
+    _push();
+    fit.autoFinish = false;
+    await _pump(tester);
+    await _openSession(tester);
+    final sets = fit.session!.exercises.first.sets.length;
+    for (var i = 0; i < sets; i++) {
+      fit.toggleSet(0, i);
+      fit.skipRest();
+    }
+    await _settle(tester);
+    expect(fit.isSessionComplete, isFalse, reason: 'no cierra solo');
+    expect(fit.session!.exercises.first.hasUndone, isFalse);
+
+    await _reveal(tester, _label(t.finishSession));
+    await tester.tap(_label(t.finishSession).first);
+    await _settle(tester);
+    expect(fit.isSessionComplete, isTrue);
+    expect(tester.takeException(), isNull);
+
+    fit.autoFinish = true;
+    fit.saveAndExit();
+    await _settle(tester);
+  });
+
   test('live heart rate keeps the workout average and peak, and files them once (#521)', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final heart = HeartRate.instance..reset();

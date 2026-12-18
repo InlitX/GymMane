@@ -29,20 +29,34 @@ class HeartRate {
   bool _running = false;
   bool _asking = false;
   Object? _deniedFor;
+  String? _kind;
 
   void Function(HeartSample sample)? onSample;
 
   double? get kcal => _kcal;
 
-  bool ownedBy(Object? owner) => owner != null && identical(owner, _owner);
+  bool ownedBy(Object? owner) => owner != null && owner == _owner;
 
   void own(Object? owner) {
-    if (identical(owner, _owner)) return;
+    if (owner == _owner) return;
     if (owner != null) {
       _samples.clear();
       _kcal = null;
+      _kind = null;
     }
     _owner = owner;
+  }
+
+  /// Switches the watch's Health Services exercise to [kind]
+  /// (see CARDIO_STEPS.md). Only sent when the kind changed.
+  Future<void> activity(String kind) async {
+    if (kind == _kind) return;
+    _kind = kind;
+    try {
+      await _channel.invokeMethod<bool>('activity', kind);
+    } catch (e) {
+      debugPrint('HeartRate activity no disponible: $e');
+    }
   }
 
   void setKcal(double value) {
@@ -84,15 +98,17 @@ class HeartRate {
     _running = false;
     _asking = false;
     _deniedFor = null;
+    _kind = null;
     bpm.value = null;
   }
 
   Future<void> sync(
       {required Object? owner, required bool live, required bool allowed, Object? args, VoidCallback? onDenied}) async {
-    if (!identical(owner, _owner)) {
+    if (owner != _owner) {
       if (owner != null) {
         _samples.clear();
         _kcal = null;
+        _kind = null;
       }
       _owner = owner;
     }
@@ -100,7 +116,7 @@ class HeartRate {
       await _stop();
       return;
     }
-    if (_running || _asking || identical(owner, _deniedFor)) return;
+    if (_running || _asking || owner == _deniedFor) return;
     try {
       if (await _channel.invokeMethod<bool>('available') != true) return;
       if (await _channel.invokeMethod<bool>('granted') != true) {
@@ -113,7 +129,7 @@ class HeartRate {
           return;
         }
       }
-      if (!identical(owner, _owner) || _running) return;
+      if (owner != _owner || _running) return;
       _running = await _channel.invokeMethod<bool>('start', args) == true;
     } catch (e) {
       _asking = false;
@@ -123,6 +139,7 @@ class HeartRate {
 
   Future<void> _stop() async {
     bpm.value = null;
+    _kind = null;
     if (!_running) return;
     _running = false;
     try {

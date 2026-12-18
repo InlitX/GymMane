@@ -10,6 +10,7 @@ import '../l10n/l10n.dart';
 import '../models/live_session.dart';
 import '../models/workout.dart';
 import '../services/heart_rate.dart';
+import '../services/motion.dart';
 import '../services/peer_link.dart';
 import '../services/screen_awake.dart';
 import '../services/watch_link.dart';
@@ -964,6 +965,8 @@ class WearSettings extends StatelessWidget {
       _switchRow(gc, t.keepScreenOn, fit.keepScreenOn, fit.toggleKeepScreenOn),
       const SizedBox(height: 6),
       _switchRow(gc, t.wearHeartLive, fit.wearHeart, () => fit.setWearHeart(!fit.wearHeart)),
+      const SizedBox(height: 6),
+      _switchRow(gc, t.autoFinish, fit.autoFinish, fit.toggleAutoFinish),
       const SizedBox(height: 14),
       _label(gc, t.wearSyncTitle),
       ListenableBuilder(
@@ -1121,6 +1124,94 @@ class _WearStepper extends StatelessWidget {
   }
 }
 
+/// The cardio set (session, exercise, set) the user just stopped tracking:
+/// its main action goes back to "Set done" so the values can be adjusted.
+(Object?, int, int)? _cardioStopped;
+
+/// Steps of the workout, shown only when a counter is available.
+class _WearSteps extends StatelessWidget {
+  const _WearSteps();
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return ListenableBuilder(
+      listenable: Listenable.merge([fit, Motion.instance.steps, Motion.peer.steps]),
+      builder: (context, _) {
+        final n = fit.workoutSteps;
+        if (n == null) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(PhosphorIconsRegular.footprints, size: 12, color: gc.textTertiary),
+                const SizedBox(width: 4),
+                Text('$n',
+                    semanticsLabel: t.stepsCount(n),
+                    style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)
+                        .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+              ]),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Live time, distance and steps of the cardio set being tracked.
+class _WearCardioLive extends StatelessWidget {
+  const _WearCardioLive({required this.exId});
+
+  final String exId;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return ListenableBuilder(
+      listenable: Listenable.merge([fit, fit.clock, Motion.instance.steps, Motion.instance.meters]),
+      builder: (context, _) {
+        final steps = fit.cardioLiveSteps;
+        return Container(
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(durationLabel(fit.cardioLiveSec),
+                  maxLines: 1,
+                  style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, height: 1.1)
+                      .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+            ),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text('${fit.distanceValueFor(exId, fit.cardioLiveKm)} ${fit.distanceUnitFor(exId)}',
+                  maxLines: 1, style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text)),
+            ),
+            if (steps != null)
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(PhosphorIconsRegular.footprints, size: 12, color: gc.textSecondary),
+                  const SizedBox(width: 4),
+                  Text(t.stepsCount(steps),
+                      maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                ]),
+              ),
+            const SizedBox(height: 2),
+            Text(fit.cardioLiveBySensor ? t.distanceByWatch : t.distanceBySteps,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(10, weight: FontWeight.w500, color: gc.textTertiary)),
+          ]),
+        );
+      },
+    );
+  }
+}
+
 class WearSession extends StatelessWidget {
   const WearSession({super.key});
 
@@ -1176,6 +1267,7 @@ class WearSession extends StatelessWidget {
           ),
         ),
       ),
+      const _WearSteps(),
       _WearStage(
         index: exIdx,
         child: Column(
@@ -1213,6 +1305,7 @@ class WearSession extends StatelessWidget {
         const SizedBox(height: 6),
       ],
       _mainAction(gc, ex, exIdx, s.exercises.length, pending),
+      ..._cardioAlt(gc, ex, exIdx, pending),
       const SizedBox(height: 10),
       if (ex != null && pending >= 0) ..._editors(gc, ex, exIdx, pending, mode, repsOnly),
       const SizedBox(height: 4),
@@ -1258,6 +1351,9 @@ class WearSession extends StatelessWidget {
 
   List<Widget> _editors(GymColors gc, SessionExercise ex, int exIdx, int pending, String mode, bool repsOnly) {
     final set = ex.sets[pending];
+    if (mode == 'cardio' && fit.isTrackingSet(exIdx, pending)) {
+      return [_WearCardioLive(exId: ex.id), const SizedBox(height: 10)];
+    }
     final steppers = switch (mode) {
       'cardio' => [
           _WearStepper(
@@ -1435,6 +1531,30 @@ class WearSession extends StatelessWidget {
         onTap: () => fit.startHold(exIdx, pending),
       );
     }
+    if (pending >= 0 && ex != null && fit.modeOf(ex.id) == 'cardio') {
+      if (fit.isTrackingSet(exIdx, pending)) {
+        return WearButton(
+          label: t.stopLabel,
+          icon: PhosphorIconsFill.stop,
+          filled: true,
+          onTap: () {
+            _cardioStopped = (fit.session?.liveKey, exIdx, pending);
+            fit.stopCardio();
+          },
+        );
+      }
+      if (_cardioStopped != (fit.session?.liveKey, exIdx, pending)) {
+        return WearButton(
+          label: t.cardioTrack,
+          icon: PhosphorIconsFill.play,
+          filled: true,
+          onTap: () {
+            _cardioStopped = null;
+            fit.startCardio(exIdx, pending);
+          },
+        );
+      }
+    }
     if (pending >= 0) {
       return WearButton(
         label: t.setDone,
@@ -1450,6 +1570,23 @@ class WearSession extends StatelessWidget {
       return WearButton(label: t.nextExercise, icon: PhosphorIconsBold.caretRight, filled: true, onTap: fit.nextExercise);
     }
     return WearButton(label: t.finishSession, icon: PhosphorIconsBold.flagCheckered, filled: true, onTap: fit.finishSession);
+  }
+
+  /// The other choice on a pending cardio set: tick it without tracking
+  /// (values typed by hand), or track it again after a stop.
+  List<Widget> _cardioAlt(GymColors gc, SessionExercise? ex, int exIdx, int pending) {
+    if (pending < 0 || ex == null || fit.modeOf(ex.id) != 'cardio' || fit.isTrackingSet(exIdx, pending)) {
+      return const [];
+    }
+    if (_cardioStopped == (fit.session?.liveKey, exIdx, pending)) {
+      return [
+        _textAction(gc, t.cardioTrack, () {
+          _cardioStopped = null;
+          fit.startCardio(exIdx, pending);
+        }),
+      ];
+    }
+    return [_textAction(gc, t.setDone, () => fit.toggleSet(exIdx, pending))];
   }
 
   Widget _textAction(GymColors gc, String label, VoidCallback onTap) => Semantics(
@@ -1484,6 +1621,21 @@ class WearSession extends StatelessWidget {
       _stat(gc, t.duration, fit.summaryDurationLabel),
       _stat(gc, t.setsCaps, '${s.summarySets ?? 0}'),
       _stat(gc, t.volume, fit.volumeLabel(fit.summaryVolumeKg)),
+      if ((fit.filedSession?.steps ?? 0) > 0)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 5),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(PhosphorIconsRegular.footprints, size: 13, color: gc.textSecondary),
+                const SizedBox(width: 5),
+                Text(t.stepsCount(fit.filedSession!.steps!),
+                    style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
+              ]),
+            ),
+          ),
+        ),
       const SizedBox(height: 10),
       WearButton(label: t.done, icon: PhosphorIconsBold.check, filled: true, onTap: fit.saveAndExit),
       const SizedBox(height: 8),

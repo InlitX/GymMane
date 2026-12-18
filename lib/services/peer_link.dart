@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/heart_summary.dart';
 import '../state/fit_state.dart';
 import 'heart_rate.dart';
+import 'motion.dart';
 
 class PeerLink with WidgetsBindingObserver {
   PeerLink._();
@@ -45,6 +46,7 @@ class PeerLink with WidgetsBindingObserver {
 
   final List<List<int>> _hrBuffer = [];
   int _hrAt = 0;
+  int? _stepsSent;
 
   @visibleForTesting
   static bool shouldApply({required int rev, required String dev, required int lastRev, required String ownDev}) {
@@ -88,6 +90,15 @@ class PeerLink with WidgetsBindingObserver {
     final kcal = message['kcal'];
     if (kcal is num) target.setKcal(kcal.toDouble());
     return count;
+  }
+
+  /// Feeds the watch's `steps` of an `hr` [message] to [target].
+  @visibleForTesting
+  static bool feedMotion(Motion target, Map<String, dynamic> message) {
+    final steps = message['steps'];
+    if (steps is! num) return false;
+    target.feedSteps(steps.toInt());
+    return true;
   }
 
   Future<void> init({required bool watch}) async {
@@ -358,7 +369,9 @@ class PeerLink with WidgetsBindingObserver {
   }
 
   void _flushHeart() {
-    if (_hrBuffer.isEmpty) return;
+    final steps = Motion.instance.steps.value;
+    final stepsChanged = steps != null && steps != _stepsSent;
+    if (_hrBuffer.isEmpty && !stepsChanged) return;
     final lid = fit.session?.liveId;
     if (lid == null) {
       _hrBuffer.clear();
@@ -367,6 +380,10 @@ class PeerLink with WidgetsBindingObserver {
     final message = _base('hr', lid)..['s'] = List<List<int>>.from(_hrBuffer);
     final kcal = HeartRate.instance.kcal;
     if (kcal != null) message['kcal'] = kcal;
+    if (steps != null) {
+      message['steps'] = steps;
+      _stepsSent = steps;
+    }
     _hrBuffer.clear();
     _post(jsonEncode(message));
   }
@@ -376,8 +393,12 @@ class PeerLink with WidgetsBindingObserver {
     final s = fit.session;
     final lid = m['lid'] as String?;
     if (s != null && s.liveId != null && lid != null && s.liveId != lid) return;
-    if (s != null && !s.complete) HeartRate.peer.own(s);
+    if (s != null && !s.complete) {
+      HeartRate.peer.own(s.liveKey);
+      Motion.peer.own(s.liveKey);
+    }
     if (feedHeart(HeartRate.peer, m) > 0) _hrAt = _now;
+    if (s != null && Motion.peer.ownedBy(s.liveKey)) feedMotion(Motion.peer, m);
   }
 
   void _checkHeartLost() {

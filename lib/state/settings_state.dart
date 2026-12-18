@@ -52,6 +52,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool heatmapLabels = true;
   bool hideShots = false;
   bool autoAdvance = true;
+  bool autoFinish = true;
   bool autoHold = false;
   bool keepScreenOn = true;
   bool wearHeart = true;
@@ -506,6 +507,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   void toggleAutoAdvance() {
     autoAdvance = !autoAdvance;
+    _persist();
+    notifyListeners();
+  }
+
+  void toggleAutoFinish() {
+    autoFinish = !autoFinish;
     _persist();
     notifyListeners();
   }

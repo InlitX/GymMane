@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/services/heart_rate.dart';
+import 'package:gymmane/services/motion.dart';
 import 'package:gymmane/state/fit_state.dart';
 
 void _reset() {
@@ -98,5 +100,35 @@ void main() {
     fit.upsertPeerLogged(LoggedSession(date.add(const Duration(days: 1)), 600, []).toJson());
     expect(fit.sessions.length, 2);
     expect(fit.sessions.first.date, date);
+  });
+
+  test('heart rate and steps survive a change applied from the other device', () async {
+    _start();
+    final heart = HeartRate.instance..reset();
+    final motion = Motion.instance..reset();
+    final first = fit.session!;
+    await heart.sync(owner: first.liveKey, live: true, allowed: true);
+    await motion.sync(owner: first.liveKey, lid: first.liveId, live: true, allowed: true);
+    final now = DateTime.now().millisecondsSinceEpoch;
+    for (final v in [110, 120, 130]) {
+      heart.add(v, at: now);
+    }
+    motion.counter(5000);
+    motion.counter(5040);
+
+    final snap = fit.peerSnapshot()!;
+    fit.applyPeerSnapshot({...snap, 'session': Map<String, dynamic>.from(snap['session'] as Map)});
+    final copy = fit.session!;
+    expect(identical(copy, first), isFalse, reason: 'applying makes a new session object');
+    expect(copy.liveKey, first.liveKey);
+
+    await heart.sync(owner: copy.liveKey, live: true, allowed: true);
+    await motion.sync(owner: copy.liveKey, lid: copy.liveId, live: true, allowed: true);
+    expect(heart.stats, (avg: 120, max: 130), reason: 'the samples are kept');
+    expect(heart.ownedBy(copy.liveKey), isTrue);
+    expect(motion.steps.value, 40, reason: 'the step count is kept');
+
+    heart.reset();
+    motion.reset();
   });
 }

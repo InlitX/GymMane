@@ -28,9 +28,14 @@ updates its row in this table.
 | 11 | Real time of each watch heart-rate sample | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | ✓ | pending |
 | 12 | Pull requests build and test, without a release | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | ✓ | — |
 | 13 | Documentation in English | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | ✓ | — |
-| 14 | Live phone ↔ watch workout sync, always connected | this PR | — | pending |
-| 15 | Watch heart rate shown live on the phone | this PR | — | pending |
-| 16 | Heart-rate and connection status on the session screens | this PR | — | pending |
+| 14 | Live phone ↔ watch workout sync, always connected | [#2](https://github.com/fernando-pcg/GymMane/pull/2) | ✓ | pending |
+| 15 | Watch heart rate shown live on the phone | [#2](https://github.com/fernando-pcg/GymMane/pull/2) | ✓ | pending |
+| 16 | Heart-rate and connection status on the session screens | [#2](https://github.com/fernando-pcg/GymMane/pull/2) | ✓ | pending |
+| 17 | CI stops at the first failing check and shows the errors | [#2](https://github.com/fernando-pcg/GymMane/pull/2) | ✓ | — |
+| 18 | Cardio sets tracked by the watch (time, steps, distance) | this PR | — | pending |
+| 19 | Workout step counter on the watch and the phone | this PR | — | pending |
+| 20 | "Finish automatically" setting (manual finish) | this PR | — | pending |
+| 21 | Fix: heart rate and steps no longer reset when the other device changes the workout | this PR | — | pending |
 
 ## Details
 
@@ -156,5 +161,54 @@ updates its row in this table.
 ### 16. Status on the session screens
 - Phone: a watch icon while the watch is connected.
 - Watch: a phone icon while the phone is connected, and a visible heart-rate
-  state ("Heart rate off" when the setting is off, "♥ --" while searching).
+  state (a warning heart-break icon when the setting is off, "♥ --" while
+  searching). The header scales down instead of overflowing on small round
+  screens.
+
+### 17. CI stops at the first failing check
+- "Build APK" needs "Analyze and test": if the analysis or a test fails, the
+  run stops there instead of compiling for ~10 minutes. Tests still run when
+  the analysis fails, so one run reports both.
+- The first analyzer errors and failing tests are added to the run as an
+  annotation, readable from the PR's Checks tab without opening the logs.
+- Upstream's `build-apk.yml` runs only in `InlitX/GymMane`, so the fork has a
+  single workflow.
+- Each fix is a new commit on the PR branch, which starts a new run; a run
+  can also be retried from the failed job with "Re-run failed jobs".
+
+### 18. Cardio sets tracked by the watch
+- On a pending cardio set the watch offers **Track**. A live panel shows the
+  time, distance and steps; **Stop** writes time and distance into the set
+  without ticking it, so they can be adjusted before **Set done**.
+- While tracking, the Health Services exercise switches to the matching
+  type (walking, running, treadmill, hiking, biking, stationary bike,
+  elliptical, rowing machine, stair machine), so the watch measures the
+  distance when the type supports it. Calories and distance carry over
+  between the switches and heart rate never stops.
+- Without sensor distance, walking and running use steps × stride (from your
+  height and sex). GPS is not used.
+- Native: `MotionBridge.kt` (channel `gymmane/motion`), the `activity` method
+  in `HealthServicesHeart.kt`; Dart: `CardioState`, `Motion`. Spec:
+  [CARDIO_STEPS.md](CARDIO_STEPS.md).
+
+### 19. Workout step counter
+- Counted with the device's step counter (`ACTIVITY_RECOGNITION`), and kept
+  across app restarts during the workout.
+- Shown under the watch header and next to the heart rate on the phone; the
+  watch sends its count to the phone over the live link.
+- Stored as `LoggedSession.steps` and shown in the summary, the history and
+  the workout view.
+
+### 20. Finish automatically
+- New setting, on by default (the original behavior). When off, the workout
+  stays open after the last set so a value can be fixed or a set added; the
+  watch and the phone already show "Finish workout" for that moment.
+
+### 21. Heart rate kept across live sync changes
+- Applying a change from the other device makes a new copy of the workout.
+  The heart rate (watch and phone) and the steps were tied to the workout
+  *object*, so every change from the other device cleared the samples
+  collected so far, and the filed average, peak and calories only covered
+  the last stretch. They are now tied to the workout's live id
+  (`WorkoutSession.liveKey`), which every copy shares.
 
