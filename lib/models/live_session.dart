@@ -2,7 +2,7 @@ import 'workout.dart';
 
 class SessionSet {
   SessionSet(this.reps, this.weight, this.done,
-      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.rest, this.note = '', this.repsR, this.goal});
+      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.rest, this.note = '', this.repsR, this.goal, this.doneAt});
   int reps;
   int? repsR;
   String? goal;
@@ -15,6 +15,7 @@ class SessionSet {
   double? rpe;
   int? sec;
   double? km;
+  int? doneAt;
 
   bool get counts => kind != SetKind.warmup;
 
@@ -42,6 +43,7 @@ class SessionSet {
         if (km != null) 'km': km,
         if (rest != null) 'rs': rest,
         if (note.isNotEmpty) 'n': note,
+        if (doneAt != null) 'da': doneAt,
       };
   factory SessionSet.fromJson(Map<String, dynamic> j) => SessionSet(
         (j['r'] as num).toInt(),
@@ -55,6 +57,7 @@ class SessionSet {
         note: j['n'] as String? ?? '',
         repsR: (j['rr'] as num?)?.toInt(),
         goal: j['g'] as String?,
+        doneAt: (j['da'] as num?)?.toInt(),
       )..half = j['h'] as bool? ?? false;
 }
 

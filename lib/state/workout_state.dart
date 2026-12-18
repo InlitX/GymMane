@@ -2943,14 +2943,20 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   LoggedSession? get filedSession => _filed;
 
-  void fileHeart(({int avg, int max}) heart) {
+  void fileHeart(HeartSummary heart) {
     final s = _filed;
     if (s == null || s.hrAvg != null) return;
     s.hrAvg = heart.avg;
     s.hrMax = heart.max;
+    final series = heart.seriesFrom(s.day);
+    if (series.isNotEmpty) s.hrSeries = series;
+    fileEnergy(s, watchKcal: heart.watchKcal);
     _persist();
+    healthSave(s);
     notifyListeners();
   }
+
+  void fileEnergy(LoggedSession s, {double? watchKcal}) {}
 
   void renameSession(LoggedSession s, String name) {
     final clean = name.trim().isEmpty ? null : name.trim();

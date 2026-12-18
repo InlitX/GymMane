@@ -84,6 +84,7 @@ dependencies {
     implementation("androidx.wear.watchface:watchface-complications-data-source:1.2.1")
     implementation("androidx.concurrent:concurrent-futures:1.2.0")
     implementation("com.google.guava:guava:33.3.1-android")
+    implementation("androidx.health:health-services-client:1.1.0")
 }
 
 flutter {

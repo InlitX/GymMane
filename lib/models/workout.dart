@@ -88,13 +88,17 @@ enum PrKind {
 typedef PersonalRecord = ({String id, String name, PrKind kind, double best, double oneRm});
 
 class LoggedExercise {
-  LoggedExercise(this.id, this.name, this.primary, this.sets, {this.incline, this.kcal});
+  LoggedExercise(this.id, this.name, this.primary, this.sets,
+      {this.incline, this.kcal, this.kcalHr, this.fromSec, this.toSec});
   final String id;
   final String name;
   final String primary;
   final List<LoggedSet> sets;
   double? incline;
   int? kcal;
+  int? kcalHr;
+  int? fromSec;
+  int? toSec;
   DateTime? on;
 
   List<LoggedSet> get workingSets => sets.where((s) => s.counts).toList();
@@ -131,6 +135,9 @@ class LoggedExercise {
         's': sets.map((s) => s.toJson()).toList(),
         if (incline != null) 'g': incline,
         if (kcal != null) 'kc': kcal,
+        if (kcalHr != null) 'kh': kcalHr,
+        if (fromSec != null) 'xs': fromSec,
+        if (toSec != null) 'xe': toSec,
       };
   factory LoggedExercise.fromJson(Map<String, dynamic> j) => LoggedExercise(
         j['id'] as String,
@@ -139,11 +146,14 @@ class LoggedExercise {
         (j['s'] as List).map((e) => LoggedSet.fromJson(e as Map<String, dynamic>)).toList(),
         incline: (j['g'] as num?)?.toDouble(),
         kcal: (j['kc'] as num?)?.toInt(),
+        kcalHr: (j['kh'] as num?)?.toInt(),
+        fromSec: (j['xs'] as num?)?.toInt(),
+        toSec: (j['xe'] as num?)?.toInt(),
       );
 }
 
 class LoggedSession {
-  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.stars, this.strain, this.deload = false, this.route}) {
+  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.stars, this.strain, this.deload = false, this.route, this.hrSeries, this.kcalActive, this.kcalSource}) {
     for (final e in exercises) {
       e.on ??= date;
     }
@@ -161,6 +171,9 @@ class LoggedSession {
   int? strain;
   final bool deload;
   RouteTrack? route;
+  List<List<int>>? hrSeries;
+  int? kcalActive;
+  String? kcalSource;
 
   DateTime get day => date.subtract(Duration(seconds: durationSec));
   DateTime get dayKey => dayOf(day);
@@ -185,6 +198,9 @@ class LoggedSession {
         if (strain != null) 'strain': strain,
         if (deload) 'dl': true,
         if (route != null) 'rt': route!.toJson(),
+        if (hrSeries != null) 'hs': hrSeries,
+        if (kcalActive != null) 'ka': kcalActive,
+        if (kcalSource != null) 'ks': kcalSource,
       };
   factory LoggedSession.fromJson(Map<String, dynamic> j) => LoggedSession(
         DateTime.parse(j['d'] as String),
@@ -200,6 +216,11 @@ class LoggedSession {
         strain: (j['strain'] as num?)?.toInt().clamp(1, 5),
         deload: j['dl'] == true,
         route: RouteTrack.fromJson(j['rt']),
+        hrSeries: (j['hs'] as List?)
+            ?.map((p) => (p as List).map((v) => (v as num).toInt()).toList())
+            .toList(),
+        kcalActive: (j['ka'] as num?)?.toInt(),
+        kcalSource: j['ks'] as String?,
       );
 }
 
