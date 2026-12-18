@@ -738,7 +738,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Dumbbell',
     difficulty: 'Beginner',
-    art: 'dumbbell-overhead-tricep-extension',
+    art: 'single-arm-dumbbell-tricep-extension',
     steps: [
       'Stand with your feet shoulder-width apart and hold a dumbbell in one hand.',
       'Raise the dumbbell overhead, keeping your arm straight.',
@@ -3759,7 +3759,7 @@ const List<Exercise> kExercises = [
     secondary: ['forearm'],
     equipment: 'Dumbbell',
     difficulty: 'Beginner',
-    art: 'bicep-curl',
+    art: 'ball-curl-leg-raised',
     steps: [
       'Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing forward.',
       'Place an exercise ball behind you and position one foot on top of it, keeping your balance.',
