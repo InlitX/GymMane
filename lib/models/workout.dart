@@ -153,7 +153,7 @@ class LoggedExercise {
 }
 
 class LoggedSession {
-  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.stars, this.strain, this.deload = false, this.route, this.hrSeries, this.kcalActive, this.kcalSource}) {
+  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.stars, this.strain, this.deload = false, this.route, this.hrSeries, this.kcalActive, this.kcalSource, this.steps}) {
     for (final e in exercises) {
       e.on ??= date;
     }
@@ -174,6 +174,9 @@ class LoggedSession {
   List<List<int>>? hrSeries;
   int? kcalActive;
   String? kcalSource;
+
+  /// Steps counted during the workout (watch or phone step counter).
+  int? steps;
 
   DateTime get day => date.subtract(Duration(seconds: durationSec));
   DateTime get dayKey => dayOf(day);
@@ -201,6 +204,7 @@ class LoggedSession {
         if (hrSeries != null) 'hs': hrSeries,
         if (kcalActive != null) 'ka': kcalActive,
         if (kcalSource != null) 'ks': kcalSource,
+        if (steps != null) 'sp': steps,
       };
   factory LoggedSession.fromJson(Map<String, dynamic> j) => LoggedSession(
         DateTime.parse(j['d'] as String),
@@ -221,6 +225,7 @@ class LoggedSession {
             .toList(),
         kcalActive: (j['ka'] as num?)?.toInt(),
         kcalSource: j['ks'] as String?,
+        steps: (j['sp'] as num?)?.toInt(),
       );
 }
 

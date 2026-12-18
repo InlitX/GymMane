@@ -1387,7 +1387,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   void _finishWhenAllDone() {
     final s = session;
-    if (s == null || s.manual || s.complete || s.exercises.any((e) => e.hasUndone)) return;
+    if (!autoFinish || s == null || s.manual || s.complete || s.exercises.any((e) => e.hasUndone)) return;
     _advanceTimer?.cancel();
     _advanceTimer = Timer(_waitForEffort(s.currentIndex) ? effortDelay : finishDelay, () {
       final live = session;

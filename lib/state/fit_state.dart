@@ -52,6 +52,7 @@ import '../services/workout_import.dart';
 export '../models/day_clock.dart';
 
 part 'awards_state.dart';
+part 'cardio_state.dart';
 part 'circuit_state.dart';
 part 'detailed_muscle_state.dart';
 part 'fit_core.dart';
@@ -74,7 +75,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, CardioState {
   FitState() {
     setLoad = loadOf;
   }
@@ -348,6 +349,7 @@ class FitState extends FitCore
     weekStartDay = SettingsState.weekStarts.contains(weekStart) ? weekStart as int : DateTime.monday;
     dayCutoffHour = ((data['dayCutoff'] as num?)?.toInt() ?? 0).clamp(0, kMaxDayCutoff);
     autoAdvance = data['autoAdvance'] as bool? ?? true;
+    autoFinish = data['autoFinish'] as bool? ?? true;
     autoHold = data['autoHold'] as bool? ?? false;
     keepScreenOn = data['keepAwake'] as bool? ?? true;
     wearHeart = data['wearHeart'] as bool? ?? true;
@@ -670,6 +672,7 @@ class FitState extends FitCore
         'weekStart': weekStartDay,
         if (dayCutoffHour > 0) 'dayCutoff': dayCutoffHour,
         'autoAdvance': autoAdvance,
+        if (!autoFinish) 'autoFinish': false,
         if (autoHold) 'autoHold': true,
         'keepAwake': keepScreenOn,
         if (!wearHeart) 'wearHeart': false,

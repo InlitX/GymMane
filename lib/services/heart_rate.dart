@@ -45,6 +45,10 @@ class HeartRate {
     _owner = owner;
   }
 
+  /// Switches the watch's Health Services exercise to [kind]
+  /// (see CARDIO_STEPS.md). CONTRACT: implemented by the state agent.
+  Future<void> activity(String kind) async {}
+
   void setKcal(double value) {
     if (_owner != null) _kcal = value;
   }

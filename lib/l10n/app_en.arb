@@ -3718,5 +3718,13 @@
   "@kcalApprox": {"placeholders": {"kcal": {"type": "int"}}},
   "peerWatchLinked": "Watch connected",
   "peerPhoneLinked": "Phone connected",
-  "wearHeartOff": "Heart rate off"
+  "wearHeartOff": "Heart rate off",
+  "autoFinish": "Finish automatically",
+  "autoFinishHint": "Close the workout after the last set. Off: it stays open so you can adjust or add something, and you finish it yourself.",
+  "cardioTrack": "Track",
+  "stepsCount": "{count, plural, =1{1 step} other{{count} steps}}",
+  "@stepsCount": {"placeholders": {"count": {"type": "int"}}},
+  "stepsLabel": "Steps",
+  "distanceBySteps": "From your steps",
+  "distanceByWatch": "From the watch sensors"
 }

@@ -3306,5 +3306,13 @@
   "@kcalApprox": {"placeholders": {"kcal": {"type": "int"}}},
   "peerWatchLinked": "Reloj conectado",
   "peerPhoneLinked": "Teléfono conectado",
-  "wearHeartOff": "Pulso apagado"
+  "wearHeartOff": "Pulso apagado",
+  "autoFinish": "Terminar automáticamente",
+  "autoFinishHint": "Cierra el entreno tras la última serie. Apagado: queda abierto para ajustar o añadir algo, y lo terminas tú.",
+  "cardioTrack": "Medir",
+  "stepsCount": "{count, plural, =1{1 paso} other{{count} pasos}}",
+  "@stepsCount": {"placeholders": {"count": {"type": "int"}}},
+  "stepsLabel": "Pasos",
+  "distanceBySteps": "Por tus pasos",
+  "distanceByWatch": "Sensores del reloj"
 }
