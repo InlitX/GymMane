@@ -1,0 +1,147 @@
+name: APK del fork
+
+# Compila GymMane+ en cada push a main y publica el APK como release.
+# Solo corre en el fork: el repositorio original usa build-apk.yml.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'fastlane/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-fork
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.41.9'
+  APK_PREFIX: GymManePlus
+
+jobs:
+  build:
+    name: Compilar APK
+    if: github.repository != 'InlitX/GymMane'
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.KEYSTORE_BASE64 != '' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Misma clave en cada build: así el APK nuevo se instala encima del
+      # anterior sin perder datos.
+      - name: Set up signing
+        if: env.HAS_KEY == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.jks
+          cat > android/key.properties <<EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=release.jks
+          EOF
+
+      - name: Warn about temporary signing
+        if: env.HAS_KEY != 'true'
+        run: >
+          echo "::warning::Faltan los secretos KEYSTORE_*. El APK se firma con una
+          clave temporal, no se podrá actualizar encima y no se publica release."
+
+      # versionCode = código de pubspec × 1000 + número de build, para que
+      # cada build sea mayor que la anterior aunque upstream no cambie versión.
+      - name: Compute version
+        id: version
+        run: |
+          LINE=$(grep '^version:' pubspec.yaml | sed 's/version: *//')
+          NAME="${LINE%%+*}-plus.${{ github.run_number }}"
+          CODE=$(( ${LINE##*+} * 1000 + ${{ github.run_number }} ))
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "Versión $NAME ($CODE)"
+
+      - name: Build split APKs
+        run: >
+          flutter build apk --release --split-per-abi
+          --build-name=${{ steps.version.outputs.name }}
+          --build-number=${{ steps.version.outputs.code }}
+
+      - name: Rename APKs
+        run: |
+          cd build/app/outputs/flutter-apk
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            mv "app-$abi-release.apk" "$APK_PREFIX-$abi.apk"
+          done
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ steps.version.outputs.name }}
+          path: build/app/outputs/flutter-apk/${{ env.APK_PREFIX }}-*.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        if: env.HAS_KEY == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.name }}
+          name: GymMane+ ${{ steps.version.outputs.name }}
+          target_commitish: ${{ github.sha }}
+          make_latest: 'true'
+          body: |
+            Build automático de `${{ github.sha }}`.
+
+            En el teléfono instala **${{ env.APK_PREFIX }}-arm64-v8a.apk**.
+          files: build/app/outputs/flutter-apk/${{ env.APK_PREFIX }}-*.apk
+
+  checks:
+    name: Análisis y tests
+    if: github.repository != 'InlitX/GymMane'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        run: flutter test

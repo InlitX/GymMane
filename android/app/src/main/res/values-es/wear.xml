@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tile_label">GymMane</string>
+    <string name="tile_label">GymMane+</string>
     <string name="tile_week">esta semana</string>
     <string name="tile_start">Empezar</string>
     <string name="tile_continue">Continuar</string>
