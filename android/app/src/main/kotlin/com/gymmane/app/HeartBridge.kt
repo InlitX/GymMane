@@ -96,7 +96,7 @@ object HeartBridge {
         HealthServicesHeart.start(
             context,
             recognitionGranted(context),
-            { bpm -> channel?.invokeMethod("bpm", bpm) },
+            { samples -> channel?.invokeMethod("hrs", samples) },
             { kcal -> channel?.invokeMethod("kcal", kcal) },
             { channel?.invokeMethod("lost", null) },
         ) { ok ->

@@ -1,10 +1,18 @@
-name: APK del fork
+name: Fork APK
 
-# Compila GymMane+ en cada push a main y publica el APK como release.
-# Solo corre en el fork: el repositorio original usa build-apk.yml.
+# Builds GymMane+ on every push to main and publishes the APKs as a release.
+# Pull requests into main build and run the tests without a release: the
+# APKs stay as run artifacts so they can be tried before merging.
+# Runs only in the fork: the original repository uses build-apk.yml.
 
 on:
   push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'fastlane/**'
+  pull_request:
     branches: [main]
     paths-ignore:
       - '**.md'
@@ -16,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: apk-fork
+  group: apk-fork-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
@@ -25,7 +33,7 @@ env:
 
 jobs:
   build:
-    name: Compilar APK
+    name: Build APK
     if: github.repository != 'InlitX/GymMane'
     runs-on: ubuntu-latest
     env:
@@ -54,8 +62,8 @@ jobs:
       - name: Generate translations
         run: flutter gen-l10n
 
-      # Misma clave en cada build: así el APK nuevo se instala encima del
-      # anterior sin perder datos.
+      # Same key on every build, so a new APK installs over the previous one
+      # without losing data.
       - name: Set up signing
         if: env.HAS_KEY == 'true'
         env:
@@ -75,11 +83,11 @@ jobs:
       - name: Warn about temporary signing
         if: env.HAS_KEY != 'true'
         run: >
-          echo "::warning::Faltan los secretos KEYSTORE_*. El APK se firma con una
-          clave temporal, no se podrá actualizar encima y no se publica release."
+          echo "::warning::KEYSTORE_* secrets are missing. The APK is signed with a
+          temporary key, cannot update an installed build and no release is published."
 
-      # versionCode = código de pubspec × 1000 + número de build, para que
-      # cada build sea mayor que la anterior aunque upstream no cambie versión.
+      # versionCode = pubspec build number × 1000 + run number, so every build
+      # is higher than the previous one even when upstream keeps its version.
       - name: Compute version
         id: version
         run: |
@@ -88,7 +96,7 @@ jobs:
           CODE=$(( ${LINE##*+} * 1000 + ${{ github.run_number }} ))
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
-          echo "Versión $NAME ($CODE)"
+          echo "Version $NAME ($CODE)"
 
       - name: Build split APKs
         run: >
@@ -103,9 +111,9 @@ jobs:
             mv "app-$abi-release.apk" "$APK_PREFIX-$abi.apk"
           done
 
-      # Reloj (Wear OS): un solo APK con los dos ABI ARM, instala en cualquier
-      # reloj de 32 o 64 bits. Su versionCode termina en 9, por encima de los
-      # split (1-3), así siempre actualiza encima.
+      # Watch (Wear OS): one APK with both ARM ABIs that installs on any 32 or
+      # 64-bit watch. Its versionCode ends in 9, above the split ones (1-3), so
+      # it always updates over them.
       - name: Build Wear OS APK
         run: |
           flutter build apk --release --target-platform android-arm,android-arm64 \
@@ -122,7 +130,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish release
-        if: env.HAS_KEY == 'true'
+        if: env.HAS_KEY == 'true' && github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.name }}
@@ -130,14 +138,14 @@ jobs:
           target_commitish: ${{ github.sha }}
           make_latest: 'true'
           body: |
-            Build automático de `${{ github.sha }}`.
+            Automatic build of `${{ github.sha }}`.
 
-            - Teléfono: **${{ env.APK_PREFIX }}-arm64-v8a.apk**
-            - Reloj (Wear OS): **${{ env.APK_PREFIX }}-WearOS.apk**
+            - Phone: **${{ env.APK_PREFIX }}-arm64-v8a.apk**
+            - Watch (Wear OS): **${{ env.APK_PREFIX }}-WearOS.apk**
           files: build/app/outputs/flutter-apk/${{ env.APK_PREFIX }}-*.apk
 
   checks:
-    name: Análisis y tests
+    name: Analyze and test
     if: github.repository != 'InlitX/GymMane'
     runs-on: ubuntu-latest
 

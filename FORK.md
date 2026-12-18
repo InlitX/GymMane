@@ -1,63 +1,107 @@
 # GymMane+
 
-Versión personal de [GymMane](https://github.com/InlitX/GymMane) de InlitX.
-Based on GymMane by InlitX. Código bajo GPL-3.0, igual que el original.
+Personal fork of [GymMane](https://github.com/InlitX/GymMane) by InlitX.
+Based on GymMane by InlitX. Licensed under GPL-3.0, like the original.
 
-## Qué cambia respecto al original
+## What is different from the original
 
-- Se instala **junto** a la GymMane original: id `com.gymmane.app.plus` y
-  nombre "GymMane+".
-- Cada push a `main` compila el APK con GitHub Actions
-  ([build-fork.yml](.github/workflows/build-fork.yml)) y lo publica en
-  [Releases](../../releases/latest).
+- It installs **next to** the original GymMane: app id
+  `com.gymmane.app.plus`, name "GymMane+".
+- Every push to `main` builds the APKs with GitHub Actions
+  ([build-fork.yml](.github/workflows/build-fork.yml)) and publishes them
+  under [Releases](../../releases/latest).
+- The full list of improvements is in [IMPROVEMENTS.md](IMPROVEMENTS.md).
 
-## Instalar en el teléfono
+## How we work
 
-1. Abre la última release y descarga `GymManePlus-arm64-v8a.apk`.
-2. Ábrelo y permite instalar desde el navegador si Android lo pide.
-3. Para pasar tus datos: en la GymMane original, Ajustes → "Exportar copia
-   (ZIP)"; en GymMane+, Ajustes → "Importar copia".
+Every improvement goes in its own branch with a pull request into `main` of
+this fork, never into the original repository. The PR builds and runs the
+tests; merging it publishes the release. Every PR updates
+[IMPROVEMENTS.md](IMPROVEMENTS.md).
 
-Para recibir las actualizaciones solo, agrega este repositorio en
+## Why a separate app and not an update of the original
+
+Android only installs an APK as an update when it has the same app id **and**
+is signed with the same key as the installed app. The original GymMane is
+signed with its author's (or F-Droid's) private key, which nobody else has, so
+no build of this fork can update it in place.
+
+Move once with a full backup instead, then keep a single app:
+
+1. In the original GymMane: Settings → "Exportar copia (ZIP)" (Export backup).
+   It includes workouts, routines, nutrition, photos and settings.
+2. Install GymMane+ and import that ZIP: Settings → "Importar copia"
+   (Import backup).
+3. Check that everything is there, then uninstall the original.
+
+From then on every new GymMane+ release installs as an update over the
+previous one, keeping all data, because every build is signed with the same
+fork key. The separate id also lets both apps coexist while testing and keeps
+F-Droid or Obtainium updates of the original from clashing with this one.
+
+## Install on the phone
+
+1. Open the latest release and download `GymManePlus-arm64-v8a.apk`.
+2. Open it and allow installs from the browser if Android asks.
+
+To get updates automatically, add this repository to
 [Obtainium](https://github.com/ImranR98/Obtainium).
 
-## Instalar en el reloj (Wear OS 3 o superior, como el Pixel Watch 3)
+## Install on the watch (Wear OS 3 or later, e.g. Pixel Watch 3)
 
-Sin computadora, desde el teléfono:
+From the phone, without a computer:
 
-1. En el reloj: Ajustes → Sistema → Acerca de (en algunos, dentro de
-   "Versiones") → toca 7 veces "Número de compilación" para activar las
-   opciones de desarrollador. Luego, en
-   Opciones de desarrollador, activa "Depuración inalámbrica" (reloj y
-   teléfono en la misma Wi-Fi).
-2. En el teléfono, descarga `GymManePlus-WearOS.apk` de la última release e
-   instala una app que mande APK al reloj, como **Wear Installer 2** o
+1. On the watch: Settings → System → About (on some watches inside
+   "Versions") → tap "Build number" 7 times to enable developer options. Then,
+   in Developer options, turn on "Wireless debugging" (watch and phone on the
+   same Wi-Fi).
+2. On the phone, download `GymManePlus-WearOS.apk` from the latest release and
+   install an app that sends APKs to the watch, such as **Wear Installer 2** or
    **Bugjaeger**.
-3. En esa app pon la IP y el puerto que muestra el reloj en "Depuración
-   inalámbrica"; la primera vez, empareja con el código de "Vincular
-   dispositivo nuevo".
-4. Instala `GymManePlus-WearOS.apk` y apaga la depuración inalámbrica.
+3. In that app enter the IP address and port shown on the watch under
+   "Wireless debugging"; the first time, pair with the code from "Pair new
+   device".
+4. Install `GymManePlus-WearOS.apk` and turn wireless debugging off.
 
-Para sincronizar: en el teléfono, Ajustes → Datos y copia → reloj Wear OS →
-activa la sincronización; en el reloj, Ajustes → permitir Bluetooth. GymMane+
-usa su propio enlace Bluetooth, así que no se cruza con la GymMane original:
-pon GymMane+ en los dos (teléfono y reloj).
+To sync: on the phone, Settings → Data & backup → Wear OS watch → turn on
+sync; on the watch, Settings → allow Bluetooth. GymMane+ uses its own
+Bluetooth link, so it never talks to the original GymMane: install GymMane+
+on both the phone and the watch.
 
-Con GymMane+ en el reloj no hace falta iniciar el entreno también en la app de
-Ejercicio del reloj; si lo haces, Health Connect tendrá dos entrenos
-superpuestos.
+With GymMane+ on the watch there is no need to also start the workout in the
+watch's Exercise app; if you do, Health Connect will hold two overlapping
+workouts.
 
-## Firma
+## Heart rate and calories
 
-Los APK se firman con una clave propia guardada en los secretos del
-repositorio (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_PASSWORD`,
-`KEY_ALIAS`). Siempre la misma clave: así cada versión se instala encima de la
-anterior. Sin esos secretos el build usa una clave temporal y no publica
-release.
+- On the watch, heart rate is measured with Wear OS **Health Services** inside
+  a foreground service, so it keeps measuring with the screen off. If Health
+  Services is missing or fails, the plain sensor is used, as in the original.
+- On the first watch workout GymMane+ asks for the heart-rate permission and
+  the **physical activity** permission. Physical activity enables the
+  watch's own calorie count; without it calories are estimated from heart
+  rate.
+- When the workout ends it stores the heart-rate series (every 10 s) and the
+  **active calories** of the workout and of each exercise:
+  - the watch total minus your resting energy, or
+  - from heart rate (Keytel equation) with age, sex and weight, minus resting
+    energy (Mifflin-St Jeor).
+- They show on the finish screen, in the history and on each exercise, and
+  nutrition's "Sumar lo quemado" (add burned calories) uses them instead of
+  the fixed estimate.
+- On the phone, with Health Connect writing turned on, the workout is written
+  with its active calories, including workouts that arrive from the watch.
 
-## Traer cambios del original
+## Signing
 
-En GitHub: botón **Sync fork** en la página del repositorio. O en local:
+APKs are signed with the fork's own key, kept in the repository secrets
+(`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_PASSWORD`, `KEY_ALIAS`). It is
+always the same key, so every version installs over the previous one. Without
+those secrets the build uses a temporary key and publishes no release.
+
+## Pulling changes from the original
+
+On GitHub: the **Sync fork** button on the repository page. Or locally:
 
 ```sh
 git fetch upstream
