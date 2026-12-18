@@ -18,6 +18,7 @@ class HeartRate {
 
   static final HeartRate instance = HeartRate._('gymmane/heart');
   static final HeartRate strap = HeartRate._('gymmane/strap');
+  static final HeartRate peer = HeartRate._('gymmane/peer_heart');
 
   final MethodChannel _channel;
 

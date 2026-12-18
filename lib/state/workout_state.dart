@@ -2976,6 +2976,14 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     notifyListeners();
   }
 
+  Map<String, dynamic>? peerSnapshot() => null;
+
+  bool applyPeerSnapshot(Map<String, dynamic> snap) => false;
+
+  void endPeerSession(String liveId) {}
+
+  void upsertPeerLogged(Map<String, dynamic> logged) {}
+
   void fileEnergy(LoggedSession s, {double? watchKcal}) {
     if (s.kcalActive != null) return;
     final p = profile;
