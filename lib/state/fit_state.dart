@@ -354,6 +354,7 @@ class FitState extends FitCore
     autoHold = data['autoHold'] as bool? ?? false;
     keepScreenOn = data['keepAwake'] as bool? ?? true;
     wearHeart = data['wearHeart'] as bool? ?? true;
+    foodMetric = data['foodMetric'] as bool? ?? true;
     strapId = data['strapId'] as String? ?? '';
     strapName = data['strapName'] as String? ?? '';
     blurOn = data['blur'] as bool? ?? true;
@@ -677,6 +678,7 @@ class FitState extends FitCore
         if (autoHold) 'autoHold': true,
         'keepAwake': keepScreenOn,
         if (!wearHeart) 'wearHeart': false,
+        if (!foodMetric) 'foodMetric': false,
         if (strapId.isNotEmpty) 'strapId': strapId,
         if (strapName.isNotEmpty) 'strapName': strapName,
         if (!blurOn) 'blur': false,

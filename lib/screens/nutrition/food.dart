@@ -758,7 +758,7 @@ class _AmountDial extends StatelessWidget {
   final bool? liquid;
   final ValueChanged<double> onChanged;
 
-  double get _k => liquid != null && fit.isLb ? _ozOf(liquid!) : 1;
+  double get _k => liquid != null && fit.foodImperial ? _ozOf(liquid!) : 1;
 
   bool get _oz => _k != 1;
 
@@ -1708,7 +1708,7 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
     _p.text = v(f.protein);
     _c.text = v(f.carbs);
     _f.text = v(f.fat);
-    if (_per100 && g != null && g > 0) _amount.text = _seed(g / (fit.isLb ? _ozOf(false) : 1));
+    if (_per100 && g != null && g > 0) _amount.text = _seed(g / (fit.foodImperial ? _ozOf(false) : 1));
   }
 
   @override
@@ -1767,7 +1767,7 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
         onTap: () {
           var macros = _macrosOf(_kcal, _p, _c, _f);
           if (_per100) {
-            final grams = _read(_amount) * (fit.isLb ? _ozOf(false) : 1);
+            final grams = _read(_amount) * (fit.foodImperial ? _ozOf(false) : 1);
             macros = grams > 0 ? macros * (grams / 100) : Macros.zero;
           }
           final e = fit.logQuick(_name.text, macros, meal: _meal);
@@ -2015,7 +2015,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   late final _grams = TextEditingController(text: _seed((_base?.grams ?? 0) / _k));
   late bool _liquid = _base?.liquid ?? false;
 
-  double get _k => fit.isLb ? _ozOf(_liquid) : 1;
+  double get _k => fit.foodImperial ? _ozOf(_liquid) : 1;
   late final _kcal = TextEditingController(text: _seed(fit.energyOf(_base?.macros.kcal ?? 0).toDouble()));
   late final _fi = TextEditingController(text: _seed(_base?.macros.fiber ?? 0));
   late final _su = TextEditingController(text: _seed(_base?.macros.sugar ?? 0));
@@ -2526,7 +2526,7 @@ class _WaterToggle extends StatelessWidget {
   final ValueChanged<int> onChanged;
   final int Function() suggest;
 
-  int get _step => fit.isLb ? 30 : 50;
+  int get _step => fit.foodImperial ? 30 : 50;
 
   @override
   Widget build(BuildContext context) {
@@ -2583,9 +2583,9 @@ class _WaterToggle extends StatelessWidget {
                         onDec: () => onChanged((ml - _step).clamp(_step, 5000)),
                         onInc: () => onChanged((ml + _step).clamp(_step, 5000)),
                         onEdit: () async {
-                          final k = fit.isLb ? 29.5735 : 1.0;
+                          final k = fit.foodImperial ? 29.5735 : 1.0;
                           final v = await askNumber(context,
-                              title: '${t.waterPerServing} (${fit.isLb ? 'fl oz' : 'ml'})',
+                              title: '${t.waterPerServing} (${fit.foodImperial ? 'fl oz' : 'ml'})',
                               initial: '${(ml / k).round()}', decimal: false);
                           if (v != null && v > 0) onChanged((v * k).round().clamp(1, 5000));
                         },

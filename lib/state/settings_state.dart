@@ -56,6 +56,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool autoHold = false;
   bool keepScreenOn = true;
   bool wearHeart = true;
+
+  /// Food in g or ml and water in liters, even when weights are in lb.
+  bool foodMetric = true;
+
+  /// Food and water shown in oz / fl oz.
+  bool get foodImperial => isLb && !foodMetric;
   String strapId = '';
   String strapName = '';
   bool blurOn = true;
@@ -539,6 +545,13 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     if (strapId == id && strapName == name) return;
     strapId = id;
     strapName = name;
+    _persist();
+    notifyListeners();
+  }
+
+  void setFoodMetric(bool on) {
+    if (foodMetric == on) return;
+    foodMetric = on;
     _persist();
     notifyListeners();
   }

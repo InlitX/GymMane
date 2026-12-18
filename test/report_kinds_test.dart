@@ -186,7 +186,10 @@ void main() {
       expect(fit.servingLabel(e), '2 × 30 g');
       expect(fit.amountLabel(150, false), '150 g');
       fit.setUnits('lb');
+      expect(fit.amountLabel(150, false), '150 g', reason: 'la comida sigue en g aunque las pesas estén en lb');
+      fit.setFoodMetric(false);
       expect(fit.amountLabel(150, false), '5.3 oz');
+      fit.setFoodMetric(true);
     });
   });
 

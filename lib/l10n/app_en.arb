@@ -3726,5 +3726,7 @@
   "@stepsCount": {"placeholders": {"count": {"type": "int"}}},
   "stepsLabel": "Steps",
   "distanceBySteps": "From your steps",
-  "distanceByWatch": "From the watch sensors"
+  "distanceByWatch": "From the watch sensors",
+  "foodMetric": "Metric food units",
+  "foodMetricHint": "Food in g or ml and water in liters, even when weights are in lb."
 }

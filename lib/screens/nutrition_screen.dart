@@ -71,9 +71,9 @@ String _unitOf(bool liquid) => liquid ? 'ml' : 'g';
 double _ozOf(bool liquid) => liquid ? 29.5735 : 28.3495;
 
 double _snapAmt(double grams, bool liquid) =>
-    fit.isLb ? (grams / _ozOf(liquid) * 2).round() / 2 * _ozOf(liquid) : grams;
+    fit.foodImperial ? (grams / _ozOf(liquid) * 2).round() / 2 * _ozOf(liquid) : grams;
 
-String _amtUnit(bool liquid) => fit.isLb ? (liquid ? 'fl oz' : 'oz') : _unitOf(liquid);
+String _amtUnit(bool liquid) => fit.foodImperial ? (liquid ? 'fl oz' : 'oz') : _unitOf(liquid);
 
 String _amount(double grams, bool liquid) => fit.amountLabel(grams, liquid);
 

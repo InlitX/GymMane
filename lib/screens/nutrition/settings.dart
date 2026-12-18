@@ -79,6 +79,26 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
         const SizedBox(height: 6),
         Text(t.vesselMotionHint,
             textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        // Only matters when weights are in lb; with kg food is always metric.
+        if (fit.isLb) ...[
+          const SizedBox(height: 12),
+          ToolGroup([
+            ToolRow(
+              label: t.foodMetric,
+              control: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  fit.setFoodMetric(!fit.foodMetric);
+                },
+                child: TinySwitch(on: fit.foodMetric),
+              ),
+            ),
+          ]),
+          const SizedBox(height: 6),
+          Text(t.foodMetricHint,
+              textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        ],
         label(t.mealsOfDay),
         ToolGroup([
           for (var i = 0; i < slots.length; i++)
@@ -217,13 +237,14 @@ Widget _value(GymColors gc, String text) =>
 
 List<ToolRow> _waterRows(BuildContext context) {
   final g = fit.activeGoals;
-  final waterStep = fit.isLb ? 237 : 250;
-  final glassStep = fit.isLb ? 30 : 50;
-  final flOz = fit.isLb ? 29.5735 : 1.0;
+  final waterStep = fit.foodImperial ? 237 : 250;
+  final glassStep = fit.foodImperial ? 30 : 50;
+  // Milliliters per unit typed: fl oz, or liters.
+  final perUnit = fit.foodImperial ? 29.5735 : 1000.0;
   Future<void> edit(String title, int ml, void Function(int) apply) async {
-    final v = await askNumber(context,
-        title: '$title (${fit.isLb ? 'fl oz' : 'ml'})', initial: fmt((ml / flOz * 10).round() / 10), decimal: true);
-    if (v != null && v > 0) apply((v * flOz).round());
+    final shown = fit.foodImperial ? (ml / perUnit * 10).round() / 10 : (ml / perUnit * 100).round() / 100;
+    final v = await askNumber(context, title: '$title (${fit.waterUnit})', initial: fmt(shown), decimal: true);
+    if (v != null && v > 0) apply((v * perUnit).round());
   }
 
   ToolRow row(String label, int ml, int step, int min, int max, void Function(int) set) => ToolRow(

@@ -15,27 +15,28 @@ updates its row in this table.
 
 | # | Improvement | Landed in | CI | Device |
 |---|---|---|---|---|
-| 1 | Installs next to the original GymMane | [`b766b95`](https://github.com/fernando-pcg/GymMane/commit/b766b95) | ✓ | pending |
-| 2 | Builds and releases with GitHub Actions, own signing key | [`b766b95`](https://github.com/fernando-pcg/GymMane/commit/b766b95) | ✓ | — |
-| 3 | APK for the watch (Wear OS) | [`51dc5a4`](https://github.com/fernando-pcg/GymMane/commit/51dc5a4) | ✓ | pending |
-| 4 | Own Bluetooth link with the watch | [`51dc5a4`](https://github.com/fernando-pcg/GymMane/commit/51dc5a4) | ✓ | pending |
-| 5 | Watch heart rate with Health Services | [`b0b9e47`](https://github.com/fernando-pcg/GymMane/commit/b0b9e47) | ✓ | pending |
-| 6 | Active calories per workout and per exercise | [`b0b9e47`](https://github.com/fernando-pcg/GymMane/commit/b0b9e47) | ✓ | pending |
-| 7 | Health Connect: workout calories and workouts from the watch | [`b0b9e47`](https://github.com/fernando-pcg/GymMane/commit/b0b9e47) | ✓ | pending |
-| 8 | Nutrition: burned calories use measured calories | [`b0b9e47`](https://github.com/fernando-pcg/GymMane/commit/b0b9e47) | ✓ | pending |
-| 9 | Calories on the finish screen, history and each exercise | [`b0b9e47`](https://github.com/fernando-pcg/GymMane/commit/b0b9e47) | ✓ | pending |
-| 10 | MCP: max heart rate and active calories | [`b0b9e47`](https://github.com/fernando-pcg/GymMane/commit/b0b9e47) | ✓ | — |
-| 11 | Real time of each watch heart-rate sample | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | ✓ | pending |
-| 12 | Pull requests build and test, without a release | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | ✓ | — |
-| 13 | Documentation in English | [#1](https://github.com/fernando-pcg/GymMane/pull/1) | ✓ | — |
-| 14 | Live phone ↔ watch workout sync, always connected | [#2](https://github.com/fernando-pcg/GymMane/pull/2) | ✓ | pending |
-| 15 | Watch heart rate shown live on the phone | [#2](https://github.com/fernando-pcg/GymMane/pull/2) | ✓ | pending |
-| 16 | Heart-rate and connection status on the session screens | [#2](https://github.com/fernando-pcg/GymMane/pull/2) | ✓ | pending |
-| 17 | CI stops at the first failing check and shows the errors | [#2](https://github.com/fernando-pcg/GymMane/pull/2) | ✓ | — |
-| 18 | Cardio sets tracked by the watch (time, steps, distance) | this PR | — | pending |
-| 19 | Workout step counter on the watch and the phone | this PR | — | pending |
-| 20 | "Finish automatically" setting (manual finish) | this PR | — | pending |
-| 21 | Fix: heart rate and steps no longer reset when the other device changes the workout | this PR | — | pending |
+| 1 | Installs next to the original GymMane | [`b766b95`](https://github.com/fernando-pcg/GymMane-Plus/commit/b766b95) | ✓ | pending |
+| 2 | Builds and releases with GitHub Actions, own signing key | [`b766b95`](https://github.com/fernando-pcg/GymMane-Plus/commit/b766b95) | ✓ | — |
+| 3 | APK for the watch (Wear OS) | [`51dc5a4`](https://github.com/fernando-pcg/GymMane-Plus/commit/51dc5a4) | ✓ | pending |
+| 4 | Own Bluetooth link with the watch | [`51dc5a4`](https://github.com/fernando-pcg/GymMane-Plus/commit/51dc5a4) | ✓ | pending |
+| 5 | Watch heart rate with Health Services | [`b0b9e47`](https://github.com/fernando-pcg/GymMane-Plus/commit/b0b9e47) | ✓ | pending |
+| 6 | Active calories per workout and per exercise | [`b0b9e47`](https://github.com/fernando-pcg/GymMane-Plus/commit/b0b9e47) | ✓ | pending |
+| 7 | Health Connect: workout calories and workouts from the watch | [`b0b9e47`](https://github.com/fernando-pcg/GymMane-Plus/commit/b0b9e47) | ✓ | pending |
+| 8 | Nutrition: burned calories use measured calories | [`b0b9e47`](https://github.com/fernando-pcg/GymMane-Plus/commit/b0b9e47) | ✓ | pending |
+| 9 | Calories on the finish screen, history and each exercise | [`b0b9e47`](https://github.com/fernando-pcg/GymMane-Plus/commit/b0b9e47) | ✓ | pending |
+| 10 | MCP: max heart rate and active calories | [`b0b9e47`](https://github.com/fernando-pcg/GymMane-Plus/commit/b0b9e47) | ✓ | — |
+| 11 | Real time of each watch heart-rate sample | [#1](https://github.com/fernando-pcg/GymMane-Plus/pull/1) | ✓ | pending |
+| 12 | Pull requests build and test, without a release | [#1](https://github.com/fernando-pcg/GymMane-Plus/pull/1) | ✓ | — |
+| 13 | Documentation in English | [#1](https://github.com/fernando-pcg/GymMane-Plus/pull/1) | ✓ | — |
+| 14 | Live phone ↔ watch workout sync, always connected | [#2](https://github.com/fernando-pcg/GymMane-Plus/pull/2) | ✓ | ✓ |
+| 15 | Watch heart rate shown live on the phone | [#2](https://github.com/fernando-pcg/GymMane-Plus/pull/2) | ✓ | pending |
+| 16 | Heart-rate and connection status on the session screens | [#2](https://github.com/fernando-pcg/GymMane-Plus/pull/2) | ✓ | pending |
+| 17 | CI stops at the first failing check and shows the errors | [#2](https://github.com/fernando-pcg/GymMane-Plus/pull/2) | ✓ | — |
+| 18 | Cardio sets tracked by the watch (time, steps, distance) | [#3](https://github.com/fernando-pcg/GymMane-Plus/pull/3) | ✓ | pending |
+| 19 | Workout step counter on the watch and the phone | [#3](https://github.com/fernando-pcg/GymMane-Plus/pull/3) | ✓ | pending |
+| 20 | "Finish automatically" setting (manual finish) | [#3](https://github.com/fernando-pcg/GymMane-Plus/pull/3) | ✓ | pending |
+| 21 | Fix: heart rate and steps no longer reset when the other device changes the workout | [#3](https://github.com/fernando-pcg/GymMane-Plus/pull/3) | ✓ | pending |
+| 22 | Metric food units with weights in lb (food in g or ml, water in liters) | this PR | — | pending |
 
 ## Details
 
@@ -211,4 +212,14 @@ updates its row in this table.
   collected so far, and the filed average, peak and calories only covered
   the last stretch. They are now tied to the workout's live id
   (`WorkoutSession.liveKey`), which every copy shares.
+
+### 22. Metric food units with weights in lb
+- Upstream shows food in oz / fl oz and water in fl oz whenever the weight
+  unit is lb. Nutrition now has its own switch, **Metric food units**
+  (Nutrition settings, shown when weights are in lb), on by default: food
+  in g or ml and water in liters, while the gym keeps lb.
+- Water is always shown and typed in liters (0.25 L, 2 L): the daily goal,
+  the glass size, the quick-add chips and the custom amount. A drink's water
+  per serving stays in ml, like the rest of the food.
+- Turning the switch off brings back oz / fl oz.
 

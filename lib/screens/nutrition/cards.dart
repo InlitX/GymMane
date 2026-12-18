@@ -712,9 +712,9 @@ class _WaterTile extends StatelessWidget {
 
 Future<void> _customWater(BuildContext context) async {
   HapticFeedback.mediumImpact();
-  final v = await askNumber(context, title: '${t.waterCustom} (${fit.isLb ? 'fl oz' : 'ml'})', initial: '', decimal: true);
+  final v = await askNumber(context, title: '${t.waterCustom} (${fit.waterUnit})', initial: '', decimal: true);
   if (v == null || v <= 0) return;
-  fit.addWater((fit.isLb ? v * 29.5735 : v).round());
+  fit.addWater((v * (fit.foodImperial ? 29.5735 : 1000)).round());
 }
 
 Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (context) {
@@ -726,7 +726,7 @@ Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (cont
           final g = fit.activeGoals;
           final sips = fit.waterSipsOn(day).reversed.toList();
           final drinks = [for (final e in fit.entriesOn(day).reversed) if (e.waterMl > 0) e];
-          final big = fit.isLb ? 473 : 500;
+          final big = fit.foodImperial ? 473 : 500;
           String time(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
           return _sheetFrame(context, [
             SheetTitle(sentenceCase(t.waterLabel), subtitle: '${fit.waterLabel(fit.waterOn(day))} / ${fit.waterLabel(g.waterMl)}'),

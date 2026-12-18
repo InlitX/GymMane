@@ -423,7 +423,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   String amountLabel(double grams, bool liquid) {
     final unit = liquid ? 'ml' : 'g';
-    if (!isLb) return '${fmt(grams.round().toDouble())} $unit';
+    if (!foodImperial) return '${fmt(grams.round().toDouble())} $unit';
     final oz = liquid ? 29.5735 : 28.3495;
     return '${fmt((grams / oz * 10).round() / 10)} ${liquid ? 'fl oz' : 'oz'}';
   }
@@ -791,15 +791,15 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return true;
   }
 
+  /// Water always in liters (0.25 L, 2 L), or fl oz with imperial food units.
   String waterLabel(int ml) {
-    if (isLb) return '${(ml / 29.5735).round()} fl oz';
-    if (ml >= 1000) return '${fmt((ml / 10).round() / 100)} L';
-    return '$ml ml';
+    if (foodImperial) return '${(ml / 29.5735).round()} fl oz';
+    return '${fmt((ml / 10).round() / 100)} L';
   }
 
-  String waterValue(int ml) => isLb ? '${(ml / 29.5735).round()}' : fmt((ml / 10).round() / 100);
+  String waterValue(int ml) => foodImperial ? '${(ml / 29.5735).round()}' : fmt((ml / 10).round() / 100);
 
-  String get waterUnit => isLb ? 'fl oz' : 'L';
+  String get waterUnit => foodImperial ? 'fl oz' : 'L';
 
   FoodItem? foodById(String id) {
     for (final f in foods) {

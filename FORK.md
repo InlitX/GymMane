@@ -125,6 +125,12 @@ Both devices need GymMane+ from the same release. Details:
   workout".
 - Spec: [CARDIO_STEPS.md](CARDIO_STEPS.md).
 
+## Nutrition units
+
+With weights in lb, upstream switches food to oz / fl oz. GymMane+ keeps
+food in **g or ml** and water in **liters** by default; the **Metric food
+units** switch in the nutrition settings brings back oz / fl oz.
+
 ## Signing
 
 APKs are signed with the fork's own key, kept in the repository secrets

@@ -107,7 +107,23 @@ void main() {
       expect(fit.waterValue(1750), '1.75');
       expect(fit.waterValue(2000), '2');
       expect(fit.waterLabel(1250), '1.25 L');
-      expect(fit.waterLabel(250), '250 ml');
+      expect(fit.waterLabel(250), '0.25 L', reason: 'el agua siempre en litros');
+    });
+
+    test('con pesas en lb la comida sigue en g/ml y el agua en litros, salvo que se pida oz', () {
+      fit.setUnits('lb');
+      expect(fit.foodMetric, isTrue);
+      expect(fit.amountLabel(150, false), '150 g');
+      expect(fit.amountLabel(200, true), '200 ml');
+      expect(fit.waterLabel(500), '0.5 L');
+      expect(fit.waterUnit, 'L');
+      fit.setFoodMetric(false);
+      expect(fit.amountLabel(150, false), '5.3 oz');
+      expect(fit.waterLabel(473), '16 fl oz');
+      expect(fit.toJson()['foodMetric'], false);
+      fit.setFoodMetric(true);
+      expect(fit.toJson().containsKey('foodMetric'), isFalse);
+      fit.setUnits('kg');
     });
 
     test('un suplemento se marca por día y al quitarlo se van sus marcas', () {

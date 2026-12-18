@@ -3314,5 +3314,7 @@
   "@stepsCount": {"placeholders": {"count": {"type": "int"}}},
   "stepsLabel": "Pasos",
   "distanceBySteps": "Por tus pasos",
-  "distanceByWatch": "Sensores del reloj"
+  "distanceByWatch": "Sensores del reloj",
+  "foodMetric": "Unidades métricas en la comida",
+  "foodMetricHint": "Comida en g o ml y agua en litros, aunque las pesas estén en lb."
 }

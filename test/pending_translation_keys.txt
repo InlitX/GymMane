@@ -464,3 +464,5 @@ stepsCount
 stepsLabel
 distanceBySteps
 distanceByWatch
+foodMetric
+foodMetricHint

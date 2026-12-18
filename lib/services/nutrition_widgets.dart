@@ -47,7 +47,7 @@ class NutritionWidgets {
       g.fat,
       g.waterMl,
       g.glassMl,
-      fit.isLb,
+      fit.foodImperial,
       fit.useKj,
       fit.shakeFoodId,
       fit.language,
@@ -138,7 +138,7 @@ class NutritionWidgets {
         'value': '${fit.waterOn(today)}',
         'goal': '${g.waterMl}',
         'step': '${g.glassMl}',
-        'mode': fit.isLb ? 'oz' : 'L',
+        'mode': fit.foodImperial ? 'oz' : 'L',
         'tone': _hex(day.water),
         'tone_night': _hex(night.water),
       });

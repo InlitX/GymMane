@@ -182,15 +182,15 @@ class _MealAiSheetState extends State<_MealAiSheet> {
     final unit = _amtUnit(d.entry.liquid);
     final shown = d.shownGrams;
     if (shown <= 0) return;
-    final display = fit.isLb ? shown / _ozOf(d.entry.liquid) : shown;
+    final display = fit.foodImperial ? shown / _ozOf(d.entry.liquid) : shown;
     final v = await askNumber(
       context,
       title: '${t.mealAiAmount} ($unit)',
-      initial: fmt(fit.isLb ? (display * 10).round() / 10 : display.round().toDouble()),
-      decimal: fit.isLb,
+      initial: fmt(fit.foodImperial ? (display * 10).round() / 10 : display.round().toDouble()),
+      decimal: fit.foodImperial,
     );
     if (v == null || v <= 0 || !mounted) return;
-    setState(() => d.scaleTo(fit.isLb ? v * _ozOf(d.entry.liquid) : v));
+    setState(() => d.scaleTo(fit.foodImperial ? v * _ozOf(d.entry.liquid) : v));
   }
 
   Future<void> _add(AiDraftOption o) async {
