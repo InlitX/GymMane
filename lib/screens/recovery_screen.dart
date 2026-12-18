@@ -451,24 +451,29 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     final last = widget.entry ?? fit.lastRecovery(_kind);
     final lb = fit.isLb;
     final cold = _kind == 'cold';
+    final rounds = math.max(1, last?.rounds ?? 1);
+    final maxRounds = _editing ? math.max(10.0, rounds.toDouble()) : 10.0;
+    double keep(double v, double step, [double lo = 0, double hi = double.infinity]) =>
+        _editing ? v : ((v / step).roundToDouble() * step).clamp(lo, hi).toDouble();
     return [
       if (cold)
-        _Field('min', t.recoveryGoal, ((last?.sec ?? 120) / 60 * 2).roundToDouble() / 2, 0.5, 15, 0.5, 2)
+        _Field('min', t.recoveryGoal, keep((last?.sec ?? 120) / 60, 0.5), 0.5, 15, 0.5, 2)
       else
         _Field('min', _kind == 'contrast' ? t.recoveryHeat : t.recoveryMinutes,
-            ((last?.sec ?? 900) / 60 / math.max(1, last?.rounds ?? 1)).roundToDouble().clamp(1, 60), 0, 60, 1, 5),
+            keep((last?.sec ?? 900) / 60 / rounds, 1, 1, 60), 0, 60, 1, 5),
       if (_kind == 'contrast')
-        _Field('cold', t.recoveryCold, ((last?.coldSec ?? 180) / 60 / math.max(1, last?.rounds ?? 1) * 2).roundToDouble() / 2,
-            0.5, 15, 0.5, 2),
+        _Field('cold', t.recoveryCold, keep((last?.coldSec ?? 180) / 60 / rounds, 0.5), 0.5, 15, 0.5, 2),
       if (_kind == 'sauna')
         _Field('rest', t.recoveryRest,
-            (last == null || last.restSec == 0 ? 5.0 : (last.restSec / 60 / math.max(1, last.rounds - 1)).roundToDouble()).clamp(0, 30),
+            last == null || last.restSec == 0 && !_editing
+                ? 5.0
+                : keep(last.restSec / 60 / math.max(1, rounds - 1), 1, 0, 30),
             0, 30, 1, 5),
       if (_kind != 'contrast')
         _Field(
           'temp',
           t.recoveryTemp,
-          _toShown(last?.tempC ?? (cold ? 10 : 80)).roundToDouble(),
+          keep(_toShown(last?.tempC ?? (cold ? 10 : 80)), 1),
           cold ? (lb ? 32 : 0) : (lb ? 104 : 40),
           cold ? (lb ? 68 : 20) : (lb ? 230 : 110),
           1,
@@ -476,7 +481,9 @@ class _RecoverySheetState extends State<_RecoverySheet> {
           on: last?.tempC != null,
         ),
       if (_kind != 'cold')
-        _Field('rounds', t.recoveryRounds, (last?.rounds ?? (_kind == 'contrast' ? 3 : 2)).toDouble().clamp(1, 10), 1, 10, 1, 1),
+        _Field('rounds', t.recoveryRounds,
+            (last?.rounds ?? (_kind == 'contrast' ? 3 : 2)).toDouble().clamp(1.0, maxRounds),
+            1, maxRounds, 1, 1),
     ];
   }
 
@@ -493,9 +500,11 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     return null;
   }
 
-  int _sec(String id) => ((_byId(id)?.value ?? 0) * 60).round();
+  int _sec(String id) => _total(id, 1);
 
   int get _rounds => (_byId('rounds')?.value ?? 1).round();
+
+  int _total(String id, int times) => ((_byId(id)?.value ?? 0) * 60 * times).round();
 
   List<(String, int)> get _plan => recoveryPlan(_kind,
       heat: math.max(30, _sec('min')), cold: math.max(30, _sec('cold')), rest: _sec('rest'), rounds: _rounds);
@@ -508,12 +517,15 @@ class _RecoverySheetState extends State<_RecoverySheet> {
 
   String _label(_Field f) => f.id == 'min' && _kind == 'cold' && _form ? t.recoveryMinutes : f.label;
 
-  String _show(_Field f) => f.step < 1 ? clockOf((f.value * 60).round()) : '${f.value.round()}';
+  bool _inClock(_Field f) =>
+      f.step < 1 || (f.id == 'min' || f.id == 'rest') && (f.value * 60).round() % 60 != 0;
+
+  String _show(_Field f) => _inClock(f) ? clockOf((f.value * 60).round()) : '${f.value.round()}';
 
   String _unit(_Field f) => switch (f.id) {
         'temp' => fit.isLb ? '°F' : '°C',
         'rounds' => '',
-        _ => f.step < 1 ? '' : 'min',
+        _ => _inClock(f) ? '' : 'min',
       };
 
   void _logNow() {
@@ -524,12 +536,13 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     final old = widget.entry;
     final breath = _kind == 'breath';
     final rounds = _kind == 'cold' ? 1 : _rounds;
+    final rests = rounds > 1 ? rounds - 1 : (old?.rounds == 1 ? 1 : 0);
     _savedId = fit
         .addRecovery(
           kind: _kind,
-          sec: breath ? old!.sec : math.max(1, _sec('min')) * (_kind == 'cold' ? 1 : rounds),
-          coldSec: _sec('cold') * rounds,
-          restSec: _kind == 'sauna' ? _sec('rest') * (rounds - 1) : 0,
+          sec: breath ? old!.sec : math.max(1, _total('min', rounds)),
+          coldSec: _total('cold', rounds),
+          restSec: _kind == 'sauna' ? _total('rest', rests) : 0,
           tempC: breath ? null : _tempC,
           coldTempC: old?.coldTempC,
           rounds: breath ? old!.rounds : rounds,
