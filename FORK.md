@@ -10,6 +10,13 @@ Based on GymMane by InlitX. Código bajo GPL-3.0, igual que el original.
 - Cada push a `main` compila el APK con GitHub Actions
   ([build-fork.yml](.github/workflows/build-fork.yml)) y lo publica en
   [Releases](../../releases/latest).
+- La lista completa de mejoras está en [MEJORAS.md](MEJORAS.md).
+
+## Cómo se trabaja
+
+Cada mejora va en su propia rama con un pull request hacia `main` de este
+fork, nunca hacia el original. El PR compila y corre los tests; al fusionarlo
+se publica la release. Cada PR actualiza [MEJORAS.md](MEJORAS.md).
 
 ## Instalar en el teléfono
 
