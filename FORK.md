@@ -72,6 +72,15 @@ With GymMane+ on the watch there is no need to also start the workout in the
 watch's Exercise app; if you do, Health Connect will hold two overlapping
 workouts.
 
+## Live phone ↔ watch sync
+
+GymMane+ on the phone and on the watch stay connected all the time through
+the Wear OS Data Layer. Start a workout on either one and it opens on the
+other; sets, rest, the current exercise, pause and finishing are mirrored
+within about a second, and the watch's heart rate shows live on the phone.
+Both devices need GymMane+ from the same release. Details:
+[PEER_SYNC.md](PEER_SYNC.md).
+
 ## Heart rate and calories
 
 - On the watch, heart rate is measured with Wear OS **Health Services** inside

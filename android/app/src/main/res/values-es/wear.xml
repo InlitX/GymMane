@@ -9,4 +9,6 @@
         <item quantity="many">%d días seguidos</item>
         <item quantity="other">%d días seguidos</item>
     </plurals>
+    <string name="peer_live_title">Entreno en curso</string>
+    <string name="peer_live_text">Iniciado en tu otro dispositivo. Toca para seguirlo.</string>
 </resources>

@@ -8,4 +8,9 @@
         <item quantity="one">%d day streak</item>
         <item quantity="other">%d day streak</item>
     </plurals>
+    <string name="peer_live_title">Workout in progress</string>
+    <string name="peer_live_text">Started on your other device. Tap to follow.</string>
+    <string-array name="android_wear_capabilities" translatable="false">
+        <item>gymmane_plus</item>
+    </string-array>
 </resources>

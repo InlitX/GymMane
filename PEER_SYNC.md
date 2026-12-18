@@ -56,15 +56,24 @@ Every message: `{"v": 1, "kind": ..., "dev": <device id>, "rev": <int>, "at": <e
 | `hello` | — | either, on start/resume | the receiver answers with `live` if it has an open session |
 
 `snap` = `{"lid", "session": WorkoutSession.toJson(), "elapsed": seconds, "paused": bool, "restLeft": seconds or null}`.
-Times are re-based on the receiver (`elapsed` and `restLeft` are relative) so
-clock skew between devices does not matter.
+Times are relative (`elapsed`, `restLeft`), so clock skew between devices does
+not matter; the receiver adds the message age (`now - at`) to `elapsed` and
+subtracts it from `restLeft` (unless paused) before applying, so a snapshot
+read late from the DataItem is still on time.
+
+Every `live` and `end` message is also stored in the `/gm/live` DataItem, so
+a device that joins late (app closed, screen off, out of range) reads the
+latest state when it starts or resumes.
 
 ## Ordering and conflicts
 
 - `rev` is a Lamport counter kept by `PeerLink`: a local change sends
   `rev = max(own, last seen) + 1`.
-- A `live` message is applied only if its `rev` is higher than the last one
-  applied for that `lid`; on a tie the higher `dev` wins.
+- A `live` message is applied only if its `rev` is higher than the highest
+  rev known for that `lid` — sent *or* applied by this device — so a stale
+  remote state never overwrites a newer local change; on a tie the higher
+  `dev` wins. Exact duplicates (same `dev` and `rev`, e.g. the message and its
+  DataItem copy) are applied once.
 - While applying a remote message `PeerLink` does not re-broadcast.
 - A device with a *different* open session ignores `live` messages for
   another `lid`.

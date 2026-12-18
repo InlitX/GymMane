@@ -240,6 +240,7 @@ class MainActivity : FlutterActivity() {
         ShakeBridge.attach(this, MethodChannel(messenger, ShakeBridge.CHANNEL))
         HeartBridge.attach(this, MethodChannel(messenger, HeartBridge.CHANNEL))
         StrapBridge.attach(this, MethodChannel(messenger, StrapBridge.CHANNEL))
+        PeerBridge.attach(this, MethodChannel(messenger, PeerBridge.CHANNEL))
 
         if (reused) {
             applyWindow()
@@ -382,6 +383,7 @@ class MainActivity : FlutterActivity() {
         openChannel = null
         NfcBridge.detach(this)
         WatchLinkBridge.detach()
+        PeerBridge.detach()
         HealthBridge.channel = null
         keepEngine = LiveNotifier.anyActive
         if (keepEngine) kept = flutterEngine else LiveNotifier.all.forEach { it.dart = null }
