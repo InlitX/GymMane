@@ -15584,6 +15584,12 @@ abstract class AppLocalizations {
   /// **'How did it feel? (optional)'**
   String get recoveryNoteHint;
 
+  /// No description provided for @recoveryTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 10 seconds, so it wasn\'t saved'**
+  String get recoveryTooShort;
+
   /// No description provided for @recoveryTimer.
   ///
   /// In en, this message translates to:

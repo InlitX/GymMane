@@ -8713,6 +8713,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get recoveryNoteHint => 'Bagaimana rasanya? (opsional)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Ukur waktu';
 
   @override

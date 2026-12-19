@@ -9,6 +9,8 @@ import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/wear/wear_sync.dart';
+import 'package:gymmane/widgets/ruler_picker.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -215,27 +217,25 @@ void main() {
     }
 
     void startedAgo(String kind, List<(String, int)> plan, Duration ago, {double? tempC}) {
-      fit.startRecoveryLive(kind, plan, tempC: tempC, note: 'nota');
+      fit.startRecoveryLive(kind, plan, tempC: tempC);
       final live = fit.recoveryLive!;
       fit.recoveryLive = RecoverySession(
         kind: kind,
         clock: PhaseClock(plan: plan, startedAt: DateTime.now().subtract(ago), openEnd: live.clock.openEnd),
         tempC: live.tempC,
-        note: live.note,
       );
       fit.persistNow();
     }
 
     test('empezar se guarda al momento y vuelve igual', () {
       final plan = recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2);
-      fit.startRecoveryLive('sauna', plan, tempC: 85, note: '  nota ');
+      fit.startRecoveryLive('sauna', plan, tempC: 85);
       killAndReopen();
       final live = fit.recoveryLive!;
       expect(live.kind, 'sauna');
       expect(live.clock.plan, plan);
       expect(live.clock.openEnd, isFalse);
       expect(live.tempC, 85);
-      expect(live.note, 'nota');
       expect(live.clock.elapsedAt(DateTime.now()), lessThan(3));
     });
 
@@ -269,7 +269,7 @@ void main() {
       expect(result.entry!.kind, 'cold');
       expect(result.entry!.sec, closeTo(150, 2));
       expect(result.entry!.tempC, 4);
-      expect(result.entry!.note, 'nota');
+      expect(result.entry!.note, isEmpty);
       expect(fit.recoveryLive, isNull);
       killAndReopen();
       expect(fit.recoveryLive, isNull);
@@ -379,51 +379,52 @@ void main() {
     });
   });
 
+  void liveAgo(String kind, List<(String, int)> plan, int sec) {
+    fit.recoveryLive = RecoverySession(
+      kind: kind,
+      clock: PhaseClock(
+        plan: plan,
+        startedAt: DateTime.now().subtract(Duration(seconds: sec)),
+        openEnd: kind == 'cold',
+      ),
+    );
+    fit.persistNow();
+  }
+
+  Future<void> settle(WidgetTester tester, [int steps = 12]) async {
+    for (var i = 0; i < steps; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> openSheet(WidgetTester tester, String kind, {RecoveryEntry? entry}) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Scaffold(body: Builder(builder: (context) {
+        return Center(
+          child: TextButton(
+              onPressed: () => showRecoverySheet(context, kind, entry: entry), child: const Text('open')),
+        );
+      })),
+    ));
+    await tester.tap(find.text('open'));
+    await settle(tester);
+  }
+
+  Future<void> close(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  }
+
   group('#565 la pantalla retoma el temporizador', () {
     setUp(() {
       ProgressReminder.instance.enabled = false;
       setAppLanguage('es');
     });
     tearDown(() => ProgressReminder.instance.enabled = true);
-
-    void liveAgo(String kind, List<(String, int)> plan, int sec) {
-      fit.recoveryLive = RecoverySession(
-        kind: kind,
-        clock: PhaseClock(
-          plan: plan,
-          startedAt: DateTime.now().subtract(Duration(seconds: sec)),
-          openEnd: kind == 'cold',
-        ),
-      );
-      fit.persistNow();
-    }
-
-    Future<void> settle(WidgetTester tester, [int steps = 12]) async {
-      for (var i = 0; i < steps; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-    }
-
-    Future<void> openSheet(WidgetTester tester, String kind) async {
-      tester.view.physicalSize = const Size(1080, 2400);
-      addTearDown(tester.view.resetPhysicalSize);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pumpWidget(MaterialApp(
-        theme: AppTheme.dark,
-        home: Scaffold(body: Builder(builder: (context) {
-          return Center(
-            child: TextButton(onPressed: () => showRecoverySheet(context, kind), child: const Text('open')),
-          );
-        })),
-      ));
-      await tester.tap(find.text('open'));
-      await settle(tester);
-    }
-
-    Future<void> close(WidgetTester tester) async {
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 1));
-    }
 
     testWidgets('empezar crea la sesión en curso', (tester) async {
       await openSheet(tester, 'cold');
@@ -488,6 +489,214 @@ void main() {
       await settle(tester, 20);
       expect(fit.route, 'recovery');
       expect(find.text(t.recoveryFinish), findsOneWidget);
+      await close(tester);
+    });
+  });
+
+  group('#573 la nota se escribe después de la sesión', () {
+    setUp(() => ProgressReminder.instance.enabled = false);
+    tearDown(() => ProgressReminder.instance.enabled = true);
+
+    test('la nota se guarda recortada y sin tocar la valoración', () {
+      final e = fit.addRecovery(kind: 'sauna', sec: 900, feel: 4);
+      fit.setRecoveryNote(e.id, '  Muy bien  ');
+      expect(fit.recovery.single.note, 'Muy bien');
+      expect(fit.recovery.single.feel, 4);
+      fit.setRecoveryNote(e.id, 'a' * 250);
+      expect(fit.recovery.single.note.length, 200);
+      fit.setRecoveryNote('otro', 'nada');
+      expect(fit.recovery.single.note.length, 200);
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.recovery.single.note.length, 200);
+    });
+
+    test('la valoración no borra la nota', () {
+      final e = fit.addRecovery(kind: 'cold', sec: 150, note: 'Lago');
+      fit.setRecoveryFeel(e.id, 5);
+      expect(fit.recovery.single.feel, 5);
+      expect(fit.recovery.single.note, 'Lago');
+    });
+
+    testWidgets('antes del temporizador no pide la nota, al registrar sin él sí', (tester) async {
+      await openSheet(tester, 'sauna');
+      expect(find.text(t.recoveryStart), findsOneWidget);
+      expect(find.text(t.recoveryNoteHint), findsNothing);
+      await tester.ensureVisible(find.text(t.recoveryJustLog));
+      await tester.tap(find.text(t.recoveryJustLog));
+      await settle(tester);
+      expect(find.text(t.recoveryNoteHint), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('el resumen pide la nota y la guarda', (tester) async {
+      liveAgo('sauna', recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2), 3600);
+      await openSheet(tester, 'sauna');
+      expect(find.text(t.breathDone), findsWidgets);
+      expect(find.text(t.recoveryNoteHint), findsOneWidget);
+      expect(find.text(t.recoveryTooShort), findsNothing);
+      await tester.enterText(find.byType(TextField), 'Muy bien');
+      await settle(tester, 6);
+      expect(fit.recovery.single.note, 'Muy bien');
+      await close(tester);
+    });
+
+    testWidgets('si la sesión fue demasiado corta para guardarse, lo dice y no pide nada', (tester) async {
+      liveAgo('cold', recoveryPlan('cold', heat: 120), 5);
+      await openSheet(tester, 'cold');
+      await tester.tap(find.text(t.recoveryFinish));
+      await settle(tester);
+      expect(fit.recovery, isEmpty);
+      expect(find.text(t.breathDone), findsWidgets);
+      expect(find.text(t.recoveryNoteHint), findsNothing);
+      expect(find.text(t.recoveryFeel), findsNothing);
+      expect(find.text(t.recoveryTooShort), findsOneWidget);
+      await close(tester);
+    });
+  });
+
+  group('#607 editar no cambia el tiempo', () {
+    setUp(() => ProgressReminder.instance.enabled = false);
+    tearDown(() {
+      ProgressReminder.instance.enabled = true;
+      fit.setUnits('kg');
+    });
+
+    RecoveryEntry log(String kind, int sec,
+            {int coldSec = 0, int restSec = 0, int rounds = 1, double? tempC}) =>
+        fit.addRecovery(
+          kind: kind,
+          sec: sec,
+          coldSec: coldSec,
+          restSec: restSec,
+          rounds: rounds,
+          tempC: tempC,
+          date: DateTime.now().subtract(const Duration(hours: 1)),
+        );
+
+    Future<void> save(WidgetTester tester) async {
+      await tester.ensureVisible(find.text(titleCase(t.save)));
+      await tester.tap(find.text(titleCase(t.save)));
+      await settle(tester);
+    }
+
+    Future<RecoveryEntry> saveNote(WidgetTester tester, RecoveryEntry e) async {
+      await openSheet(tester, e.kind, entry: e);
+      await tester.enterText(find.byType(TextField).last, 'Bien');
+      await save(tester);
+      expect(fit.recovery.single.note, 'Bien');
+      return fit.recovery.single;
+    }
+
+    Future<void> slide(WidgetTester tester, int ticks) async {
+      await tester.drag(find.byType(RulerPicker), Offset(-11.0 * ticks - kDragSlopDefault, 0));
+      await settle(tester);
+    }
+
+    testWidgets('cambiar solo la nota deja el frío como estaba', (tester) async {
+      final back = await saveNote(tester, log('cold', 39));
+      expect(back.sec, 39);
+      await close(tester);
+    });
+
+    testWidgets('una sauna de segundos no pasa a un minuto', (tester) async {
+      final back = await saveNote(tester, log('sauna', 14));
+      expect(back.sec, 14);
+      expect(back.restSec, 0);
+      expect(back.rounds, 1);
+      await close(tester);
+    });
+
+    testWidgets('varias rondas con medio minuto se guardan igual y se ven con segundos', (tester) async {
+      final e = log('sauna', 990, restSec: 400, rounds: 3);
+      await openSheet(tester, 'sauna', entry: e);
+      expect(find.text('5:30'), findsOneWidget);
+      expect(find.text('3:20'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).last, 'Bien');
+      await save(tester);
+      final back = fit.recovery.single;
+      expect(back.sec, 990);
+      expect(back.restSec, 400);
+      expect(back.rounds, 3);
+      await close(tester);
+    });
+
+    testWidgets('un contraste que no se reparte exacto entre rondas no cambia', (tester) async {
+      final back = await saveNote(tester, log('contrast', 500, coldSec: 200, rounds: 3));
+      expect(back.sec, 500);
+      expect(back.coldSec, 200);
+      await close(tester);
+    });
+
+    testWidgets('más de 10 rondas de una copia de seguridad tampoco cambian', (tester) async {
+      final back = await saveNote(tester, log('sauna', 1500, restSec: 700, rounds: 15));
+      expect(back.rounds, 15);
+      expect(back.sec, 1500);
+      expect(back.restSec, 700);
+      await close(tester);
+    });
+
+    testWidgets('los minutos enteros se ven como antes', (tester) async {
+      await openSheet(tester, 'sauna', entry: log('sauna', 900));
+      expect(find.text('15 min'), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('el descanso parcial de una sola ronda no se pierde', (tester) async {
+      final back = await saveNote(tester, log('sauna', 600, restSec: 70));
+      expect(back.restSec, 70);
+      await close(tester);
+    });
+
+    testWidgets('sin descanso guardado no aparece el de 5 minutos', (tester) async {
+      final back = await saveNote(tester, log('sauna', 1200, rounds: 2));
+      expect(back.restSec, 0);
+      expect(back.sec, 1200);
+      await close(tester);
+    });
+
+    testWidgets('la temperatura no se redondea al guardar, en °C ni en °F', (tester) async {
+      final c = await saveNote(tester, log('sauna', 900, tempC: 82.2));
+      expect(c.tempC, 82.2);
+      await close(tester);
+      fit.setUnits('lb');
+      final f = await saveNote(tester, c);
+      expect(f.tempC, 82.2);
+      await close(tester);
+    });
+
+    testWidgets('mover la regla sí guarda el nuevo tiempo', (tester) async {
+      await openSheet(tester, 'sauna', entry: log('sauna', 990, restSec: 400, rounds: 3));
+      await slide(tester, 3);
+      await save(tester);
+      final back = fit.recovery.single;
+      expect(back.sec % 180, 0);
+      expect(back.sec, isNot(990));
+      expect(back.restSec, 400);
+      await close(tester);
+    });
+
+    testWidgets('cambiar solo las rondas cuenta con el tiempo exacto de cada una', (tester) async {
+      await openSheet(tester, 'sauna', entry: log('sauna', 990, restSec: 400, rounds: 3));
+      await tester.tap(find.text(t.recoveryRounds.toUpperCase()));
+      await settle(tester, 4);
+      await slide(tester, 1);
+      await save(tester);
+      final back = fit.recovery.single;
+      expect(back.rounds, 4);
+      expect(back.sec, 1320);
+      expect(back.restSec, 600);
+      await close(tester);
+    });
+
+    testWidgets('registrar sin el temporizador sigue partiendo de minutos redondos', (tester) async {
+      log('sauna', 990, restSec: 400, rounds: 3);
+      await openSheet(tester, 'sauna');
+      await tester.ensureVisible(find.text(t.recoveryJustLog));
+      await tester.tap(find.text(t.recoveryJustLog));
+      await settle(tester);
+      expect(find.text('6 min'), findsOneWidget);
+      expect(find.text('5:30'), findsNothing);
       await close(tester);
     });
   });
