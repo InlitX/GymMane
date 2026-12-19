@@ -109,7 +109,7 @@ class NutritionWidgets {
     await HomeWidget.saveWidgetData<String>('nutri_day', _stamp(today));
     await HomeWidget.saveWidgetData<String>('nutri_dec', decimalSeparator);
     await HomeWidget.saveWidgetData<String>(
-        'nutri_geo', VesselWidgetGeometry.fractions().map((v) => v.toStringAsFixed(5)).join(','));
+        'nutri_geo', VesselWidgetGeometry.fractions(framed: framed).map((v) => v.toStringAsFixed(5)).join(','));
     await HomeWidget.saveWidgetData<String>('nutri_text', _hex(day.text));
     await HomeWidget.saveWidgetData<String>('nutri_text_night', _hex(night.text));
     await HomeWidget.saveWidgetData<String>('nutri_done', _hex(day.sage));
@@ -220,6 +220,7 @@ class NutritionWidgets {
         night,
       );
     }
+    if (providers.any(wants)) await HomeWidget.saveWidgetData<String>('nutri_bare', day.bgRaised.a == 0 ? '1' : '0');
   }
 
   static Future<void> _both(WidgetRender render, Widget Function(GymColors) build, String key, Size size,

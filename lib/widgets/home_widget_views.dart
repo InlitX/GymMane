@@ -189,7 +189,7 @@ class StatsWidgetView extends StatelessWidget {
                       color: gc.text)),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -677,17 +677,20 @@ class VesselWidgetGeometry {
   static const barHeight = 6.0;
   static const pillTop = 122.0;
 
-  static List<double> fractions() => [
-        vesselLeft / size.width,
-        vesselTop / size.height,
-        vesselHeight / size.height,
-        columnLeft / size.width,
-        valueBaseline / size.height,
-        valueSize / size.height,
-        (columnRight - columnLeft) / size.width,
-        barTop / size.height,
-        barHeight / size.height,
-      ];
+  static List<double> fractions({bool framed = true}) {
+    final inset = framed ? _kBorder : 0;
+    return [
+      (vesselLeft + inset) / size.width,
+      (vesselTop + inset) / size.height,
+      vesselHeight / size.height,
+      (columnLeft + inset) / size.width,
+      (valueBaseline + inset) / size.height,
+      valueSize / size.height,
+      (columnRight - columnLeft) / size.width,
+      (barTop + inset) / size.height,
+      barHeight / size.height,
+    ];
+  }
 }
 
 class VesselWidgetView extends StatelessWidget {
@@ -718,17 +721,18 @@ class VesselWidgetView extends StatelessWidget {
     const left = VesselWidgetGeometry.columnLeft;
     const width = VesselWidgetGeometry.columnRight - VesselWidgetGeometry.columnLeft;
     final text = message;
+    final bare = gc.bgRaised.a == 0;
     return Container(
       width: g.width,
       height: g.height,
       decoration: _card(gc, framed, 24),
       child: Stack(children: [
         Positioned(
-          left: -34,
-          top: 34,
+          left: bare ? 0 : -34,
+          top: bare ? 46 : 34,
           child: Container(
-            width: 120,
-            height: 120,
+            width: bare ? 96 : 120,
+            height: bare ? 96 : 120,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(colors: [tone.withValues(alpha: 0.18), tone.withValues(alpha: 0)]),

@@ -23,6 +23,7 @@ class HomeWidgetBridge {
   static const todayPlanKey = 'today_plan_img';
   static const todayRestKey = 'today_rest_img';
   static const todayNextKey = 'today_next_img';
+  static const todayMiniKey = 'today_mini_img';
   static const weekKey = 'week_img';
   static const weekFreshKey = 'week_fresh_img';
   static const darkKey = 'widget_dark';
@@ -74,7 +75,10 @@ class HomeWidgetBridge {
       _forced.clear();
       if (placed != null && placed.isEmpty) return;
       final installed = everyone ? null : placed;
-      bool wants(String provider) => installed == null || installed.contains(provider);
+      bool wants(String provider) =>
+          installed == null ||
+          installed.contains(provider) ||
+          (provider == 'TodayWidgetProvider' && installed.contains('TodayMiniWidgetProvider'));
       if (_ios && !_groupReady) {
         await HomeWidget.setAppGroupId(appGroup);
         _groupReady = true;
@@ -89,8 +93,6 @@ class HomeWidgetBridge {
       final nightBase = pref == 'light' ? GymColors.light : darkColors;
       final day = look(dayBase);
       final night = identical(dayBase, nightBase) ? day : look(nightBase);
-      final nutritionDay = ink(dayBase);
-      final nutritionNight = identical(dayBase, nightBase) ? nutritionDay : ink(nightBase);
       if (!_ios) {
         await HomeWidget.saveWidgetData<String>('widget_card', _hex(card(dayBase)));
         await HomeWidget.saveWidgetData<String>('widget_card_night', _hex(card(nightBase)));
@@ -185,9 +187,10 @@ class HomeWidgetBridge {
                   framed: framed,
                 ),
           ),
-        for (final (key, planned, rest) in [
-          (todayPlanKey, true, false),
-          (todayRestKey, false, true),
+        for (final (key, done, planned, rest) in [
+          (todayPlanKey, false, true, false),
+          (todayRestKey, false, false, true),
+          if (!_ios) (todayMiniKey, fit.todayPlanDone, plannedToday, !plannedToday),
         ])
           (
             'TodayWidgetProvider',
@@ -195,7 +198,7 @@ class HomeWidgetBridge {
             todaySize,
             (gc) => TodayWidgetView(
                   gc: gc,
-                  done: false,
+                  done: done,
                   planned: planned,
                   rest: rest,
                   streak: 0,
@@ -233,7 +236,7 @@ class HomeWidgetBridge {
         }
       }
       if (NutritionWidgets.providers.any(wants)) {
-        await NutritionWidgets.paint(render: _render, wants: wants, day: nutritionDay, night: nutritionNight, framed: framed);
+        await NutritionWidgets.paint(render: _render, wants: wants, day: day, night: night, framed: framed);
       }
       final now = todayDate();
       if (everyone) _allPainted = today;
@@ -266,6 +269,7 @@ class HomeWidgetBridge {
         if (wants(android)) await _reload(android, ios);
       }
       if (!_ios) {
+        if (wants('TodayWidgetProvider')) await _reload('TodayMiniWidgetProvider', 'TodayMiniWidgetProvider');
         if (wants('MusclesWidgetProvider')) await _reload('MusclesWidgetProvider', 'MusclesWidgetProvider');
         for (final android in NutritionWidgets.providers) {
           if (wants(android)) await _reload(android, android);
