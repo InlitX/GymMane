@@ -2098,7 +2098,7 @@ class SessionScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             b('–', t.decrease, dec),
-            const SizedBox(width: 3),
+            SizedBox(width: big ? 0 : 3),
             GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => onEdit(context),
@@ -2107,10 +2107,10 @@ class SessionScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               alignment: Alignment.center,
               child: RollingText(value,
-                  style: AppTheme.f(big ? 19 : 15, weight: big ? FontWeight.w800 : FontWeight.w700, color: gc.text)),
+                  style: AppTheme.f(big ? 24 : 15, weight: big ? FontWeight.w800 : FontWeight.w700, color: gc.text)),
             ),
           ),
-          const SizedBox(width: 3),
+          SizedBox(width: big ? 0 : 3),
           b('+', t.increase, inc),
         ],
         ),
