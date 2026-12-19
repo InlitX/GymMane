@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_colors.dart';
 import 'package:gymmane/widgets/home_widget_views.dart';
+import 'package:gymmane/widgets/nutrition_art.dart';
 
 void main() {
   Future<void> draw(WidgetTester tester, Widget view) async {
@@ -87,6 +89,9 @@ void main() {
       StatsWidgetView(gc: gc, streak: 3, sessionsThisWeek: 2, goalPct: 50),
       TodayWidgetView(gc: gc, done: true, planned: true, streak: 3),
       BodyWidgetView(gc: gc, days: 7, intensity: const {'chest': 1.0}),
+      VesselWidgetView(gc: gc, title: 'Water', icon: Icons.water_drop, tone: gc.water, goal: '/ 2.5 L', pill: '+ 250 ml'),
+      KcalWidgetView(
+          gc: gc, kcal: 900, goal: 2300, protein: 60, carbs: 90, fat: 30, goals: const (150, 260, 70), unit: 'kcal'),
     ]) {
       await draw(tester, view);
       final cards = tester
@@ -97,5 +102,28 @@ void main() {
       expect(cards, isNotEmpty);
       expect(cards.first.color!.a, 0);
     }
+  });
+
+  testWidgets('the water bar Android paints lands exactly on its track', (tester) async {
+    const size = VesselWidgetGeometry.size;
+    await draw(tester, VesselWidgetView(
+        gc: GymColors.dark, title: 'Water', icon: Icons.water_drop, tone: Colors.blue, goal: '/ 2.5 L', pill: '+ 250 ml'));
+    final card = tester.getRect(find.byType(VesselWidgetView));
+    final track = tester.getRect(find.byWidgetPredicate((w) =>
+        w is DecoratedBox &&
+        w.decoration is BoxDecoration &&
+        (w.decoration as BoxDecoration).borderRadius == BorderRadius.circular(VesselWidgetGeometry.barHeight)));
+    final geo = VesselWidgetGeometry.fractions();
+    expect(geo[3] * size.width, closeTo(track.left - card.left, 0.01));
+    expect(geo[7] * size.height, closeTo(track.top - card.top, 0.01));
+  });
+
+  testWidgets('the streak widget fits with the real font', (tester) async {
+    final font = FontLoader('Nunito');
+    for (final weight in ['Medium', 'Bold', 'ExtraBold']) {
+      font.addFont(rootBundle.load('assets/fonts/Nunito-$weight.ttf'));
+    }
+    await tester.runAsync(font.load);
+    await draw(tester, const StatsWidgetView(gc: GymColors.dark, streak: 128, sessionsThisWeek: 5, goalPct: 100));
   });
 }
