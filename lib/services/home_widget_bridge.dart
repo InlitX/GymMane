@@ -89,8 +89,6 @@ class HomeWidgetBridge {
       final nightBase = pref == 'light' ? GymColors.light : darkColors;
       final day = look(dayBase);
       final night = identical(dayBase, nightBase) ? day : look(nightBase);
-      final nutritionDay = ink(dayBase);
-      final nutritionNight = identical(dayBase, nightBase) ? nutritionDay : ink(nightBase);
       if (!_ios) {
         await HomeWidget.saveWidgetData<String>('widget_card', _hex(card(dayBase)));
         await HomeWidget.saveWidgetData<String>('widget_card_night', _hex(card(nightBase)));
@@ -233,7 +231,7 @@ class HomeWidgetBridge {
         }
       }
       if (NutritionWidgets.providers.any(wants)) {
-        await NutritionWidgets.paint(render: _render, wants: wants, day: nutritionDay, night: nutritionNight, framed: framed);
+        await NutritionWidgets.paint(render: _render, wants: wants, day: day, night: night, framed: framed);
       }
       final now = todayDate();
       if (everyone) _allPainted = today;
