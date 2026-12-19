@@ -69,6 +69,7 @@ class SessionExercise {
   bool jumpNext;
   final String? swappedFrom;
   String? slot;
+  int skips = 0;
 
   String get routineSlot => slot ?? swappedFrom ?? id;
 
