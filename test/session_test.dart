@@ -99,6 +99,98 @@ void main() {
       expect(fit.voiceNext(), isNull, reason: 'the 3-2-1 and the go check this too');
     });
 
+    Routine chained(Map<String, int> sets, {int links = 1}) {
+      final id = fit.createRoutine('Chain');
+      for (final e in sets.entries) {
+        fit.toggleRoutineExercise(id, e.key);
+        fit.setRoutineSetCount(id, e.key, e.value);
+      }
+      for (final ex in sets.keys.take(links)) {
+        fit.toggleChain(id, ex);
+      }
+      return fit.routines.firstWhere((r) => r.id == id);
+    }
+
+    String called(int exIdx) {
+      final ex = fit.session!.exercises[exIdx];
+      return t.catalogName(ex.id, ex.name);
+    }
+
+    String squat() => fit.matchExerciseByName('Barbell Squat')!.id;
+    String third() => fit.allExercises.firstWhere((e) => e.id != bench() && e.id != squat()).id;
+
+    for (final rest in [90, 0]) {
+      test('#620 closing a round says the first of the chain, rest $rest', () {
+        fit.restSeconds = rest;
+        fit.startCountdown = false;
+        fit.startRoutine(chained({bench(): 2, squat(): 1, third(): 1}));
+        fit.toggleSet(0, 0);
+        heard.clear();
+        fit.toggleSet(1, 0);
+        expect(fit.session!.currentIndex, 0);
+        expect(heard.single, contains(called(0)));
+        expect(heard.single, isNot(contains(called(2))));
+      });
+    }
+
+    test('#620 a routine that is one chain says where the next round starts', () {
+      fit.startCountdown = false;
+      fit.startRoutine(chained({bench(): 2, third(): 1, squat(): 2}, links: 2));
+      fit.toggleSet(0, 0);
+      fit.toggleSet(1, 0);
+      heard.clear();
+      fit.toggleSet(2, 0);
+      expect(fit.session!.currentIndex, 0);
+      expect(heard.single, contains(called(0)));
+    });
+
+    test('#620 a jump set says the next link, not the same exercise again', () {
+      fit.startCountdown = false;
+      final r = chained({bench(): 2, squat(): 2});
+      fit.toggleJump(r.id, bench());
+      fit.startRoutine(r);
+      heard.clear();
+      fit.toggleSet(0, 0);
+      expect(fit.session!.currentIndex, 1);
+      expect(heard.single, contains(called(1)));
+    });
+
+    test('#620 the rest keeps the length of the exercise just done', () {
+      fit.startCountdown = false;
+      fit.startRoutine(chained({bench(): 2, squat(): 1, third(): 1}));
+      fit.setExerciseRest(squat(), 45);
+      addTearDown(() => fit.setExerciseRest(squat(), null));
+      fit.toggleSet(0, 0);
+      fit.toggleSet(1, 0);
+      expect(fit.restTotal, 45);
+    });
+
+    test('#620 skipping an exercise says the next one', () {
+      fit.startCountdown = false;
+      fit.startRoutine(routine());
+      heard.clear();
+      fit.nextExercise();
+      expect(heard.single, contains(called(1)));
+    });
+
+    test('#620 skipping stays quiet over the countdown', () {
+      fit.startRoutine(routine());
+      fit.nextExercise();
+      expect(heard, isEmpty);
+      fit.endCountdown();
+      expect(heard.single, contains(called(1)));
+    });
+
+    test('#620 moving onto a finished exercise says nothing', () {
+      fit.startCountdown = false;
+      fit.startRoutine(chained({bench(): 1, squat(): 1, third(): 1}, links: 0));
+      fit.session!.exercises[1].sets.single.done = true;
+      heard.clear();
+      fit.nextExercise();
+      expect(fit.session!.currentIndex, 1);
+      expect(heard, isEmpty);
+    });
+
     test('logging a past day stays quiet', () {
       fit.startRoutine(routine(), on: DateTime.now().subtract(const Duration(days: 2)));
       fit.endCountdown();
