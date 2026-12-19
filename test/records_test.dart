@@ -41,6 +41,40 @@ void main() {
       expect(work.score, 510);
     });
 
+    LoggedSession on(DateTime at, String id, List<LoggedSet> sets) =>
+        LoggedSession(at, 1800, [LoggedExercise(id, id, 'chest', sets)]);
+
+    test('#628 the recap counts records from the first year, with reps too', () {
+      final push = idOf('Push Up');
+      final bench = idOf('Barbell Bench Press');
+      fit.sessions.addAll([
+        on(DateTime(2026, 9, 20, 19), push, [LoggedSet(10, 0)]),
+        on(DateTime(2026, 10, 5, 19), push, [LoggedSet(14, 0)]),
+        on(DateTime(2026, 10, 6, 19), bench, [LoggedSet(8, 60)]),
+        on(DateTime(2026, 11, 3, 19), bench, [LoggedSet(8, 70)]),
+        on(DateTime(2026, 11, 4, 19), push, [LoggedSet(12, 0)]),
+      ]);
+      final year = fit.recapForYear(2026);
+      expect(year.records.map((r) => (r.id, r.kind, r.best)), [
+        (bench, PrKind.weight, 70.0),
+        (push, PrKind.reps, 14.0),
+      ]);
+      expect(fit.recapFor(DateTime(2026, 9)).records, isEmpty, reason: 'the first time is not a record');
+      expect(fit.recapFor(DateTime(2026, 10)).records.map((r) => r.id), [push]);
+      expect(fit.recapFor(DateTime(2026, 11)).records.map((r) => r.id), [bench], reason: '12 reps do not beat 14');
+    });
+
+    test('#628 a timed hold counts and repeating the same does not', () {
+      const plank = 'plank-test';
+      fit.sessions.addAll([
+        on(DateTime(2026, 9, 1, 19), plank, [LoggedSet(0, 0, sec: 60)]),
+        on(DateTime(2026, 10, 1, 19), plank, [LoggedSet(0, 0, sec: 60)]),
+        on(DateTime(2026, 11, 1, 19), plank, [LoggedSet(0, 0, sec: 75)]),
+      ]);
+      expect(fit.recapFor(DateTime(2026, 10)).records, isEmpty);
+      expect(fit.recapFor(DateTime(2026, 11)).records.map((r) => (r.kind, r.best)), [(PrKind.time, 75.0)]);
+    });
+
     test('en un ejercicio de repeticiones el mejor entreno suma repeticiones', () {
       final pull = idOf('Pull Up');
       fit.sessions.add(day(1, [LoggedExercise(pull, 'Pull', 'back', [LoggedSet(8, 0), LoggedSet(6, 0)])]));

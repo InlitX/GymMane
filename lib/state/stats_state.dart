@@ -1581,6 +1581,35 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   MonthRecap recapForYear(int year) => _remember(('recapYear', year), () => _recap(DateTime(year), year: true));
 
+  List<({String id, PrKind kind, double best})> _recordsBetween(DateTime from, DateTime to) {
+    final kinds = {for (final r in personalRecords) r.id: r.kind};
+    final ordered = [...sessions]..sort((a, b) => a.date.compareTo(b.date));
+    final best = <String, double>{};
+    final broken = <String, double>{};
+    for (final s in ordered) {
+      if (!s.dayKey.isBefore(to)) continue;
+      for (final e in s.exercises) {
+        final kind = kinds[e.id];
+        if (kind == null) continue;
+        var top = 0.0, shown = 0.0;
+        for (final x in e.workingSets) {
+          final score = kind == PrKind.weight ? liftScore(e.id, x) : kind.score(x);
+          if (score <= top) continue;
+          top = score;
+          shown = kind.score(x);
+        }
+        if (top <= 0) continue;
+        final before = best[e.id];
+        if (before != null && top <= before + 1e-9) continue;
+        best[e.id] = top;
+        if (before == null || s.dayKey.isBefore(from)) continue;
+        broken[e.id] = kind == PrKind.weight && !isAssisted(e.id) ? e.topWeight : shown;
+      }
+    }
+    return [for (final e in broken.entries) (id: e.key, kind: kinds[e.key]!, best: e.value)]
+      ..sort((a, b) => a.kind != b.kind ? a.kind.index.compareTo(b.kind.index) : b.best.compareTo(a.best));
+  }
+
   MonthRecap _recap(DateTime month, {bool year = false}) {
     final from = year ? DateTime(month.year) : DateTime(month.year, month.month);
     final to = year ? DateTime(month.year + 1) : DateTime(month.year, month.month + 1);
@@ -1636,25 +1665,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
         topMuscle = e.key;
       }
     }
-    final records = <({String id, double kg})>[];
-    final seen = <String>{};
-    for (final s in inMonth) {
-      for (final e in s.exercises) {
-        if (!seen.add(e.id) || modeOf(e.id).isNotEmpty || isAssisted(e.id) || isRepsOnly(e.id)) continue;
-        var before = 0.0, now = 0.0, kg = 0.0;
-        for (final h in exerciseHistory(e.id)) {
-          final day = h.date;
-          if (day.isBefore(from)) {
-            if (h.ex.bestOneRm > before) before = h.ex.bestOneRm;
-          } else if (day.isBefore(to) && h.ex.bestOneRm > now) {
-            now = h.ex.bestOneRm;
-            kg = h.ex.topWeight;
-          }
-        }
-        if (before > 0 && now > before) records.add((id: e.id, kg: kg));
-      }
-    }
-    records.sort((a, b) => b.kg.compareTo(a.kg));
+    final records = _recordsBetween(from, to);
     int? favDay;
     var favCount = 0;
     for (final e in weekdays.entries) {
