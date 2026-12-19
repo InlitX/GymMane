@@ -321,6 +321,7 @@
         </activity-alias>
         <receiver
             android:name=".HeatmapWidgetProvider"
+            android:label="@string/widget_heatmap_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -331,6 +332,7 @@
         </receiver>
         <receiver
             android:name=".StatsWidgetProvider"
+            android:label="@string/widget_stats_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -341,6 +343,7 @@
         </receiver>
         <receiver
             android:name=".BodyWidgetProvider"
+            android:label="@string/widget_body_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -351,6 +354,7 @@
         </receiver>
         <receiver
             android:name=".MusclesWidgetProvider"
+            android:label="@string/widget_muscles_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -361,6 +365,7 @@
         </receiver>
         <receiver
             android:name=".TodayWidgetProvider"
+            android:label="@string/widget_today_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -371,9 +376,23 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/today_widget_info" />
         </receiver>
+        <receiver
+            android:name=".TodayMiniWidgetProvider"
+            android:label="@string/widget_today_mini_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/today_mini_widget_info" />
+        </receiver>
 
         <receiver
             android:name=".WeekWidgetProvider"
+            android:label="@string/widget_week_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -387,6 +406,7 @@
 
         <receiver
             android:name=".WaterWidgetProvider"
+            android:label="@string/widget_water_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -400,6 +420,7 @@
 
         <receiver
             android:name=".ProteinWidgetProvider"
+            android:label="@string/widget_protein_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -413,6 +434,7 @@
 
         <receiver
             android:name=".KcalWidgetProvider"
+            android:label="@string/widget_kcal_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
