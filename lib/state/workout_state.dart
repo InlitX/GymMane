@@ -2313,7 +2313,27 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   bool inSession(String id) => session?.exercises.any((e) => e.id == id) ?? false;
 
+  bool _skipAgain() {
+    final s = session!;
+    if (s.manual || s.exercises.isEmpty) return false;
+    final here = s.exercises[s.currentIndex];
+    if (!here.hasUndone) return false;
+    here.skips++;
+    if (here.skips < 2 || !s.exercises.any((e) => e.sets.any((st) => st.done))) return false;
+    final n = s.exercises.length;
+    for (var k = 1; k < n; k++) {
+      final i = (s.currentIndex + k) % n;
+      if (!s.exercises[i].hasUndone || s.exercises[i].skips > 1) continue;
+      goToExercise(i);
+      _sayArrival();
+      return true;
+    }
+    finishSession();
+    return true;
+  }
+
   void nextExercise() {
+    if (_skipAgain()) return;
     final s = session!;
     var next = s.currentIndex + 1;
     final chain = chainAt(s.currentIndex);

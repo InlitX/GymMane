@@ -199,6 +199,101 @@ void main() {
     });
   });
 
+  group('#621 skipping', () {
+    setUp(() => fit.startCountdown = false);
+    tearDown(() => fit.startCountdown = true);
+
+    void start(int n, {DateTime? on}) {
+      final id = fit.createRoutine('Skip');
+      for (final ex in fit.allExercises.take(n)) {
+        fit.toggleRoutineExercise(id, ex.id);
+        fit.setRoutineSetCount(id, ex.id, 1);
+      }
+      fit.startRoutine(fit.routines.firstWhere((r) => r.id == id), on: on);
+    }
+
+    void tick(int i) => fit.session!.exercises[i].sets.single.done = true;
+
+    test('the second skip of the only one left ends the workout', () {
+      start(4);
+      tick(0);
+      fit.session!.currentIndex = 1;
+      fit.nextExercise();
+      expect(fit.session!.currentIndex, 2);
+      tick(2);
+      tick(3);
+      fit.session!.currentIndex = 3;
+      fit.goNextPending();
+      expect(fit.session!.currentIndex, 1, reason: 'it offers the skipped one again');
+      expect(fit.session!.complete, isFalse);
+
+      fit.nextExercise();
+      expect(fit.session!.complete, isTrue);
+      expect(fit.sessions.single.exercises, hasLength(3), reason: 'the skipped one is not logged');
+    });
+
+    test('two skipped ones are each offered once more', () {
+      start(5);
+      tick(0);
+      fit.session!.currentIndex = 1;
+      fit.nextExercise();
+      tick(2);
+      fit.session!.currentIndex = 3;
+      fit.nextExercise();
+      tick(4);
+      fit.goNextPending();
+      expect(fit.session!.currentIndex, 1);
+      fit.nextExercise();
+      expect(fit.session!.currentIndex, 3, reason: 'straight to the other one, not through the finished ones');
+      expect(fit.session!.complete, isFalse);
+      fit.nextExercise();
+      expect(fit.session!.complete, isTrue);
+    });
+
+    test('a first skip never ends it, even with the rest done', () {
+      start(3);
+      tick(1);
+      tick(2);
+      fit.session!.currentIndex = 0;
+      fit.nextExercise();
+      expect(fit.session!.complete, isFalse);
+      expect(fit.session!.currentIndex, 1);
+    });
+
+    test('looking around without doing anything never ends it', () {
+      start(3);
+      for (var i = 0; i < 4; i++) {
+        fit.nextExercise();
+        fit.nextExercise();
+        fit.prevExercise();
+        fit.prevExercise();
+      }
+      expect(fit.session!.complete, isFalse);
+    });
+
+    test('it never drops an exercise that is still to do', () {
+      start(3);
+      tick(1);
+      fit.session!.currentIndex = 0;
+      fit.nextExercise();
+      fit.session!.currentIndex = 0;
+      fit.nextExercise();
+      expect(fit.session!.complete, isFalse);
+      expect(fit.session!.currentIndex, 2);
+    });
+
+    test('a past day is never closed by skipping', () {
+      start(3, on: DateTime.now().subtract(const Duration(days: 2)));
+      tick(1);
+      tick(2);
+      for (var i = 0; i < 3; i++) {
+        fit.session!.currentIndex = 0;
+        fit.nextExercise();
+      }
+      expect(fit.session!.complete, isFalse);
+    });
+  });
+
   test('a leg day proposes a session, not the whole catalogue', () {
     fit.startWorkout();
     fit.toggleMuscle('quads');
