@@ -499,7 +499,7 @@ class MonthRecap {
   final Map<String, double> heat;
   final String? topMuscle;
   final int topMuscleSets;
-  final List<({String id, double kg})> records;
+  final List<({String id, PrKind kind, double best})> records;
   final int? favDay;
   final int? usualStart;
   final List<int> weekdays;
