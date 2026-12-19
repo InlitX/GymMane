@@ -5,10 +5,14 @@
     android:minHeight="110dp"
     android:targetCellWidth="4"
     android:targetCellHeight="2"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="110dp"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_week"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
+    android:description="@string/widget_description"
+    android:previewLayout="@layout/widget_preview_week"
     android:previewImage="@drawable/preview_week"
     app:widgetStyle="colorful"
-    app:widgetSize="small|wideSmall|medium|large|extraLarge|extraLargeLong" />
+    app:widgetSize="large|extraLarge|extraLargeLong" />

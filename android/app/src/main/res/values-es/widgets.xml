@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Tu entreno de un vistazo</string>
+    <string name="widget_heatmap_label">Mapa de actividad</string>
+    <string name="widget_stats_label">Racha y objetivo</string>
+    <string name="widget_body_label">Mapa muscular</string>
+    <string name="widget_muscles_label">Series por músculo</string>
+    <string name="widget_today_label">Hoy</string>
+    <string name="widget_today_mini_label">Hoy, hecho o no</string>
+    <string name="widget_week_label">Tu semana</string>
+    <string name="widget_water_label">Agua</string>
+    <string name="widget_protein_label">Proteína</string>
+    <string name="widget_kcal_label">Calorías y macros</string>
+</resources>

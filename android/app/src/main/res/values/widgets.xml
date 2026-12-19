@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Your workouts at a glance</string>
+    <string name="widget_heatmap_label">Activity map</string>
+    <string name="widget_stats_label">Streak and goal</string>
+    <string name="widget_body_label">Muscle map</string>
+    <string name="widget_muscles_label">Sets per muscle</string>
+    <string name="widget_today_label">Today</string>
+    <string name="widget_today_mini_label">Today, done or not</string>
+    <string name="widget_week_label">Your week</string>
+    <string name="widget_water_label">Water</string>
+    <string name="widget_protein_label">Protein</string>
+    <string name="widget_kcal_label">Calories and macros</string>
+</resources>
