@@ -1839,7 +1839,7 @@ class _WorkoutsPageState extends State<_WorkoutsPage> with SingleTickerProviderS
       LayoutBuilder(builder: (context, box) {
         final cell = math.min(38.0, (box.maxWidth - 6 * 6) / 7);
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Wrap(spacing: 6, children: [
+          Row(spacing: 6, mainAxisSize: MainAxisSize.min, children: [
             for (final d in order)
               SizedBox(
                 width: cell,
@@ -1849,29 +1849,35 @@ class _WorkoutsPageState extends State<_WorkoutsPage> with SingleTickerProviderS
               ),
           ]),
           const SizedBox(height: 8),
-          Wrap(spacing: 6, runSpacing: 6, children: [
-            for (var i = 0; i < lead; i++) SizedBox(width: cell, height: cell),
-            for (var d = 1; d <= count; d++)
-              AnimatedScale(
-                scale: lit.contains(d) ? 1 : 0.88,
-                duration: const Duration(milliseconds: 260),
-                curve: Curves.easeOutBack,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  width: cell,
-                  height: cell,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: lit.contains(d) ? gc.ember : gc.bgRaised2,
-                    shape: BoxShape.circle,
-                    border: lit.contains(d) ? null : Border.all(color: gc.border.withValues(alpha: 0.7)),
-                  ),
-                  child: Text('$d',
-                      style: AppTheme.f(cell * 0.34,
-                          weight: FontWeight.w800, color: lit.contains(d) ? gc.onEmber : gc.textSecondary)),
-                ),
-              ),
-          ]),
+          for (var first = 1 - lead; first <= count; first += 7)
+            Padding(
+              padding: EdgeInsets.only(top: first > 1 - lead ? 6 : 0),
+              child: Row(spacing: 6, mainAxisSize: MainAxisSize.min, children: [
+                for (var d = first; d < first + 7; d++)
+                  if (d < 1 || d > count)
+                    SizedBox(width: cell, height: cell)
+                  else
+                    AnimatedScale(
+                      scale: lit.contains(d) ? 1 : 0.88,
+                      duration: const Duration(milliseconds: 260),
+                      curve: Curves.easeOutBack,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        width: cell,
+                        height: cell,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: lit.contains(d) ? gc.ember : gc.bgRaised2,
+                          shape: BoxShape.circle,
+                          border: lit.contains(d) ? null : Border.all(color: gc.border.withValues(alpha: 0.7)),
+                        ),
+                        child: Text('$d',
+                            style: AppTheme.f(cell * 0.34,
+                                weight: FontWeight.w800, color: lit.contains(d) ? gc.onEmber : gc.textSecondary)),
+                      ),
+                    ),
+              ]),
+            ),
         ]);
       }),
       const SizedBox(height: 16),
