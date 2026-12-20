@@ -7,6 +7,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../services/media_store.dart';
+import '../services/photo_date.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -312,7 +313,7 @@ Future<void> addMomentsFrom(ImageSource source, {DateTime? date}) async {
     if (source == ImageSource.gallery) {
       final shots = await ImagePicker().pickMultiImage(maxWidth: 1440, maxHeight: 1920, imageQuality: 88);
       for (final shot in shots) {
-        await fit.addMoment(shot.path, date: date);
+        await fit.addMoment(shot.path, date: date ?? photoTakenAt(await shot.readAsBytes()));
       }
       return;
     }
