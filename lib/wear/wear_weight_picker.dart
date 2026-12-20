@@ -64,6 +64,8 @@ class WearWeightPicker extends StatefulWidget {
 }
 
 class _WearWeightPickerState extends State<WearWeightPicker> {
+  static const _extent = 34.0;
+
   late final List<int> _parts = WearWeightPicker.partsFor(widget.lb);
   late final FixedExtentScrollController _whole;
   late final FixedExtentScrollController _part;
@@ -77,7 +79,7 @@ class _WearWeightPickerState extends State<WearWeightPicker> {
     _whole = FixedExtentScrollController(initialItem: w);
     _part = FixedExtentScrollController(initialItem: p);
     _active = _whole;
-    WearRotary.attach(_active);
+    WearRotary.attach(_active, item: _extent);
   }
 
   @override
@@ -92,16 +94,16 @@ class _WearWeightPickerState extends State<WearWeightPicker> {
   void _focus(FixedExtentScrollController c) {
     if (identical(c, _active)) return;
     WearRotary.detach(_active);
-    WearRotary.attach(c);
+    WearRotary.attach(c, item: _extent);
     HapticFeedback.selectionClick();
     setState(() => _active = c);
   }
 
-  void _settle(FixedExtentScrollController c, double extent) {
+  void _settle(FixedExtentScrollController c) {
     _snap?.cancel();
     _snap = Timer(const Duration(milliseconds: 140), () {
       if (!c.hasClients) return;
-      final target = c.selectedItem * extent;
+      final target = c.selectedItem * _extent;
       if ((c.offset - target).abs() < 0.5) return;
       c.animateToItem(c.selectedItem, duration: const Duration(milliseconds: 160), curve: Curves.easeOutCubic);
     });
@@ -113,7 +115,6 @@ class _WearWeightPickerState extends State<WearWeightPicker> {
       );
 
   Widget _wheel(GymColors gc, FixedExtentScrollController c, int count, String Function(int) label, double width) {
-    const extent = 34.0;
     final on = identical(c, _active);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -128,7 +129,7 @@ class _WearWeightPickerState extends State<WearWeightPicker> {
         ),
         child: NotificationListener<ScrollEndNotification>(
           onNotification: (_) {
-            _settle(c, extent);
+            _settle(c);
             return false;
           },
           child: NotificationListener<ScrollStartNotification>(
@@ -138,7 +139,7 @@ class _WearWeightPickerState extends State<WearWeightPicker> {
             },
             child: ListWheelScrollView.useDelegate(
               controller: c,
-              itemExtent: extent,
+              itemExtent: _extent,
               diameterRatio: 1.4,
               perspective: 0.004,
               physics: const FixedExtentScrollPhysics(),
