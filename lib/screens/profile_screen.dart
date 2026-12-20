@@ -24,6 +24,7 @@ import '../widgets/photo_source_sheet.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/ui_kit.dart';
 import 'gym_pass_screen.dart';
+import 'moments_screen.dart' show addMomentsFrom;
 import 'recap_screen.dart';
 import 'settings_screen.dart';
 
@@ -127,23 +128,8 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
     final source = await pickPhotoSource(context);
     if (source == null) return;
     setState(() => _busy = true);
-    try {
-      if (source == ImageSource.gallery) {
-        final shots = await ImagePicker()
-            .pickMultiImage(maxWidth: 1440, maxHeight: 1920, imageQuality: 88);
-        for (final shot in shots) {
-          await fit.addMoment(shot.path);
-        }
-        return;
-      }
-      final shot = await ImagePicker()
-          .pickImage(source: source, maxWidth: 1440, maxHeight: 1920, imageQuality: 88);
-      if (shot == null) return;
-      await fit.addMoment(shot.path);
-    } catch (_) {
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+    await addMomentsFrom(source);
+    if (mounted) setState(() => _busy = false);
   }
 
   @override
