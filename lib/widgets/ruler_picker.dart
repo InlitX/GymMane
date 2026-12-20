@@ -41,6 +41,8 @@ class RulerPicker extends StatefulWidget {
 
 class _RulerPickerState extends State<RulerPicker> {
   static const _gap = 11.0;
+  static const _tickLength = 38.0;
+  static const _labelReach = 24.0;
   late final ScrollController _scroll = ScrollController(initialScrollOffset: _offsetOf(widget.value));
   late int _index = _indexOf(widget.value);
 
@@ -60,11 +62,7 @@ class _RulerPickerState extends State<RulerPicker> {
     super.didUpdateWidget(old);
     final wanted = _indexOf(widget.value);
     if (wanted != _index && _scroll.hasClients && !_scroll.position.isScrollingNotifier.value) {
-      _index = wanted;
-      _quiet = true;
-      _scroll
-          .animateTo(wanted * _gap, duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic)
-          .whenComplete(() => _quiet = false);
+      _glideTo(wanted);
     }
   }
 
@@ -75,6 +73,37 @@ class _RulerPickerState extends State<RulerPicker> {
   }
 
   bool _quiet = false;
+  bool _moving = false;
+  int _glide = 0;
+
+  void _glideTo(int i) {
+    final mine = ++_glide;
+    _index = i;
+    _quiet = true;
+    _scroll
+        .animateTo(i * _gap, duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic)
+        .whenComplete(() {
+      if (mine == _glide) _quiet = false;
+    });
+  }
+
+  void _tap(Offset at, Size size) {
+    if (_moving || !_scroll.hasClients) return;
+    final vertical = widget.axis == Axis.vertical;
+    final away = vertical ? size.height / 2 - at.dy : at.dx - size.width / 2;
+    final onLabel = vertical ? at.dx < size.width - _tickLength : at.dy > _tickLength;
+    final spot = (_scroll.offset + away) / _gap;
+    var i = spot.round();
+    if (onLabel) {
+      final major = (spot / widget.majorEvery).round() * widget.majorEvery;
+      if ((major - spot).abs() * _gap <= _labelReach) i = major;
+    }
+    i = i.clamp(0, _count - 1);
+    if (i == _index) return;
+    HapticFeedback.selectionClick();
+    _glideTo(i);
+    widget.onChanged(_valueAt(i));
+  }
 
   bool _onScroll(ScrollNotification n) {
     if (n is ScrollStartNotification && n.dragDetails != null) _quiet = false;
@@ -139,6 +168,18 @@ class _RulerPickerState extends State<RulerPicker> {
                 width: vertical ? 44 : 3,
                 height: vertical ? 3 : 44,
                 decoration: BoxDecoration(color: gc.accent, borderRadius: BorderRadius.circular(2)),
+              ),
+            ),
+            Positioned.fill(
+              child: Listener(
+                behavior: HitTestBehavior.translucent,
+                onPointerDown: (_) =>
+                    _moving = !_quiet && _scroll.hasClients && _scroll.position.isScrollingNotifier.value,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  excludeFromSemantics: true,
+                  onTapUp: (d) => _tap(d.localPosition, Size(box.maxWidth, widget.height)),
+                ),
               ),
             ),
           ],
