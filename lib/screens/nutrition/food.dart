@@ -2012,10 +2012,8 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   late final FoodItem? _base = widget.food ?? widget.from;
   late final _name = TextEditingController(text: _base?.name ?? widget.name.trim());
   late final _serving = TextEditingController(text: _base?.serving ?? '');
-  late final _grams = TextEditingController(text: _seed((_base?.grams ?? 0) / _k));
+  late final _grams = TextEditingController(text: _seed(_base?.grams ?? 0));
   late bool _liquid = _base?.liquid ?? false;
-
-  double get _k => fit.isLb ? _ozOf(_liquid) : 1;
   late final _kcal = TextEditingController(text: _seed(fit.energyOf(_base?.macros.kcal ?? 0).toDouble()));
   late final _fi = TextEditingController(text: _seed(_base?.macros.fiber ?? 0));
   late final _su = TextEditingController(text: _seed(_base?.macros.sugar ?? 0));
@@ -2072,7 +2070,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
       HapticFeedback.heavyImpact();
       return;
     }
-    var grams = (_read(_grams) * _k).clamp(0, 5000).toDouble();
+    var grams = _read(_grams).clamp(0, 5000).toDouble();
     if (_per100 && grams <= 0) grams = 100;
     final typed = _macrosOf(_kcal, _p, _c, _f,
         fiber: _fi,
@@ -2135,7 +2133,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
     if (f.name.isNotEmpty) _name.text = f.name;
     if (pick.serving.isNotEmpty) _serving.text = pick.serving;
     final g = f.grams;
-    _grams.text = g == null || g <= 0 ? '' : _seed(g / _k);
+    _grams.text = g == null || g <= 0 ? '' : _seed(g);
     _per100 = f.per100 || g == null;
     _kcal.text = f.kcal == null ? '' : _seed(fit.energyOf(f.kcal!).toDouble());
     _p.text = v(f.protein);
@@ -2158,7 +2156,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   void _setPer100(bool on) {
     if (on == _per100) return;
     HapticFeedback.selectionClick();
-    final grams = _read(_grams) * _k;
+    final grams = _read(_grams);
     if (grams > 0) {
       final k = on ? 100 / grams : grams / 100;
       for (final c in [_kcal, _p, _c, _f, _fi, _su, _na, _chol, _sat, _trans, _mono, _poly, _fe, _ka]) {
@@ -2400,7 +2398,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
         Expanded(
           flex: 2,
           child: _NumberField(
-              label: t.servingWeight, controller: _grams, color: gc.textTertiary, suffix: _amtUnit(_liquid)),
+              label: t.servingWeight, controller: _grams, color: gc.textTertiary, suffix: _unitOf(_liquid)),
         ),
       ]),
       const SizedBox(height: 14),
@@ -2500,8 +2498,8 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           ml: _water,
           onChanged: (v) => setState(() => _water = v),
           suggest: () {
-            final g = double.tryParse(_grams.text.replaceAll(',', '.')) ?? 0;
-            final ml = _liquid && g > 0 ? (g * _k).round() : 0;
+            final g = _read(_grams);
+            final ml = _liquid && g > 0 ? g.round() : 0;
             return ml > 0 ? ml : (_shake ? 400 : 250);
           },
         ),
