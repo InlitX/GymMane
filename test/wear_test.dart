@@ -10,6 +10,7 @@ import 'package:gymmane/services/heart_rate.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/watch_link.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/wear/wear_app.dart';
 import 'package:gymmane/wear/wear_shell.dart';
 import 'package:gymmane/wear/wear_sync.dart';
@@ -306,6 +307,54 @@ void main() {
     WearRotary.turn(60);
     await tester.pump();
     expect(list.position.pixels, greaterThan(before));
+  });
+
+  testWidgets('each notch of the crown moves the weight by one', (tester) async {
+    tester.view.physicalSize = const Size(454, 454);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    double? picked;
+    await tester.pumpWidget(
+        MaterialApp(theme: AppTheme.dark, home: WearWeightPicker(shown: 60, lb: false, onPick: (v) => picked = v)));
+    const notch = 128.0;
+
+    Future<void> turn(double delta) async {
+      WearRotary.turn(delta);
+      await tester.pump();
+    }
+
+    FixedExtentScrollController wheel(int i) => tester
+        .widgetList<ListWheelScrollView>(find.byType(ListWheelScrollView))
+        .elementAt(i)
+        .controller! as FixedExtentScrollController;
+
+    await turn(notch);
+    expect(wheel(0).selectedItem, 61);
+    await turn(notch);
+    await turn(notch);
+    expect(wheel(0).selectedItem, 63);
+    await turn(-notch);
+    expect(wheel(0).selectedItem, 62);
+
+    for (var i = 0; i < 8; i++) {
+      await turn(notch / 8);
+    }
+    expect(wheel(0).selectedItem, 63);
+    await tester.pumpAndSettle();
+    expect(wheel(0).selectedItem, 63);
+
+    await tester.tap(find.byType(ListWheelScrollView).last);
+    await tester.pump();
+    await turn(notch);
+    expect((wheel(0).selectedItem, wheel(1).selectedItem), (63, 1));
+    for (var i = 0; i < 6; i++) {
+      await turn(notch);
+    }
+    expect(wheel(1).selectedItem, 3);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(WearButton));
+    await tester.pumpAndSettle();
+    expect(picked, 63.75);
   });
 
   testWidgets('the screen dims after a while and wakes on touch', (tester) async {
