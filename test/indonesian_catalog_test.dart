@@ -5,12 +5,12 @@ import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/exercise.dart';
 
 void main() {
-  test('Indonesian steps match the built-in catalog step for step', () {
+  test('Indonesian covers the whole built-in catalog step for step', () {
     addTearDown(() => setAppLanguage('en'));
     final ids = kExercises.map((exercise) => exercise.id).toSet();
-    expect(ids.containsAll(kExerciseStepsId.keys), isTrue);
+    expect(kExerciseStepsId.keys.toSet(), ids);
     setAppLanguage('id');
-    for (final exercise in kExercises.where((e) => kExerciseStepsId.containsKey(e.id))) {
+    for (final exercise in kExercises) {
       final steps = exerciseSteps(exercise);
       expect(steps, hasLength(exercise.steps.length), reason: exercise.id);
       for (var i = 0; i < steps.length; i++) {
