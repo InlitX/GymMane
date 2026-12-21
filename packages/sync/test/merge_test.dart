@@ -83,6 +83,71 @@ void main() {
     }, {'old.jpg': 'new.jpg'});
     expect(stringsIn(out), contains('new.jpg'));
   });
+
+  group('things with the same date', () {
+    Map<String, dynamic> moments(List<String> files) => {
+          'moments': [
+            for (final f in files) {'d': '2026-12-20T18:00:00.000', 'f': f},
+          ],
+        };
+    Set<String> files(Map<String, dynamic> s) => {for (final m in s['moments'] as List) (m as Map)['f'] as String};
+
+    test('two photos of one workout both survive a merge', () {
+      for (final newer in [true, false]) {
+        final all = mergeStates(moments(['a.jpg', 'b.jpg']), moments(['b.jpg', 'a.jpg']), incomingNewer: newer);
+        expect(all['moments'], hasLength(2));
+        expect(files(all), {'a.jpg', 'b.jpg'});
+        final late = mergeStates(moments(['a.jpg']), moments(['b.jpg', 'a.jpg']), incomingNewer: newer);
+        expect(late['moments'], hasLength(2));
+        expect(files(late), {'a.jpg', 'b.jpg'});
+      }
+    });
+
+    test('adding and deleting one of them travels', () {
+      final phone = _Device(moments(['a.jpg']));
+      final tablet = _Device(moments(['a.jpg']));
+      _settle([phone, tablet], 1000);
+      phone.state = moments(['a.jpg', 'b.jpg']);
+      _settle([phone, tablet], 100000);
+      expect(files(tablet.state), {'a.jpg', 'b.jpg'});
+      tablet.state = moments(['b.jpg']);
+      _settle([phone, tablet], 200000);
+      expect(phone.state['moments'], hasLength(1));
+      expect(files(phone.state), {'b.jpg'});
+      expect(sameState(phone.state, tablet.state), isTrue);
+    });
+  });
+
+  test('edits made on both sides of the same copy are joined, deletions included', () {
+    final base = {
+      'units': 'kg',
+      'rest': 90,
+      'notes': [
+        {'id': 'n1', 't': 'one'},
+        {'id': 'n2', 't': 'two'},
+        {'id': 'n3', 't': 'three'},
+      ],
+    };
+    final out = mergeEdits(base: base, local: {
+      'units': 'lb',
+      'rest': 90,
+      'notes': [
+        {'id': 'n1', 't': 'mine'},
+        {'id': 'n2', 't': 'two'},
+      ],
+    }, remote: {
+      'units': 'kg',
+      'rest': 120,
+      'notes': [
+        {'id': 'n1', 't': 'theirs'},
+        {'id': 'n3', 't': 'three'},
+        {'id': 'n4', 't': 'new'},
+      ],
+    });
+    expect(out['units'], 'lb');
+    expect(out['rest'], 120);
+    expect({for (final n in out['notes'] as List) (n as Map)['id']: n['t']}, {'n1': 'mine', 'n4': 'new'});
+  });
 }
 
 class _Device {
