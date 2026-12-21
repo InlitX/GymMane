@@ -228,7 +228,8 @@ when the app opens, or right away with Auto backup › Sync now.
 <summary>How merging works</summary>
 
 - **Nothing is lost:** anything that exists on either side ends up on both.
-- **Edited on both sides:** the most recent copy wins. Settings too.
+- **Edited on both sides:** the most recent change wins. Settings too, except the ones of each device
+  (alarm sound, text size, motion).
 - **Deleting doesn't travel:** delete it on both sides.
 - The server also keeps a daily copy in `history`, just in case.
 - Without Docker, install Syncthing yourself and share the server's `data/sync` folder.
@@ -261,7 +262,7 @@ An update never touches your data.
 | `GYMMANE_PEOPLE` | none | Several people, each with their own data |
 | `GYMMANE_PORT` | `8080` | Port |
 | `GYMMANE_KEEP_DAYS` | `30` | Daily copies kept in `<data>/history` |
-| `GYMMANE_SYNC` | `<data>/sync` | Folder shared with the phone. `off` turns it off |
+| `GYMMANE_SYNC` | `<data>/sync` | Folder shared with the phone. `off` turns it off. With several people it is the first person's |
 | `GYMMANE_HOST` | `0.0.0.0` | `127.0.0.1` keeps it to this machine. Not with Docker |
 | `GYMMANE_DATA` | `data` next to the server | Where data lives. In Docker it is `/data` |
 
@@ -287,7 +288,7 @@ Proxy Manager). Never open the port to the internet as it is.
 docker build -t gymmane .
 ```
 
-Or `flutter build web --wasm --release --no-web-resources-cdn` for the app and
+Or `flutter build web --wasm --release --no-web-resources-cdn --pwa-strategy=none` for the app and
 `dart compile exe server/bin/server.dart` for the server, with `GYMMANE_WEB` pointing to `build/web`.
 
 </details>

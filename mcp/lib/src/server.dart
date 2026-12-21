@@ -121,6 +121,13 @@ class GymManeMcp {
         ],
         'isError': true,
       };
+    } on Exception {
+      return {
+        'content': [
+          {'type': 'text', 'text': 'Could not read the ${source.label}.'},
+        ],
+        'isError': true,
+      };
     }
   }
 
