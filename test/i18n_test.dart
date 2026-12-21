@@ -56,7 +56,7 @@ void main() {
       t.detailSearchTargets,
       t.detailDuplicateName('Grip', '2'),
     );
-    for (final code in appLanguages.where((c) => c != 'es')) {
+    for (final code in appLanguages.where((c) => c != 'es' && c != 'ru')) {
       setAppLanguage(code);
       expect(
         (t.detailTargets, t.detailTargetDeltoidLateral, t.detailSearchTargets, t.detailDuplicateName('Grip', '2')),
@@ -64,6 +64,11 @@ void main() {
         reason: code,
       );
     }
+    setAppLanguage('ru');
+    expect(
+      (t.detailTargets, t.detailTargetDeltoidLateral, t.detailSearchTargets, t.detailDuplicateName('Grip', '2')),
+      ('Детальные цели по мышцам', 'Латеральная часть дельтовидной мышцы', 'Поиск целей', 'Grip (2)'),
+    );
     setAppLanguage('es');
     expect(t.muscle('quads'), 'Cuádriceps');
   });
