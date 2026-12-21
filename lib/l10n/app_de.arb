@@ -923,7 +923,7 @@
   "manualStartTime": "Startzeit",
   "manualDuration": "Dauer",
   "manualDurationUnset": "Dauer eintragen",
-  "stravaRow": "Zu Strava exportieren (Beta)",
+  "stravaRow": "Zu Strava exportieren",
   "stravaBeta": "BETA",
   "stravaIntro": "Wähle ein Training für Strava. Du bekommst eine .fit-Datei: Lade sie im Browser auf strava.com/upload/select hoch, dann erscheint sie als Krafttraining mit deinen Sätzen.",
   "stravaEmpty": "Noch keine Trainings zum Exportieren.",

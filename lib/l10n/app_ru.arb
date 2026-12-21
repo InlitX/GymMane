@@ -922,7 +922,7 @@
   "manualStartTime": "Время начала",
   "manualDuration": "Длительность",
   "manualDurationUnset": "Указать длительность",
-  "stravaRow": "Экспорт в Strava (бета)",
+  "stravaRow": "Экспорт в Strava",
   "stravaBeta": "БЕТА",
   "stravaIntro": "Выбери тренировку для Strava. Ты получишь файл .fit: загрузи его в браузере на strava.com/upload/select, и он появится как силовая тренировка с подходами.",
   "stravaEmpty": "Пока нет тренировок для экспорта.",

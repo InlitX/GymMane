@@ -922,7 +922,7 @@
   "manualStartTime": "وقت البدء",
   "manualDuration": "المدة",
   "manualDurationUnset": "أضف المدة",
-  "stravaRow": "تصدير إلى Strava (تجريبي)",
+  "stravaRow": "تصدير إلى Strava",
   "stravaBeta": "تجريبي",
   "stravaIntro": "اختر تمرينًا لنقله إلى Strava. ستحصل على ملف .fit: ارفعه من المتصفح على strava.com/upload/select وسيظهر كتمرين أوزان مع مجموعاتك.",
   "stravaEmpty": "لا توجد تمارين للتصدير بعد.",

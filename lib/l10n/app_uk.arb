@@ -922,7 +922,7 @@
   "manualStartTime": "Час початку",
   "manualDuration": "Тривалість",
   "manualDurationUnset": "Додати тривалість",
-  "stravaRow": "Експорт у Strava (бета)",
+  "stravaRow": "Експорт у Strava",
   "stravaBeta": "БЕТА",
   "stravaIntro": "Оберіть тренування для Strava. Ви отримаєте файл .fit: завантажте його в браузері на strava.com/upload/select, і воно з’явиться як силове тренування з підходами.",
   "stravaEmpty": "Поки немає тренувань для експорту.",

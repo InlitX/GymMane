@@ -985,7 +985,7 @@
   "manualStartTime": "Waktu mulai",
   "manualDuration": "Durasi",
   "manualDurationUnset": "Tambah durasi",
-  "stravaRow": "Ekspor ke Strava (beta)",
+  "stravaRow": "Ekspor ke Strava",
   "stravaBeta": "BETA",
   "stravaIntro": "Pilih latihan untuk dibawa ke Strava. Kamu mendapat file .fit: unggah lewat browser di strava.com/upload/select dan akan muncul sebagai Weight Training dengan set-mu.",
   "stravaEmpty": "Belum ada latihan untuk diekspor.",

@@ -985,7 +985,7 @@
   "manualStartTime": "শুরুর সময়",
   "manualDuration": "সময়কাল",
   "manualDurationUnset": "সময়কাল যোগ করো",
-  "stravaRow": "Strava-য় এক্সপোর্ট করো (বেটা)",
+  "stravaRow": "Strava-য় এক্সপোর্ট করো",
   "stravaBeta": "বেটা",
   "stravaIntro": "Strava-য় নিতে একটা ওয়ার্কআউট বেছে নাও। একটা .fit ফাইল পাবে: ব্রাউজারে strava.com/upload/select-এ আপলোড করো আর এটা তোমার সেটসহ Weight Training হিসেবে দেখা যাবে।",
   "stravaEmpty": "এখনও এক্সপোর্ট করার মতো ওয়ার্কআউট নেই।",

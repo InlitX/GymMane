@@ -922,7 +922,7 @@
   "manualStartTime": "开始时间",
   "manualDuration": "时长",
   "manualDurationUnset": "添加时长",
-  "stravaRow": "导出到 Strava（测试版）",
+  "stravaRow": "导出到 Strava",
   "stravaBeta": "测试版",
   "stravaIntro": "选择一次训练导出到 Strava。你会得到一个 .fit 文件：在浏览器中打开 strava.com/upload/select 上传，会显示为带组数的力量训练。",
   "stravaEmpty": "还没有可导出的训练。",
