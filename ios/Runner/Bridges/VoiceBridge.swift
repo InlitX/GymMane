@@ -26,7 +26,7 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
       if !text.isEmpty { speak(text, lang) }
       result(true)
     case "sayWait":
-      release(false)
+      settle(false)
       guard !text.isEmpty else {
         result(false)
         return
@@ -35,7 +35,7 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
       waitingUtterance = speak(text, lang)
     case "stop":
       synthesizer.stopSpeaking(at: .immediate)
-      release(false)
+      settle(false)
       result(true)
     case "check":
       result(lang.isEmpty || voice(for: lang) != nil ? "ok" : "noLang")
@@ -69,14 +69,14 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
     return AVSpeechSynthesisVoice.speechVoices().first { $0.language.hasPrefix(base) }
   }
 
-  private func release(_ finished: Bool) {
+  private func settle(_ finished: Bool) {
     waiting?(finished)
     waiting = nil
     waitingUtterance = nil
   }
 
   private func finish(_ utterance: AVSpeechUtterance, finished: Bool) {
-    if utterance === waitingUtterance { release(finished) }
+    if utterance === waitingUtterance { settle(finished) }
     if !synthesizer.isSpeaking {
       try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
