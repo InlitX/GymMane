@@ -13,6 +13,7 @@
 		6F1A0000C0DE000000000063 /* LiveActivityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000053 /* LiveActivityBridge.swift */; };
 		6F1A0000C0DE000000000064 /* DeviceBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000054 /* DeviceBridge.swift */; };
 		6F1A0000C0DE000000000065 /* VoiceBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000055 /* VoiceBridge.swift */; };
+		6F1A0000C0DE000000000231 /* ShakeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000230 /* ShakeBridge.swift */; };
 		6F1A0000C0DE000000000221 /* AppIconBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000220 /* AppIconBridge.swift */; };
 		6F1A0000C0DE000000000066 /* IncomingBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000056 /* IncomingBridge.swift */; };
 		6F1A0000C0DE000000000067 /* HealthBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000057 /* HealthBridge.swift */; };
@@ -161,6 +162,7 @@
 		6F1A0000C0DE00000000021D /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = "hi.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000021E /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = "bn.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000021F /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = "bn.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000230 /* ShakeBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeBridge.swift; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000220 /* AppIconBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconBridge.swift; sourceTree = "<group>"; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -196,6 +198,7 @@
 				6F1A0000C0DE000000000054 /* DeviceBridge.swift */,
 				6F1A0000C0DE000000000055 /* VoiceBridge.swift */,
 				6F1A0000C0DE000000000220 /* AppIconBridge.swift */,
+				6F1A0000C0DE000000000230 /* ShakeBridge.swift */,
 				6F1A0000C0DE000000000056 /* IncomingBridge.swift */,
 				6F1A0000C0DE000000000057 /* HealthBridge.swift */,
 			);
@@ -515,6 +518,7 @@
 				6F1A0000C0DE000000000064 /* DeviceBridge.swift in Sources */,
 				6F1A0000C0DE000000000065 /* VoiceBridge.swift in Sources */,
 				6F1A0000C0DE000000000221 /* AppIconBridge.swift in Sources */,
+				6F1A0000C0DE000000000231 /* ShakeBridge.swift in Sources */,
 				6F1A0000C0DE000000000066 /* IncomingBridge.swift in Sources */,
 				6F1A0000C0DE000000000067 /* HealthBridge.swift in Sources */,
 			);
