@@ -256,9 +256,9 @@ class _SheetPageState extends State<SheetPage> {
                       child: RoundBtn(icon: Ic.chevronLeft, onTap: widget.onBack),
                     ),
                     Positioned(
-                      left: _side + _backSize + 14,
+                      left: _side + 48,
                       right: _side + widget.actions.length * 44,
-                      top: pad.top + _backTop,
+                      top: pad.top + _backTop - 2,
                       height: _backSize,
                       child: IgnorePointer(
                         child: Opacity(
@@ -279,7 +279,8 @@ class _SheetPageState extends State<SheetPage> {
                     if (widget.actions.isNotEmpty)
                       Positioned(
                         right: _side,
-                        top: pad.top + _backTop + 2,
+                        top: pad.top + _backTop - 2,
+                        height: _backSize,
                         child: Row(children: [
                           for (var i = 0; i < widget.actions.length; i++) ...[
                             if (i > 0) const SizedBox(width: 8),
