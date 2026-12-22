@@ -28,14 +28,14 @@ void main() {
     await tester.pumpWidget(const GymManeApp());
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(PhosphorIconsBold.arrowLeft), findsNothing);
+    expect(find.byIcon(PhosphorIconsBold.caretLeft), findsNothing);
     await tester.tap(find.text(titleCase(t.next)));
     await tester.pumpAndSettle();
-    expect(find.byIcon(PhosphorIconsBold.arrowLeft), findsOneWidget);
+    expect(find.byIcon(PhosphorIconsBold.caretLeft), findsOneWidget);
 
-    await tester.tap(find.byIcon(PhosphorIconsBold.arrowLeft));
+    await tester.tap(find.byIcon(PhosphorIconsBold.caretLeft));
     await tester.pumpAndSettle();
-    expect(find.byIcon(PhosphorIconsBold.arrowLeft), findsNothing);
+    expect(find.byIcon(PhosphorIconsBold.caretLeft), findsNothing);
     fit.onboarded = true;
     fit.persistNow();
   });

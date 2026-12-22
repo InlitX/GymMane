@@ -190,8 +190,8 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                             child: fit.festive
                                 ? FairyLights(
                                     items: fit.profileMedals.length,
-                                    child: const SizedBox(height: 82, child: MedalShelf(size: 54)))
-                                : const SizedBox(height: 82, child: MedalShelf(size: 54))),
+                                    child: const MedalShelf(size: 54))
+                                : const MedalShelf(size: 54)),
                       ),
                       const SizedBox(height: 30),
                     ],
@@ -477,20 +477,23 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
   }
 
   Widget _heading(GymColors gc, String title, {String? count, VoidCallback? onMore}) {
-    final label = AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4);
+    final label = AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onMore,
       child: Padding(
-        padding: const EdgeInsetsDirectional.only(start: 2),
+        padding: const EdgeInsetsDirectional.only(start: 4),
         child: Row(
           children: [
-            Flexible(flex: 20, child: Text(title.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: label)),
-            if (count != null) ...[
-              const SizedBox(width: 8),
-              Text(count, style: label.copyWith(color: gc.textSecondary)),
-            ],
-            const Spacer(),
+            Expanded(
+              child: Row(children: [
+                Flexible(child: Text(titleCase(title), maxLines: 1, overflow: TextOverflow.ellipsis, style: label)),
+                if (count != null) ...[
+                  const SizedBox(width: 7),
+                  Text(count, style: label.copyWith(color: gc.textSecondary)),
+                ],
+              ]),
+            ),
             if (onMore != null) _seeAll(gc, onMore),
           ],
         ),
@@ -540,18 +543,20 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
             padding: const EdgeInsets.fromLTRB(12, 10, 4, 4),
             child: Row(
               children: [
-                Flexible(
-                  flex: 20,
-                  child: Text(title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                Expanded(
+                  child: Row(children: [
+                    Flexible(
+                      child: Text(title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                    ),
+                    if (count != null) ...[
+                      const SizedBox(width: 7),
+                      Text(count, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.textTertiary)),
+                    ],
+                  ]),
                 ),
-                if (count != null) ...[
-                  const SizedBox(width: 7),
-                  Text(count, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.textTertiary)),
-                ],
-                const Spacer(),
                 if (onMore != null) ...[const SizedBox(width: 8), _seeAll(gc, onMore)],
               ],
             ),
@@ -686,8 +691,8 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
       );
 
   Widget _ghost(GymColors gc) => Opacity(
-        opacity: 0.5,
-        child: _frame(gc, ColoredBox(color: gc.bgRaised)),
+        opacity: fit.dark ? 0.5 : 0.8,
+        child: _frame(gc, ColoredBox(color: fit.dark ? gc.bgRaised : gc.bgRaised2)),
       );
 }
 
@@ -966,7 +971,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
         Row(
           children: [
             Flexible(
-              child: Text(p.name,
+              child: Text(fit.displayName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.3)),
