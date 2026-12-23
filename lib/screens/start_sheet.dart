@@ -41,14 +41,10 @@ class StartSheet extends StatelessWidget {
         children: [
           const SheetHandle(),
           const SizedBox(height: 16),
-          Text(day == null ? t.startTitle : t.logTitle,
-              style: AppTheme.f(21, weight: FontWeight.w700, color: gc.text)),
-          const SizedBox(height: 4),
-          Text(t.longDate(day ?? todayDate()),
-              style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+          SheetTitle(day == null ? t.startTitle : t.logTitle, subtitle: t.longDate(day ?? todayDate())),
           if (day != null) ...[
             const SizedBox(height: 12),
-            Text(t.logHint, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary)),
+            Text(t.logHint, textAlign: TextAlign.center, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary)),
           ],
           const SizedBox(height: 18),
           Flexible(

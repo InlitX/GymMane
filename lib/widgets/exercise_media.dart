@@ -158,8 +158,8 @@ class _VideoTileState extends State<_VideoTile> {
   }
 
   Future<void> _load() async {
+    final c = localVideo(widget.path, options: VideoPlayerOptions(mixWithOthers: true));
     try {
-      final c = localVideo(widget.path, options: VideoPlayerOptions(mixWithOthers: true));
       await c.initialize();
       await c.setVolume(0);
       if (widget.still) {
@@ -179,6 +179,7 @@ class _VideoTileState extends State<_VideoTile> {
       });
       if (widget.short) _stop = Timer(_shortDemo, () => c.setLooping(false));
     } catch (_) {
+      c.dispose();
       if (mounted) setState(() => _failed = true);
     }
   }
