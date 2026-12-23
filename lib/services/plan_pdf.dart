@@ -435,11 +435,11 @@ class _PlanDoc {
       return v.length <= 4 ? v.join(' · ') : '${v.first}–${v.last}';
     }
 
-    final timed = fit.isTimed(ex.id);
+    final timed = fit.runsClock(ex.id);
     final reps = spread([
       for (final p in planned)
         if (p.km != null)
-          '${fmt(p.km!)} km'
+          fit.distanceLabelFor(ex.id, p.km!)
         else if (timed && p.sec != null)
           durationLabel(p.sec!)
         else if (p.reps != null)
@@ -451,8 +451,8 @@ class _PlanDoc {
       weight = '—';
     } else {
       final lo = kgs.reduce(math.min), hi = kgs.reduce(math.max);
-      String n(double kg) => fmt((fit.toDisplayWeight(kg) * 10).round() / 10);
-      weight = lo == hi ? '${n(lo)} ${fit.units}' : '${n(lo)}–${n(hi)} ${fit.units}';
+      String n(double kg) => fmt((fit.toShownFor(ex.id, kg) * 10).round() / 10);
+      weight = lo == hi ? '${n(lo)} ${fit.unitsFor(ex.id)}' : '${n(lo)}–${n(hi)} ${fit.unitsFor(ex.id)}';
     }
     return (reps, weight);
   }

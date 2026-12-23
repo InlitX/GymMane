@@ -225,5 +225,44 @@ void main() {
       await Future<void>.delayed(WorkoutState.advanceDelay + const Duration(milliseconds: 200));
       expect(fit.session!.currentIndex, 1);
     });
+
+    test('quitar el final de una superserie no la ata al ejercicio de después', () {
+      final r = routineWith([bench(), fit.matchExerciseByName('Barbell Squat')!.id, fit.allExercises[5].id]);
+      final ids = [...r.exerciseIds];
+      fit.toggleChain(r.id, ids[0]);
+      fit.startRoutine(r);
+      fit.removeSessionExercise(1);
+      expect(fit.session!.exercises.first.linkedNext, isFalse);
+      fit.saveAndExit();
+
+      final undo = fit.removeRoutineExercise(r.id, ids[1])!;
+      expect(fit.chainsToNext(r, ids[0]), isFalse);
+      undo();
+      expect(r.exerciseIds, ids);
+      expect(fit.chainsToNext(r, ids[0]), isTrue);
+      expect(fit.chainsToNext(r, ids[1]), isFalse);
+    });
+
+    test('quitar el del medio de una cadena de tres deja unidos a los otros dos', () {
+      final r = routineWith([bench(), fit.matchExerciseByName('Barbell Squat')!.id, fit.allExercises[5].id]);
+      final ids = [...r.exerciseIds];
+      fit.toggleChain(r.id, ids[0]);
+      fit.toggleChain(r.id, ids[1]);
+      fit.startRoutine(r);
+      fit.removeSessionExercise(1);
+      expect(fit.session!.exercises.first.linkedNext, isTrue);
+      fit.saveAndExit();
+      fit.removeRoutineExercise(r.id, ids[1]);
+      expect(fit.chainsToNext(r, ids[0]), isTrue);
+    });
+
+    test('mover un ejercicio de la rutina no une la superserie con otro', () {
+      final r = routineWith([bench(), fit.matchExerciseByName('Barbell Squat')!.id, fit.allExercises[5].id]);
+      final ids = [...r.exerciseIds];
+      fit.toggleChain(r.id, ids[0]);
+      fit.reorderRoutineExercise(r.id, 1, 3);
+      expect(r.exerciseIds, [ids[0], ids[2], ids[1]]);
+      expect(r.chained, isEmpty);
+    });
   });
 }

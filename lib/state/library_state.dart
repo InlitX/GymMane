@@ -371,15 +371,18 @@ mixin LibraryState on FitCore {
     final to = exerciseById(toId);
     if (to == null || fromId == toId || !isCustom(fromId) || modeOf(fromId) != modeOf(toId)) return;
     for (final s in sessions) {
-      final i = s.exercises.indexWhere((e) => e.id == fromId);
-      if (i < 0) continue;
-      final from = s.exercises[i];
-      final j = s.exercises.indexWhere((e) => e.id == toId);
-      if (j < 0) {
-        s.exercises[i] = LoggedExercise(to.id, to.name, to.primary, from.sets, incline: from.incline, kcal: from.kcal);
-      } else {
-        s.exercises[j].sets.addAll(from.sets);
-        s.exercises.removeAt(i);
+      if (!s.exercises.any((e) => e.id == fromId)) continue;
+      final both = s.exercises.any((e) => e.id == toId);
+      for (var i = s.exercises.indexWhere((e) => e.id == fromId);
+          i >= 0;
+          i = s.exercises.indexWhere((e) => e.id == fromId)) {
+        final from = s.exercises[i];
+        if (both) {
+          s.exercises.firstWhere((e) => e.id == toId).sets.addAll(from.sets);
+          s.exercises.removeAt(i);
+        } else {
+          s.exercises[i] = LoggedExercise(to.id, to.name, to.primary, from.sets, incline: from.incline, kcal: from.kcal);
+        }
       }
     }
     persistNow();

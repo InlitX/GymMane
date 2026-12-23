@@ -31,7 +31,6 @@ class RoutinesScreen extends StatelessWidget {
       ScreenHeader(
         title: t.routines,
         onBack: fit.backFromRoutines,
-        titleSize: 22,
         actions: [
           Semantics(
             button: true,
@@ -65,7 +64,7 @@ class RoutinesScreen extends StatelessWidget {
               child: child,
             ),
             layoutBuilder: (current, previous) =>
-                Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
+                Stack(alignment: AlignmentDirectional.centerStart, children: [...previous, ?current]),
             child: Padding(
               key: ValueKey(fit.rotation),
               padding: const EdgeInsetsDirectional.only(start: 4),
@@ -193,7 +192,6 @@ class RoutinesScreen extends StatelessWidget {
           onTap: fit.goAiPlan,
         ),
       ],
-      const SizedBox(height: 30),
       const SizedBox(height: 30),
       const CircuitSection(),
     ];
@@ -526,7 +524,7 @@ class RoutinesScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Icon(PhosphorIconsRegular.plus, size: 16, color: gc.textSecondary),
+            const AddMark(),
           ],
         ),
       ),
@@ -974,7 +972,7 @@ class RoutinesScreen extends StatelessWidget {
             ],
             Expanded(
               child: Text(assigned.isEmpty ? t.restDayShort : assigned.map(fit.routineTitle).join(' + '),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(14, weight: FontWeight.w500, color: assigned.isNotEmpty ? gc.text : gc.textTertiary)),
@@ -997,7 +995,7 @@ class RoutinesScreen extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: fit.toggleArchivedRoutines,
         child: Padding(
-          padding: const EdgeInsets.only(bottom: 8, left: 4, top: 4),
+          padding: const EdgeInsetsDirectional.only(bottom: 8, start: 4, top: 4),
           child: Row(
             children: [
               Icon(PhosphorIconsRegular.archive, size: 15, color: gc.textTertiary),
@@ -1163,7 +1161,7 @@ class RoutinesScreen extends StatelessWidget {
                 if (k > 0) const SizedBox(width: 12),
                 Expanded(
                   child: i + k < list.length
-                      ? RoutineFolder(routine: list[i + k], onMenu: () => showRoutineMenu(context, list[i + k]))
+                      ? RoutineFolder(routine: list[i + k], showGroup: false, onMenu: () => showRoutineMenu(context, list[i + k]))
                       : const SizedBox.shrink(),
                 ),
               ],

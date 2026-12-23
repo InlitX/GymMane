@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/routine_edit_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -85,6 +86,33 @@ void main() {
       expect(pills, ['JUMP SET', 'SUPERSET', 'SUPERSET']);
       expect(find.bySemanticsLabel('Unchain from the next one'), findsOneWidget);
       expect(find.bySemanticsLabel('Make it a jump set'), findsOneWidget);
+    });
+
+    testWidgets('el plan va en la unidad del ejercicio y borrar la rutina pide confirmación', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(400, 800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final id = fit.createRoutine('Libras');
+      final ex = fit.matchExerciseByName('Barbell Bench Press')!.id;
+      fit.toggleRoutineExercise(id, ex);
+      fit.setExerciseUnits(ex, 'lb');
+      fit.setPlannedSets(id, ex, [PlannedSet(reps: 5, weightKg: fit.fromShownFor(ex, 100))]);
+      fit.openRoutine(id);
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: AnimatedBuilder(
+          animation: fit,
+          builder: (_, _) => fit.route == 'routine-edit' ? const Scaffold(body: RoutineEditScreen()) : const SizedBox(),
+        ),
+      ));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.textContaining('100 lb'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel(t.deleteRoutine));
+      await tester.pumpAndSettle();
+      expect(fit.routines, hasLength(1));
+      await tester.tap(find.text(t.delete));
+      await tester.pumpAndSettle();
+      expect(fit.routines, isEmpty);
     });
   });
 }
