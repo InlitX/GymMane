@@ -1,3 +1,4 @@
+"NSBluetoothAlwaysUsageDescription" = "GymMane connects to your heart rate strap to show your pulse while you train.";
 "NSCameraUsageDescription" = "GymMane uses the camera to take your progress photos.";
 "NSPhotoLibraryUsageDescription" = "GymMane opens your photo library to pick progress photos, exercise media and backgrounds.";
 "NSPhotoLibraryAddUsageDescription" = "GymMane saves the cards you share to your photo library.";

@@ -1,3 +1,4 @@
+"NSBluetoothAlwaysUsageDescription" = "GymMane se conecta a tu banda de pulso para mostrar tus pulsaciones mientras entrenas.";
 "NSCameraUsageDescription" = "GymMane usa la cámara para hacer tus fotos de progreso.";
 "NSPhotoLibraryUsageDescription" = "GymMane abre tu galería para elegir fotos de progreso, vídeos de ejercicios y fondos.";
 "NSPhotoLibraryAddUsageDescription" = "GymMane guarda en tu galería las tarjetas que compartes.";
