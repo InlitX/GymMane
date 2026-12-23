@@ -30,7 +30,7 @@ mixin PlacesState on FitCore, LibraryState {
 
   int placeExerciseCount(GymPlace place) {
     final gear = {...place.equipment, 'Bodyweight'};
-    return allExercises.where((e) => gear.contains(e.equipment)).length;
+    return allExercises.where((e) => gear.contains(e.equipment) || isCustom(e.id)).length;
   }
 
   List<Exercise> alternativesHere(Exercise ex, int n) {

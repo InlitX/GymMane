@@ -106,6 +106,30 @@ void main() {
     expect(picks.every((e) => e.equipment == 'Bodyweight'), true);
   });
 
+  test('the count of a place includes your own exercises, like its list', () {
+    final id = fit.addPlace('Parque', equipment: {'Bodyweight'});
+    fit.setActivePlace(id);
+    final before = fit.placeExerciseCount(fit.places.single);
+    fit.addCustomExercise(name: 'Mi press raro', primary: 'chest', equipment: 'Barbell', difficulty: 'Beginner');
+    expect(fit.placeExerciseCount(fit.places.single), before + 1);
+    expect(fit.placeExerciseCount(fit.places.single), fit.allExercises.where(fit.fitsHere).length);
+  });
+
+  test('plates saved in the other unit stay in the editor', () {
+    final id = fit.addPlace('Casa', equipment: {'Barbell'});
+    fit.setUnits('kg');
+    fit.setPlatePairs(id, 20, 2);
+    fit.setPlatePairs(id, 1.25, 1);
+    expect(fit.plateSizesAt(fit.places.single), fit.plateSizes);
+    fit.setUnits('lb');
+    final sizes = fit.plateSizesAt(fit.places.single);
+    expect(sizes, hasLength(fit.plateSizes.length + 2));
+    for (final kg in [20.0, 1.25]) {
+      expect(sizes.any((s) => fit.platePairs(fit.places.single, fit.fromDisplayWeight(s)) > 0 && (fit.fromDisplayWeight(s) - kg).abs() < 0.05), isTrue);
+    }
+    fit.setUnits('kg');
+  });
+
   test('presets land with their own kit', () {
     final id = fit.addPresetPlace('home');
     final place = fit.places.single;
