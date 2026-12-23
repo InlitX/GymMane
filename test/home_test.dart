@@ -146,6 +146,44 @@ void main() {
       expect(fit.isDayPartial(fit.todayIndex), isFalse);
     });
 
+    test('#672 cambiar el plan no desmarca los días ya hechos', () {
+      fit.toggleMultiPlan();
+      final a = fit.createRoutine('A');
+      final b = fit.createRoutine('B');
+      final i = fit.todayIndex == 0 ? 6 : fit.todayIndex - 1;
+      final day = fit.todayIndex == 0 ? fit.dateForWeekday(0).subtract(const Duration(days: 1)) : fit.dateForWeekday(i);
+      fit.togglePlanDay(day.weekday, a);
+      LoggedSession done(int? left) => LoggedSession(day.copyWith(hour: 12), 600, [
+            LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
+          ], routineId: a, left: left);
+      if (fit.todayIndex > 0) {
+        fit.sessions.add(done(null));
+        fit.togglePlanDay(day.weekday, b);
+        expect(fit.isDayDone(i), isTrue);
+        expect(fit.isDayPartial(i), isFalse);
+        fit.sessions
+          ..clear()
+          ..add(done(1));
+        expect(fit.isDayPartial(i), isTrue);
+      }
+      expect(LoggedSession.fromJson(done(1).toJson()).left, 1);
+      fit.sessions.clear();
+      final today = DateTime.now().weekday;
+      final bench = fit.matchExerciseByName('Barbell Bench Press')!.id;
+      for (final r in [a, b]) {
+        fit.toggleRoutineExercise(r, bench);
+        if (!fit.plannedOn(today, r)) fit.togglePlanDay(today, r);
+      }
+      for (final (r, left) in [(a, 1), (b, 0)]) {
+        fit.startRoutine(fit.routines.firstWhere((x) => x.id == r));
+        fit.session!.exercises.first.sets.first.done = true;
+        fit.finishSession();
+        expect(fit.sessions.last.left, left);
+        fit.saveAndExit();
+      }
+      expect(done(0).toJson().containsKey('left'), isFalse);
+    });
+
     test('un día con una sola rutina sigue igual que antes', () {
       final a = fit.createRoutine('A');
       fit.togglePlanDay(DateTime.now().weekday, a);

@@ -258,6 +258,38 @@ void main() {
       expect(fit.summaryVsLast, 50);
     });
 
+    test('#659 cada ejercicio se compara con la última vez que se hizo, aunque ayer tocara otra rutina', () {
+      fit.startWorkout();
+      fit.toggleMuscle('chest');
+      fit.trainContinue();
+      for (final id in fit.sessionPicks.toList().skip(2)) {
+        fit.togglePick(id);
+      }
+      fit.startSession();
+      final same = fit.session!.exercises[0].id, more = fit.session!.exercises[1].id;
+      fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 2)), 1800, [
+        LoggedExercise(more, more, 'chest', [LoggedSet(10, 0)]),
+      ]));
+      before([LoggedExercise(same, same, 'chest', [LoggedSet(12, 0)])]);
+      for (final (i, reps) in const [(0, 12), (1, 20)]) {
+        fit.setSessionReps(i, 0, reps);
+        fit.setSessionWeight(i, 0, 0);
+        fit.toggleSet(i, 0);
+      }
+      fit.finishSession();
+      expect(fit.summaryVsLast, 50);
+    });
+
+    test('#659 a cada lado: subir solo un lado también cuenta', () {
+      final id = startOne();
+      before([LoggedExercise(id, id, 'chest', [LoggedSet(10, 0, left: 10, right: 10)])]);
+      fit.finishSession();
+      final now = LoggedSession(DateTime.now(), 1800, [
+        LoggedExercise(id, id, 'chest', [LoggedSet(10, 0, left: 20, right: 10)]),
+      ]);
+      expect(fit.vsLastPct(now), 50);
+    });
+
     test('nada que comparar (solo tiempo) no enseña tarjeta', () {
       final id = startOne();
       before([LoggedExercise(id, id, 'chest', [LoggedSet(0, 0, sec: 60)])]);

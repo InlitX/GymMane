@@ -1,9 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/live_session.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/session_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -687,5 +691,35 @@ void main() {
       expect(st.reps, 2);
       fit.saveAndExit();
     });
+  });
+
+  testWidgets('al apuntar un día pasado, un ejercicio por tiempo se marca sin pasar el reloj', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.runAsync(Store.instance.init);
+    fit.resetAllData();
+    fit.onboarded = true;
+    setAppLanguage('en');
+    await tester.binding.setSurfaceSize(const Size(400, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final ex = fit.allExercises.firstWhere((e) => fit.modeOf(e.id) == 'time');
+    fit.session = WorkoutSession()
+      ..manual = true
+      ..loggedAt = DateTime.now().subtract(const Duration(days: 2))
+      ..exercises = [SessionExercise(ex.id, ex.name, ex.primary, [SessionSet(0, 0, false, sec: 45)])];
+    fit.route = 'session';
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: AnimatedBuilder(
+        animation: fit,
+        builder: (_, _) => Scaffold(body: fit.session == null ? const SizedBox() : const SessionScreen()),
+      ),
+    ));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text(titleCase(t.setDone)));
+    await tester.pump(const Duration(seconds: 1));
+    expect(fit.session!.exercises.single.sets.single.done, isTrue);
+    expect(fit.holding, isFalse);
+    fit.saveAndExit();
+    await tester.pump(const Duration(seconds: 1));
   });
 }
