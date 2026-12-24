@@ -69,11 +69,18 @@ class RecoveryScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ScreenHeader(title: t.recoveryTitle, onBack: fit.popRoute, titleSize: 22),
+              ScreenHeader(
+                title: t.recoveryTitle,
+                onBack: fit.popRoute,
+                badge: BetaTag(t.sectionBeta, small: true),
+              ),
               const SizedBox(height: 18),
               Rise(index: 0, child: _WeekCard()),
               const SizedBox(height: 26),
-              Rise(index: 1, child: SectionLabel(t.recoveryLog)),
+              Rise(index: 1, child: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 4),
+                child: SectionLabel(t.recoveryLog),
+              )),
               const SizedBox(height: 12),
               Rise(
                 index: 2,
@@ -89,7 +96,10 @@ class RecoveryScreen extends StatelessWidget {
               const SizedBox(height: 12),
               const Rise(index: 3, child: _MobilityRow()),
               const SizedBox(height: 26),
-              Rise(index: 4, child: SectionLabel(t.recoveryRecent)),
+              Rise(index: 4, child: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 4),
+                child: SectionLabel(t.recoveryRecent),
+              )),
               const SizedBox(height: 8),
               if (recent.isEmpty)
                 Rise(
@@ -135,7 +145,7 @@ class _WeekCard extends StatelessWidget {
     final week = fit.recoveryWeek;
     final days = fit.recoveryWeekDays;
     final top = days.fold(0, math.max);
-    final today = todayDate().difference(fit.weekStartDate).inDays;
+    final today = daysBetween(fit.weekStartDate, todayDate());
     final bestCold = fit.bestColdSec;
     final bestHold = fit.bestHoldSec;
 
