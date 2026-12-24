@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/models/progression.dart';
+import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/state/fit_state.dart';
 
 void main() {
@@ -153,5 +155,22 @@ void main() {
     fit.setExerciseDistance(id, 'mi');
     expect(fit.exerciseDistance.containsKey(id), isFalse, reason: 'igual que la app no se guarda');
     fit.setUnits('kg');
+  });
+
+  test('#288 lo que toca la próxima vez sale en la unidad del ejercicio', () {
+    fit.setUnits('kg');
+    startSession();
+    final id = fit.session!.exercises.first.id;
+    fit.saveAndExit();
+    fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 1)), 1800, [
+      LoggedExercise(id, id, 'chest', [LoggedSet(10, 100), LoggedSet(10, 100), LoggedSet(10, 100)]),
+    ]));
+    fit.setProgressRule(id, const ProgressRule(kind: ProgressKind.linear));
+    if (!fit.hasProgress(id)) fit.toggleProgress(id);
+    expect(fit.nextTargetLabel(id), contains(' kg '));
+    fit.setExerciseUnits(id, 'lb');
+    expect(fit.nextTargetLabel(id), contains(' lb '));
+    fit.setExerciseUnits(id, 'kg');
+    fit.sessions.clear();
   });
 }

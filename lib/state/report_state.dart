@@ -43,7 +43,7 @@ class RangeReport {
   final double? energy;
   final ({int sessions, int sets, double volume})? prev;
 
-  int get days => to.difference(from).inDays + 1;
+  int get days => daysBetween(from, to) + 1;
   double get perWeek => sessions / math.max(1, days) * 7;
   bool get empty => sessions == 0 && food == null && weightFrom == null;
 }
@@ -75,7 +75,8 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
     for (final MapEntry(key: id, value: list) in perLift.entries) {
       final ex = exerciseById(id);
       final name = ex == null ? list.first.$2.name : t.catalogName(ex.id, ex.name);
-      final best = list.map((x) => x.$2.bestOneRm).fold(0.0, math.max);
+      final assisted = isAssisted(id);
+      final best = assisted ? 0.0 : list.map((x) => x.$2.bestOneRm).fold(0.0, math.max);
       final first = list.first.$2.bestOneRm, last = list.last.$2.bestOneRm;
       lifts.add((
         id: id,
@@ -84,8 +85,9 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
         sets: list.fold(0, (n, x) => n + x.$2.workingSets.length),
         volume: list.fold(0.0, (v, x) => v + x.$2.volume),
         best: best,
-        change: list.length >= 2 && first > 0 && last > 0 ? (last / first - 1) * 100 : null,
+        change: !assisted && list.length >= 2 && first > 0 && last > 0 ? (last / first - 1) * 100 : null,
       ));
+      if (assisted) continue;
       var before = 0.0;
       var seen = false;
       for (final s in sessions) {
@@ -143,7 +145,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
       return l.isEmpty ? null : l.reduce((x, y) => x + y) / l.length;
     }
 
-    final span = b.difference(a).inDays + 1;
+    final span = daysBetween(a, b) + 1;
     final pa = shiftDays(a, -span);
     final previous = [for (final s in sessions) if (!s.dayKey.isBefore(pa) && s.dayKey.isBefore(a)) s];
 

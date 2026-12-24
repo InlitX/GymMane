@@ -22,6 +22,8 @@ enum HealthMetric {
 
   final HealthGroup group;
 
+  static List<HealthMetric> get offered => [for (final m in values) if (m != elevation || !onIOS) m];
+
   bool get daily => switch (this) {
         restingHr || heartRate || distance || floors || elevation || activeKcal => true,
         _ => false,

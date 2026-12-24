@@ -222,7 +222,7 @@ mixin RecoveryState on FitCore, StatsState {
     final start = weekStartDate;
     final out = List.filled(7, 0);
     for (final e in _recoveryFrom(start)) {
-      final i = _dayKey(e.date).difference(start).inDays;
+      final i = daysBetween(start, _dayKey(e.date));
       if (i >= 0 && i < 7) out[i] += e.totalSec;
     }
     return out;
