@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 
 const _channel = MethodChannel('gymmane/video');
 
-bool get videoExportAvailable => !kIsWeb && Platform.isAndroid;
+bool get videoExportAvailable => !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
 class VideoWriter {
   VideoWriter._(this.path);
