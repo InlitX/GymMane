@@ -151,7 +151,7 @@ class MacroTrack extends StatelessWidget {
             builder: (context, v, _) => FractionallySizedBox(
               widthFactor: v,
               heightFactor: 1,
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(height),
