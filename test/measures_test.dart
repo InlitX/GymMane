@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/app/gymmane_app.dart';
+import 'package:gymmane/screens/measures_screen.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/progress_screen.dart';
@@ -238,5 +240,40 @@ void main() {
     expect(find.byType(BodyweightRow), findsNWidgets(24));
     fit.bodyweight.clear();
     fit.measures.clear();
+  });
+
+  test('the change over a range goes from its first reading to its last', () {
+    DateTime ago(int d) => DateTime.now().subtract(Duration(days: d));
+    fit.addMeasure('waist', 90, date: ago(200));
+    fit.addMeasure('waist', 84, date: ago(20));
+    fit.addMeasure('waist', 83, date: ago(10));
+    fit.addMeasure('waist', 82);
+    expect(fit.measureChange('waist', days: 30), closeTo(-2, 0.001));
+    expect(fit.measureChange('waist'), closeTo(-8, 0.001));
+    expect(fit.measureSeries('waist', days: 30), hasLength(3));
+  });
+
+  testWidgets('the sheet moves in tenths and opens the whole history', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    setAppLanguage('en');
+    fit.onboarded = true;
+    for (var d = 1; d <= 9; d++) {
+      fit.addMeasure('bodyfat', 14.6, date: DateTime.now().subtract(Duration(days: d * 5)));
+    }
+    fit.resetRoute('home');
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pump(const Duration(seconds: 1));
+    showMeasureSheet(tester.element(find.byType(Navigator).first), 'bodyfat');
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text(titleCase(t.seeAllCount(9))));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.textContaining('14.6'), findsAtLeastNWidgets(9));
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
   });
 }
