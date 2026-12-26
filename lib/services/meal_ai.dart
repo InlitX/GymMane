@@ -168,9 +168,17 @@ class _Lenient {
       }
       if (s[i] != ':') throw const FormatException('colon');
       i++;
-      m[key] = value();
+      final v = value();
+      m[key] = v is int ? _tail(v) : v;
       if (cut) return m;
     }
+  }
+
+  num _tail(int whole) {
+    final m = RegExp(r',(\d+)(?=\s*[,}\r\n])').matchAsPrefix(s, i);
+    if (m == null) return whole;
+    i = m.end;
+    return num.parse('$whole.${m.group(1)}');
   }
 
   List<Object?> _array() {
@@ -344,9 +352,9 @@ double? _numOf(Object? v) {
     final m = RegExp(r'(\d+(?:[.,]\d+)*)').firstMatch(v);
     if (m == null) return null;
     var t = m.group(1)!;
-    if (RegExp(r'^\d{1,3}(,\d{3})+$').hasMatch(t)) {
+    if (RegExp(r'^[1-9]\d{0,2}(,\d{3})+$').hasMatch(t)) {
       t = t.replaceAll(',', '');
-    } else if (RegExp(r'^\d{1,3}(\.\d{3})+$').hasMatch(t) && v.contains('.') && !v.contains(',')) {
+    } else if (RegExp(r'^[1-9]\d{0,2}(\.\d{3})+$').hasMatch(t) && v.contains('.') && !v.contains(',')) {
       t = t.replaceAll('.', '');
     } else {
       t = t.replaceAll(',', '.');
@@ -357,6 +365,21 @@ double? _numOf(Object? v) {
     return d != null && d.isFinite ? d : null;
   }
   return null;
+}
+
+double? _energyOf(Object? v) {
+  if (v is String) {
+    final kcal = RegExp(r'(\d[\d.,]*)\s*k?cal', caseSensitive: false).firstMatch(v);
+    if (kcal != null) return _numOf(kcal.group(1));
+    final n = _numOf(v);
+    return n != null && RegExp(r'kj', caseSensitive: false).hasMatch(v) ? n / 4.184 : n;
+  }
+  return _numOf(v);
+}
+
+double? _mgOf(Object? v) {
+  final n = _numOf(v);
+  return n != null && v is String && RegExp(r'\d\s*g', caseSensitive: false).hasMatch(v) ? n * 1000 : n;
 }
 
 class _Amount {
@@ -424,7 +447,10 @@ _Amount _amountOf(Object? v, String unitHint) {
     return _Amount(count: n);
   }
   if (v is! String) return const _Amount();
-  final text = foldText(v.replaceAll(',', '.'));
+  final text = foldText(v
+      .replaceAllMapped(
+          RegExp(r'(?<![\d.,])([1-9]\d{0,2}),(\d{3})(?=\s*(?:g|ml))', caseSensitive: false), (m) => '${m[1]}${m[2]}')
+      .replaceAll(',', '.'));
   final unitWord = RegExp(r'(\d+(?:\.\d+)?)\s*(kg|mg|gr|grs|grams?|gramos?|g|ml|cl|dl|litros?|liters?|litres?|lt|l|oz|ounces?|lbs?|pounds?)\b');
   final metric = unitWord.firstMatch(text);
   if (metric != null) {
@@ -518,20 +544,20 @@ AiFood? _food(Object? raw, String defaultMeal) {
     grams: grams,
     liquid: liquid,
     count: count,
-    kcal: macro(_kcalKeys),
+    kcal: _energyOf(_first(src, _kcalKeys)),
     protein: macro(_proteinKeys),
     carbs: macro(_carbKeys),
     fat: macro(_fatKeys),
     fiber: macro(_fiberKeys),
     sugar: macro(_sugarKeys),
-    sodium: macro(_sodiumKeys),
-    chol: macro(_cholKeys),
+    sodium: _mgOf(_first(src, _sodiumKeys)),
+    chol: _mgOf(_first(src, _cholKeys)),
     sat: macro(_satKeys),
     trans: macro(_transKeys),
     mono: macro(_monoKeys),
     poly: macro(_polyKeys),
-    iron: macro(_ironKeys),
-    potassium: macro(_potassiumKeys),
+    iron: _mgOf(_first(src, _ironKeys)),
+    potassium: _mgOf(_first(src, _potassiumKeys)),
     per100: isPer100,
     meal: meal is String && meal.trim().isNotEmpty ? meal.trim() : defaultMeal,
   );

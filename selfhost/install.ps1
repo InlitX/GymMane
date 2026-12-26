@@ -3,7 +3,6 @@ function Install-GymMane {
   $ProgressPreference = 'SilentlyContinue'
   $repo = 'InlitX/GymMane'
   $home_ = if ($env:GYMMANE_HOME) { $env:GYMMANE_HOME } else { Join-Path $env:LOCALAPPDATA 'GymMane' }
-  $data = Join-Path $home_ 'data'
   $envFile = Join-Path $home_ 'gymmane.env'
   $exe = Join-Path $home_ 'gymmane-server.exe'
   $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
@@ -94,6 +93,16 @@ function Install-GymMane {
     return $line.Substring($key.Length + 1).Trim('"')
   }
 
+  $data = EnvValue 'GYMMANE_DATA'
+  if (-not $data) { $data = Join-Path $home_ 'data' }
+
+  function StopServer {
+    Stop-ScheduledTask -TaskName 'GymMane' -ErrorAction SilentlyContinue
+    Get-Process gymmane-server -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 500
+    if (Get-Process gymmane-server -ErrorAction SilentlyContinue) { throw 'GymMane is running as administrator. Open PowerShell as administrator and run this again. Nothing was changed.' }
+  }
+
   function NamesOnly($text) { return (($text -replace ':[^,]*', '') -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) -join ', ' }
 
   function ValidPassword($p) { return $p.Length -ge 8 -and $p -match '^[A-Za-z0-9._@%+=!?~^:,/-]+$' }
@@ -168,8 +177,8 @@ function Install-GymMane {
     Line ''
     if (-not $quiet -and -not (YesNo "Remove GymMane? Your data stays in $data" $false)) { Line ''; return }
     Step 'Removing GymMane'
+    StopServer
     Unregister-ScheduledTask -TaskName 'GymMane' -Confirm:$false -ErrorAction SilentlyContinue
-    Get-Process gymmane-server -ErrorAction SilentlyContinue | Stop-Process -Force
     Ok 'Stopped it and removed it from startup'
     if ($admin) { Remove-NetFirewallRule -DisplayName 'GymMane' -ErrorAction SilentlyContinue }
     Remove-Item -Recurse -Force (Join-Path $home_ 'web'), $exe, (Join-Path $home_ 'run.cmd'), (Join-Path $home_ 'start.bat') -ErrorAction SilentlyContinue
@@ -229,7 +238,8 @@ function Install-GymMane {
     while (-not $people) {
       $n = Ask 'Their names, separated by commas (Ana, Pablo)' ''
       if ($n -match '["\\]') { Note 'Names without quotes or backslashes.' }
-      elseif ($n -match '[\p{L}\p{N}]') { $people = $n }
+      elseif (@($n -split ',' | Where-Object { $_.Trim() -and ($_ -split ':')[0] -notmatch '[A-Za-z0-9]' }).Count) { Note 'Every name needs a letter from a to z or a digit.' }
+      elseif ($n -match '[A-Za-z0-9]') { $people = $n }
       else { Note 'Type at least one name.' }
     }
   } else {
@@ -258,7 +268,7 @@ function Install-GymMane {
 
   $extra = @()
   if (Test-Path $envFile) {
-    $extra = @(Get-Content $envFile -Encoding UTF8 | Where-Object { $_ -match '^GYMMANE_' -and $_ -notmatch '^GYMMANE_(PASSWORD|PORT|DATA|WEB|PEOPLE)=' })
+    $extra = @(Get-Content $envFile -Encoding UTF8 | Where-Object { $_ -match '^GYMMANE_' -and $_ -notmatch '^GYMMANE_(PASSWORD|PORT|WEB|PEOPLE)=' })
   }
 
   Step 'Installing GymMane'
@@ -278,9 +288,7 @@ function Install-GymMane {
       Expand-Archive $zip -DestinationPath $tmp -Force
       Ok 'Downloaded gymmane-selfhost-windows-x64.zip'
     }
-    Stop-ScheduledTask -TaskName 'GymMane' -ErrorAction SilentlyContinue
-    Get-Process gymmane-server -ErrorAction SilentlyContinue | Stop-Process -Force
-    Start-Sleep -Milliseconds 500
+    StopServer
     New-Item -ItemType Directory -Force $home_, $data | Out-Null
     Remove-Item -Recurse -Force (Join-Path $home_ 'web') -ErrorAction SilentlyContinue
     Copy-Item -Recurse -Force (Join-Path $tmp 'gymmane\*') $home_
@@ -295,9 +303,9 @@ function Install-GymMane {
   Set-Content -Path $run -Encoding ascii -Value @(
     '@echo off',
     'chcp 65001 >nul',
-    "cd /d `"$home_`"",
-    "set GYMMANE_DATA=$data",
-    "set GYMMANE_WEB=$home_\web",
+    'cd /d "%~dp0"',
+    'set "GYMMANE_DATA=%~dp0data"',
+    'set "GYMMANE_WEB=%~dp0web"',
     'for /f "usebackq eol=# tokens=1,* delims==" %%a in ("gymmane.env") do set "%%a=%%b"',
     'gymmane-server.exe >> gymmane.log 2>&1'
   )

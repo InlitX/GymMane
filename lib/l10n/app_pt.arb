@@ -922,7 +922,7 @@
   "manualStartTime": "Hora de início",
   "manualDuration": "Duração",
   "manualDurationUnset": "Adicionar duração",
-  "stravaRow": "Exportar para o Strava (beta)",
+  "stravaRow": "Exportar para o Strava",
   "stravaBeta": "BETA",
   "stravaIntro": "Escolhe um treino para levar para o Strava. Recebes um ficheiro .fit: envia pelo navegador em strava.com/upload/select e aparece como treino de musculação, com as tuas séries.",
   "stravaEmpty": "Ainda não há treinos para exportar.",

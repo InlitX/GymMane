@@ -230,6 +230,20 @@ void main() {
       });
     }
 
+    test('el buscador solo ofrece las filas que se ven', () {
+      setAppLanguage('es');
+      List<String> rows() => [for (final r in const SettingsScreen().searchRows) r.$2];
+      expect(rows(), contains(t.lengthUnitsLabel));
+      if (fit.routesOn) fit.setRoutesOn(false);
+      fit.setDemoSize('off');
+      expect(rows(), isNot(contains(t.importRoute)));
+      expect(rows(), isNot(contains(t.demoLoopTitle)));
+      fit.setRoutesOn(true);
+      fit.setDemoSize('large');
+      expect(rows(), containsAll([t.importRoute, t.demoLoopTitle]));
+      setAppLanguage('en');
+    });
+
     test('se encuentra preguntando con palabras sueltas, sin tildes ni orden', () {
       setAppLanguage('es');
       final topics = helpTopics();

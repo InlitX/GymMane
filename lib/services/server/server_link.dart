@@ -2,7 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:sync/sync.dart';
 
+import '../../state/fit_state.dart';
+import 'transport.dart';
 import 'transport_stub.dart' if (dart.library.js_interop) 'transport_web.dart' as net;
 
 class ServerLink extends ChangeNotifier {
@@ -15,6 +18,11 @@ class ServerLink extends ChangeNotifier {
   String? remoteText;
   DateTime? savedAt;
 
+  @visibleForTesting
+  Future<Reply> Function(String method, String path, {Uint8List? body, Map<String, String> headers}) send = net.send;
+
+  String? _seen;
+  bool _fromPhone = false;
   String? _pending;
   bool _sending = false;
   Timer? _poll;
@@ -30,11 +38,12 @@ class ServerLink extends ChangeNotifier {
 
   Future<void> connect() async {
     if (!kIsWeb || !net.transportAvailable) return;
-    final r = await net.send('GET', 'api/state');
+    final r = await send('GET', 'api/state');
     if (r.status == 204 || (r.ok && (r.headers['content-type'] ?? '').contains('json'))) {
       available = true;
       rev = int.tryParse(r.headers['x-gymmane-rev'] ?? '') ?? 0;
       remoteText = r.status == 204 ? null : utf8.decode(r.bytes ?? Uint8List(0));
+      _seen = remoteText;
     }
   }
 
@@ -52,7 +61,7 @@ class ServerLink extends ChangeNotifier {
   }
 
   void push(String text) {
-    if (!available || text == remoteText) return;
+    if (!available || (text == _seen && !busy)) return;
     _pending = text;
     if (!_sending) unawaited(_drain());
   }
@@ -70,8 +79,9 @@ class ServerLink extends ChangeNotifier {
       while (_pending != null) {
         final text = _pending!;
         _pending = null;
-        final r = await net.send('PUT', 'api/state',
-            body: Uint8List.fromList(utf8.encode(text)),
+        final body = _merged(text);
+        final r = await send('PUT', 'api/state',
+            body: Uint8List.fromList(utf8.encode(body)),
             headers: {'content-type': 'application/json', 'x-gymmane-base-rev': '$rev'});
         if (r.ok) {
           _setOnline(true);
@@ -79,15 +89,17 @@ class ServerLink extends ChangeNotifier {
           try {
             rev = (jsonDecode(utf8.decode(r.bytes!))['rev'] as num).toInt();
           } catch (_) {}
-          remoteText = text;
+          remoteText = body;
+          _seen = text;
           savedAt = DateTime.now();
           continue;
         }
         if (r.status == 409) {
           _setOnline(true);
-          _pending = null;
-          await _pull(conflict: true);
-          break;
+          if (await _fetch()) {
+            _pending ??= text;
+            continue;
+          }
         }
         _setOnline(false);
         _pending ??= text;
@@ -97,11 +109,34 @@ class ServerLink extends ChangeNotifier {
     } finally {
       _sending = false;
     }
+    _deliver();
+  }
+
+  String _merged(String text) {
+    final server = remoteText;
+    if (server == null || server == _seen) return text;
+    Map<String, dynamic> read(String? raw) =>
+        raw == null || raw.isEmpty ? {} : jsonDecode(raw) as Map<String, dynamic>;
+    try {
+      return jsonEncode(mergeEdits(base: read(_seen), local: read(text), remote: read(server)));
+    } catch (_) {
+      return text;
+    }
+  }
+
+  void _deliver() {
+    final apply = onRemote;
+    if (apply == null || remoteText == null || remoteText == _seen || busy || fit.isSessionActive) return;
+    fit.persistNow();
+    if (busy) return;
+    final text = remoteText!;
+    _seen = text;
+    apply(text, conflict: false, fromPhone: _fromPhone);
   }
 
   Future<void> check() async {
     if (!available || busy) return;
-    final r = await net.send('GET', 'api/rev');
+    final r = await send('GET', 'api/rev');
     if (!r.ok) {
       _setOnline(false);
       return;
@@ -109,21 +144,23 @@ class ServerLink extends ChangeNotifier {
     _setOnline(true);
     try {
       final remote = (jsonDecode(utf8.decode(r.bytes!))['rev'] as num).toInt();
-      if (remote > rev) await _pull();
+      if (remote != rev && !busy) await _fetch();
     } catch (_) {}
+    _deliver();
   }
 
-  Future<void> _pull({bool conflict = false}) async {
-    final r = await net.send('GET', 'api/state');
-    if (!r.ok || r.bytes == null) return;
+  Future<bool> _fetch() async {
+    final r = await send('GET', 'api/state');
+    if (!r.ok || r.bytes == null) return false;
     rev = int.tryParse(r.headers['x-gymmane-rev'] ?? '') ?? rev;
-    final text = utf8.decode(r.bytes!);
-    remoteText = text;
-    onRemote?.call(text, conflict: conflict, fromPhone: r.headers['x-gymmane-source'] == 'phone');
+    if (r.bytes!.isEmpty) return true;
+    remoteText = utf8.decode(r.bytes!);
+    _fromPhone = r.headers['x-gymmane-source'] == 'phone';
+    return true;
   }
 
   Future<Map<String, dynamic>?> _json(String method, String path) async {
-    final r = await net.send(method, path);
+    final r = await send(method, path);
     if (!r.ok || r.bytes == null) return null;
     try {
       final v = jsonDecode(utf8.decode(r.bytes!));
@@ -148,24 +185,24 @@ class ServerLink extends ChangeNotifier {
 
   Future<bool> putMedia(String name, Uint8List bytes) async {
     if (!available) return false;
-    final r = await net.send('PUT', 'api/media/${Uri.encodeComponent(name)}',
+    final r = await send('PUT', 'api/media/${Uri.encodeComponent(name)}',
         body: bytes, headers: {'content-type': 'application/octet-stream'});
     return r.ok;
   }
 
   Future<Uint8List?> getMedia(String name) async {
     if (!available) return null;
-    final r = await net.send('GET', 'api/media/${Uri.encodeComponent(name)}');
+    final r = await send('GET', 'api/media/${Uri.encodeComponent(name)}');
     return r.ok ? r.bytes : null;
   }
 
   Future<Uint8List?> fetchBytes(String url) async {
-    final r = await net.send('GET', url);
+    final r = await send('GET', url);
     return r.ok ? r.bytes : null;
   }
 
   Future<void> deleteMedia(String name) async {
     if (!available) return;
-    await net.send('DELETE', 'api/media/${Uri.encodeComponent(name)}');
+    await send('DELETE', 'api/media/${Uri.encodeComponent(name)}');
   }
 }

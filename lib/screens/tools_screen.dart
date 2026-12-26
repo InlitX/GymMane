@@ -30,7 +30,6 @@ class ToolsScreen extends StatelessWidget {
             ScreenHeader(
               title: t.tools,
               onBack: fit.backFromTools,
-              titleSize: 22,
               subtitle: t.calculatorsCount(kToolMeta.length),
             ),
             const SizedBox(height: 22),

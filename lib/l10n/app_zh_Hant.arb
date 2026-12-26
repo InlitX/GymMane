@@ -922,7 +922,7 @@
   "manualStartTime": "開始時間",
   "manualDuration": "時長",
   "manualDurationUnset": "新增時長",
-  "stravaRow": "匯出到 Strava（測試版）",
+  "stravaRow": "匯出到 Strava",
   "stravaBeta": "測試版",
   "stravaIntro": "選擇一次訓練匯出到 Strava。你會得到一個 .fit 檔：在瀏覽器中開啟 strava.com/upload/select 上傳，會顯示為含組數的重量訓練。",
   "stravaEmpty": "還沒有可匯出的訓練。",

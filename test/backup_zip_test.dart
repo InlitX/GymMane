@@ -104,6 +104,25 @@ void main() {
     expect(await restoreBackupZip(Uint8List.fromList([1, 2, 3, 4, 5])), false);
   });
 
+  test('a zip that only carries another json is refused and nothing is lost', () async {
+    fit.updateProfile(name: 'Alex');
+    await fit.attachExerciseMedia(pushUp.id, await source('IMG_1.png', png));
+    final other = Archive()..addFile(ArchiveFile.string('rutina.json', '{"gymmane":"plan","v":1,"routines":[]}'));
+    expect(await restoreBackupZip(ZipEncoder().encodeBytes(other)), false);
+    expect(fit.profile.name, 'Alex');
+    expect(await MediaStore.readBytes(fit.mediaFor(pushUp.id)), png);
+  });
+
+  test('what was restored is on disk before the old photos go', () async {
+    fit.updateProfile(name: 'Alex');
+    final zip = await buildBackupZip();
+    fit.resetAllData();
+    await restoreBackupZip(zip);
+    fit.profile.name = 'x';
+    fit.loadFromStore();
+    expect(fit.profile.name, 'Alex');
+  });
+
   test('a json backup from 1.0 still imports, media included', () async {
     await fit.attachExerciseMedia(pushUp.id, await source('IMG_1800.png', png));
     final legacy = fit.exportJson();

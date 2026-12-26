@@ -24,7 +24,9 @@ class WearRotary {
   WearRotary._();
 
   static const _channel = MethodChannel('gymmane/rotary');
-  static final List<ScrollController> _stack = [];
+  static const _notch = 64.0;
+  static final List<(ScrollController, double?)> _stack = [];
+  static double _turned = 0;
   static VoidCallback? onTurn;
 
   static void init() {
@@ -36,15 +38,30 @@ class WearRotary {
 
   static void turn(double delta) {
     onTurn?.call();
-    final c = _stack.isEmpty ? null : _stack.last;
-    if (c == null || !c.hasClients) return;
+    if (_stack.isEmpty) return;
+    final (c, item) = _stack.last;
+    if (!c.hasClients) return;
     final p = c.position;
-    c.jumpTo((p.pixels + delta).clamp(p.minScrollExtent, p.maxScrollExtent));
+    var to = p.pixels + delta;
+    if (item != null) {
+      _turned += delta / (_notch * WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio);
+      final steps = _turned.round();
+      if (steps == 0) return;
+      _turned -= steps;
+      to = ((p.pixels / item).round() + steps) * item;
+    }
+    c.jumpTo(to.clamp(p.minScrollExtent, p.maxScrollExtent));
   }
 
-  static void attach(ScrollController c) => _stack.add(c);
+  static void attach(ScrollController c, {double? item}) {
+    _turned = 0;
+    _stack.add((c, item));
+  }
 
-  static void detach(ScrollController c) => _stack.remove(c);
+  static void detach(ScrollController c) {
+    _turned = 0;
+    _stack.removeWhere((e) => identical(e.$1, c));
+  }
 }
 
 String _cap(String s) {

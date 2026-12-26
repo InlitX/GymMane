@@ -156,12 +156,7 @@ Future<void> showFavoritesSheet(BuildContext context) => _sheet<void>(context, (
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.zero,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 0.66,
-                ),
+                gridDelegate: _FoodTileGrid(MediaQuery.textScalerOf(context).scale(42) + 10),
                 itemCount: favs.length,
                 itemBuilder: (_, i) => _FoodTile(
                   food: favs[i],
@@ -666,11 +661,15 @@ class _RecipeSheetState extends State<_RecipeSheet> {
   void _edit(int i) {
     final e = _items[i];
     final food = fit.foodById(e.foodId);
-    if (food == null) return;
-    showLogFoodSheet(context, food, _meal, initial: e, onPick: (n) {
-      if (!mounted) return;
-      _set([..._items]..[i] = n.copyWith(id: e.id));
-    });
+    void put(FoodEntry n) {
+      if (mounted) _set([..._items]..[i] = n.copyWith(id: e.id));
+    }
+
+    if (food == null) {
+      showIngredientSheet(context, _meal, initial: e, onPick: put);
+    } else {
+      showLogFoodSheet(context, food, _meal, initial: e, onPick: put);
+    }
   }
 
   void _add() => showAddFoodSheet(context, _meal, onPick: (n) {
@@ -772,7 +771,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
         control: StepperControl(
           value: fmt(_factor),
           onDec: () => setState(() => _factor = (_factor - 0.5).clamp(0.25, 10)),
-          onInc: () => setState(() => _factor = (_factor + 0.5).clamp(0.25, 10)),
+          onInc: () => setState(() => _factor = _factor < 0.5 ? 0.5 : (_factor + 0.5).clamp(0.25, 10)),
           onEdit: () async {
             final v = await askNumber(context, title: t.servingsLabel, initial: fmt(_factor), decimal: true);
             if (v != null && v > 0 && mounted) setState(() => _factor = v.clamp(0.1, 20).toDouble());
@@ -810,7 +809,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
           child: LinkButton(t.saveAsMeal, onTap: _saveCopy, color: gc.textSecondary),
         )
       else
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Wrap(alignment: WrapAlignment.center, children: [
           LinkButton(t.dishEdit, onTap: () {
               Navigator.of(context).pop();
               showDishEditor(context, recipe: _recipe, meal: _meal);
@@ -856,7 +855,7 @@ class _MacroPill extends StatelessWidget {
           child: Text(letter, style: AppTheme.f(8.5, weight: FontWeight.w900, color: color)),
         ),
         const SizedBox(width: 4),
-        Text('${value.round()}g', style: AppTheme.f(11, weight: FontWeight.w700, color: gc.text)),
+        Text('${value.round()}\u00A0g', style: AppTheme.f(11, weight: FontWeight.w700, color: gc.text)),
       ]),
     );
   }
@@ -878,7 +877,7 @@ class _EntryRow extends StatelessWidget {
       key: ValueKey('entry-${entry.id}'),
       direction: DismissDirection.endToStart,
       background: Container(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         padding: const EdgeInsetsDirectional.only(end: 22),
         decoration: BoxDecoration(color: gc.danger.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
         child: Icon(PhosphorIconsBold.trash, size: 18, color: gc.danger),
@@ -985,14 +984,13 @@ class _MealPicker extends StatelessWidget {
         for (final m in meals) Expanded(child: _chip(context, m)),
       ]);
     }
-    return SingleChildScrollView(
+    return ScrollFade(axis: Axis.horizontal, fade: 22, child: SingleChildScrollView(
       key: const PageStorageKey('h-meals-1000'),
       scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
       child: Row(children: [
         for (final m in meals) SizedBox(width: 82, child: _chip(context, m)),
       ]),
-    );
+    ));
   }
 
   Widget _chip(BuildContext context, Meal m) {
@@ -1142,10 +1140,15 @@ class _DishEditorState extends State<_DishEditor> {
   void _edit(int i) {
     final e = _items[i];
     final food = fit.foodById(e.foodId);
-    if (food == null) return;
-    showLogFoodSheet(context, food, widget.meal, initial: e, onPick: (n) {
+    void put(FoodEntry n) {
       if (mounted) _set([..._items]..[i] = n.copyWith(id: e.id));
-    });
+    }
+
+    if (food == null) {
+      showIngredientSheet(context, widget.meal, initial: e, onPick: put);
+    } else {
+      showLogFoodSheet(context, food, widget.meal, initial: e, onPick: put);
+    }
   }
 
   void _save() {
@@ -1253,7 +1256,7 @@ class _DishEditorState extends State<_DishEditor> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text(_items[i].name,
+                            Text(_items[i].name.isEmpty ? t.quickAdd : _items[i].name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),

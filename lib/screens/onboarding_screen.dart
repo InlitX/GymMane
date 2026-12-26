@@ -176,7 +176,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     width: badge,
                     height: badge,
                     decoration: BoxDecoration(
-                      color: gc.accent,
+                      color: gc.ember,
                       shape: BoxShape.circle,
                       border: Border.all(color: gc.bg, width: 3),
                     ),
@@ -187,7 +187,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             const SizedBox(height: 10),
             Text(bytes == null ? t.onbPhotoAdd : t.onbPhotoChange,
-                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.accent)),
+                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
           ]),
         ),
       ),
@@ -230,7 +230,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
-          Positioned.fill(child: RepaintBoundary(child: _Glow(gc))),
           const Positioned.fill(child: RepaintBoundary(child: AppBackground(pattern: 'dots'))),
           SafeArea(
             child: _wide
@@ -257,7 +256,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _topBar(GymColors gc) {
     return Padding(
-      padding: _wide ? const EdgeInsets.fromLTRB(44, 30, 36, 0) : const EdgeInsets.fromLTRB(24, 16, 16, 0),
+      padding: _wide ? const EdgeInsets.fromLTRB(44, 30, 36, 0) : const EdgeInsets.fromLTRB(20, 16, 12, 0),
       child: Row(
         children: [
           Expanded(
@@ -304,7 +303,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       onTap: () => _index == _last ? _finish() : _go(_index + 1),
     );
     return Padding(
-      padding: _wide ? const EdgeInsets.fromLTRB(44, 8, 44, 32) : const EdgeInsets.fromLTRB(24, 8, 24, 22),
+      padding: _wide ? const EdgeInsets.fromLTRB(44, 8, 44, 32) : const EdgeInsets.fromLTRB(20, 8, 20, 22),
       child: Row(
         children: [
           TweenAnimationBuilder<double>(
@@ -312,14 +311,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             duration: const Duration(milliseconds: 320),
             curve: Curves.easeOutCubic,
             builder: (context, v, child) => SizedBox(
-              width: 68 * v,
-              height: 56,
+              width: 64 * v,
+              height: 52,
               child: v == 0
                   ? null
                   : OverflowBox(
                       alignment: AlignmentDirectional.centerStart,
-                      minWidth: 68,
-                      maxWidth: 68,
+                      minWidth: 64,
+                      maxWidth: 64,
                       child: Opacity(
                         opacity: Curves.easeOut.transform(v),
                         child: Transform.scale(scale: 0.7 + 0.3 * v, alignment: Alignment.center, child: child),
@@ -330,11 +329,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               behavior: HitTestBehavior.opaque,
               onTap: () => _index > 0 ? _go(_index - 1) : null,
               child: Container(
-                width: 56,
-                height: 56,
+                width: 52,
+                height: 52,
                 margin: const EdgeInsetsDirectional.only(end: 12),
-                decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle),
-                child: Icon(PhosphorIconsBold.arrowLeft, size: 18, color: gc.textSecondary),
+                decoration: BoxDecoration(
+                  color: gc.bgRaised,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: gc.border),
+                ),
+                child: Icon(PhosphorIconsBold.caretLeft, size: 18, color: gc.text),
               ),
             ),
           ),
@@ -354,7 +357,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }) {
     if (_wide) return _split(gc, step: step, title: title, why: why, child: child, hero: hero);
     return LayoutBuilder(
-      builder: (context, box) => SingleChildScrollView(
+      builder: (context, box) => SheetScroll(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: box.maxHeight - 40),
@@ -369,24 +372,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 }(),
                 const SizedBox(height: 22),
               ],
-              _in(0, Padding(padding: const EdgeInsetsDirectional.only(start: 4), child: _label(gc, t.onbStep(step, _last)))),
+              _in(0, _label(gc, t.onbStep(step, _last))),
               const SizedBox(height: 10),
               _in(
                 1,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(title,
+                Text(title,
                       style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, height: 1.12)),
-                ),
               ),
               const SizedBox(height: 10),
               _in(
                 2,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(why,
+                Text(why,
                       style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
-                ),
               ),
               const SizedBox(height: 26),
               _in(3, child),
@@ -470,16 +467,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _group(GymColors gc, List<Widget> rows) {
     return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: gc.border),
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0)
-              Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6)),
-            rows[i],
-          ],
+          ...rows,
         ],
       ),
     );
@@ -487,7 +484,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _rowIcon(GymColors gc, IconData icon, {Color? color}) => Padding(
         padding: const EdgeInsetsDirectional.only(end: 14),
-        child: SizedBox(width: 22, child: Icon(icon, size: 19, color: color ?? gc.textSecondary)),
+        child: Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(color: gc.text.withValues(alpha: 0.09), shape: BoxShape.circle),
+          child: Icon(icon, size: 17, color: color ?? gc.text),
+        ),
       );
 
   Widget _welcome(GymColors gc) {
@@ -544,7 +546,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       );
     }
     return LayoutBuilder(
-      builder: (context, box) => SingleChildScrollView(
+      builder: (context, box) => SheetScroll(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: box.maxHeight - 40),
@@ -562,29 +564,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const SizedBox(height: 26),
               _in(
                 1,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(t.welcomeKicker.toUpperCase(),
+                Text(t.welcomeKicker.toUpperCase(),
                       style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-                ),
               ),
               const SizedBox(height: 8),
               _in(
                 2,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text('GymMane',
+                Text('GymMane',
                       style: AppTheme.f(44, weight: FontWeight.w800, color: gc.text, height: 1)),
-                ),
               ),
               const SizedBox(height: 12),
               _in(
                 3,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(kIsWeb ? t.webWelcomeBlurb : t.welcomeBlurb,
+                Text(kIsWeb ? t.webWelcomeBlurb : t.welcomeBlurb,
                       style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5)),
-                ),
               ),
               const SizedBox(height: 22),
               _in(
@@ -646,6 +639,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: name.isEmpty ? gc.bgRaised : gc.ember,
+                border: Border.all(color: name.isEmpty ? gc.border : gc.ember),
               ),
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),
@@ -671,7 +665,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
       child: _group(gc, [
         Padding(
-          padding: const EdgeInsets.only(left: 16, right: 8),
+          padding: const EdgeInsetsDirectional.only(start: 14, end: 8),
           child: Row(
             children: [
               _rowIcon(gc, PhosphorIconsRegular.userCircle),
@@ -687,7 +681,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     hintText: t.onbNameHint,
                     hintStyle: AppTheme.f(17, weight: FontWeight.w600, color: gc.textTertiary),
                     border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 20),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                 ),
               ),
@@ -736,7 +730,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 art: art,
                 crop: view,
                 token: 'onb${art.id}',
-                color: (_) => Color.lerp(gc.bgRaised2, gc.accent, 0.78)!,
+                color: (id) => heatLevelColor(gc, _bodyTones[id] ?? 2),
               ),
             ),
           ),
@@ -815,7 +809,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           duration: const Duration(milliseconds: 420),
           curve: Curves.easeOutCubic,
           builder: (context, lit, _) => CustomPaint(
-            painter: _WeekRing(lit: lit, on: gc.ember, off: gc.bgRaised2),
+            painter: _WeekRing(lit: lit, on: gc.accent, off: gc.bgRaised2),
             child: Center(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 MediaQuery.withNoTextScaling(
@@ -838,7 +832,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(100),
+          border: Border.all(color: gc.border),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -934,8 +932,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: on ? gc.ember : Colors.transparent, width: 1.6),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: on ? gc.ember : gc.border, width: on ? 1.6 : 1),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -953,7 +951,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const Spacer(),
               Text(u, style: AppTheme.f(30, weight: FontWeight.w800, color: on ? gc.ember : gc.text, height: 1)),
               const SizedBox(height: 6),
-              Text(sample, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(sample, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+              ),
             ],
           ),
         ),
@@ -1002,7 +1004,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 height: h * 0.22,
                 decoration: BoxDecoration(
                   color: _places.containsKey(preset) ? gc.ember : gc.bgRaised,
-                  borderRadius: BorderRadius.circular(h * 0.07),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: _places.containsKey(preset) ? gc.ember : gc.border),
                 ),
                 child: Icon(_placeIcons[preset],
                     size: h * 0.1, color: _places.containsKey(preset) ? gc.onEmber : gc.textTertiary),
@@ -1122,6 +1125,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
+const _bodyTones = {
+  'chest': 4,
+  'shoulders': 3,
+  'trapezius': 2,
+  'biceps': 3,
+  'abdomen': 2,
+  'obliques': 1,
+  'quads': 4,
+  'calves': 2,
+  'forearm': 1,
+};
+
 class _WeekRing extends CustomPainter {
   _WeekRing({required this.lit, required this.on, required this.off});
 
@@ -1148,33 +1163,4 @@ class _WeekRing extends CustomPainter {
 
   @override
   bool shouldRepaint(_WeekRing old) => old.lit != lit || old.on != on || old.off != off;
-}
-
-class _Glow extends StatelessWidget {
-  const _Glow(this.gc);
-
-  final GymColors gc;
-
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: const Alignment(0.9, -0.85),
-              radius: 1.1,
-              colors: [gc.ember.withValues(alpha: 0.12), gc.bg.withValues(alpha: 0)],
-            ),
-          ),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: RadialGradient(
-                center: const Alignment(-0.9, 0.9),
-                radius: 1.0,
-                colors: [gc.brass.withValues(alpha: 0.07), gc.bg.withValues(alpha: 0)],
-              ),
-            ),
-            child: const SizedBox.expand(),
-          ),
-        ),
-      );
 }

@@ -18,7 +18,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
             ),
           );
       Widget label(String text) => Padding(
-            padding: const EdgeInsets.only(left: 4, top: 18, bottom: 8),
+            padding: const EdgeInsetsDirectional.only(start: 4, top: 18, bottom: 8),
             child: _kicker(gc, text.toUpperCase()),
           );
       Future<void> rename(MealSlot s) async {
@@ -29,6 +29,12 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
       Future<void> add() async {
         final name = await askText(context, title: t.mealAdd, hint: t.mealAddHint);
         if (name != null) fit.addMealSlot(name);
+      }
+
+      Future<void> remove(MealSlot s) async {
+        final ok = await askConfirm(context,
+            title: t.deleteFoodTitle(mealName(s.meal)), body: t.mealsHint, confirmLabel: t.delete, danger: true);
+        if (ok) fit.removeMealSlot(s.meal);
       }
 
       final slots = fit.mealSlots;
@@ -88,7 +94,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
                 _miniBtn(gc, PhosphorIconsBold.arrowUp, i == 0 ? null : () => fit.moveMealSlot(slots[i].meal, -1)),
                 _miniBtn(gc, PhosphorIconsBold.pencilSimple, () => rename(slots[i])),
                 _miniBtn(gc, PhosphorIconsBold.trash,
-                    slots.length <= 1 ? null : () => fit.removeMealSlot(slots[i].meal), danger: true),
+                    slots.length <= 1 ? null : () => remove(slots[i]), danger: true),
               ]),
             ),
         ]),
@@ -96,8 +102,8 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
         GhostButton(label: t.mealAdd, icon: PhosphorIconsBold.plus, onTap: add),
         const SizedBox(height: 6),
         Text(t.mealsHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
-        if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android && fit.stepsAvailable) ...[
-          label(t.hcSection),
+        if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS) && fit.stepsAvailable) ...[
+          label(health(t.hcSection)),
           ToolGroup([
             ToolRow(
               label: t.hcFoodWrite,
@@ -107,7 +113,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
                   HapticFeedback.selectionClick();
                   final ok = await fit.setHcFood(!fit.hcFood);
                   if (!ok && context.mounted) {
-                    showNotchToast(context, t.healthLinkDenied,
+                    showNotchToast(context, health(t.healthLinkDenied),
                         icon: PhosphorIconsFill.warningCircle,
                         accent: gc.warn,
                         action: t.healthOpenSettings,
@@ -123,7 +129,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
             ),
           ]),
           const SizedBox(height: 6),
-          Text(t.hcFoodWriteHint,
+          Text(health(t.hcFoodWriteHint),
               textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
         ],
       ]);
@@ -287,7 +293,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
                 () => edit(sentenceCase(t.macroFat), g.fat, (v) => set(g.copyWith(fat: v.clamp(10, 500))))),
           ];
       Widget label(String text) => Padding(
-            padding: const EdgeInsets.only(left: 4, bottom: 8),
+            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
             child: _kicker(gc, text.toUpperCase()),
           );
       return _sheetFrame(context, [

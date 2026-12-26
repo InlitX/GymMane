@@ -922,7 +922,7 @@
   "manualStartTime": "시작 시간",
   "manualDuration": "운동 시간",
   "manualDurationUnset": "시간 추가",
-  "stravaRow": "Strava로 내보내기 (베타)",
+  "stravaRow": "Strava로 내보내기",
   "stravaBeta": "베타",
   "stravaIntro": "Strava로 보낼 운동을 고르세요. .fit 파일이 만들어지면 브라우저에서 strava.com/upload/select 로 올리세요. 세트와 함께 웨이트 트레이닝으로 표시돼요.",
   "stravaEmpty": "아직 내보낼 운동이 없어요.",

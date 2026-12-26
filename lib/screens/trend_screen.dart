@@ -573,7 +573,7 @@ class _BigTrend extends StatelessWidget {
       for (final p in points) p.value,
       if (f != null) f.at(first),
       if (f != null) f.at(last),
-    ]);
+    ], format);
     final label = AppTheme.f(10.5, weight: FontWeight.w600, color: gc.textTertiary);
     return LayoutBuilder(builder: (context, box) {
       final width = box.maxWidth;
@@ -643,6 +643,10 @@ class _BigTrend extends StatelessWidget {
   }
 }
 
+@visibleForTesting
+List<String> trendMarks(List<double> values, String Function(double) format) =>
+    [for (final v in _Scale.of(values, format).lines) format(v)];
+
 class _Scale {
   const _Scale(this.lo, this.hi, this.lines);
 
@@ -650,7 +654,7 @@ class _Scale {
   final double hi;
   final List<double> lines;
 
-  static _Scale of(List<double> values) {
+  static _Scale of(List<double> values, String Function(double) format) {
     var lo = values.reduce(math.min), hi = values.reduce(math.max);
     if ((hi - lo).abs() < 1e-9) {
       final pad = lo.abs() < 1e-9 ? 1.0 : lo.abs() * 0.05;
@@ -671,9 +675,11 @@ class _Scale {
     var lines = <double>[];
     for (final f in const [1.0, 0.5, 0.25, 0.2, 0.1, 0.05, 0.025, 0.02, 0.01]) {
       final step = mag * f;
-      lines = [
+      final next = [
         for (var k = (lo / step).ceil(); k * step <= hi + 1e-9; k++) k * step,
       ];
+      if (next.map(format).toSet().length < next.length) break;
+      lines = next;
       if (lines.length >= 4) break;
     }
     return _Scale(lo, hi, lines.length > 6 ? [for (var i = 0; i < lines.length; i += 2) lines[i]] : lines);

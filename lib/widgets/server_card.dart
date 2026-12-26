@@ -79,7 +79,11 @@ class _ServerCardState extends State<ServerCard> {
     setState(() => _busy = false);
     await _load();
     if (!mounted) return;
-    final imported = r?['imported'] == true;
+    if (r == null) {
+      showNotchToast(context, t.webServerOffline, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+      return;
+    }
+    final imported = r['imported'] == true;
     showNotchToast(context, imported ? t.webPhoneImported : t.webPhoneNothing,
         icon: imported ? PhosphorIconsFill.checkCircle : PhosphorIconsFill.info,
         accent: imported ? context.gc.sage : context.gc.textSecondary);
@@ -91,7 +95,12 @@ class _ServerCardState extends State<ServerCard> {
     final r = await ServerLink.instance.exportForPhone();
     if (!mounted) return;
     setState(() => _busy = false);
-    if (r?['exported'] != true) return;
+    if (r?['exported'] != true) {
+      final error = r?['error'];
+      showNotchToast(context, error is String ? t.webPhoneError(error) : t.webServerOffline,
+          icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+      return;
+    }
     HapticFeedback.lightImpact();
     showNotchToast(context, t.webPhoneExportDone, icon: PhosphorIconsFill.fileZip, accent: context.gc.sage);
   }

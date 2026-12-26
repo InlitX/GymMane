@@ -53,7 +53,7 @@ mixin TimelineState on FitCore {
   int? get daysUntilPhoto {
     final due = nextPhotoDue;
     if (due == null) return null;
-    return daysBetween(DateTime.now(), due);
+    return daysBetween(todayDate(), due);
   }
 
   bool get photoDue {
@@ -132,6 +132,7 @@ mixin TimelineState on FitCore {
     } else {
       _write(entry.copyWith(shots: left));
     }
+    _syncPhotoReminder();
     _persist();
     notifyListeners();
   }
@@ -145,6 +146,7 @@ mixin TimelineState on FitCore {
     shots.removeWhere((e) => e.id == id);
     if (compareFromId == id) compareFromId = null;
     if (compareToId == id) compareToId = null;
+    _syncPhotoReminder();
     _persist();
     notifyListeners();
   }

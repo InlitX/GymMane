@@ -1,15 +1,19 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/nutrition.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/nutrition_screen.dart';
 import 'package:gymmane/services/food_library.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/supplement_reminder.dart';
 import 'package:gymmane/services/sticker_cutout.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show PrimaryButton;
 import 'package:shared_preferences/shared_preferences.dart';
 
 FoodItem lib(String es) => FoodLibrary.foods.firstWhere((f) => f.names['es'] == es).item('es');
@@ -30,6 +34,66 @@ void main() {
   });
 
   const whey = Macros(kcal: 120, protein: 24, carbs: 3, fat: 1.5);
+
+  group('editor de alimentos en libras', () {
+    Future<void> open(WidgetTester tester, FoodItem food) async {
+      tester.view.physicalSize = const Size(1080, 6000);
+      tester.view.devicePixelRatio = 2.75;
+      addTearDown(tester.view.reset);
+      fit.setUnits('lb');
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(onPressed: () => showFoodEditor(context, food: food), child: const Text('abrir')),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('abrir'));
+      await tester.pumpAndSettle();
+    }
+
+    Finder typed(String v) => find.widgetWithText(TextField, v);
+
+    testWidgets('el peso de la ración va en gramos y pasar a 100 g divide bien', (tester) async {
+      final food = fit.saveFood(
+          name: 'California Blend',
+          serving: '1 cup',
+          grams: 78,
+          macros: const Macros(kcal: 24.3, protein: 1.2, carbs: 4.4, sodium: 42));
+      await open(tester, food);
+      expect(typed('78'), findsOneWidget);
+      expect(find.text('oz'), findsNothing);
+
+      await tester.tap(find.text('100 g'));
+      await tester.pumpAndSettle();
+      expect(typed('5.6'), findsOneWidget);
+      expect(typed('53.8'), findsOneWidget);
+
+      await tester.tap(find.text(t.perServingShort));
+      await tester.pumpAndSettle();
+      expect(typed('4.4'), findsOneWidget);
+      expect(typed('42'), findsOneWidget);
+    });
+
+    testWidgets('guardar sin tocar nada deja el peso como estaba', (tester) async {
+      final solid = fit.saveFood(name: 'Beans', grams: 78, macros: whey);
+      await open(tester, solid);
+      await tester.tap(find.byType(PrimaryButton).last);
+      await tester.pumpAndSettle();
+      expect(fit.foods.firstWhere((f) => f.id == solid.id).grams, 78);
+    });
+
+    testWidgets('una bebida va en ml', (tester) async {
+      final milk = fit.saveFood(name: 'Milk', grams: 240, liquid: true, macros: whey);
+      await open(tester, milk);
+      expect(typed('240'), findsOneWidget);
+      expect(find.text('fl oz'), findsNothing);
+      await tester.tap(find.byType(PrimaryButton).last);
+      await tester.pumpAndSettle();
+      expect(fit.foods.firstWhere((f) => f.id == milk.id).grams, 240);
+    });
+  });
 
   group('comidas', () {
     test('apuntar un alimento suma sus macros por ración', () {

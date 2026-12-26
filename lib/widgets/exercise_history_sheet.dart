@@ -86,10 +86,8 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
           children: [
             const SheetHandle(),
             const SizedBox(height: 18),
-            Text(ex == null ? '' : exerciseName(ex), style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
-            const SizedBox(height: 4),
-            Text('${titleCase(t.history)} · ${t.sessionCount(_history.length)}',
-                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+            SheetTitle(ex == null ? '' : exerciseName(ex),
+                subtitle: '${titleCase(t.history)} · ${t.sessionCount(_history.length)}'),
             if (_record != null) ...[
               const SizedBox(height: 16),
               _records(gc, _record),

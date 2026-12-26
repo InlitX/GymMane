@@ -82,6 +82,9 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
     _closeIf(await showLogFoodSheet(context, f, widget.meal, onPick: widget.onPick));
   }
 
+  Future<void> _ingredient(String name) async =>
+      _closeIf(await showIngredientSheet(context, widget.meal, onPick: widget.onPick!, name: name));
+
   Future<void> _create(String name) async {
     if (widget.onPick == null) {
       Navigator.of(context).pop();
@@ -133,12 +136,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
       );
 
   Widget _grid(List<FoodItem> foods, {bool quick = false}) => SliverGrid.builder(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 10,
-          childAspectRatio: 0.66,
-        ),
+        gridDelegate: _FoodTileGrid(MediaQuery.textScalerOf(context).scale(42) + 10),
         itemCount: foods.length,
         itemBuilder: (context, i) => _FoodTile(
           food: foods[i],
@@ -151,12 +149,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 10,
-          childAspectRatio: 0.66,
-        ),
+        gridDelegate: _FoodTileGrid(MediaQuery.textScalerOf(context).scale(42) + 10),
         itemCount: foods.length,
         itemBuilder: (context, i) => _FoodTile(
           food: foods[i],
@@ -167,10 +160,9 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
 
   Widget _cats(GymColors gc) => SizedBox(
         height: 92,
-        child: ListView(
+        child: ScrollFade(axis: Axis.horizontal, fade: 22, child: ListView(
           key: const PageStorageKey('h-food-171'),
           scrollDirection: Axis.horizontal,
-          clipBehavior: Clip.none,
           children: [
             _catChip(
               gc,
@@ -244,7 +236,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
               const SizedBox(width: 6),
             ],
           ],
-        ),
+        )),
       );
 
   Widget _groupArt(GymColors gc, FoodGroup g) {
@@ -367,6 +359,20 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
       ]),
       const SizedBox(height: 14),
       _cats(gc),
+      if (picking && q.isEmpty && _cat == null && !grouped && !_dishes) ...[
+        const SizedBox(height: 14),
+        _FoodRow(
+          leading: Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(color: gc.accent.withValues(alpha: 0.14), shape: BoxShape.circle),
+            child: Icon(PhosphorIconsRegular.pencilSimple, size: 17, color: gc.accent),
+          ),
+          title: t.ingredientNew,
+          detail: t.ingredientNewHint,
+          onTap: () => _ingredient(''),
+        ),
+      ],
       if (fit.aiOn && q.isEmpty && _cat == null && !grouped && !_dishes) ...[
         const SizedBox(height: 14),
         _FoodRow(
@@ -442,7 +448,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
               PrimaryButton(
                 label: t.createFoodNamed(q),
                 height: 52,
-                onTap: () => _create(q),
+                onTap: () => picking ? _ingredient(q) : _create(q),
               ),
             ],
           ]),
@@ -515,6 +521,23 @@ class _SearchInput extends StatelessWidget {
       ]),
     );
   }
+}
+
+class _FoodTileGrid extends SliverGridDelegateWithFixedCrossAxisCount {
+  const _FoodTileGrid(this.caption) : super(crossAxisCount: 3, mainAxisSpacing: 14, crossAxisSpacing: 10);
+
+  final double caption;
+
+  @override
+  SliverGridLayout getLayout(SliverConstraints constraints) => SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        mainAxisSpacing: mainAxisSpacing,
+        crossAxisSpacing: crossAxisSpacing,
+        mainAxisExtent: (constraints.crossAxisExtent - crossAxisSpacing * 2) / 3 + caption,
+      ).getLayout(constraints);
+
+  @override
+  bool shouldRelayout(_FoodTileGrid old) => old.caption != caption || super.shouldRelayout(old);
 }
 
 class _FoodTile extends StatelessWidget {
@@ -596,12 +619,13 @@ class _FoodRow extends StatelessWidget {
               ]),
               const SizedBox(height: 2),
               Text(detail,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
             ]),
           ),
-          Icon(PhosphorIconsBold.plus, size: 15, color: gc.accent),
+          const SizedBox(width: 10),
+          const AddMark(),
         ]),
       ),
     );
@@ -716,7 +740,7 @@ class _FoodInfoSheet extends StatelessWidget {
         Center(
           child: LinkButton(fit.archivedFoods.contains(f.id) ? t.dishUnarchive : t.dishArchive, onTap: () {
               final on = !fit.archivedFoods.contains(f.id);
-              fit.setFoodArchived(f.id, on);
+              final star = fit.setFoodArchived(f.id, on);
               Navigator.of(context).pop();
               if (on) {
                 showNotchToast(context, t.foodArchivedToast,
@@ -724,7 +748,7 @@ class _FoodInfoSheet extends StatelessWidget {
                     icon: PhosphorIconsFill.archive,
                     accent: gc.textSecondary,
                     action: t.undo,
-                    onTap: () => fit.setFoodArchived(f.id, false));
+                    onTap: () => fit.setFoodArchived(f.id, false, star: star));
               }
             }, color: gc.textSecondary),
         ),
@@ -775,10 +799,14 @@ class _AmountDial extends StatelessWidget {
   Future<void> _type(BuildContext context) async {
     final k = _k;
     final v = await askNumber(context, title: t.amountIn(_unit), initial: fmt(_round(value / k)), decimal: true);
-    if (v != null && v > 0) onChanged((v * k).clamp(min <= 0 ? step : min, max * 4).toDouble());
+    if (v != null && v > 0) onChanged((v * k).clamp(min <= 0 ? 0.1 : min, max * 4).toDouble());
   }
 
-  double _round(double v) => _oz || decimals ? (v * 10).round() / 10 : v.roundToDouble();
+  double _round(double v) => decimals
+      ? (v * 100).round() / 100
+      : _oz
+          ? (v * 10).round() / 10
+          : v.roundToDouble();
 
   @override
   Widget build(BuildContext context) {
@@ -791,7 +819,7 @@ class _AmountDial extends StatelessWidget {
       GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => _type(context),
-        child: Ltr(child: Row(
+        child: FittedBox(fit: BoxFit.scaleDown, child: Ltr(child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
@@ -802,7 +830,7 @@ class _AmountDial extends StatelessWidget {
             const SizedBox(width: 6),
             Icon(PhosphorIconsBold.pencilSimple, size: 13, color: gc.textTertiary),
           ],
-        )),
+        ))),
       ),
       const SizedBox(height: 6),
       RulerPicker(
@@ -1154,7 +1182,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
         ),
       if (food.byWeight) ...[
         const SizedBox(height: 10),
-        SingleChildScrollView(
+        ScrollFade(axis: Axis.horizontal, fade: 22, child: SingleChildScrollView(
           key: const PageStorageKey('h-food-1160'),
           scrollDirection: Axis.horizontal,
           child: Row(children: [
@@ -1172,7 +1200,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
               const SizedBox(width: 7),
             ],
           ]),
-        ),
+        )),
       ],
       const SizedBox(height: 16),
       _macroSummary(context, total),
@@ -1443,25 +1471,7 @@ class _EntryValuesSheetState extends State<_EntryValuesSheet> {
         label: t.save,
         onTap: () {
           final m = _macrosOf(_kcal, _p, _c, _f) * (1 / _k);
-          final next = Macros(
-            kcal: m.kcal,
-            protein: m.protein,
-            carbs: m.carbs,
-            fat: m.fat,
-            fiber: old.fiber,
-            sugar: old.sugar,
-            sodium: old.sodium,
-            chol: old.chol,
-            iron: old.iron,
-            potassium: old.potassium,
-            animal: old.protein <= 0 ? 0 : old.animal / old.protein * m.protein,
-            sat: old.sat,
-            trans: old.trans,
-            mono: old.mono,
-            poly: old.poly,
-            aminoProtein: old.protein <= 0 ? 0 : old.aminoProtein / old.protein * m.protein,
-            amino: old.protein <= 0 ? const [] : [for (final a in old.amino) a / old.protein * m.protein],
-          );
+          final next = _withExtras(m, old);
           if (next.isEmpty) {
             HapticFeedback.heavyImpact();
             return;
@@ -1518,6 +1528,26 @@ class _NumberField extends StatelessWidget {
     );
   }
 }
+
+Macros _withExtras(Macros m, Macros old) => Macros(
+      kcal: m.kcal,
+      protein: m.protein,
+      carbs: m.carbs,
+      fat: m.fat,
+      fiber: old.fiber,
+      sugar: old.sugar,
+      sodium: old.sodium,
+      chol: old.chol,
+      iron: old.iron,
+      potassium: old.potassium,
+      animal: old.protein <= 0 ? 0 : old.animal / old.protein * m.protein,
+      sat: old.sat,
+      trans: old.trans,
+      mono: old.mono,
+      poly: old.poly,
+      aminoProtein: old.protein <= 0 ? 0 : old.aminoProtein / old.protein * m.protein,
+      amino: old.protein <= 0 ? const [] : [for (final a in old.amino) a / old.protein * m.protein],
+    );
 
 double _read(TextEditingController c) => double.tryParse(c.text.trim().replaceAll(',', '.')) ?? 0;
 
@@ -1626,6 +1656,10 @@ Macros _macrosOf(
 Future<void> showQuickAddSheet(BuildContext context, Meal meal, {AiFoodPick? pick}) =>
     _sheet<void>(context, (_) => _QuickAddSheet(meal: meal, pick: pick));
 
+Future<bool?> showIngredientSheet(BuildContext context, Meal meal,
+        {required ValueChanged<FoodEntry> onPick, FoodEntry? initial, String name = ''}) =>
+    _sheet<bool>(context, (_) => _QuickAddSheet(meal: meal, onPick: onPick, initial: initial, name: name));
+
 Future<void> showScannerInfo(BuildContext context) => _sheet<void>(context, (sheet) {
       final gc = sheet.gc;
       return _sheetFrame(sheet, [
@@ -1676,10 +1710,13 @@ Future<void> showScannerInfo(BuildContext context) => _sheet<void>(context, (she
     });
 
 class _QuickAddSheet extends StatefulWidget {
-  const _QuickAddSheet({required this.meal, this.pick});
+  const _QuickAddSheet({required this.meal, this.pick, this.onPick, this.initial, this.name = ''});
 
   final Meal meal;
   final AiFoodPick? pick;
+  final ValueChanged<FoodEntry>? onPick;
+  final FoodEntry? initial;
+  final String name;
 
   @override
   State<_QuickAddSheet> createState() => _QuickAddSheetState();
@@ -1694,10 +1731,23 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
   final _amount = TextEditingController();
   late Meal _meal = widget.meal;
   bool _per100 = false;
+  bool _keep = false;
 
   @override
   void initState() {
     super.initState();
+    _name.text = widget.name;
+    final e = widget.initial;
+    if (e != null) {
+      _per100 = e.grams > 0;
+      final shown = _per100 ? e.per * (100 / e.grams) : e.total;
+      _name.text = e.name;
+      _kcal.text = _seed(fit.energyOf(shown.kcal).toDouble());
+      _p.text = _seed(shown.protein);
+      _c.text = _seed(shown.carbs);
+      _f.text = _seed(shown.fat);
+      if (_per100) _amount.text = _seed(e.shownGrams / (fit.isLb ? _ozOf(e.liquid) : 1));
+    }
     final f = widget.pick?.food;
     if (f == null) return;
     String v(double? x) => _seed(x ?? 0);
@@ -1725,21 +1775,89 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
     setState(() => _per100 = on);
   }
 
+  bool get _liquid => widget.initial?.liquid ?? false;
+
+  double get _typedGrams => _read(_amount) * (fit.isLb ? _ozOf(_liquid) : 1);
+
+  void _pickIt() {
+    final name = _name.text.trim();
+    final e = widget.initial;
+    var base = _macrosOf(_kcal, _p, _c, _f);
+    final grams = _per100 ? _typedGrams : 0.0;
+    if (name.isEmpty || base.isEmpty || (_per100 && grams <= 0)) {
+      HapticFeedback.heavyImpact();
+      return;
+    }
+    if (e != null) base = _withExtras(base, _per100 && e.grams > 0 ? e.per * (100 / e.grams) : e.total);
+    final food = _keep ? fit.saveFood(name: name, grams: _per100 ? 100 : 0, macros: base) : null;
+    widget.onPick!(FoodEntry(
+      id: e?.id ?? fit.newPlanItemId(),
+      at: e?.at ?? DateTime.now(),
+      meal: widget.meal,
+      name: name,
+      foodId: food?.id ?? '',
+      liquid: _liquid,
+      servings: food != null && _per100 ? grams / 100 : 1,
+      grams: !_per100 ? 0 : (food != null ? 100 : grams),
+      per: food != null || !_per100 ? base : base * (grams / 100),
+      water: e?.waterMl ?? 0,
+    ));
+    HapticFeedback.lightImpact();
+    Navigator.of(context).pop(true);
+  }
+
+  Widget _keepRow(BuildContext context) {
+    final gc = context.gc;
+    return Semantics(
+      button: true,
+      toggled: _keep,
+      label: t.ingredientSave,
+      child: Pressable(
+        scale: 0.98,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          setState(() => _keep = !_keep);
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+          child: Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(t.ingredientSave, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+                Text(t.ingredientSaveHint, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+              ]),
+            ),
+            const SizedBox(width: 12),
+            TinySwitch(on: _keep),
+          ]),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final picking = widget.onPick != null;
     return _sheetFrame(context, [
-      SheetTitle(t.quickAdd, subtitle: t.quickAddHint),
+      if (picking)
+        SheetTitle(widget.initial == null ? t.ingredientNew : t.ingredientEdit)
+      else
+        SheetTitle(t.quickAdd, subtitle: t.quickAddHint),
       const SizedBox(height: 18),
-      _TextInput(controller: _name, hint: t.quickAddName),
+      if (picking)
+        _TextInput(controller: _name, hint: t.foodNameHint, label: t.nameLabel)
+      else
+        _TextInput(controller: _name, hint: t.quickAddName),
       const SizedBox(height: 14),
       Row(children: [
         Expanded(
-          child: Text(_per100 ? t.per100(_unitOf(false)).toUpperCase() : t.perServing,
+          child: Text(_per100 ? t.per100(_unitOf(_liquid)).toUpperCase() : t.perServing,
               style: AppTheme.f(10.5, weight: FontWeight.w700, color: context.gc.textTertiary, letterSpacing: 1.4)),
         ),
         SegToggle([
           SegOption(t.perServingShort, !_per100, () => _setPer100(false)),
-          SegOption('100 ${_unitOf(false)}', _per100, () => _setPer100(true)),
+          SegOption('100 ${_unitOf(_liquid)}', _per100, () => _setPer100(true)),
         ], hPad: 11, vPad: 5, fontSize: 11.5),
       ]),
       const SizedBox(height: 8),
@@ -1752,22 +1870,30 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
             ? Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: _NumberField(
-                    label: t.quickAddAmount.toUpperCase(),
+                    label: (picking ? t.amountLabel : t.quickAddAmount).toUpperCase(),
                     controller: _amount,
                     color: context.gc.textTertiary,
-                    suffix: _amtUnit(false)),
+                    suffix: _amtUnit(_liquid)),
               )
             : const SizedBox(width: double.infinity),
       ),
-      const SizedBox(height: 12),
-      _MealPicker(value: _meal, onPick: (m) => setState(() => _meal = m)),
+      if (!picking || widget.initial == null) const SizedBox(height: 12),
+      if (!picking) _MealPicker(value: _meal, onPick: (m) => setState(() => _meal = m)) else if (widget.initial == null) _keepRow(context),
       const SizedBox(height: 18),
       PrimaryButton(
-        label: t.logFood,
+        label: !picking
+            ? t.logFood
+            : widget.initial == null
+                ? t.prepAddIngredient
+                : t.save,
         onTap: () {
+          if (picking) {
+            _pickIt();
+            return;
+          }
           var macros = _macrosOf(_kcal, _p, _c, _f);
           if (_per100) {
-            final grams = _read(_amount) * (fit.isLb ? _ozOf(false) : 1);
+            final grams = _typedGrams;
             macros = grams > 0 ? macros * (grams / 100) : Macros.zero;
           }
           final e = fit.logQuick(_name.text, macros, meal: _meal);
@@ -2012,10 +2138,8 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   late final FoodItem? _base = widget.food ?? widget.from;
   late final _name = TextEditingController(text: _base?.name ?? widget.name.trim());
   late final _serving = TextEditingController(text: _base?.serving ?? '');
-  late final _grams = TextEditingController(text: _seed((_base?.grams ?? 0) / _k));
+  late final _grams = TextEditingController(text: _seed(_base?.grams ?? 0));
   late bool _liquid = _base?.liquid ?? false;
-
-  double get _k => fit.isLb ? _ozOf(_liquid) : 1;
   late final _kcal = TextEditingController(text: _seed(fit.energyOf(_base?.macros.kcal ?? 0).toDouble()));
   late final _fi = TextEditingController(text: _seed(_base?.macros.fiber ?? 0));
   late final _su = TextEditingController(text: _seed(_base?.macros.sugar ?? 0));
@@ -2072,7 +2196,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
       HapticFeedback.heavyImpact();
       return;
     }
-    var grams = (_read(_grams) * _k).clamp(0, 5000).toDouble();
+    var grams = _read(_grams).clamp(0, 5000).toDouble();
     if (_per100 && grams <= 0) grams = 100;
     final typed = _macrosOf(_kcal, _p, _c, _f,
         fiber: _fi,
@@ -2135,7 +2259,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
     if (f.name.isNotEmpty) _name.text = f.name;
     if (pick.serving.isNotEmpty) _serving.text = pick.serving;
     final g = f.grams;
-    _grams.text = g == null || g <= 0 ? '' : _seed(g / _k);
+    _grams.text = g == null || g <= 0 ? '' : _seed(g);
     _per100 = f.per100 || g == null;
     _kcal.text = f.kcal == null ? '' : _seed(fit.energyOf(f.kcal!).toDouble());
     _p.text = v(f.protein);
@@ -2158,7 +2282,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   void _setPer100(bool on) {
     if (on == _per100) return;
     HapticFeedback.selectionClick();
-    final grams = _read(_grams) * _k;
+    final grams = _read(_grams);
     if (grams > 0) {
       final k = on ? 100 / grams : grams / 100;
       for (final c in [_kcal, _p, _c, _f, _fi, _su, _na, _chol, _sat, _trans, _mono, _poly, _fe, _ka]) {
@@ -2171,10 +2295,9 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
 
   Widget _catPicker(GymColors gc) => SizedBox(
         height: 40,
-        child: ListView(
+        child: ScrollFade(axis: Axis.horizontal, fade: 22, child: ListView(
           key: const PageStorageKey('h-food-2035'),
           scrollDirection: Axis.horizontal,
-          clipBehavior: Clip.none,
           children: [
             for (final c in FoodCat.values) ...[
               Pill(
@@ -2224,7 +2347,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
               },
             ),
           ],
-        ),
+        )),
       );
 
   static double _shareOf(Macros? m) {
@@ -2284,7 +2407,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   void _archive() {
     final food = widget.food!;
     final on = !fit.archivedFoods.contains(food.id);
-    fit.setFoodArchived(food.id, on);
+    final star = fit.setFoodArchived(food.id, on);
     Navigator.of(context).pop();
     if (on) {
       showNotchToast(context, t.foodArchivedToast,
@@ -2292,7 +2415,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           icon: PhosphorIconsFill.archive,
           accent: context.gc.textSecondary,
           action: t.undo,
-          onTap: () => fit.setFoodArchived(food.id, false));
+          onTap: () => fit.setFoodArchived(food.id, false, star: star));
     }
   }
 
@@ -2400,7 +2523,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
         Expanded(
           flex: 2,
           child: _NumberField(
-              label: t.servingWeight, controller: _grams, color: gc.textTertiary, suffix: _amtUnit(_liquid)),
+              label: t.servingWeight, controller: _grams, color: gc.textTertiary, suffix: _unitOf(_liquid)),
         ),
       ]),
       const SizedBox(height: 14),
@@ -2500,8 +2623,8 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           ml: _water,
           onChanged: (v) => setState(() => _water = v),
           suggest: () {
-            final g = double.tryParse(_grams.text.replaceAll(',', '.')) ?? 0;
-            final ml = _liquid && g > 0 ? (g * _k).round() : 0;
+            final g = _read(_grams);
+            final ml = _liquid && g > 0 ? g.round() : 0;
             return ml > 0 ? ml : (_shake ? 400 : 250);
           },
         ),

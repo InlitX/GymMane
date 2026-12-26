@@ -984,7 +984,7 @@
   "manualStartTime": "Giờ bắt đầu",
   "manualDuration": "Thời lượng",
   "manualDurationUnset": "Thêm thời lượng",
-  "stravaRow": "Xuất sang Strava (beta)",
+  "stravaRow": "Xuất sang Strava",
   "stravaBeta": "BETA",
   "stravaIntro": "Chọn một buổi tập để đưa sang Strava. Bạn sẽ nhận được tệp .fit: tải lên trong trình duyệt tại strava.com/upload/select và buổi tập sẽ hiện dưới dạng Weight Training cùng các hiệp của bạn.",
   "stravaEmpty": "Chưa có buổi tập nào để xuất.",

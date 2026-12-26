@@ -1236,7 +1236,7 @@
   "manualStartTime": "Start time",
   "manualDuration": "Duration",
   "manualDurationUnset": "Add duration",
-  "stravaRow": "Export to Strava (beta)",
+  "stravaRow": "Export to Strava",
   "stravaBeta": "BETA",
   "stravaIntro": "Pick a workout to take it to Strava. You get a .fit file: upload it in a browser at strava.com/upload/select and it shows up as a Weight Training with your sets.",
   "stravaEmpty": "No workouts to export yet.",
@@ -3711,5 +3711,29 @@
   "detailCreateNamed": "Add “{name}”",
   "@detailCreateNamed": {"placeholders": {"name": {"type": "String"}}},
   "detailUnclassifiedSets": "{count, plural, =1{1 set has no detail yet.} other{{count} sets have no detail yet.}}",
-  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}}
+  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}},
+
+  "healthPickHintIos": "Pick what to bring from Apple Health. It's only read, and it never leaves your phone.",
+  "hrStrapSearching": "Looking for monitors nearby…",
+  "hrStrapNone": "No monitor found. Put it on and try again.",
+
+  "setMoveHint": "Hold its number to move it",
+
+  "seeAllCount": "See all {n}",
+  "@seeAllCount": {"placeholders": {"n": {"type": "int"}}},
+  "measureChart": "Chart",
+  "measureChartsOver": "Change over",
+  "dotsFromWorkouts": "From your workouts",
+  "dotsUseLifts": "Use these lifts",
+
+  "weekOlder": "Previous week",
+  "weekNewer": "Next week",
+  "ingredientNew": "Create ingredient",
+  "ingredientNewHint": "Type its name and numbers",
+  "ingredientSave": "Save to my foods too",
+  "ingredientSaveHint": "So you can use it again",
+  "ingredientEdit": "Edit ingredient",
+
+  "addMonthWidget": "Add month widget",
+  "widgetHintMonth": "The days you trained this month"
 }

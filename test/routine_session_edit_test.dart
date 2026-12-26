@@ -162,6 +162,24 @@ void main() {
       expect(fit.session!.exercises.map((e) => e.id), [b, c]);
       fit.saveAndExit();
     });
+
+    test('quitar uno de antes no te mueve del que estás haciendo', () {
+      routineWithThree();
+      start();
+      fit.goToExercise(1);
+      fit.removeSessionExercise(0);
+      expect(fit.currentExercise!.id, b);
+      fit.saveAndExit();
+    });
+
+    test('empezar un ejercicio que ya está en el entreno te lleva a él', () {
+      routineWithThree();
+      start();
+      fit.startWithExercise(c);
+      expect(fit.session!.exercises.length, 3);
+      expect(fit.currentExercise!.id, c);
+      fit.saveAndExit();
+    });
   });
 
   group('deleting everything', () {

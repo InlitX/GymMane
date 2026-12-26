@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/flex_backup.dart';
 import 'package:gymmane/services/workout_import.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -125,6 +126,8 @@ const _openGymLb = '''
 ''';
 
 void main() {
+  _rareCsv();
+
   group('detección de formato', () {
     test('reconoce cada app', () {
       expect(detectFormat(_hevy), ImportFormat.hevy);
@@ -558,6 +561,133 @@ https://hevy.com/workout/abc''';
     test('un fichero que no es de Flex no se lee como Flex', () {
       expect(parseFlex([1, 2, 3]), isNull);
       expect(parseFlexZip([0x50, 0x4B, 1, 2]), isNull);
+    });
+  });
+}
+
+void _rareCsv() {
+  group('ficheros raros', () {
+    setUp(() {
+      fit.sessions.clear();
+      fit.bodyweight.clear();
+      fit.measures.clear();
+    });
+
+    List<DateTime> datesOf(String csv, {bool isLb = false}) =>
+        [for (final s in parseImport(csv, isLb: isLb).sessions) s.date];
+
+    test('una fecha en UTC se guarda en la hora local', () {
+      final out = datesOf('Date,Exercise,Reps,Weight\n2024-03-04T23:30:00Z,Squat,5,100\n');
+      expect(out.single.isUtc, isFalse);
+      expect(out.single, DateTime.utc(2024, 3, 4, 23, 30).toLocal());
+    });
+
+    test('un entreno que ya se guardó en UTC no se duplica al volver a importar', () {
+      final squat = fit.allExercises.first;
+      fit.sessions.add(LoggedSession(DateTime.utc(2024, 3, 4, 12), 0, [
+        LoggedExercise(squat.id, squat.name, squat.primary, [LoggedSet(5, 100)]),
+      ]));
+      final again = parseImport('Date,Exercise,Reps,Weight\n2024-03-04T12:00:00Z,${squat.name},5,100\n');
+      expect(fit.importParsedSessions(again.sessions), 0);
+    });
+
+    test('fechas con día delante, con puntos y con barras', () {
+      expect(datesOf('Fecha;Ejercicio;Repeticiones;Peso\n05/02/2024;Sentadilla;5;100\n').single, DateTime(2024, 2, 5));
+      expect(datesOf('Datum;Übung;Wiederholungen;Gewicht\n05.02.2024;Kniebeuge;5;100\n').single, DateTime(2024, 2, 5));
+      expect(datesOf('Date,Exercise,Reps,Weight\n2024/02/05,Squat,5,100\n').single, DateTime(2024, 2, 5));
+      expect(datesOf('Date,Exercise,Reps,Weight\n05/02/2024 18:30,Squat,5,100\n').single, DateTime(2024, 2, 5, 18, 30));
+    });
+
+    test('el orden de día y mes se decide mirando el fichero entero', () {
+      expect(datesOf('Date,Exercise,Reps,Weight\n02/05/2024,Squat,5,100\n02/25/2024,Squat,5,100\n'),
+          [DateTime(2024, 2, 5), DateTime(2024, 2, 25)]);
+      expect(datesOf('Date,Exercise,Reps,Weight (lbs)\n02/05/2024,Squat,5,100\n').single, DateTime(2024, 2, 5));
+      expect(datesOf('Date,Exercise,Reps,Weight\n31/02/2024,Squat,5,100\n'), isEmpty);
+    });
+
+    test('meses en otros idiomas y hora con AM y PM', () {
+      const head = '"title","start_time","end_time","exercise_title","set_type","weight_kg","reps"\n';
+      expect(datesOf('$head"A","12 ene 2024, 18:30","","Squat","normal",60,5\n').single, DateTime(2024, 1, 12, 18, 30));
+      expect(datesOf('$head"A","3 juil. 2024, 18:30","","Squat","normal",60,5\n').single, DateTime(2024, 7, 3, 18, 30));
+      expect(datesOf('$head"A","12 Jan 2024, 6:30 PM","","Squat","normal",60,5\n').single, DateTime(2024, 1, 12, 18, 30));
+      expect(datesOf('$head"A","Jan 12, 2024, 6:30 PM","","Squat","normal",60,5\n').single, DateTime(2024, 1, 12, 18, 30));
+    });
+
+    test('los pesajes también leen la fecha con el día delante', () {
+      final w = parseWeights('Fecha;Peso\n05/02/2024;80,5\n25/02/2024;80\n');
+      expect(w.map((e) => e.date), [DateTime(2024, 2, 5), DateTime(2024, 2, 25)]);
+      expect(w.first.kg, 80.5);
+    });
+
+    test('FitNotes con Weight (kgs) y distancia con su unidad', () {
+      const csv = 'Date,Exercise,Category,Weight (kgs),Reps,Distance,Distance Unit,Time\n'
+          '2024-01-15,Bench Press,Chest,60,10,,,\n'
+          '2024-01-15,Running,Cardio,,,3,mi,0:30:00\n'
+          '2024-01-15,Rowing,Cardio,,,500,m,0:02:00\n';
+      expect(detectFormat(csv), ImportFormat.fitnotes);
+      expect(needsUnitChoice(csv), isFalse);
+      final exs = parseImport(csv).sessions.single.exercises;
+      expect(exs[0].sets.single.weightKg, 60);
+      expect(exs[1].sets.single.km, closeTo(4.828, 0.001));
+      expect(exs[2].sets.single.km, closeTo(0.5, 0.001));
+    });
+
+    test('nombres en otros alfabetos no caen todos en el mismo ejercicio', () {
+      const csv = 'Date,Exercise,Reps,Weight\n2024-02-01,Жим гантелей в наклоне,10,20\n2024-02-01,Тяга к поясу сидя,10,40\n2024-02-01,グッドモーニング改,5,30\n';
+      expect(fit.importParsedSessions(parseImport(csv).sessions), 1);
+      final ids = {for (final e in fit.sessions.single.exercises) e.id};
+      expect(ids, hasLength(3));
+      expect(fit.importParsedSessions(parseImport(csv).sessions), 0);
+    });
+
+    test('un historial con los identificadores de antes no se duplica', () {
+      const name = 'Жим гантелей в наклоне';
+      fit.sessions.add(LoggedSession(DateTime(2024, 2, 1), 0, [
+        LoggedExercise('imp:', name, 'other', [LoggedSet(10, 20)]),
+      ]));
+      expect(fit.importParsedSessions(parseImport('Date,Exercise,Reps,Weight\n2024-02-01,$name,10,20\n').sessions), 0);
+    });
+
+    test('el CSV de la propia app no duplica lo que ya está', () {
+      final a = fit.allExercises[0], b = fit.allExercises[1];
+      fit.sessions.addAll([
+        LoggedSession(DateTime(2024, 2, 1, 10), 1800, [
+          LoggedExercise(a.id, a.name, a.primary, [LoggedSet(5, 20, kind: SetKind.warmup), LoggedSet(5, 100.126)]),
+        ]),
+        LoggedSession(DateTime(2024, 2, 1, 19), 1800, [
+          LoggedExercise(b.id, b.name, b.primary, [LoggedSet(8, 40)]),
+        ]),
+      ]);
+      final parsed = parseImport(fit.exportCsv());
+      expect(fit.importParsedSessions(parsed.sessions), 0);
+      fit.sessions.removeLast();
+      expect(fit.importParsedSessions(parsed.sessions), 1);
+    });
+
+    test('un fichero que no es UTF-8 conserva los acentos', () {
+      const text = 'Fecha;Ejercicio;Repeticiones;Peso\n2024-02-05;Extensión de tríceps;5;100\n';
+      expect(decodeImportText(latin1.encode(text)), text);
+      expect(decodeImportText(utf8.encode(text)), text);
+      expect(decodeImportText([0xEF, 0xBB, 0xBF, ...utf8.encode(text)]), text);
+      expect(decodeImportText([0xFF, 0xFE, for (final c in text.codeUnits) ...[c & 255, c >> 8]]), text);
+      expect(decodeImportText([...utf8.encode('Übung '), 0xFF]), 'Übung \u{FFFD}');
+    });
+
+    test('el weight.csv de un zip con marca de orden se lee', () {
+      final bytes = [0xEF, 0xBB, 0xBF, ...utf8.encode('date,weight\n2024-02-05,80\n')];
+      final zip = ZipEncoder().encodeBytes(Archive()..addFile(ArchiveFile('weight.csv', bytes.length, bytes)));
+      expect(parseWeights(weightCsvFromZip(zip)!), hasLength(1));
+    });
+
+    test('si solo entra la grasa corporal también se cuenta', () {
+      final day = DateTime(2024, 2, 5);
+      expect(fit.importParsedWeights([ParsedWeight(day, 80)]), 1);
+      expect(fit.importParsedWeights([ParsedWeight(day, 80, fat: 15)]), 1);
+      expect(fit.importParsedWeights([ParsedWeight(day, 80, fat: 15)]), 0);
+    });
+
+    test('un CSV separado por tabuladores se reconoce', () {
+      expect(parseImport('Date\tExercise\tReps\tWeight\n2024-02-05\tSquat\t5\t100,5\n').sessions.single.exercises.single.sets.single.weightKg, 100.5);
     });
   });
 }

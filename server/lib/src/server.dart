@@ -110,6 +110,9 @@ class GymManeServer {
       s.sync?.stop();
     }
     await _http?.close(force: true);
+    for (final s in spaces) {
+      await s.store.idle;
+    }
   }
 
   Future<List<Space>> _layout() async {
@@ -168,7 +171,8 @@ class GymManeServer {
       await _serve(req, spaces.first, path);
     } catch (e) {
       try {
-        res.statusCode = HttpStatus.internalServerError;
+        final bad = e is FormatException || e is ArgumentError;
+        res.statusCode = bad ? HttpStatus.badRequest : HttpStatus.internalServerError;
         res.write('error');
       } catch (_) {}
     } finally {
@@ -387,8 +391,20 @@ class GymManeServer {
           if (bytes == null) return _json(res, {'error': 'missing'}, status: HttpStatus.notFound);
           res.headers
             ..contentType = ContentType.parse(MediaFiles.typeOf(name))
-            ..set('cache-control', 'private, max-age=31536000, immutable');
-          if (method == 'GET') res.add(bytes);
+            ..set('cache-control', 'private, max-age=31536000, immutable')
+            ..set(HttpHeaders.acceptRangesHeader, 'bytes')
+            ..set(HttpHeaders.contentEncodingHeader, 'identity');
+          final range = _range(req.headers.value(HttpHeaders.rangeHeader), bytes.length);
+          if (range != null) {
+            if (range.$1 > range.$2) {
+              res.statusCode = HttpStatus.requestedRangeNotSatisfiable;
+              res.headers.set(HttpHeaders.contentRangeHeader, 'bytes */${bytes.length}');
+              return;
+            }
+            res.statusCode = HttpStatus.partialContent;
+            res.headers.set(HttpHeaders.contentRangeHeader, 'bytes ${range.$1}-${range.$2}/${bytes.length}');
+          }
+          if (method == 'GET') res.add(range == null ? bytes : Uint8List.sublistView(bytes, range.$1, range.$2 + 1));
           return;
         case 'PUT':
           final bytes = await _body(req, _maxMedia);
@@ -413,6 +429,16 @@ class GymManeServer {
       return _json(res, {'exported': await s.exportZip(), ...s.info});
     }
     _json(res, {'error': 'not found'}, status: HttpStatus.notFound);
+  }
+
+  static (int, int)? _range(String? header, int size) {
+    final m = RegExp(r'^bytes=(\d*)-(\d*)$').firstMatch(header?.trim() ?? '');
+    if (m == null) return null;
+    final from = int.tryParse(m.group(1)!);
+    final to = int.tryParse(m.group(2)!);
+    if (from == null) return to == null ? null : (to == 0 ? size : max(0, size - to), size - 1);
+    if (to != null && to < from) return null;
+    return (from, to == null ? size - 1 : min(to, size - 1));
   }
 
   static const _types = {
@@ -447,7 +473,7 @@ class GymManeServer {
     var rel = Uri.decodeComponent(path);
     if (rel.isEmpty || rel.endsWith('/')) rel = '${rel}index.html';
     final parts = rel.split('/').where((p) => p.isNotEmpty).toList();
-    if (parts.any((p) => p == '..' || p.startsWith('.'))) {
+    if (parts.any((p) => p.startsWith('.') || p.contains(r'\') || p.contains(':'))) {
       res.statusCode = HttpStatus.notFound;
       return;
     }
@@ -471,7 +497,7 @@ class GymManeServer {
     final stat = await file.stat();
     final modified = stat.modified.toUtc();
     final since = req.headers.ifModifiedSince;
-    final entry = name == 'index.html' || name == 'flutter_bootstrap.js' || name == 'flutter_service_worker.js';
+    final entry = _packable.contains(ext);
     final person = space?.person;
     final own = person != null &&
         (name == 'index.html' || name == 'manifest.json') &&

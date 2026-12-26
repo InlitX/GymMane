@@ -255,6 +255,8 @@ class _SnowPainter extends CustomPainter {
   final Animation<double> anim;
   final Color color;
 
+  bool get day => color.computeLuminance() < 0.5;
+
   static const _radius = [1.3, 2.4, 6.5];
   static const _speed = [0.2, 0.32, 0.5];
   static const _alpha = [0.5, 0.92, 0.6];
@@ -268,7 +270,10 @@ class _SnowPainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [color.withValues(alpha: 0.07 * fadeIn * fadeOut), color.withValues(alpha: 0)],
+        colors: [
+          (day ? const Color(0xFFB9CCDF) : color).withValues(alpha: (day ? 0.12 : 0.07) * fadeIn * fadeOut),
+          (day ? const Color(0xFFB9CCDF) : color).withValues(alpha: 0),
+        ],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height * 0.4));
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height * 0.4), glow);
     final xf = <RSTransform>[];
@@ -294,10 +299,10 @@ class _SnowPainter extends CustomPainter {
         translateY: y,
       ));
       rects.add(FlakeSprites.rect(r < 3.2 ? i % 3 : 3 + i % (FlakeSprites.count - 3)));
-      colors.add(color.withValues(alpha: color.a * a));
+      colors.add((day ? const Color(0xFFFFFFFF) : color).withValues(alpha: a));
     }
     if (xf.isNotEmpty) {
-      canvas.drawAtlas(FlakeSprites.atlas, xf, rects, colors, BlendMode.modulate, null, Paint()..filterQuality = FilterQuality.medium);
+      canvas.drawAtlas(day ? FlakeSprites.dayAtlas : FlakeSprites.atlas, xf, rects, colors, BlendMode.modulate, null, Paint()..filterQuality = FilterQuality.medium);
     }
   }
 

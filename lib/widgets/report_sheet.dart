@@ -40,8 +40,8 @@ class _ReportSheetState extends State<ReportSheet> {
   List<int> get _presets => _detailed ? const [7, 30, 90] : const [30, 90, 365];
 
   DateTimeRange get _used {
-    if (!_detailed || _range.duration.inDays < kReportDetailDays) return _range;
-    return DateTimeRange(start: _range.end.subtract(const Duration(days: kReportDetailDays - 1)), end: _range.end);
+    if (!_detailed || daysBetween(_range.start, _range.end) < kReportDetailDays) return _range;
+    return DateTimeRange(start: shiftDays(_range.end, 1 - kReportDetailDays), end: _range.end);
   }
 
   void _pickKind(ReportKind k) {
@@ -66,7 +66,7 @@ class _ReportSheetState extends State<ReportSheet> {
 
   static DateTimeRange _last(int days) {
     final end = todayDate();
-    return DateTimeRange(start: end.subtract(Duration(days: days - 1)), end: end);
+    return DateTimeRange(start: shiftDays(end, 1 - days), end: end);
   }
 
   String _presetLabel(int d) => switch (d) {

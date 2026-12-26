@@ -190,7 +190,7 @@ int? _repsMax(Map<Object?, Object?> map, int? low) {
   final explicit = _int(_value(map, _repMaxKeys));
   final raw = _value(map, _repKeys);
   final fromText = raw is String ? RegExp(r'(\d+)\s*(?:-|–|—|to|a)\s*(\d+)').firstMatch(raw)?.group(2) : null;
-  final max = explicit ?? (fromText == null ? null : int.parse(fromText));
+  final max = explicit ?? (fromText == null ? null : int.tryParse(fromText));
   return max != null && low != null && max > low ? max : null;
 }
 
@@ -213,7 +213,7 @@ int? _int(Object? v) {
   if (v is num) return v.round();
   if (v is String) {
     final m = RegExp(r'\d+').firstMatch(v);
-    return m == null ? null : int.parse(m.group(0)!);
+    return m == null ? null : int.tryParse(m.group(0)!);
   }
   return null;
 }
@@ -510,6 +510,7 @@ List<PlanRoutine> _parseCsv(String raw) {
       name,
       _int(cell(r, sets)),
       reps: _int(cell(r, reps)),
+      repsMax: _repsMax({'reps': cell(r, reps)}, _int(cell(r, reps))),
       weightKg: _weight(cell(r, weight), lb),
       restSec: _seconds(cell(r, rest)),
       sec: _seconds(cell(r, time)),

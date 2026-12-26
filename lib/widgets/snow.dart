@@ -7,36 +7,64 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+bool _day(BuildContext context) => Theme.of(context).brightness == Brightness.light;
+
 class FlakeSprites {
   FlakeSprites._();
 
   static const cell = 48.0;
   static const count = 8;
   static ui.Image? _atlas;
+  static ui.Image? _dayAtlas;
 
-  static ui.Image get atlas => _atlas ??= _build();
+  static ui.Image get atlas => _atlas ??= _build(false);
+
+  static ui.Image get dayAtlas => _dayAtlas ??= _build(true);
 
   static Rect rect(int i) => Rect.fromLTWH(i * cell, 0, cell, cell);
 
-  static ui.Image _build() {
+  static ui.Image _build(bool day) {
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);
+    if (day) {
+      _shapes(c, _shade);
+      _shapes(c, _glint);
+    } else {
+      _shapes(c, _blob);
+    }
+    return rec.endRecording().toImageSync((cell * count).round(), cell.round());
+  }
+
+  static void _shapes(Canvas c, void Function(Canvas, Offset, double, double) blob) {
     final r = math.Random(5);
     for (var i = 0; i < count; i++) {
       final o = Offset(i * cell + cell / 2, cell / 2);
       if (i < 3) {
-        _blob(c, o, cell * (0.2 + i * 0.03), 1);
+        blob(c, o, cell * (0.2 + i * 0.03), 1);
         continue;
       }
       final lobes = 3 + r.nextInt(4);
       for (var k = 0; k < lobes; k++) {
         final a = r.nextDouble() * math.pi * 2;
         final d = cell * (0.05 + r.nextDouble() * 0.11);
-        _blob(c, o + Offset(math.cos(a) * d, math.sin(a) * d), cell * (0.1 + r.nextDouble() * 0.09), 0.75 + r.nextDouble() * 0.25);
+        blob(c, o + Offset(math.cos(a) * d, math.sin(a) * d), cell * (0.1 + r.nextDouble() * 0.09), 0.75 + r.nextDouble() * 0.25);
       }
-      _blob(c, o, cell * 0.14, 1);
+      blob(c, o, cell * 0.14, 1);
     }
-    return rec.endRecording().toImageSync((cell * count).round(), cell.round());
+  }
+
+  static void _shade(Canvas c, Offset o, double radius, double a) => _puff(c, o, radius * 1.3, const Color(0xFF9FB3C8));
+
+  static void _glint(Canvas c, Offset o, double radius, double a) =>
+      _puff(c, o - const Offset(cell * 0.02, cell * 0.03), radius * 0.85, const Color(0xFFD3DFEB));
+
+  static void _puff(Canvas c, Offset o, double radius, Color tone) {
+    c.drawCircle(
+      o,
+      radius,
+      Paint()
+        ..shader = ui.Gradient.radial(o, radius, [tone, tone, tone.withValues(alpha: 0)], const [0, 0.5, 1]),
+    );
   }
 
   static void _blob(Canvas c, Offset o, double radius, double a) {
@@ -494,7 +522,7 @@ class SnowLayerState extends State<SnowLayer> with SingleTickerProviderStateMixi
   bool _listening = false;
 
   void _listen(bool on) {
-    if (on == _listening || kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (on == _listening || kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS)) return;
     _listening = on;
     if (on) {
       _shakes.setMethodCallHandler((call) async {
@@ -600,7 +628,7 @@ class SnowLayerState extends State<SnowLayer> with SingleTickerProviderStateMixi
       return RepaintBoundary(
         child: CustomPaint(
           size: Size.infinite,
-          painter: _SnowPainter(controller, widget.front),
+          painter: _SnowPainter(controller, widget.front, _day(context)),
         ),
       );
     });
@@ -632,14 +660,15 @@ class SnowSweeper extends StatelessWidget {
 }
 
 class _SnowPainter extends CustomPainter {
-  _SnowPainter(this.c, this.front) : super(repaint: c);
+  _SnowPainter(this.c, this.front, this.day) : super(repaint: c);
 
   final SnowController c;
   final bool front;
+  final bool day;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final atlas = FlakeSprites.atlas;
+    final atlas = day ? FlakeSprites.dayAtlas : FlakeSprites.atlas;
     final xf = <RSTransform>[];
     final rects = <Rect>[];
     final colors = <Color>[];
@@ -657,7 +686,7 @@ class _SnowPainter extends CustomPainter {
         translateY: f.y,
       ));
       rects.add(FlakeSprites.rect(f.sprite));
-      final a = switch (f.depth) { 0 => 0.5, 1 => 0.92, _ => 0.7 } * f.life.clamp(0.0, 1.0);
+      final a = switch (f.depth) { 0 => day ? 0.7 : 0.5, 1 => 0.92, _ => day ? 0.85 : 0.7 } * f.life.clamp(0.0, 1.0);
       colors.add(Color.fromRGBO(255, 255, 255, a));
     }
     if (xf.isNotEmpty) {
@@ -702,18 +731,18 @@ class _SnowPainter extends CustomPainter {
     }
     final bounds = Rect.fromLTRB(b.left, b.top - SnowController.maxPile - 2, b.right, b.top + 6);
     canvas.drawPath(
-      top.shift(const Offset(0, 1.2)),
+      top.shift(Offset(0, day ? -0.4 : 1.2)),
       Paint()
-        ..color = const Color(0x33000000)
+        ..color = day ? const Color(0x59485C72) : const Color(0x33000000)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.6),
     );
     canvas.drawPath(
       top,
       Paint()
-        ..shader = ui.Gradient.linear(bounds.topCenter, bounds.bottomCenter, const [
-          Color(0xFFFFFFFF),
-          Color(0xFFF3F6FA),
-          Color(0xFFC9D3DE),
+        ..shader = ui.Gradient.linear(bounds.topCenter, bounds.bottomCenter, [
+          day ? const Color(0xFFCBDAE8) : const Color(0xFFFFFFFF),
+          day ? const Color(0xFFEAF1F8) : const Color(0xFFF3F6FA),
+          day ? const Color(0xFFFFFFFF) : const Color(0xFFC9D3DE),
         ], const [0, 0.55, 1]),
     );
     final rim = Path();
@@ -734,12 +763,12 @@ class _SnowPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.8
-        ..color = const Color(0xCCFFFFFF),
+        ..color = day ? const Color(0xB3A6BACE) : const Color(0xCCFFFFFF),
     );
   }
 
   @override
-  bool shouldRepaint(_SnowPainter old) => false;
+  bool shouldRepaint(_SnowPainter old) => old.day != day;
 }
 
 class SnowCap extends StatefulWidget {
@@ -933,7 +962,7 @@ class _SnowCapState extends State<SnowCap> implements SnowCatcher, SnowShakable 
           Positioned.fill(
             child: IgnorePointer(
               child: RepaintBoundary(
-                child: CustomPaint(painter: _CapPainter(_h, _edge, _keep, _repaint)),
+                child: CustomPaint(painter: _CapPainter(_h, _edge, _keep, _day(context), _repaint)),
               ),
             ),
           ),
@@ -944,11 +973,12 @@ class _SnowCapState extends State<SnowCap> implements SnowCatcher, SnowShakable 
 }
 
 class _CapPainter extends CustomPainter {
-  _CapPainter(this.h, this.edge, this.keep, Listenable repaint) : super(repaint: repaint);
+  _CapPainter(this.h, this.edge, this.keep, this.day, Listenable repaint) : super(repaint: repaint);
 
   final List<double> h;
   final double Function(double) edge;
   final double Function(double) keep;
+  final bool day;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -983,18 +1013,18 @@ class _CapPainter extends CustomPainter {
     }
     if (open) close(start, h.length - 1);
     canvas.drawPath(
-      path.shift(const Offset(0, 1.4)),
+      path.shift(Offset(0, day ? -0.4 : 1.4)),
       Paint()
-        ..color = const Color(0x40000000)
+        ..color = day ? const Color(0x66485C72) : const Color(0x40000000)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2),
     );
     canvas.drawPath(
       path,
       Paint()
-        ..shader = ui.Gradient.linear(const Offset(0, -7), const Offset(0, 3), const [
-          Color(0xFFFFFFFF),
-          Color(0xFFF1F4F8),
-          Color(0xFFC4CED9),
+        ..shader = ui.Gradient.linear(const Offset(0, -7), const Offset(0, 3), [
+          day ? const Color(0xFFC3D4E4) : const Color(0xFFFFFFFF),
+          day ? const Color(0xFFEAF1F8) : const Color(0xFFF1F4F8),
+          day ? const Color(0xFFFFFFFF) : const Color(0xFFC4CED9),
         ], const [0, 0.5, 1]),
     );
   }

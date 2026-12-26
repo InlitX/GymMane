@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -89,11 +90,12 @@ class _SheetScrollState extends State<SheetScroll> {
 }
 
 class ScrollFade extends StatefulWidget {
-  const ScrollFade({super.key, required this.child, this.controller, this.fade = 36});
+  const ScrollFade({super.key, required this.child, this.controller, this.fade = 36, this.axis = Axis.vertical});
 
   final Widget child;
   final ScrollController? controller;
   final double fade;
+  final Axis axis;
 
   @override
   State<ScrollFade> createState() => _ScrollFadeState();
@@ -115,13 +117,18 @@ class _ScrollFadeState extends State<ScrollFade> {
   }
 
   void _measure(ScrollMetrics m) {
-    if (m.axis != Axis.vertical) return;
+    if (m.axis != widget.axis) return;
     final top = (m.pixels / widget.fade).clamp(0.0, 1.0);
     final bottom = ((m.maxScrollExtent - m.pixels) / widget.fade).clamp(0.0, 1.0);
     if ((top - _top).abs() < 0.01 && (bottom - _bottom).abs() < 0.01 && (bottom == 0) == (_bottom == 0)) return;
-    setState(() {
-      _top = top;
-      _bottom = bottom;
+    _top = top;
+    _bottom = bottom;
+    if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.persistentCallbacks) {
+      setState(() {});
+      return;
+    }
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
     });
   }
 
@@ -150,13 +157,15 @@ class _ScrollFadeState extends State<ScrollFade> {
       ),
     );
     if (_top == 0 && _bottom == 0) return body;
+    final across = widget.axis == Axis.horizontal;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return ShaderMask(
       blendMode: BlendMode.dstIn,
       shaderCallback: (rect) {
-        final edge = (widget.fade / math.max(rect.height, 1)).clamp(0.0, 0.5);
+        final edge = (widget.fade / math.max(across ? rect.width : rect.height, 1)).clamp(0.0, 0.5);
         return LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+          begin: !across ? Alignment.topCenter : rtl ? Alignment.centerRight : Alignment.centerLeft,
+          end: !across ? Alignment.bottomCenter : rtl ? Alignment.centerLeft : Alignment.centerRight,
           colors: [
             Colors.white.withValues(alpha: 1 - _top),
             Colors.white,
@@ -167,6 +176,47 @@ class _ScrollFadeState extends State<ScrollFade> {
         ).createShader(rect);
       },
       child: body,
+    );
+  }
+}
+
+class AddMark extends StatelessWidget {
+  const AddMark({super.key, this.on = false, this.count = 1});
+
+  final bool on;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        color: on ? gc.ember : Colors.transparent,
+        shape: BoxShape.circle,
+        border: Border.all(color: on ? gc.ember : gc.text.withValues(alpha: 0.18), width: 2),
+      ),
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 260),
+        transitionBuilder: (child, a) => ScaleTransition(
+          scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack),
+          child: child,
+        ),
+        child: KeyedSubtree(
+          key: ValueKey(on ? count : 0),
+          child: on && count > 1
+              ? Center(
+                  child: Text('$count',
+                      style: AppTheme.f(13, weight: FontWeight.w900, color: gc.onEmber, height: 1)),
+                )
+              : on
+                  ? SvgPathIcon(Ic.checkBold, size: 14, color: gc.onEmber)
+                  : Icon(PhosphorIconsRegular.plus, size: 15, color: gc.text),
+        ),
+      ),
     );
   }
 }
@@ -753,7 +803,7 @@ class ScreenHeader extends StatelessWidget {
     required this.title,
     required this.onBack,
     this.subtitle,
-    this.titleSize = 20,
+    this.titleSize = 22,
     this.titleSpacing = 2,
     this.actions = const [],
     this.badge,
@@ -873,6 +923,10 @@ class FitText extends StatelessWidget {
         child: Text(text, maxLines: 1, style: style),
       );
 }
+
+String firstUp(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
+String addLabel(String s) => sentenceCase(s.replaceFirst(RegExp(r'^\+\s*'), ''));
 
 String titleCase(String s) {
   if (s.isEmpty || s != s.toUpperCase()) return s;
@@ -1038,14 +1092,22 @@ class StepperControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    Widget btn(String glyph, VoidCallback onTap) => GestureDetector(
+    Widget btn(String glyph, VoidCallback onTap, Alignment side) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: Container(
-            width: btnSize,
-            height: btnSize,
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
-            alignment: Alignment.center,
-            child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+          child: SizedBox(
+            width: btnSize + gap,
+            height: btnSize < 28 ? btnSize : math.max(btnSize, 40),
+            child: Align(
+              alignment: side,
+              child: Container(
+                width: btnSize,
+                height: btnSize,
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
+                alignment: Alignment.center,
+                child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+              ),
+            ),
           ),
         );
     Widget label = Container(
@@ -1060,11 +1122,9 @@ class StepperControl extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          btn('–', onDec),
-          SizedBox(width: gap),
+          btn('–', onDec, Alignment.centerLeft),
           label,
-          SizedBox(width: gap),
-          btn('+', onInc),
+          btn('+', onInc, Alignment.centerRight),
         ],
       ),
     );
@@ -1163,7 +1223,7 @@ class SegToggle extends StatelessWidget {
                 child: AnimatedAlign(
                   duration: motion,
                   curve: Curves.easeOutCubic,
-                  alignment: Alignment(options.length < 2 ? 0 : -1 + 2 * picked / (options.length - 1), 0),
+                  alignment: AlignmentDirectional(options.length < 2 ? 0 : -1 + 2 * picked / (options.length - 1), 0),
                   child: FractionallySizedBox(
                     widthFactor: 1 / options.length,
                     heightFactor: 1,

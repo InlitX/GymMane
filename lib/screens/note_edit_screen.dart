@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -17,6 +18,15 @@ import '../widgets/note_kit.dart';
 import '../widgets/ui_kit.dart';
 
 const int _kNoteMaxLength = 3000;
+
+Future<void> leaveNoteEditor(BuildContext context) async {
+  if (fit.noteUnsaved?.call() ?? false) {
+    final ok = await askConfirm(context,
+        title: t.planDiscardTitle, body: t.planDiscardBody, confirmLabel: t.planDiscard, danger: true);
+    if (!ok || fit.route != 'note-edit') return;
+  }
+  fit.closeNoteEditor();
+}
 
 class NoteEditScreen extends StatefulWidget {
   const NoteEditScreen({super.key});
@@ -40,8 +50,31 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
 
   bool get _canSave => _text.text.trim().isNotEmpty;
 
+  bool _guard() => _unsaved;
+
+  bool get _unsaved {
+    if (_saved) return false;
+    final note = _note;
+    if (note == null) return _canSave || _media.isNotEmpty || _links.isNotEmpty;
+    return _text.text.trim() != note.text.trim() ||
+        _kind != note.kind ||
+        _date != note.date ||
+        _exerciseId != note.exerciseId ||
+        _pinned != note.pinned ||
+        _folder != note.folder ||
+        !listEquals(_media, note.media) ||
+        !listEquals(_links, note.links);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    fit.noteUnsaved = _guard;
+  }
+
   @override
   void dispose() {
+    if (fit.noteUnsaved == _guard) fit.noteUnsaved = null;
     for (final name in _added) {
       if (!_saved || !_media.contains(name)) MediaStore.delete(name);
     }
@@ -67,11 +100,13 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
   }
 
   Future<void> _pickDate() async {
+    final first = DateTime(2015);
+    final last = DateTime.now().add(const Duration(days: 365));
     final picked = await showDatePicker(
       context: context,
       initialDate: _date,
-      firstDate: DateTime(2015),
-      lastDate: DateTime.now().add(const Duration(days: 365)),
+      firstDate: _date.isBefore(first) ? _date : first,
+      lastDate: _date.isAfter(last) ? _date : last,
     );
     if (picked != null) setState(() => _date = picked);
   }
@@ -84,8 +119,12 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
         if (path == null) continue;
         final saved = await fit.importNoteMedia(path);
         if (saved == null) continue;
+        if (!mounted) {
+          MediaStore.delete(saved);
+          return;
+        }
         _added.add(saved);
-        if (mounted) setState(() => _media.add(saved));
+        setState(() => _media.add(saved));
       }
     } catch (_) {}
   }
@@ -134,7 +173,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               child: ScreenHeader(
                 title: _note == null ? t.newNote : t.editNote,
-                onBack: fit.closeNoteEditor,
+                onBack: () => leaveNoteEditor(context),
                 actions: [
                   if (_note != null)
                     RoundAction(
@@ -258,7 +297,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
                   PrimaryButton(
                     label: t.save,
                     onTap: _save,
-                    bg: _canSave ? gc.ember : gc.mutedFill,
+                    bg: _canSave ? gc.ember : gc.bgRaised2,
                     fg: _canSave ? gc.onEmber : gc.textTertiary,
                   ),
                 ],
@@ -277,9 +316,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
 
   Widget _label(GymColors gc, String text) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: Text(text,
-            style: AppTheme.f(11,
-                weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        child: SectionLabel(text),
       );
 
   Widget _row(
@@ -299,17 +336,21 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
           height: 54,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
+            child: LayoutBuilder(builder: (context, box) {
+              final name = Text(sentenceCase(label),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text));
+              return Row(
               children: [
                 Icon(icon, size: 19, color: gc.textSecondary),
                 const SizedBox(width: 14),
-                Flexible(
-                  child: Text(sentenceCase(label),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text)),
-                ),
+                if (value.isEmpty)
+                  Expanded(child: name)
+                else
+                  ConstrainedBox(constraints: BoxConstraints(maxWidth: box.maxWidth * 0.5), child: name),
                 const SizedBox(width: 12),
+                if (value.isNotEmpty)
                 Expanded(
                   child: shrink
                       ? FittedBox(
@@ -323,14 +364,15 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
                       : Text(value,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.right,
+                          textAlign: TextAlign.end,
                           style: AppTheme.f(13,
                               weight: FontWeight.w600, color: muted ? gc.textTertiary : gc.textSecondary)),
                 ),
                 const SizedBox(width: 6),
                 trailing ?? Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
               ],
-            ),
+              );
+            }),
           ),
         ),
       );

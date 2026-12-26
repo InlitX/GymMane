@@ -104,7 +104,7 @@ class _AwardsScreenState extends State<AwardsScreen> {
                     style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
               ]),
             ),
-            Text('${total == 0 ? 0 : (won * 100 / total).round()} %',
+            Text('${total == 0 ? 0 : (won * 100 / total).round()}\u00A0%',
                 style: AppTheme.f(15, weight: FontWeight.w800, color: gc.accent)),
           ],
         ),

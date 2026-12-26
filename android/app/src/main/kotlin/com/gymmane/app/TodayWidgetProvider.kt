@@ -5,7 +5,9 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.widget.RemoteViews
 
-class TodayWidgetProvider : DayWidgetProvider() {
+open class TodayWidgetProvider : DayWidgetProvider() {
+    protected open val mini = false
+
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
@@ -21,7 +23,13 @@ class TodayWidgetProvider : DayWidgetProvider() {
             week.getOrNull(weekdayIndex(now)) == '1' -> "today_plan_img"
             else -> "today_rest_img"
         }
-        val shown = if (widgetData.getString(key, null) == null) "today_img" else key
+        val plain = when (key) {
+            "today_img" -> "today_mini_img"
+            "today_next_img" -> "today_plan_img"
+            else -> key
+        }
+        val wanted = if (mini) plain else key
+        val shown = if (widgetData.getString(wanted, null) == null) "today_img" else wanted
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_today).apply {
                 bindThemedImage(context, widgetData, shown, R.drawable.preview_today)
@@ -31,4 +39,8 @@ class TodayWidgetProvider : DayWidgetProvider() {
         }
         scheduleNewDay(context)
     }
+}
+
+class TodayMiniWidgetProvider : TodayWidgetProvider() {
+    override val mini = true
 }

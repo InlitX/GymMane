@@ -922,7 +922,7 @@
   "manualStartTime": "زمان شروع",
   "manualDuration": "مدت",
   "manualDurationUnset": "افزودن مدت",
-  "stravaRow": "خروجی به Strava (بتا)",
+  "stravaRow": "خروجی به Strava",
   "stravaBeta": "بتا",
   "stravaIntro": "یک تمرین انتخاب کنید تا به Strava ببرید. یک فایل ‎.fit‎ دریافت می‌کنید: آن را در مرورگر از strava.com/upload/select بارگذاری کنید تا به‌صورت «تمرین با وزنه» همراه با ست‌هایتان نمایش داده شود.",
   "stravaEmpty": "هنوز تمرینی برای خروجی نیست.",

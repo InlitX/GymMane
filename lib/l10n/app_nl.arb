@@ -922,7 +922,7 @@
   "manualStartTime": "Starttijd",
   "manualDuration": "Duur",
   "manualDurationUnset": "Duur invullen",
-  "stravaRow": "Exporteren naar Strava (bèta)",
+  "stravaRow": "Exporteren naar Strava",
   "stravaBeta": "BÈTA",
   "stravaIntro": "Kies een training voor Strava. Je krijgt een .fit-bestand: upload het in een browser op strava.com/upload/select en het verschijnt als krachttraining met je sets.",
   "stravaEmpty": "Nog geen trainingen om te exporteren.",

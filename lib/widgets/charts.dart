@@ -623,7 +623,7 @@ class SplitBars extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(e.name, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: gc.text)),
-              Text('${e.pct}%', style: TextStyle(fontSize: 13, color: gc.textSecondary)),
+              Text('${e.pct}\u00A0%', style: TextStyle(fontSize: 13, color: gc.textSecondary)),
             ],
           ),
           const SizedBox(height: 5),

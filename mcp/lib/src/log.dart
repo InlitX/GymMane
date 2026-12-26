@@ -109,13 +109,18 @@ class TrainingLog {
 
   DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
+  DateTime _back(DateTime d, int days) => DateTime(d.year, d.month, d.day - days);
+
+  int _daysAgo(DateTime d) =>
+      DateTime.utc(now.year, now.month, now.day).difference(DateTime.utc(d.year, d.month, d.day)).inDays;
+
   DateTime weekOf(DateTime d) {
     final day = _day(d);
-    return day.subtract(Duration(days: (day.weekday - weekStart + 7) % 7));
+    return _back(day, (day.weekday - weekStart + 7) % 7);
   }
 
   List<Workout> since(int days) {
-    final from = _day(now).subtract(Duration(days: days - 1));
+    final from = _back(now, days - 1);
     return [for (final w in workouts) if (!w.date.isBefore(from)) w];
   }
 
@@ -127,10 +132,10 @@ class TrainingLog {
       counts[k] = (counts[k] ?? 0) + 1;
     }
     var streak = 0;
-    if ((counts[week] ?? 0) < weeklyGoal) week = week.subtract(const Duration(days: 7));
+    if ((counts[week] ?? 0) < weeklyGoal) week = _back(week, 7);
     while ((counts[week] ?? 0) >= weeklyGoal) {
       streak++;
-      week = week.subtract(const Duration(days: 7));
+      week = _back(week, 7);
     }
     return streak;
   }
@@ -159,7 +164,7 @@ class TrainingLog {
     out.writeln('Weeks in a row reaching the goal: $goalStreak');
     if (workouts.isNotEmpty) {
       final last = workouts.first;
-      final ago = _day(now).difference(_day(last.date)).inDays;
+      final ago = _daysAgo(last.date);
       out.writeln('Last workout: ${_date(last.date)} (${ago == 0 ? 'today' : ago == 1 ? 'yesterday' : '$ago days ago'})'
           '${last.name == null ? '' : ' · ${last.name}'}');
     }
@@ -266,11 +271,11 @@ class TrainingLog {
   }
 
   String weeks({int count = 8}) {
-    final first = weekOf(now).subtract(Duration(days: 7 * (count - 1)));
+    final first = _back(weekOf(now), 7 * (count - 1));
     final rows = <String>[];
     for (var i = count - 1; i >= 0; i--) {
-      final start = first.add(Duration(days: 7 * i));
-      final end = start.add(const Duration(days: 7));
+      final start = _back(first, -7 * i);
+      final end = _back(start, -7);
       final inWeek = [for (final w in workouts) if (!w.date.isBefore(start) && w.date.isBefore(end)) w];
       final muscles = <String, int>{};
       for (final w in inWeek) {
@@ -293,7 +298,7 @@ class TrainingLog {
   }
 
   String bodyWeight({int days = 90}) {
-    final from = _day(now).subtract(Duration(days: days - 1));
+    final from = _back(now, days - 1);
     final picked = [for (final e in weights) if (!e.$1.isBefore(from)) e];
     if (picked.isEmpty) return 'No body weight logged in the last $days days.';
     final change = picked.last.$2 - picked.first.$2;

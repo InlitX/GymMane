@@ -275,11 +275,13 @@ mixin NotesState on FitCore, LibraryState {
     final existing = noteById(id);
     editingNoteId = existing?.id;
     noteDraftExercise = existing?.exerciseId ?? exerciseId;
-    noteDraftDate = existing?.date ?? _dayKey(date ?? DateTime.now());
+    noteDraftDate = existing?.date ?? _dayKey(date ?? todayDate());
     noteDraftKind = existing?.kind ?? kind ?? NoteKind.note;
     noteDraftFolder = existing?.folder ?? noteFolderScope;
     pushRoute('note-edit');
   }
+
+  bool Function()? noteUnsaved;
 
   void closeNoteEditor() {
     editingNoteId = null;

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
+import 'package:gymmane/models/live_session.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -80,6 +81,24 @@ void main() {
   });
 
   group('picking a finished workout back up', () {
+    test('terminar sin ninguna serie marcada deja el entreno guardado como estaba', () {
+      final s = LoggedSession(DateTime.now(), 1800, [
+        LoggedExercise('squat', 'Squat', 'quads', [LoggedSet(8, 100)]),
+      ]);
+      fit.sessions
+        ..clear()
+        ..add(s);
+      fit.resumeLoggedSession(s);
+      fit.session!.exercises.single.sets.single.done = false;
+      fit.finishSession();
+      expect(fit.sessions, [s]);
+      fit.continueSession();
+      expect(fit.sessions, isEmpty);
+      fit.finishSession();
+      fit.saveAndExit();
+      expect(fit.sessions, [s]);
+    });
+
     test('it becomes the live session again with its sets already ticked', () {
       final s = log();
       fit.resumeLoggedSession(s);
@@ -128,6 +147,42 @@ void main() {
       fit.resumeLoggedSession(s);
       expect(identical(fit.session, live), true);
       expect(fit.sessions.single, s);
+    });
+
+    test('no pierde la descarga, el pulso ni las calorías', () {
+      fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 2)), 1800, [
+        LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(8, 80)], incline: 2, kcal: 120),
+      ], deload: true, hrAvg: 120, hrMax: 160));
+      fit.resumeLoggedSession(fit.sessions.single);
+      fit.finishSession();
+      final again = fit.sessions.single;
+      expect(again.deload, isTrue);
+      expect((again.hrAvg, again.hrMax), (120, 160));
+      expect((again.exercises.single.kcal, again.exercises.single.incline), (120, 2));
+    });
+
+    test('descartarlo devuelve el que estaba guardado', () {
+      final s = log(daysAgo: 2);
+      fit.resumeLoggedSession(s);
+      fit.addSet(0);
+      fit.discardSession();
+      expect(fit.sessions.single, same(s));
+      expect(s.exercises.single.sets.length, 2);
+    });
+
+    test('también si la app se cerró por el medio', () {
+      final s = log(daysAgo: 2);
+      fit.resumeLoggedSession(s);
+      final live = WorkoutSession.fromJson(fit.session!.toJson());
+      expect(live.reopened!.toJson(), s.toJson());
+      fit.session = live;
+      fit.discardSession();
+      expect(fit.sessions.single.date, s.date);
+    });
+
+    test('una hora y cuarto se escribe igual al acabar que durante el entreno', () {
+      fit.session = WorkoutSession()..summaryDuration = 4530;
+      expect(fit.summaryDurationLabel, '1:15:30');
     });
   });
   group('#540 #539 #507 history fixes', () {

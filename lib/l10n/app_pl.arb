@@ -922,7 +922,7 @@
   "manualStartTime": "Godzina rozpoczęcia",
   "manualDuration": "Czas trwania",
   "manualDurationUnset": "Dodaj czas trwania",
-  "stravaRow": "Eksport do Stravy (beta)",
+  "stravaRow": "Eksport do Stravy",
   "stravaBeta": "BETA",
   "stravaIntro": "Wybierz trening do Stravy. Dostaniesz plik .fit: prześlij go w przeglądarce na strava.com/upload/select, a pojawi się jako trening siłowy z seriami.",
   "stravaEmpty": "Brak treningów do eksportu.",

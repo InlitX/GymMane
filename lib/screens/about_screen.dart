@@ -16,7 +16,7 @@ const _kAuthor = 'InlitX';
 const _kAuthorUrl = 'https://github.com/InlitX';
 const _kRepoUrl = 'https://github.com/InlitX/GymMane';
 const _kKofiUrl = 'https://ko-fi.com/inlitx';
-const _kMail = 'inlitxx@gmail.com';
+const _kMail = 'InlitX@proton.me';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key, this.embedded = false});
@@ -43,8 +43,6 @@ class AboutScreen extends StatelessWidget {
             ScreenHeader(
               title: t.about,
               onBack: fit.backFromAbout,
-              titleSize: 18,
-              titleSpacing: 1,
             ),
             const SizedBox(height: 18),
             ..._content(gc),

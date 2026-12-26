@@ -44,27 +44,10 @@ class PlacesScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                 ],
                 const SizedBox(height: 4),
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
+                GhostButton(
+                  label: t.placeNew,
+                  icon: PhosphorIconsBold.plus,
                   onTap: () => _rename(context, null),
-                  child: Container(
-                    height: 50,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: gc.border),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(PhosphorIconsRegular.plus, size: 16, color: gc.ember),
-                        const SizedBox(width: 8),
-                        Text(t.placeNew,
-                            style: AppTheme.d(13,
-                                weight: FontWeight.w600, color: gc.text, letterSpacing: 1)),
-                      ],
-                    ),
-                  ),
                 ),
               ],
             )),
@@ -268,7 +251,12 @@ class PlacesScreen extends StatelessWidget {
                     style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text)),
               ),
               const SizedBox(width: 8),
-              Text(value, style: AppTheme.s(12, color: gc.textSecondary)),
+              Flexible(
+                child: Text(value,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.s(12, color: gc.textSecondary)),
+              ),
               const SizedBox(width: 6),
               Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
             ],
@@ -457,13 +445,7 @@ void showPlatesSheet(BuildContext context, GymPlace place) {
               children: [
                 const SheetHandle(),
                 const SizedBox(height: 18),
-                Text(t.placePlates,
-                    textAlign: TextAlign.center,
-                    style: AppTheme.d(14, weight: FontWeight.w700, color: gc.text, letterSpacing: 2)),
-                const SizedBox(height: 4),
-                Text(current.name,
-                    textAlign: TextAlign.center,
-                    style: AppTheme.s(12.5, color: gc.textSecondary)),
+                SheetTitle(titleCase(t.placePlates), subtitle: current.name),
                 const SizedBox(height: 20),
                 ToolRow(
                   label: t.barWeight,
@@ -483,9 +465,12 @@ void showPlatesSheet(BuildContext context, GymPlace place) {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(t.platePairs,
-                        style: AppTheme.s(10,
-                            weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 4),
+                        child: SectionLabel(t.platePairs),
+                      ),
+                    ),
                     if (current.plates.isNotEmpty)
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
@@ -496,7 +481,7 @@ void showPlatesSheet(BuildContext context, GymPlace place) {
                   ],
                 ),
                 const SizedBox(height: 10),
-                for (final size in fit.plateSizes) ...[
+                for (final size in fit.plateSizesAt(current)) ...[
                   _plateRow(gc, place.id, current, size, setSheet),
                   const SizedBox(height: 8),
                 ],

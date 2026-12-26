@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/models/live_session.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -221,7 +222,7 @@ void main() {
     final logged = fit.sessions.single.exercises.single;
     expect(logged.sets.first.note, 'Grip slipped');
     expect(fit.lastSetNotes(id), [(1, 'Grip slipped')]);
-    expect(fit.previousSet(id, 0)?.note, 'Grip slipped');
+    expect(fit.lastSetsFor(id).first.note, 'Grip slipped');
   });
 
   test('a blank note is not kept and a long one is cut', () {
@@ -239,5 +240,42 @@ void main() {
     final set = LoggedSet(8, 60, note: 'agarre cerrado');
     expect(LoggedSet.fromJson(set.toJson()).note, 'agarre cerrado');
     expect(LoggedSet.fromJson(LoggedSet(8, 60).toJson()).note, isEmpty);
+  });
+
+  group('lo de la última vez', () {
+    final id = fit.matchExerciseByName('Barbell Bench Press')!.id;
+
+    LoggedExercise logged(List<LoggedSet> sets) => LoggedExercise(id, 'Bench', 'chest', sets);
+
+    void before(List<LoggedExercise> exercises) =>
+        fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 2)), 1800, exercises));
+
+    void start(List<List<SessionSet>> blocks) =>
+        fit.session = WorkoutSession()..exercises = [for (final b in blocks) SessionExercise(id, 'Bench', 'chest', b)];
+
+    tearDown(() => fit.session = null);
+
+    test('el segundo bloque copia el segundo bloque', () {
+      before([
+        logged([LoggedSet(5, 100)]),
+        logged([LoggedSet(12, 60)]),
+      ]);
+      start([
+        [SessionSet(1, 1, false)],
+        [SessionSet(1, 1, false)],
+      ]);
+      fit.copyPreviousSet(1, 0);
+      expect(fit.session!.exercises[1].sets.first.weight, 60);
+    });
+
+    test('con otro número de calentamientos la serie de trabajo mira a la de trabajo', () {
+      before([
+        logged([LoggedSet(10, 40, kind: SetKind.warmup), LoggedSet(5, 100), LoggedSet(4, 102.5)]),
+      ]);
+      start([
+        [SessionSet(5, 100, false), SessionSet(5, 100, false), SessionSet(5, 100, false)],
+      ]);
+      expect([for (var i = 0; i < 3; i++) fit.previousFor(0, i)?.weight], [100, 102.5, null]);
+    });
   });
 }

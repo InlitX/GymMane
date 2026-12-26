@@ -53,13 +53,13 @@ class CircuitSection extends StatelessWidget {
           onTap: () => showCircuitEditor(context),
           child: Container(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
             child: Row(children: [
               Container(
                 width: 40,
                 height: 40,
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(13)),
-                child: Icon(PhosphorIconsRegular.timer, size: 19, color: gc.accent),
+                decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
+                child: Icon(PhosphorIconsRegular.timer, size: 19, color: gc.text),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -69,7 +69,7 @@ class CircuitSection extends StatelessWidget {
                   Text(t.circuitsHint, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
                 ]),
               ),
-              Icon(PhosphorIconsBold.plus, size: 15, color: gc.textTertiary),
+              const AddMark(),
             ]),
           ),
         )

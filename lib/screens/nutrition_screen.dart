@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show SliverConstraints, SliverGridLayout;
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -426,7 +427,7 @@ class _WeekStripState extends State<_WeekStrip> {
 
   DateTime _startOf(DateTime day) => shiftDays(day, -((day.weekday - fit.weekStartDay + 7) % 7));
 
-  int _pageOf(DateTime day) => _back + _startOf(day).difference(_startOf(_today)).inDays ~/ 7;
+  int _pageOf(DateTime day) => _back + daysBetween(_startOf(_today), _startOf(day)) ~/ 7;
 
   DateTime _weekAt(int page) => shiftDays(_startOf(_today), (page - _back) * 7);
 
@@ -585,10 +586,11 @@ Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFa
     child: Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.88),
       height: heightFactor > 0 ? MediaQuery.of(context).size.height * heightFactor : null,
-      padding: EdgeInsets.only(top: pad.top, bottom: pad.bottom),
+      padding: EdgeInsets.only(top: pad.top),
       decoration: sheetDecoration(gc),
       child: SheetScroll(
-        padding: EdgeInsets.only(left: pad.left, right: pad.right),
+        fade: 44,
+        padding: EdgeInsets.only(left: pad.left, right: pad.right, bottom: pad.bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -601,19 +603,24 @@ Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFa
 
 Widget _sheetSlivers(BuildContext context, List<Widget> slivers, {double heightFactor = 0}) {
   final gc = context.gc;
+  final pad = sheetPad(context, bottom: 18);
   return Padding(
     padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
     child: Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.88),
       height: heightFactor > 0 ? MediaQuery.of(context).size.height * heightFactor : null,
-      padding: sheetPad(context, bottom: 18),
+      padding: EdgeInsets.fromLTRB(pad.left, pad.top, pad.right, 0),
       decoration: sheetDecoration(gc),
-      child: CustomScrollView(
+      child: ScrollFade(
+        fade: 44,
+        child: CustomScrollView(
         shrinkWrap: heightFactor <= 0,
         slivers: [
           const SliverToBoxAdapter(child: Column(children: [SheetHandle(), SizedBox(height: 16)])),
           for (final s in slivers) s is SliverGrid || s is SliverList ? s : SliverToBoxAdapter(child: s),
+          SliverToBoxAdapter(child: SizedBox(height: pad.bottom)),
         ],
+      ),
       ),
     ),
   );

@@ -94,9 +94,10 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         children: [
           Positioned.fill(
             child: CustomScrollView(
+              clipBehavior: Clip.none,
               slivers: [
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
                   sliver: SliverToBoxAdapter(child: _header(gc, routine.exerciseIds.length)),
                 ),
                 SliverPadding(
@@ -144,8 +145,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                       decoration: BoxDecoration(
                         color: gc.bgRaised2,
                         borderRadius: BorderRadius.circular(100),
-                        border: Border.all(color: gc.textTertiary.withValues(alpha: 0.45), width: 1.2),
-                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.28), blurRadius: 14, offset: const Offset(0, 4))],
+                        border: Border.all(color: gc.textTertiary.withValues(alpha: fit.dark ? 0.45 : 0.25), width: 1.2),
+                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: fit.dark ? 0.28 : 0.1), blurRadius: 14, offset: const Offset(0, 4))],
                       ),
                       child: Text(titleCase(t.save), style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text)),
                     ),
@@ -237,7 +238,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                 scale: 0.85,
                 onTap: () => _shareIntro(routine),
                 child: Padding(
-                  padding: const EdgeInsets.all(6),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
                   child: Icon(PhosphorIconsRegular.shareNetwork, size: 19, color: gc.textTertiary),
                 ),
               ),
@@ -250,22 +251,26 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               scale: 0.85,
               onTap: () => fit.openRoutine(fit.duplicateRoutine(_id)),
               child: Padding(
-                padding: const EdgeInsets.all(6),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
                 child: Icon(PhosphorIconsRegular.copySimple, size: 19, color: gc.textTertiary),
               ),
             ),
           ),
           const SizedBox(width: 4),
-          Pressable(
-            scale: 0.85,
-            onTap: _confirmDelete,
-            child: Padding(
-              padding: const EdgeInsets.all(6),
-              child: Icon(PhosphorIconsRegular.trash, size: 20, color: gc.textTertiary),
+          Semantics(
+            button: true,
+            label: t.deleteRoutine,
+            child: Pressable(
+              scale: 0.85,
+              onTap: _confirmDelete,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+                child: Icon(PhosphorIconsRegular.trash, size: 19, color: gc.textTertiary),
+              ),
             ),
           ),
         ]),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         _colors(gc, routine),
         const SizedBox(height: 22),
         _label(gc, t.schedule),
@@ -306,11 +311,14 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         const SizedBox(height: 12),
         if (routine.exerciseIds.isEmpty)
           Padding(
-            padding: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
             child: Text(t.addFromList, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textTertiary)),
           )
         else ...[
-          Text(t.setsPlannedHint, style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4),
+            child: Text(t.setsPlannedHint, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+          ),
           const SizedBox(height: 8),
         ],
       ],
@@ -463,15 +471,15 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         ),
       );
 
-  String _planLine(List<PlannedSet> plan) {
+  String _planLine(String exId, List<PlannedSet> plan) {
     final warm = plan.where((p) => p.kind == SetKind.warmup).length;
     final work = plan.where((p) => p.kind != SetKind.warmup).toList();
     String one(PlannedSet p) {
       final load = [
-        if (p.km != null) fit.distanceValue(p.km!),
+        if (p.km != null) fit.distanceLabelFor(exId, p.km!),
         if (p.sec != null) durationLabel(p.sec!),
         if (p.reps != null) p.repsLabel!,
-        if (p.weightKg != null) fit.weightValue(p.weightKg!),
+        if (p.weightKg != null) fit.weightValueFor(exId, p.weightKg!),
       ].join(' × ');
       final tag = setKindTag(p.kind);
       return [if (tag.isNotEmpty) tag, if (load.isNotEmpty) load].join(' ');
@@ -482,12 +490,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       for (final p in work.take(4)) one(p),
       if (work.length > 4) '…',
     ].where((s) => s.trim().isNotEmpty).toList();
-    final unit = plan.any((p) => p.weightKg != null)
-        ? fit.units
-        : plan.any((p) => p.km != null)
-            ? fit.distanceUnit
-            : '';
-    return unit.isEmpty ? parts.join(' · ') : '${parts.join(' · ')} $unit';
+    final line = parts.join(' · ');
+    return plan.any((p) => p.weightKg != null) ? '$line ${fit.unitsFor(exId)}' : line;
   }
 
   void _arrange(Routine routine) {
@@ -624,7 +628,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         onDismissed: (_) => _remove(slot, ex),
         background: Container(
           margin: EdgeInsets.only(bottom: linksNext ? 4 : 0),
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           padding: const EdgeInsetsDirectional.only(end: 22),
           decoration: BoxDecoration(color: gc.warn.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(18)),
           child: Icon(PhosphorIconsFill.trash, size: 20, color: gc.warn),
@@ -734,7 +738,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               ),
               if (plan.isNotEmpty) ...[
                 const SizedBox(height: 3),
-                Text(_planLine(plan),
+                Text(_planLine(ex.id, plan),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary)),
@@ -762,7 +766,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                 }
                 fit.toggleChain(_id, slot);
                 showNotchToast(context, t.superset,
-                    subtitle: t.supersetHint, icon: PhosphorIconsFill.link, accent: gc.brass);
+                    subtitle: t.supersetHint, icon: PhosphorIconsBold.link, accent: gc.brass);
               },
               child: SizedBox(
                 width: 38,
@@ -778,7 +782,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                       jumps
                           ? PhosphorIconsFill.arrowsClockwise
                           : chained
-                              ? PhosphorIconsFill.link
+                              ? PhosphorIconsBold.link
                               : PhosphorIconsRegular.link,
                       key: ValueKey(jumps ? 2 : chained ? 1 : 0),
                       size: 17,
@@ -845,35 +849,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               ],
             ),
           ),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            width: 30,
-            height: 30,
-            decoration: BoxDecoration(
-              color: inRoutine ? gc.ember : Colors.transparent,
-              shape: BoxShape.circle,
-              border: Border.all(color: inRoutine ? gc.ember : gc.border, width: 2),
-            ),
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 260),
-              transitionBuilder: (child, a) => ScaleTransition(
-                scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack),
-                child: child,
-              ),
-              child: KeyedSubtree(
-                key: ValueKey(times),
-                child: times > 1
-                    ? Center(
-                        child: Text('$times',
-                            style: AppTheme.f(13, weight: FontWeight.w900, color: gc.onEmber, height: 1)),
-                      )
-                    : inRoutine
-                        ? SvgPathIcon(Ic.checkBold, size: 14, color: gc.onEmber)
-                        : Icon(PhosphorIconsRegular.plus, size: 15, color: gc.textSecondary),
-              ),
-            ),
-          ),
+          const SizedBox(width: 10),
+          AddMark(on: inRoutine, count: times),
         ]),
       ),
     );
@@ -960,16 +937,16 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                     ),
                   ],
                   const SizedBox(height: 16),
-                  _planHeader(gc, mode, repsOnly),
+                  _planHeader(gc, ex.id, mode, repsOnly),
                   const SizedBox(height: 8),
                   for (var i = 0; i < plan.length; i++)
-                    _planRow(sheet, gc, plan, i, plan[i].kind == SetKind.warmup ? 0 : ++working, mode,
+                    _planRow(sheet, gc, plan, i, plan[i].kind == SetKind.warmup ? 0 : ++working, ex.id, mode,
                         repsOnly, edit, save),
                   const SizedBox(height: 8),
                   Row(children: [
                     Expanded(
                       child: GhostButton(
-                        label: t.addSet.replaceFirst(RegExp(r'^\+\s*'), ''),
+                        label: addLabel(t.addSet),
                         icon: PhosphorIconsRegular.plus,
                         onTap: () => save([
                           ...plan,
@@ -1284,11 +1261,11 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     );
   }
 
-  Widget _planHeader(GymColors gc, String mode, bool repsOnly) {
+  Widget _planHeader(GymColors gc, String exId, String mode, bool repsOnly) {
     final labels = switch (mode) {
-      'cardio' => [t.distanceCol(fit.distanceUnit.toUpperCase()), t.timeCol],
-      'time' => [t.timeCol, if (!repsOnly) t.weightCol(fit.units.toUpperCase())],
-      _ => [t.repsCol, if (!repsOnly) t.weightCol(fit.units.toUpperCase())],
+      'cardio' => [t.distanceCol(fit.distanceUnitFor(exId).toUpperCase()), t.timeCol],
+      'time' => [t.timeCol, if (!repsOnly) t.weightCol(fit.unitsFor(exId).toUpperCase())],
+      _ => [t.repsCol, if (!repsOnly) t.weightCol(fit.unitsFor(exId).toUpperCase())],
     };
     final style = AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4);
     return Row(children: [
@@ -1312,6 +1289,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     List<PlannedSet> plan,
     int i,
     int number,
+    String exId,
     String mode,
     bool repsOnly,
     void Function(int, PlannedSet) edit,
@@ -1355,23 +1333,23 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     }
 
     final weight = cell(
-      p.weightKg == null ? auto : fit.weightValue(p.weightKg!),
+      p.weightKg == null ? auto : fit.weightValueFor(exId, p.weightKg!),
       () {
-        final shown = p.weightKg == null ? 0.0 : fit.toDisplayWeight(p.weightKg!) - fit.weightStep;
-        edit(i, shown <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(shown)));
+        final shown = p.weightKg == null ? 0.0 : fit.toShownFor(exId, p.weightKg!) - fit.weightStepFor(exId);
+        edit(i, shown <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromShownFor(exId, shown)));
       },
       () {
-        final shown = p.weightKg == null ? fit.weightStep * 8 : fit.toDisplayWeight(p.weightKg!) + fit.weightStep;
-        edit(i, p.copyWith(weightKg: fit.fromDisplayWeight(shown)));
+        final shown = p.weightKg == null ? fit.weightStepFor(exId) * 8 : fit.toShownFor(exId, p.weightKg!) + fit.weightStepFor(exId);
+        edit(i, p.copyWith(weightKg: fit.fromShownFor(exId, shown)));
       },
       () => ask(
-          t.weightTitle(fit.units.toUpperCase()),
-          p.weightKg == null ? (fit.isLb ? 45 : 20) : fit.toDisplayWeight(p.weightKg!),
-          fit.isLb ? 1540 : 700,
-          fit.rulerStep,
+          t.weightTitle(fit.unitsFor(exId).toUpperCase()),
+          p.weightKg == null ? (fit.isLbFor(exId) ? 45 : 20) : fit.toShownFor(exId, p.weightKg!),
+          fit.isLbFor(exId) ? 1540 : 700,
+          fit.rulerStepFor(exId),
           10,
-          fit.units,
-          (v) => edit(i, v <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(v))),
+          fit.unitsFor(exId),
+          (v) => edit(i, v <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromShownFor(exId, v))),
           typedDecimals: true),
     );
     void shiftReps(int by) {
@@ -1434,11 +1412,11 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               format: (v) => clockLabel(v.round())),
     );
     final distance = cell(
-      p.km == null ? auto : fit.distanceValue(p.km!),
-      () => edit(i, p.copyWith(km: fit.fromDisplayKm((fit.toDisplayKm(p.km ?? 0) - 0.5).clamp(0, 1000)))),
-      () => edit(i, p.copyWith(km: fit.fromDisplayKm(fit.toDisplayKm(p.km ?? 0) + 0.5))),
-      () => ask(t.distanceTitle(fit.distanceUnit), fit.toDisplayKm(p.km ?? 5), 100, 0.1, 10, fit.distanceUnit,
-          (v) => edit(i, p.copyWith(km: fit.fromDisplayKm(v)))),
+      p.km == null ? auto : fit.distanceValueFor(exId, p.km!),
+      () => edit(i, p.copyWith(km: fit.fromDisplayKmFor(exId, (fit.toDisplayKmFor(exId, p.km ?? 0) - 0.5).clamp(0, 1000)))),
+      () => edit(i, p.copyWith(km: fit.fromDisplayKmFor(exId, fit.toDisplayKmFor(exId, p.km ?? 0) + 0.5))),
+      () => ask(t.distanceTitle(fit.distanceUnitFor(exId)), fit.toDisplayKmFor(exId, p.km ?? 5), 100, 0.1, 10, fit.distanceUnitFor(exId),
+          (v) => edit(i, p.copyWith(km: fit.fromDisplayKmFor(exId, v)))),
     );
     final cells = switch (mode) {
       'cardio' => [distance, time],
@@ -1532,79 +1510,23 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   }
 
   Future<void> _newGroup() async {
-    final gc = context.gc;
-    final controller = TextEditingController();
-    final name = await showAppDialog<String>(
-      context: context,
-      builder: (dctx) => appDialog(
-        gc,
-        title: Text(t.newGroup, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          textCapitalization: TextCapitalization.words,
-          style: AppTheme.f(15, weight: FontWeight.w500, color: gc.text),
-          cursorColor: gc.accent,
-          decoration: InputDecoration(
-            hintText: t.groupNameHint,
-            hintStyle: AppTheme.f(15, weight: FontWeight.w500, color: gc.textTertiary),
-            filled: true,
-            fillColor: gc.bgRaised2,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
-          ),
-          onSubmitted: (v) => Navigator.of(dctx).pop(v),
-        ),
-        actions: [
-          dialogAction(t.cancel, gc.textSecondary, () => Navigator.of(dctx).pop(), strong: false),
-          dialogAction(t.save, gc.accent, () => Navigator.of(dctx).pop(controller.text)),
-        ],
-      ),
-    );
-    controller.dispose();
+    final name = await askText(context, title: t.newGroup, hint: t.groupNameHint);
     if (name != null && name.trim().isNotEmpty) fit.setRoutineGroup(_id, name);
   }
 
-  void _confirmDelete() {
-    final gc = context.gc;
-    showAppSheet<void>(
-      context: context,
-      backgroundColor: gc.bgRaised,
-      shape: sheetShape(gc),
-      builder: (_) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(t.deleteRoutine, style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text)),
-              const SizedBox(height: 18),
-              PrimaryButton(
-                label: t.deleteCaps,
-                bg: gc.accent,
-                onTap: () {
-                  Navigator.pop(context);
-                  fit.deleteRoutine(_id);
-                  fit.closeRoutineEdit();
-                },
-              ),
-              const SizedBox(height: 10),
-              GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Container(
-                  height: 48,
-                  alignment: Alignment.center,
-                  child: Text(t.cancelCaps,
-                      style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 1)),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+  Future<void> _confirmDelete() async {
+    final routine = fit.routineById(_id);
+    if (routine == null) return;
+    final ok = await askConfirm(
+      context,
+      title: t.deleteRoutine,
+      body: fit.routineTitle(routine),
+      confirmLabel: t.delete,
+      danger: true,
     );
+    if (!ok) return;
+    fit.deleteRoutine(_id);
+    fit.closeRoutineEdit();
   }
 }
 
