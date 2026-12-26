@@ -1,8 +1,12 @@
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/session_screen.dart';
 import 'package:gymmane/services/voice_coach.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/widgets/rolling_text.dart';
 
 void _reset() {
   fit.saveAndExit();
@@ -378,4 +382,125 @@ void strengthTests() {
     expect(fit.lastSummaryFor(bench.id), fit.setsSummary([LoggedSet(8, 60)]));
     fit.sessions.clear();
   });
+
+  for (final list in [true, false]) {
+    testWidgets('#668 reps and weight stay level with a rep range (${list ? 'list' : 'one by one'})', (tester) async {
+      setAppLanguage('en');
+      tester.view.physicalSize = const Size(1180, 2400);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final layout = fit.sessionLayout;
+      final countdown = fit.startCountdown;
+      fit.startCountdown = false;
+      fit.sessionLayout = list ? 'list' : 'focus';
+      final id = fit.createRoutine('Range');
+      fit.toggleRoutineExercise(id, fit.matchExerciseByName('Barbell Bench Press')!.id);
+      fit.startRoutine(fit.routines.firstWhere((r) => r.id == id));
+      for (final set in fit.session!.exercises.first.sets) {
+        set
+          ..reps = 6
+          ..weight = 17.5
+          ..goal = '6-10';
+      }
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const Scaffold(body: SessionScreen())));
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull);
+      Finder number(String v) => find.byWidgetPredicate((w) => w is RollingText && w.text == v);
+      final reps = tester.getCenter(number('6').first).dy;
+      expect(find.text('6-10'), findsWidgets);
+      expect(tester.getCenter(number('17.5').first).dy, moreOrLessEquals(reps, epsilon: 0.6));
+      fit.saveAndExit();
+      fit.sessionLayout = layout;
+      fit.startCountdown = countdown;
+      fit.deleteRoutine(id);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 1));
+    });
+  }
+
+  testWidgets('#665 a rep range sits once between the left and right reps', (tester) async {
+    setAppLanguage('en');
+    tester.view.physicalSize = const Size(1180, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final countdown = fit.startCountdown;
+    fit.startCountdown = false;
+    final bench = fit.matchExerciseByName('Barbell Bench Press')!.id;
+    fit.eachSide.add(bench);
+    final id = fit.createRoutine('Sided');
+    fit.toggleRoutineExercise(id, bench);
+    fit.startRoutine(fit.routines.firstWhere((r) => r.id == id));
+    final sets = fit.session!.exercises.first.sets;
+    while (sets.length > 1) {
+      sets.removeLast();
+    }
+    sets.first
+      ..reps = 11
+      ..repsR = 9
+      ..weight = 17.5
+      ..goal = '8-12';
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const Scaffold(body: SessionScreen())));
+    await tester.pump(const Duration(seconds: 1));
+    Offset number(String v) => tester.getCenter(find.byWidgetPredicate((w) => w is RollingText && w.text == v).first);
+    expect(find.text('8-12'), findsOneWidget);
+    expect(tester.getCenter(find.text('8-12')).dx, moreOrLessEquals((number('11').dx + number('9').dx) / 2, epsilon: 4));
+    expect(number('17.5').dy, moreOrLessEquals(number('11').dy, epsilon: 0.6));
+    expect(tester.takeException(), isNull);
+    fit.saveAndExit();
+    fit.eachSide.remove(bench);
+    fit.startCountdown = countdown;
+    fit.deleteRoutine(id);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
+  });
+
+  for (final layout in ['cards', 'list']) {
+    testWidgets('#623 holding a set number moves that set in $layout, a tap still opens its type', (tester) async {
+      setAppLanguage('en');
+      tester.view.physicalSize = const Size(1180, 2400);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final before = fit.sessionLayout;
+      fit.sessionLayout = layout;
+      final countdown = fit.startCountdown;
+      fit.startCountdown = false;
+      final id = fit.createRoutine('Move');
+      fit.toggleRoutineExercise(id, fit.matchExerciseByName('Barbell Bench Press')!.id);
+      fit.startRoutine(fit.routines.firstWhere((r) => r.id == id));
+      final sets = fit.session!.exercises.first.sets;
+      while (sets.length < 3) {
+        fit.addSet(0);
+      }
+      for (final (i, st) in sets.indexed) {
+        st.reps = 11 + i;
+      }
+      await tester.pumpWidget(MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(body: ListenableBuilder(listenable: fit, builder: (_, _) => SessionScreen()))));
+      await tester.pump(const Duration(seconds: 1));
+      final number = find.descendant(of: find.byType(ReorderableListView), matching: find.text('1')).first;
+      final hold = await tester.startGesture(tester.getCenter(number));
+      await tester.pump(const Duration(milliseconds: 320));
+      for (var i = 0; i < 10; i++) {
+        await hold.moveBy(const Offset(0, 16));
+        await tester.pump(const Duration(milliseconds: 30));
+      }
+      await hold.up();
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect([for (final st in sets.take(3)) st.reps], [12, 13, 11]);
+      expect(find.text(t.setMoveHint), findsNothing);
+      await tester.tap(number);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text(t.setMoveHint), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      fit.saveAndExit();
+      fit.sessionLayout = before;
+      fit.startCountdown = countdown;
+      fit.deleteRoutine(id);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 1));
+    });
+  }
 }
