@@ -33,6 +33,15 @@ class NotifSound {
     );
   }
 
+  static Future<String?> alarm(String path) async {
+    if (!onIOS) return null;
+    try {
+      return await _sounds.invokeMethod<String>('alarm', {'path': path});
+    } catch (_) {
+      return null;
+    }
+  }
+
   static String channelOf(String base, SoundGroup g) {
     final u = uriOf(g);
     if (u.isEmpty) return base;

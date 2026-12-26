@@ -28,6 +28,12 @@ enum SoundBridge {
           let used = Set(args["names"] as? [String] ?? [])
           queue.async { prune(used) }
           result(nil)
+        case "alarm":
+          let source = (args["path"] as? String).map { URL(fileURLWithPath: $0) }
+          queue.async {
+            let name = source.flatMap { convert($0, as: "rest_custom") }
+            DispatchQueue.main.async { result(name) }
+          }
         default:
           result(FlutterMethodNotImplemented)
         }
