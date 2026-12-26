@@ -10687,6 +10687,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get widgetHintMonth => 'Los días que has entrenado este mes';
 
   @override
+  String get notifSoundTones => 'Tonos';
+
+  @override
+  String get notifSoundHintIos =>
+      'Elige un sonido para cada tipo de aviso: un tono de GymMane o un audio tuyo. De los audios largos suenan los primeros 29 segundos.';
+
+  @override
   String get nfcIosStep1 => 'Crea una automatización';
 
   @override

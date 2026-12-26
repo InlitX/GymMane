@@ -126,13 +126,6 @@ class SupplementReminder {
         actions: [AndroidNotificationAction(takeAction, t.notifSuppTake)],
       );
 
-  DarwinNotificationDetails get _darwin => const DarwinNotificationDetails(
-        presentAlert: true,
-        presentBanner: true,
-        presentList: true,
-        presentSound: true,
-      );
-
   Future<void> cancel() => _serial(_cancel);
 
   Future<void> _cancel() async {
@@ -171,7 +164,7 @@ class SupplementReminder {
           body: body,
           payload: payload,
           scheduledDate: atLocal(day),
-          notificationDetails: NotificationDetails(android: _android, iOS: _darwin),
+          notificationDetails: NotificationDetails(android: _android, iOS: NotifSound.darwin(SoundGroup.food)),
           androidScheduleMode: mode,
         );
         slot++;

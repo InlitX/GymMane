@@ -33,13 +33,6 @@ class TrainReminder {
         timeoutAfter: lasts.inMilliseconds,
       );
 
-  DarwinNotificationDetails get _darwin => const DarwinNotificationDetails(
-        presentAlert: true,
-        presentBanner: true,
-        presentList: true,
-        presentSound: true,
-      );
-
   Future<void> cancel() => _serial(_cancel);
 
   Future<void> _cancel() async {
@@ -86,7 +79,7 @@ class TrainReminder {
             title: t.notifTrainTitle,
             body: t.notifTrainAgainBody,
             scheduledDate: atLocal(again),
-            notificationDetails: NotificationDetails(android: _android(midnight.difference(again)), iOS: _darwin),
+            notificationDetails: NotificationDetails(android: _android(midnight.difference(again)), iOS: NotifSound.darwin(SoundGroup.train)),
             androidScheduleMode: mode,
           );
         }
@@ -100,7 +93,7 @@ class TrainReminder {
           body: t.notifTrainBody,
           scheduledDate: atLocal(day),
           notificationDetails: NotificationDetails(
-              android: _android(again == null ? midnight.difference(day) : again.difference(day)), iOS: _darwin),
+              android: _android(again == null ? midnight.difference(day) : again.difference(day)), iOS: NotifSound.darwin(SoundGroup.train)),
           androidScheduleMode: mode,
         );
         slot++;

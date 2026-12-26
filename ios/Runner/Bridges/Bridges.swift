@@ -1,10 +1,12 @@
 import Flutter
 
 enum Bridges {
+  @MainActor
   static func register(with messenger: FlutterBinaryMessenger) {
     GalleryBridge.register(with: messenger)
     ScreenBridge.register(with: messenger)
     LiveActivityBridge.register(with: messenger)
+    SoundBridge.register(with: messenger)
     DeviceBridge.register(with: messenger)
     VoiceBridge.register(with: messenger)
     IncomingBridge.register(with: messenger)

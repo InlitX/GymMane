@@ -42,7 +42,15 @@
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		6F1A0000C0DE000000000285 /* RouteIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000284 /* RouteIntents.swift */; };
 		6F1A0000C0DE000000000286 /* RouteIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000284 /* RouteIntents.swift */; };
+		6F1A0000C0DE00000000028A /* FilePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000289 /* FilePicker.swift */; };
+		6F1A0000C0DE00000000028C /* SoundBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000028B /* SoundBridge.swift */; };
 		6F1A0000C0DE000000000290 /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000028F /* AppShortcuts.swift */; };
+		6F1A0000C0DE000000000292 /* Alba.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000291 /* Alba.wav */; };
+		6F1A0000C0DE000000000294 /* Coral.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000293 /* Coral.wav */; };
+		6F1A0000C0DE000000000296 /* Eco.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000295 /* Eco.wav */; };
+		6F1A0000C0DE000000000298 /* Luna.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000297 /* Luna.wav */; };
+		6F1A0000C0DE00000000029A /* Nova.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000299 /* Nova.wav */; };
+		6F1A0000C0DE00000000029C /* Zen.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000029B /* Zen.wav */; };
 		6F1A0000C0DE0000000002A0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000018 /* Localizable.strings */; };
 		6F1A0000C0DE0000000002A4 /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE0000000002A1 /* AppShortcuts.strings */; };
 /* End PBXBuildFile section */
@@ -175,7 +183,15 @@
 		6F1A0000C0DE000000000220 /* AppIconBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconBridge.swift; sourceTree = "<group>"; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000284 /* RouteIntents.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "RouteIntents.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000289 /* FilePicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FilePicker.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000028B /* SoundBridge.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "SoundBridge.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000028F /* AppShortcuts.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "AppShortcuts.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000291 /* Alba.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Alba.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000293 /* Coral.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Coral.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000295 /* Eco.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Eco.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000297 /* Luna.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Luna.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000299 /* Nova.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Nova.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000029B /* Zen.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Zen.wav"; sourceTree = "<group>"; };
 		6F1A0000C0DE0000000002A2 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en"; path = "en.lproj/AppShortcuts.strings"; sourceTree = "<group>"; };
 		6F1A0000C0DE0000000002A3 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es"; path = "es.lproj/AppShortcuts.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -204,6 +220,8 @@
 		6F1A0000C0DE000000000070 /* Bridges */ = {
 			isa = PBXGroup;
 			children = (
+				6F1A0000C0DE000000000289 /* FilePicker.swift */,
+				6F1A0000C0DE00000000028B /* SoundBridge.swift */,
 				6F1A0000C0DE000000000050 /* Bridges.swift */,
 				6F1A0000C0DE000000000051 /* GalleryBridge.swift */,
 				6F1A0000C0DE000000000052 /* ScreenBridge.swift */,
@@ -267,6 +285,7 @@
 			isa = PBXGroup;
 			children = (
 				6F1A0000C0DE00000000028F /* AppShortcuts.swift */,
+				6F1A0000C0DE00000000029D /* Sounds */,
 				6F1A0000C0DE0000000002A1 /* AppShortcuts.strings */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
@@ -315,6 +334,19 @@
 				6F1A0000C0DE000000000284 /* RouteIntents.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		6F1A0000C0DE00000000029D /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				6F1A0000C0DE000000000291 /* Alba.wav */,
+				6F1A0000C0DE000000000293 /* Coral.wav */,
+				6F1A0000C0DE000000000295 /* Eco.wav */,
+				6F1A0000C0DE000000000297 /* Luna.wav */,
+				6F1A0000C0DE000000000299 /* Nova.wav */,
+				6F1A0000C0DE00000000029B /* Zen.wav */,
+			);
+			path = Sounds;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -458,6 +490,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6F1A0000C0DE000000000292 /* Alba.wav in Resources */,
+				6F1A0000C0DE000000000294 /* Coral.wav in Resources */,
+				6F1A0000C0DE000000000296 /* Eco.wav in Resources */,
+				6F1A0000C0DE000000000298 /* Luna.wav in Resources */,
+				6F1A0000C0DE00000000029A /* Nova.wav in Resources */,
+				6F1A0000C0DE00000000029C /* Zen.wav in Resources */,
 				6F1A0000C0DE0000000002A0 /* Localizable.strings in Resources */,
 				6F1A0000C0DE0000000002A4 /* AppShortcuts.strings in Resources */,
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
@@ -528,6 +566,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				6F1A0000C0DE000000000286 /* RouteIntents.swift in Sources */,
+				6F1A0000C0DE00000000028A /* FilePicker.swift in Sources */,
+				6F1A0000C0DE00000000028C /* SoundBridge.swift in Sources */,
 				6F1A0000C0DE000000000290 /* AppShortcuts.swift in Sources */,
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				6F1A0000C0DE000000000033 /* WorkoutActivityAttributes.swift in Sources */,

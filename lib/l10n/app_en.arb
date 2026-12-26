@@ -3735,6 +3735,8 @@
 
   "addMonthWidget": "Add month widget",
   "widgetHintMonth": "The days you trained this month",
+  "notifSoundTones": "Tones",
+  "notifSoundHintIos": "Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.",
   "nfcIosStep1": "Create an automation",
   "nfcIosStep1Body": "In Shortcuts, open Automation, add a new one and choose NFC. Scan your sticker and give it a name.",
   "nfcIosStep2": "Let it run by itself",

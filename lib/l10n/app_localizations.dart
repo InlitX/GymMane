@@ -18866,6 +18866,18 @@ abstract class AppLocalizations {
   /// **'The days you trained this month'**
   String get widgetHintMonth;
 
+  /// No description provided for @notifSoundTones.
+  ///
+  /// In en, this message translates to:
+  /// **'Tones'**
+  String get notifSoundTones;
+
+  /// No description provided for @notifSoundHintIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.'**
+  String get notifSoundHintIos;
+
   /// No description provided for @nfcIosStep1.
   ///
   /// In en, this message translates to:

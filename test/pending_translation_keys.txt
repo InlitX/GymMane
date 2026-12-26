@@ -468,6 +468,8 @@ ingredientNewHint
 ingredientSave
 ingredientSaveHint
 ingredientEdit
+notifSoundTones
+notifSoundHintIos
 nfcIosStep1
 nfcIosStep1Body
 nfcIosStep2

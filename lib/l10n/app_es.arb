@@ -3322,6 +3322,8 @@
 
   "addMonthWidget": "Añadir widget del mes",
   "widgetHintMonth": "Los días que has entrenado este mes",
+  "notifSoundTones": "Tonos",
+  "notifSoundHintIos": "Elige un sonido para cada tipo de aviso: un tono de GymMane o un audio tuyo. De los audios largos suenan los primeros 29 segundos.",
   "nfcIosStep1": "Crea una automatización",
   "nfcIosStep1Body": "En Atajos, abre Automatización, añade una nueva y elige NFC. Escanea tu pegatina y ponle un nombre.",
   "nfcIosStep2": "Que se ejecute sola",
