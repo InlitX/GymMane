@@ -152,6 +152,7 @@ enum HealthBridge {
     case "activeKcal": return [HKQuantityType(.activeEnergyBurned)]
     case "weight": return [HKQuantityType(.bodyMass)]
     case "steps": return [stepType]
+    case "workouts": return [HKObjectType.workoutType()]
     default: return []
     }
   }
@@ -226,6 +227,8 @@ enum HealthBridge {
       points(HKQuantityType(.bodyMass), unit: .gramUnit(with: .kilo), scale: 1, from: from, to: to, result)
     case "bloodPressure":
       bloodPressure(from: from, to: to, result)
+    case "workouts":
+      otherWorkouts(from: from, to: to, result)
     case "sleep":
       sleep(from: from, to: to, result)
     default:
@@ -349,6 +352,55 @@ enum HealthBridge {
       }
       close()
       return rows
+    }
+  }
+
+  private static func otherWorkouts(from: Date, to: Date, _ result: @escaping FlutterResult) {
+    let own = HKSource.default()
+    sampleQuery(HKObjectType.workoutType(), from: from, to: to, result) { samples in
+      samples.compactMap { sample in
+        guard let workout = sample as? HKWorkout,
+              workout.sourceRevision.source != own,
+              let kind = importKind(workout)
+        else { return nil }
+        return [
+          workout.startDate.timeIntervalSince1970 * 1000,
+          workout.endDate.timeIntervalSince1970 * 1000,
+          Double(kind),
+        ]
+      }
+    }
+  }
+
+  private static func importKind(_ workout: HKWorkout) -> Int? {
+    let indoor = workout.metadata?[HKMetadataKeyIndoorWorkout] as? Bool ?? false
+    switch workout.workoutActivityType {
+    case .running: return indoor ? 1 : 0
+    case .walking: return 2
+    case .hiking: return 3
+    case .cycling: return indoor ? 5 : 4
+    case .rowing: return 6
+    case .elliptical: return 8
+    case .stairClimbing, .stairs: return 9
+    case .swimming: return 11
+    case .climbing: return 13
+    case .soccer: return 14
+    case .basketball: return 15
+    case .volleyball: return 16
+    case .tennis: return 17
+    case .racquetball: return 18
+    case .badminton: return 19
+    case .squash: return 20
+    case .tableTennis: return 21
+    case .handball: return 22
+    case .rugby: return 23
+    case .boxing, .kickboxing: return 24
+    case .martialArts: return 25
+    case .downhillSkiing, .crossCountrySkiing: return 26
+    case .surfingSports: return 27
+    case .cardioDance, .socialDance: return 28
+    case .golf: return 29
+    default: return nil
     }
   }
 
