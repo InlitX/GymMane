@@ -1,9 +1,15 @@
 import 'dart:convert';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/nutrition.dart';
+import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/nutrition_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show PrimaryButton;
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -206,6 +212,209 @@ void main() {
         fit.setNutritionDay(DateTime(now.year, now.month, now.day + 30));
         expect(fit.nutritionDay, DateTime(now.year, now.month, now.day + 7));
       });
+    });
+  });
+
+  group('repaso de nutrición', () {
+    final today = todayDate();
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.setUnits('kg');
+    });
+
+    tearDown(() => dayCutoffHour = 0);
+
+    test('pasar un suplemento a cada dos días no borra la racha de antes', () {
+      final s = fit.addSupplement('Creatina')!;
+      for (var i = 5; i >= 1; i--) {
+        fit.takeSupplementsOn(shiftDays(today, -i), [s.id]);
+      }
+      expect(fit.suppStreak(id: s.id).current, 5);
+      fit.updateSupplement(s.id, every: 2);
+      expect(fit.suppStreak(id: s.id).current, 5);
+      expect(fit.suppAdherence(id: s.id, days: 6), (due: 6, taken: 5));
+    });
+
+    test('un suplemento que aún no ha empezado no debe días pasados al cambiar su calendario', () {
+      final s = fit.addSupplement('Zinc', from: shiftDays(today, 1))!;
+      fit.updateSupplement(s.id, every: 2);
+      expect(fit.supplements.single.dueOn(shiftDays(today, -1)), isFalse);
+    });
+
+    test('desmarcar sin existencias no inventa pastillas', () {
+      final s = fit.addSupplement('Omega 3', amount: 2, stock: 1)!;
+      fit.toggleSupplement(s.id);
+      expect(fit.supplements.single.stock, 0);
+      fit.toggleSupplement(s.id);
+      expect(fit.supplements.single.stock, 1);
+    });
+
+    test('de madrugada, con el día que empieza más tarde, sigue siendo la cena', () {
+      dayCutoffHour = 4;
+      final food = fit.saveFood(name: 'Batido', macros: const Macros(kcal: 200));
+      final at = DateTime(today.year, today.month, today.day, 1);
+      expect(fit.takeWidgetLog('s,${at.millisecondsSinceEpoch},${food.id}'), 1);
+      expect(fit.foodLog.single.meal, Meal.dinner);
+    });
+
+    test('un día futuro con rutina usa los objetivos de entreno', () {
+      final day = shiftDays(today, 2);
+      fit.routines.add(Routine('leg', 'Pierna', []));
+      fit.assignRoutineToDay(day.weekday, 'leg');
+      expect(fit.isTrainingDay(day), isTrue);
+      expect(fit.isTrainingDay(shiftDays(day, -7)), isFalse);
+    });
+
+    test('lo que queda para la IA es lo mismo que enseña el anillo', () {
+      fit.setNutritionGoals(const NutritionGoals(kcal: 2000));
+      fit.setAddBurned(true);
+      fit.sessions.add(LoggedSession(atClock(today, 12, 0), 3600, const []));
+      final left = fit.mealAiTargets(Meal.lunch, day: false).leftKcal;
+      expect(fit.burnedOn(today), greaterThan(0));
+      expect(left, fit.kcalBudgetOn(today));
+    });
+
+    test('un lote no se puede quedar sin peso al editarlo', () {
+      final rice = fit.saveFood(name: 'Arroz', grams: 100, macros: const Macros(kcal: 350));
+      final egg = fit.saveFood(name: 'Huevo', macros: const Macros(kcal: 80));
+      final b = fit.saveBatch(name: 'Arroz', items: [fit.entryFor(rice, servings: 5)])!;
+      expect(fit.saveBatch(id: b.id, name: 'Arroz', items: [fit.entryFor(egg)]), isNull);
+      expect(fit.activeBatches.single.totalGrams, 500);
+    });
+
+    test('deshacer el archivado de un alimento le devuelve su estrella', () {
+      final a = fit.saveFood(name: 'A');
+      final b = fit.saveFood(name: 'B');
+      fit.toggleFavoriteFood(a.id);
+      fit.toggleFavoriteFood(b.id);
+      final star = fit.setFoodArchived(a.id, true);
+      expect(fit.favoriteFoods, [b.id]);
+      fit.setFoodArchived(a.id, false, star: star);
+      expect(fit.favoriteFoods, [b.id, a.id]);
+    });
+
+    test('mover un plan salta los archivados, que no se ven', () {
+      final a = fit.createMealPlan(name: 'A');
+      final x = fit.createMealPlan(name: 'X');
+      final b = fit.createMealPlan(name: 'B');
+      fit.setPlanArchived(x.id, true);
+      fit.moveMealPlan(b.id, -1);
+      expect(fit.activeMealPlans.map((p) => p.id), [b.id, a.id]);
+    });
+
+    test('un plan importado no esconde comidas en una franja que no tienes', () {
+      final food = fit.saveFood(name: 'Cena', macros: const Macros(kcal: 600));
+      final plan = fit.createMealPlan(name: 'Plan');
+      fit.addPlanItem(plan.id, fit.entryFor(food, meal: Meal.dinner));
+      final json = fit.exportMealPlansJson([plan]);
+      fit.deleteMealPlan(plan.id);
+      fit.removeMealSlot(Meal.dinner);
+      fit.removeMealSlot(Meal.snacks);
+      expect(fit.importMealPlans(json), 1);
+      final meal = fit.mealPlans.single.items.single.meal;
+      expect(fit.mealSlots.map((s) => s.meal), contains(meal));
+    });
+
+    test('borrar un ayuno se puede deshacer con su objetivo', () {
+      final now = DateTime.now();
+      fit.setFastGoal(18);
+      final r = fit.saveFast(now.subtract(const Duration(hours: 40)), now.subtract(const Duration(hours: 20)))!;
+      fit.setFastGoal(16);
+      fit.removeFast(r);
+      fit.restoreFast(r);
+      fit.restoreFast(r);
+      expect(fit.fasts.single.goalHours, 18);
+    });
+
+    test('lo apuntado en otro día cae a las 12 también con cambio de hora', () {
+      final food = fit.saveFood(name: 'Pan', macros: const Macros(kcal: 100));
+      for (final day in [DateTime(2026, 3, 29), DateTime(2026, 10, 25)]) {
+        fit.setNutritionDay(day);
+        expect(fit.logFood(food).at.hour, 12);
+      }
+    });
+
+    test('un suplemento cada dos días no se descuadra con el cambio de hora', () {
+      for (final start in [DateTime(2026, 3, 28), DateTime(2026, 10, 24)]) {
+        final s = Supplement(id: 's', name: 'Hierro', every: 2, from: start);
+        expect([for (var i = 0; i < 6; i++) s.dueOn(shiftDays(start, i))], [true, false, true, false, true, false]);
+      }
+      expect(daysBetween(DateTime(2026, 3, 28), DateTime(2026, 4, 4)), 7);
+    });
+
+    test('mover a mañana algo ya enviado lo quita de Health Connect', () {
+      final food = fit.saveFood(name: 'Cena', macros: const Macros(kcal: 600));
+      final e = fit.logFood(food);
+      fit.loadNutrition({...fit.nutritionJson(), 'hcFood': true});
+      fit.moveEntryToDay(e.id, shiftDays(today, 2));
+      final changes = fit.hcFoodChanges(DateTime.now());
+      expect(changes.put, isEmpty);
+      expect(changes.gone, [e.id]);
+      fit.loadNutrition(null);
+    });
+
+    test('lo planeado para mañana se manda a Health Connect cuando llega, aunque se cierre la app', () {
+      final food = fit.saveFood(name: 'Cena', macros: const Macros(kcal: 600));
+      final e = fit.logFood(food);
+      fit.moveEntryToDay(e.id, shiftDays(today, 2));
+      fit.loadNutrition({...fit.nutritionJson(), 'hcFood': true});
+      expect(fit.hcFoodChanges(DateTime.now()).put, isEmpty);
+      expect(fit.hcFoodChanges(DateTime.now().add(const Duration(days: 4))).put.single.id, e.id);
+      fit.loadNutrition(null);
+    });
+
+    Future<void> open(WidgetTester tester, void Function(BuildContext) show) async {
+      tester.view.physicalSize = const Size(1080, 6000);
+      tester.view.devicePixelRatio = 2.75;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: Builder(
+          builder: (context) =>
+              Scaffold(body: TextButton(onPressed: () => show(context), child: const Text('abrir'))),
+        ),
+      ));
+      await tester.tap(find.text('abrir'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('se puede escribir un cuarto de ración', (tester) async {
+      final serving = fit.saveFood(name: 'Tarta', macros: const Macros(kcal: 400));
+      await open(tester, (c) => showLogFoodSheet(c, serving, Meal.lunch));
+      await tester.tap(find.byIcon(PhosphorIconsBold.pencilSimple).first);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '0,25');
+      await tester.tap(find.text(t.set));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(PrimaryButton).last);
+      await tester.pumpAndSettle();
+      expect(fit.foodLog.single.servings, 0.25);
+      await tester.pump(const Duration(seconds: 6));
+    });
+
+    testWidgets('un suplemento que empezaba mañana se puede adelantar a hoy', (tester) async {
+      final s = fit.addSupplement('Hierro', from: shiftDays(today, 1))!;
+      await open(tester, (c) => showSupplementEditor(c, supp: s));
+      await tester.tap(find.text(t.nutritionToday));
+      await tester.pump();
+      await tester.tap(find.byType(PrimaryButton).last);
+      await tester.pumpAndSettle();
+      expect(fit.supplements.single.dueOn(today), isTrue);
+    });
+
+    testWidgets('con 3 g en la olla los botones no rompen', (tester) async {
+      final rice = fit.saveFood(name: 'Arroz', grams: 100, macros: const Macros(kcal: 350));
+      final b = fit.saveBatch(name: 'Arroz', items: [fit.entryFor(rice, servings: 5)])!;
+      fit.setBatchLeft(b.id, 3);
+      await open(tester, (c) => showBatchLogSheet(c, b, Meal.lunch));
+      await tester.tap(find.text('g'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('–'));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
     });
   });
 }
