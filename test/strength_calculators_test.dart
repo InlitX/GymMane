@@ -113,4 +113,23 @@ void main() {
       expect(fit.structuralBalance!.behind, isNull);
     });
   });
+
+  test('las marcas salen de los entrenos, y las variantes solo si no hay básico', () {
+    void trained(String id, double kg) => fit.sessions
+        .add(LoggedSession(DateTime.now(), 1800, [LoggedExercise(id, 'x', 'chest', [LoggedSet(1, kg)])]));
+    trained('trap-bar-deadlift', 180);
+    trained('GrO65fd', 120);
+    expect(fit.trainedLifts[0], isNull);
+    expect(fit.trainedLifts[1]!.id, 'GrO65fd');
+    expect(fit.trainedLifts[2]!.id, 'trap-bar-deadlift');
+    trained('EIeI8Vf', 90);
+    expect(fit.trainedLifts[1]!.id, 'EIeI8Vf');
+    fit.dotsSquat = 111;
+    fit.dotsBench = 50;
+    expect(fit.liftsDiffer, isTrue);
+    fit.useTrainedLifts();
+    expect(fit.dotsSquat, 111);
+    expect(fit.dotsBench, fit.trainedLifts[1]!.kg);
+    expect(fit.liftsDiffer, isFalse);
+  });
 }
