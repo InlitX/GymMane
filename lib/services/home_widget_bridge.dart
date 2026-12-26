@@ -9,12 +9,13 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../widgets/home_widget_views.dart';
 import 'nutrition_widgets.dart';
+import 'widget_group.dart';
 
 class HomeWidgetBridge {
   HomeWidgetBridge._();
 
   static const _pkg = 'com.gymmane.app';
-  static const appGroup = 'group.com.gymmane.app';
+  static String get appGroup => WidgetGroup.id;
   static const heatmapKey = 'heatmap_img';
   static const statsKey = 'stats_img';
   static const bodyKey = 'body_img';
@@ -63,6 +64,7 @@ class HomeWidgetBridge {
 
   static Future<void> _paint() async {
     try {
+      if (_ios && await WidgetGroup.open() == null) return;
       final today = _stamp(todayDate());
       final everyone = _allPainted != today;
       final placed = _ios

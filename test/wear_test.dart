@@ -394,6 +394,12 @@ void main() {
       expect(out['onboarded'], true);
     });
 
+    test('apagar el pulso en el reloj no se deshace al sincronizar', () {
+      final phone = {'routines': <Object?>[], 'units': 'kg'};
+      expect(mirrorPhone({'wearHeart': false}, phone)['wearHeart'], isFalse);
+      expect(mirrorPhone(<String, dynamic>{}, {...phone, 'wearHeart': false}).containsKey('wearHeart'), isFalse);
+    });
+
     test('al móvil solo van los entrenos hechos en el reloj', () {
       final watch = {
         'units': 'kg',
