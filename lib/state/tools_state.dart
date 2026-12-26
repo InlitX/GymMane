@@ -40,7 +40,39 @@ mixin ToolsState on FitCore {
   double waterWeight = 75;
   int waterMinutes = 60;
 
-  static const dotsLifts = ['qXTaZnJ', 'EIeI8Vf', 'ila4NZS'];
+  static const dotsLifts = [
+    (main: ['qXTaZnJ', 'zG0zs85', 's7HX1BY', 'W9pFVv1', 'vR1vold', 'gfk9kD4'], other: ['NNoHCEA', '5VCj6iH', 'yn8yg1r', 'kettlebell-goblet-squat']),
+    (main: ['EIeI8Vf', 'JsKq9so', 'J6Dx1Mu', 'reverse-grip-bench-press', '3TZduzM'], other: ['GrO65fd', 'trqKQv2', 'WcHl7ru']),
+    (main: ['ila4NZS', 'KgI0tqW'], other: ['trap-bar-deadlift', 'wQ2c4XD']),
+  ];
+
+  ({String id, double kg})? _bestOf(List<String> ids) {
+    ({String id, double kg})? top;
+    for (final id in ids) {
+      final kg = _round1(bestLift(id));
+      if (kg > 0 && (top == null || kg > top.kg)) top = (id: id, kg: kg);
+    }
+    return top;
+  }
+
+  List<({String id, double kg})?> get trainedLifts => [for (final l in dotsLifts) _bestOf(l.main) ?? _bestOf(l.other)];
+
+  bool get liftsDiffer {
+    final now = [dotsSquat, dotsBench, dotsDeadlift];
+    return trainedLifts.indexed.any((e) => e.$2 != null && (e.$2!.kg - now[e.$1]).abs() > 0.05);
+  }
+
+  void useTrainedLifts() {
+    _takeTrainedLifts();
+    notifyListeners();
+  }
+
+  void _takeTrainedLifts() {
+    final best = trainedLifts;
+    dotsSquat = best[0]?.kg ?? dotsSquat;
+    dotsBench = best[1]?.kg ?? dotsBench;
+    dotsDeadlift = best[2]?.kg ?? dotsDeadlift;
+  }
 
   void _seedCalculatorsFromProfile() {
     calAge = profile.age;
@@ -77,10 +109,7 @@ mixin ToolsState on FitCore {
   void _seedDots() {
     if (_dotsSeeded) return;
     _dotsSeeded = true;
-    final best = [for (final id in dotsLifts) bestLift(id)];
-    if (best[0] > 0) dotsSquat = _round1(best[0]);
-    if (best[1] > 0) dotsBench = _round1(best[1]);
-    if (best[2] > 0) dotsDeadlift = _round1(best[2]);
+    _takeTrainedLifts();
   }
 
   void goTools() => pushRoute('tools');
