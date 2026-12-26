@@ -8718,6 +8718,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get recoveryNoteHint => 'Cảm giác thế nào? (tùy chọn)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Bấm giờ';
 
   @override

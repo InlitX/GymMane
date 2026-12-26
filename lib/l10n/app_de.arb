@@ -2466,6 +2466,7 @@
   "recoveryRounds": "Runden",
   "recoveryAdd": "Hinzufügen",
   "recoveryNoteHint": "Wie hat es sich angefühlt? (optional)",
+  "recoveryTooShort": "Unter 10 Sekunden, daher nicht gespeichert",
   "recoveryTimer": "Zeit messen",
   "recoveryTimerStop": "Stopp",
   "recoveryDeleteTitle": "Diesen Eintrag löschen?",

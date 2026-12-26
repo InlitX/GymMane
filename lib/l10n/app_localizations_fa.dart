@@ -8763,6 +8763,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get recoveryNoteHint => 'چه حسی داشت؟ (اختیاری)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'زمان‌گیری';
 
   @override

@@ -8955,6 +8955,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recoveryNoteHint => 'كيف كان الشعور؟ (اختياري)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'توقيت';
 
   @override

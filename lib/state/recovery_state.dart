@@ -93,8 +93,8 @@ mixin RecoveryState on FitCore, StatsState {
     return entry;
   }
 
-  void startRecoveryLive(String kind, List<(String, int)> plan, {double? tempC, String note = ''}) {
-    recoveryLive = RecoverySession.start(kind, plan, DateTime.now(), tempC: tempC, note: note.trim());
+  void startRecoveryLive(String kind, List<(String, int)> plan, {double? tempC}) {
+    recoveryLive = RecoverySession.start(kind, plan, DateTime.now(), tempC: tempC);
     _recoveryLiveChanged();
   }
 
@@ -130,7 +130,6 @@ mixin RecoveryState on FitCore, StatsState {
             restSec: done.rest,
             tempC: live.tempC,
             rounds: done.rounds,
-            note: live.note,
             date: when,
           );
     _recoveryLiveChanged();
@@ -157,7 +156,18 @@ mixin RecoveryState on FitCore, StatsState {
   void setRecoveryFeel(String id, int? feel) {
     final i = recovery.indexWhere((e) => e.id == id);
     if (i < 0) return;
-    recovery[i] = recovery[i].withFeel(feel);
+    recovery[i] = recovery[i].withReview(feel: feel, note: recovery[i].note);
+    _persist();
+    notifyListeners();
+  }
+
+  void setRecoveryNote(String id, String note) {
+    final i = recovery.indexWhere((e) => e.id == id);
+    if (i < 0) return;
+    final trimmed = note.trim();
+    final clean = trimmed.length > 200 ? trimmed.substring(0, 200) : trimmed;
+    if (recovery[i].note == clean) return;
+    recovery[i] = recovery[i].withReview(feel: recovery[i].feel, note: clean);
     _persist();
     notifyListeners();
   }

@@ -8790,6 +8790,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get recoveryNoteHint => 'کیسا محسوس ہوا؟ (اختیاری)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'وقت ناپیں';
 
   @override

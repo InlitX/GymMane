@@ -8889,6 +8889,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recoveryNoteHint => 'Come ti sei sentito? (facoltativo)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Cronometra';
 
   @override

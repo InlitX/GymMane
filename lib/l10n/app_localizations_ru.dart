@@ -9182,6 +9182,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recoveryNoteHint => 'Как ощущения? (необязательно)';
 
   @override
+  String get recoveryTooShort => 'Under 10 seconds, so it wasn\'t saved';
+
+  @override
   String get recoveryTimer => 'Засечь время';
 
   @override

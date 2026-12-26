@@ -450,6 +450,7 @@ detailCreateNamed
 detailUnclassifiedSets
 healthLinkWorkouts
 healthLinkWorkoutsHint
+recoveryTooShort
 healthPickHintIos
 hrStrapSearching
 hrStrapNone
