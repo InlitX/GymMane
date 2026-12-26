@@ -337,6 +337,123 @@ class TodayWidgetView extends StatelessWidget {
   }
 }
 
+class MonthWidgetView extends StatelessWidget {
+  const MonthWidgetView({
+    super.key,
+    required this.gc,
+    required this.month,
+    required this.done,
+    this.size = const Size(240, 240),
+    this.framed = true,
+  });
+
+  final GymColors gc;
+  final DateTime month;
+  final List<bool> done;
+  final Size size;
+  final bool framed;
+
+  static const pad = 16.0;
+  static const _head = 24.0;
+  static const _names = 20.0;
+  static const _gap = 3.0;
+
+  static int leadOf(DateTime month) => (DateTime(month.year, month.month).weekday - fit.weekStartDay + 7) % 7;
+
+  static int daysOf(DateTime month) => DateTime(month.year, month.month + 1, 0).day;
+
+  static ({double col, double row, double cell, double corner, double top, double inset}) _fit(
+      DateTime month, Size size, bool framed) {
+    final inset = pad + (framed ? _kBorder : 0);
+    final rows = ((leadOf(month) + daysOf(month)) / 7).ceil();
+    final top = inset + _head + _names;
+    final col = (size.width - inset * 2) / 7;
+    final row = (size.height - inset - top) / rows;
+    final cell = math.min(col, row) - _gap;
+    return (col: col, row: row, cell: cell, corner: cell * 0.32, top: top, inset: inset);
+  }
+
+  static List<double> geometry(DateTime month, Size size, {bool framed = true}) {
+    final g = _fit(month, size, framed);
+    return [
+      (g.inset + g.col / 2) / size.width,
+      g.col / size.width,
+      (g.top + g.row / 2) / size.height,
+      g.row / size.height,
+      (g.cell / 2 - 1) / size.width,
+      (g.corner - 1) / size.width,
+      2 / size.width,
+      leadOf(month).toDouble(),
+    ];
+  }
+
+  Widget _text(String s, double fontSize, FontWeight weight, Color color) => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(s,
+            maxLines: 1,
+            style: TextStyle(fontFamily: _kBody, fontSize: fontSize, height: 1.2, fontWeight: weight, color: color)),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final g = _fit(month, size, framed);
+    final lead = leadOf(month);
+    final days = daysOf(month);
+    final rows = ((lead + days) / 7).ceil();
+    return Container(
+      width: size.width,
+      height: size.height,
+      padding: const EdgeInsets.all(pad),
+      decoration: _card(gc, framed, 24),
+      child: Column(children: [
+        SizedBox(
+          height: _head,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const SizedBox(width: 4),
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
+                child: _text(t.monthName(month.month), 16, FontWeight.w800, gc.text),
+              ),
+            ),
+            const SizedBox(width: 8),
+            _text(t.dayCount(done.where((d) => d).length), 13, FontWeight.w700, gc.accent),
+            const SizedBox(width: 4),
+          ]),
+        ),
+        SizedBox(
+          height: _names,
+          child: Row(children: [
+            for (var i = 0; i < 7; i++)
+              Expanded(child: Center(child: _text(t.weekdayInitial(fit.weekdayAt(i)), 10, FontWeight.w700, gc.textTertiary))),
+          ]),
+        ),
+        for (var r = 0; r < rows; r++)
+          SizedBox(
+            height: g.row,
+            child: Row(children: [
+              for (var c = 0; c < 7; c++)
+                Expanded(child: Center(child: _cell(r * 7 + c - lead + 1, days, g.cell, g.corner))),
+            ]),
+          ),
+      ]),
+    );
+  }
+
+  Widget _cell(int d, int days, double cell, double corner) {
+    if (d < 1 || d > days) return const SizedBox();
+    final on = d <= done.length && done[d - 1];
+    return Container(
+      width: cell,
+      height: cell,
+      padding: const EdgeInsets.all(2),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: on ? gc.ember : null, borderRadius: BorderRadius.circular(corner)),
+      child: _text('$d', 12, on ? FontWeight.w800 : FontWeight.w600, on ? gc.onEmber : gc.textSecondary),
+    );
+  }
+}
+
 class WeekWidgetView extends StatelessWidget {
   const WeekWidgetView({
     super.key,
