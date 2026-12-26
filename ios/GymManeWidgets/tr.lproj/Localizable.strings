@@ -15,3 +15,5 @@
 "widget_protein_desc" = "Bugünkü proteinin. Shake'ini eklemek için alta dokun.";
 "widget_kcal_name" = "Kalori";
 "widget_kcal_desc" = "Bugünün kalorileri ve makroları.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

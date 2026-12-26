@@ -468,3 +468,11 @@ ingredientNewHint
 ingredientSave
 ingredientSaveHint
 ingredientEdit
+nfcIosStep1
+nfcIosStep1Body
+nfcIosStep2
+nfcIosStep2Body
+nfcIosStep3
+nfcIosStep3Body
+nfcIosOpen
+nfcIosTip

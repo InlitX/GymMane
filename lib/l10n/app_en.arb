@@ -3734,5 +3734,13 @@
   "ingredientEdit": "Edit ingredient",
 
   "addMonthWidget": "Add month widget",
-  "widgetHintMonth": "The days you trained this month"
+  "widgetHintMonth": "The days you trained this month",
+  "nfcIosStep1": "Create an automation",
+  "nfcIosStep1Body": "In Shortcuts, open Automation, add a new one and choose NFC. Scan your sticker and give it a name.",
+  "nfcIosStep2": "Let it run by itself",
+  "nfcIosStep2Body": "Choose “Run Immediately” so it does not ask every time.",
+  "nfcIosStep3": "Add the GymMane action",
+  "nfcIosStep3Body": "Look for GymMane and choose “Today's workout” or “Gym pass”.",
+  "nfcIosOpen": "Open Shortcuts",
+  "nfcIosTip": "Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later."
 }

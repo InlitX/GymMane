@@ -10685,4 +10685,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get widgetHintMonth => 'Los días que has entrenado este mes';
+
+  @override
+  String get nfcIosStep1 => 'Crea una automatización';
+
+  @override
+  String get nfcIosStep1Body =>
+      'En Atajos, abre Automatización, añade una nueva y elige NFC. Escanea tu pegatina y ponle un nombre.';
+
+  @override
+  String get nfcIosStep2 => 'Que se ejecute sola';
+
+  @override
+  String get nfcIosStep2Body => 'Elige «Ejecutar inmediatamente» para que no te pregunte cada vez.';
+
+  @override
+  String get nfcIosStep3 => 'Añade la acción de GymMane';
+
+  @override
+  String get nfcIosStep3Body => 'Busca GymMane y elige «Entreno de hoy» o «Pase del gimnasio».';
+
+  @override
+  String get nfcIosOpen => 'Abrir Atajos';
+
+  @override
+  String get nfcIosTip =>
+      'Sirve cualquier pegatina NFC y no hay que grabarla. Necesitas un iPhone XS, XR o posterior.';
 }

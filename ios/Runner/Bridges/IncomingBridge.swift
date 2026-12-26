@@ -55,7 +55,7 @@ enum IncomingBridge {
     open("play")
   }
 
-  private static func open(_ route: String) {
+  static func open(_ route: String) {
     if routeReady {
       openChannel?.invokeMethod("open", arguments: route)
     } else {

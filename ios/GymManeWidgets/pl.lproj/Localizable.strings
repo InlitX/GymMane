@@ -15,3 +15,5 @@
 "widget_protein_desc" = "Twoje białko dziś. Dotknij dołu, aby dodać shake.";
 "widget_kcal_name" = "Kalorie";
 "widget_kcal_desc" = "Dzisiejsze kalorie i makro.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

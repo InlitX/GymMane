@@ -1,0 +1,3 @@
+"Start my workout in ${applicationName}" = "Empieza mi entreno en ${applicationName}";
+"Start ${applicationName}" = "Abre mi entreno en ${applicationName}";
+"Show my gym pass in ${applicationName}" = "Enseña mi pase en ${applicationName}";

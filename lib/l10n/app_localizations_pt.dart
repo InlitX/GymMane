@@ -10708,4 +10708,30 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get widgetHintMonth => 'The days you trained this month';
+
+  @override
+  String get nfcIosStep1 => 'Create an automation';
+
+  @override
+  String get nfcIosStep1Body =>
+      'In Shortcuts, open Automation, add a new one and choose NFC. Scan your sticker and give it a name.';
+
+  @override
+  String get nfcIosStep2 => 'Let it run by itself';
+
+  @override
+  String get nfcIosStep2Body => 'Choose “Run Immediately” so it does not ask every time.';
+
+  @override
+  String get nfcIosStep3 => 'Add the GymMane action';
+
+  @override
+  String get nfcIosStep3Body => 'Look for GymMane and choose “Today\'s workout” or “Gym pass”.';
+
+  @override
+  String get nfcIosOpen => 'Open Shortcuts';
+
+  @override
+  String get nfcIosTip =>
+      'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.';
 }

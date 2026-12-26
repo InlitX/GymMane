@@ -15,3 +15,5 @@
 "widget_protein_desc" = "আজকের প্রোটিন। শেক যোগ করতে নিচে ট্যাপ করো।";
 "widget_kcal_name" = "ক্যালরি";
 "widget_kcal_desc" = "আজকের ক্যালরি আর ম্যাক্রো।";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

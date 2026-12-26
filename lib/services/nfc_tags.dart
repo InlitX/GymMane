@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../state/fit_state.dart';
+import 'host.dart';
 
 class NfcTags {
   NfcTags._();
@@ -19,6 +20,10 @@ class NfcTags {
   static bool get _android => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   static Future<void> load() async {
+    if (onIOS) {
+      available = await _shortcuts();
+      return;
+    }
     if (!_android) return;
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'written' && call.arguments is String) _written.add(call.arguments as String);
@@ -27,6 +32,14 @@ class NfcTags {
     if (!available) return;
     _sync();
     fit.addListener(_sync);
+  }
+
+  static Future<bool> _shortcuts() async {
+    try {
+      return await const MethodChannel('gymmane/device').invokeMethod<bool>('hasShortcuts') ?? false;
+    } catch (_) {
+      return false;
+    }
   }
 
   static void _sync() {

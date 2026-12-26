@@ -609,9 +609,11 @@ class SettingsScreen extends StatelessWidget {
                         PhosphorIconsRegular.contactlessPayment,
                         t.nfcRow,
                         Row(mainAxisSize: MainAxisSize.min, children: [
-                          Text(fit.nfcTag ? t.nfcOn : t.nfcOff,
-                              style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
-                          const SizedBox(width: 6),
+                          if (!onIOS) ...[
+                            Text(fit.nfcTag ? t.nfcOn : t.nfcOff,
+                                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+                            const SizedBox(width: 6),
+                          ],
                           Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
                         ]),
                         hint: t.nfcRowHint,

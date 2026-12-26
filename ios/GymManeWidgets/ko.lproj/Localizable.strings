@@ -15,3 +15,5 @@
 "widget_protein_desc" = "오늘의 단백질. 아래를 탭하면 셰이크를 추가해요.";
 "widget_kcal_name" = "칼로리";
 "widget_kcal_desc" = "오늘의 칼로리와 탄단지.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

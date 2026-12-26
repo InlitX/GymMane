@@ -15,3 +15,5 @@
 "widget_protein_desc" = "आज का प्रोटीन। शेक जोड़ने के लिए नीचे टैप करें।";
 "widget_kcal_name" = "कैलोरी";
 "widget_kcal_desc" = "आज की कैलोरी और मैक्रो।";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

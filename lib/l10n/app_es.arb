@@ -3321,5 +3321,13 @@
   "ingredientEdit": "Editar ingrediente",
 
   "addMonthWidget": "Añadir widget del mes",
-  "widgetHintMonth": "Los días que has entrenado este mes"
+  "widgetHintMonth": "Los días que has entrenado este mes",
+  "nfcIosStep1": "Crea una automatización",
+  "nfcIosStep1Body": "En Atajos, abre Automatización, añade una nueva y elige NFC. Escanea tu pegatina y ponle un nombre.",
+  "nfcIosStep2": "Que se ejecute sola",
+  "nfcIosStep2Body": "Elige «Ejecutar inmediatamente» para que no te pregunte cada vez.",
+  "nfcIosStep3": "Añade la acción de GymMane",
+  "nfcIosStep3Body": "Busca GymMane y elige «Entreno de hoy» o «Pase del gimnasio».",
+  "nfcIosOpen": "Abrir Atajos",
+  "nfcIosTip": "Sirve cualquier pegatina NFC y no hay que grabarla. Necesitas un iPhone XS, XR o posterior."
 }

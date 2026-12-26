@@ -15,3 +15,5 @@
 "widget_protein_desc" = "Your protein today. Tap the bottom to add your shake.";
 "widget_kcal_name" = "Calories";
 "widget_kcal_desc" = "Today's calories and macros.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

@@ -4,11 +4,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
 import '../screens/start_sheet.dart';
+import '../services/host.dart';
 import '../services/nfc_tags.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -23,7 +25,7 @@ void showNfcSheet(BuildContext context) {
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => const _NfcSheet(),
+    builder: (_) => onIOS ? const NfcShortcutSheet() : const _NfcSheet(),
   );
 }
 
@@ -526,6 +528,56 @@ class _Hero extends StatelessWidget {
           ),
         ]);
       }),
+    );
+  }
+}
+
+class NfcShortcutSheet extends StatelessWidget {
+  const NfcShortcutSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Container(
+      padding: sheetPad(context),
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.92),
+      decoration: sheetDecoration(gc),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SheetHandle(),
+          const SizedBox(height: 16),
+          Flexible(
+            child: SheetScroll(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                SheetTitle(t.nfcTitle, subtitle: t.nfcSubtitle),
+                const SizedBox(height: 18),
+                const _Hero(),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+                  child: Column(children: [
+                    _Point(icon: PhosphorIconsRegular.numberCircleOne, title: t.nfcIosStep1, body: t.nfcIosStep1Body),
+                    _Point(icon: PhosphorIconsRegular.numberCircleTwo, title: t.nfcIosStep2, body: t.nfcIosStep2Body),
+                    _Point(icon: PhosphorIconsRegular.numberCircleThree, title: t.nfcIosStep3, body: t.nfcIosStep3Body),
+                  ]),
+                ),
+                const SizedBox(height: 20),
+                PrimaryButton(
+                  label: t.nfcIosOpen,
+                  onTap: () => launchUrl(Uri.parse('shortcuts://'), mode: LaunchMode.externalApplication),
+                ),
+                const SizedBox(height: 10),
+                Text(t.nfcIosTip,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
+              ]),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -15,3 +15,5 @@
 "widget_protein_desc" = "Tes protéines du jour. Touche le bas pour ajouter ton shake.";
 "widget_kcal_name" = "Calories";
 "widget_kcal_desc" = "Les calories et macros du jour.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

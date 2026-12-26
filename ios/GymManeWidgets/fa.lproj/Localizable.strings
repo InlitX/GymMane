@@ -15,3 +15,5 @@
 "widget_protein_desc" = "پروتئین امروزت. برای افزودن شیک پایین را بزن.";
 "widget_kcal_name" = "کالری";
 "widget_kcal_desc" = "کالری و درشت‌مغذی‌های امروز.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

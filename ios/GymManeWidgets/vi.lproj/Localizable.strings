@@ -15,3 +15,5 @@
 "widget_protein_desc" = "Lượng đạm hôm nay. Chạm phía dưới để thêm ly shake.";
 "widget_kcal_name" = "Calo";
 "widget_kcal_desc" = "Calo và macro hôm nay.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

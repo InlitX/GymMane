@@ -9,6 +9,8 @@ enum DeviceBridge {
         switch call.method {
         case "isWatch":
           result(false)
+        case "hasShortcuts":
+          if #available(iOS 16.0, *) { result(true) } else { result(false) }
         case "headphones":
           result(headphonesConnected())
         case "isLowEnd":

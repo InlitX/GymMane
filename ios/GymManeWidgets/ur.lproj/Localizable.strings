@@ -15,3 +15,5 @@
 "widget_protein_desc" = "آج کا پروٹین۔ شیک شامل کرنے کے لیے نیچے ٹیپ کرو۔";
 "widget_kcal_name" = "کیلوریز";
 "widget_kcal_desc" = "آج کی کیلوریز اور میکروز۔";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";
