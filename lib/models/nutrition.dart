@@ -567,16 +567,19 @@ class Supplement {
     final d = DateTime.utc(day.year, day.month, day.day);
     final start = from == null ? null : DateTime.utc(from!.year, from!.month, from!.day);
     final end = until == null ? null : DateTime.utc(until!.year, until!.month, until!.day);
-    if (start != null && d.isBefore(start)) return false;
     if (end != null && d.isAfter(end)) return false;
     var days = this.days, every = this.every;
+    var early = start != null && d.isBefore(start);
     for (final era in past) {
-      if (!d.isAfter(DateTime.utc(era.until.year, era.until.month, era.until.day))) {
+      final last = DateTime.utc(era.until.year, era.until.month, era.until.day);
+      if (!d.isAfter(last)) {
         days = era.days;
         every = era.every;
+        if (every <= 1 && start != null && start.isAfter(last)) early = false;
         break;
       }
     }
+    if (early) return false;
     if (every > 1) return d.difference(start ?? d).inDays % every == 0;
     return days == 0 || days & (1 << day.weekday) != 0;
   }
