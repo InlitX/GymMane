@@ -840,6 +840,12 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   bool isSessionDay(int i) => _hasSessionOn(_dateForWeekday(i));
 
+  int get weeksToLookBack {
+    if (_byDay.isEmpty) return 4;
+    final first = _byDay.keys.reduce((a, b) => a.isBefore(b) ? a : b);
+    return math.max(4, daysBetween(weekStartOf(first), _weekStart) ~/ 7);
+  }
+
   bool canToggleDay(int i) => i <= todayIndex;
 
   void toggleCheckin(int i) {
