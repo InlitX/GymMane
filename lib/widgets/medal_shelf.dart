@@ -19,7 +19,7 @@ class MedalShelf extends StatelessWidget {
     final order = fit.profileMedals;
     warmMedalSpins(order);
     return SizedBox(
-      height: size + 32,
+      height: size + 9 + MediaQuery.textScalerOf(context).scale(23),
       child: LayoutBuilder(builder: (context, box) {
         final wide = order.length * (size + 12) + (order.length - 1) * 12;
         if (wide <= box.maxWidth) {

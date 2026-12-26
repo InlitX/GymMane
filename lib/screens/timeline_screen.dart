@@ -170,9 +170,11 @@ class _TimelineScreenState extends State<TimelineScreen> {
                   children: [
                     Icon(icon, size: 15, color: on ? gc.onEmber : gc.textSecondary),
                     const SizedBox(width: 7),
-                    Text(label,
-                        style: AppTheme.s(13,
-                            weight: FontWeight.w600, color: on ? gc.onEmber : gc.textSecondary)),
+                    Flexible(
+                      child: FitText(label,
+                          style: AppTheme.s(13,
+                              weight: FontWeight.w600, color: on ? gc.onEmber : gc.textSecondary)),
+                    ),
                   ],
                 ),
               ),
@@ -216,7 +218,10 @@ class _TimelineScreenState extends State<TimelineScreen> {
 
   Widget _heatLegend(GymColors gc) => Row(
         children: [
-          Text(t.heatLow, style: AppTheme.s(10.5, color: gc.textTertiary)),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 120),
+            child: FitText(t.heatLow, style: AppTheme.s(10.5, color: gc.textTertiary)),
+          ),
           const SizedBox(width: 8),
           for (int i = 0; i <= heatLevels; i++) ...[
             if (i > 0) const SizedBox(width: 3),
@@ -231,7 +236,10 @@ class _TimelineScreenState extends State<TimelineScreen> {
             ),
           ],
           const SizedBox(width: 8),
-          Text(t.heatHigh, style: AppTheme.s(10.5, color: gc.textTertiary)),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 120),
+            child: FitText(t.heatHigh, style: AppTheme.s(10.5, color: gc.textTertiary)),
+          ),
         ],
       );
 
@@ -250,9 +258,11 @@ class _TimelineScreenState extends State<TimelineScreen> {
                   children: [
                     Row(
                       children: [
-                        Text(t.timelineWindow(t.shortDate(w.from), t.shortDate(w.to)),
-                            style: AppTheme.d(14, weight: FontWeight.w700, color: gc.text)),
-                        const Spacer(),
+                        Expanded(
+                          child: FitText(t.timelineWindow(t.shortDate(w.from), t.shortDate(w.to)),
+                              style: AppTheme.d(14, weight: FontWeight.w700, color: gc.text)),
+                        ),
+                        const SizedBox(width: 8),
                         Text(t.sessionCount(w.sessions),
                             style: AppTheme.s(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
                       ],
@@ -474,10 +484,15 @@ class _TimelineScreenState extends State<TimelineScreen> {
                   style: AppTheme.f(10.5,
                       weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.3)),
             ),
-            if (!body && left != null)
-              Text(due ? t.photoDueNow : t.photoNextIn(left),
-                  style: AppTheme.f(12,
-                      weight: FontWeight.w600, color: due ? gc.accent : gc.textTertiary)),
+            if (!body && left != null) ...[
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(due ? t.photoDueNow : t.photoNextIn(left),
+                    textAlign: TextAlign.end,
+                    style: AppTheme.f(12,
+                        weight: FontWeight.w600, color: due ? gc.accent : gc.textTertiary)),
+              ),
+            ],
           ],
         ),
         const SizedBox(height: 10),
@@ -568,12 +583,20 @@ class _TimelineScreenState extends State<TimelineScreen> {
                 children: [
                   Row(
                     children: [
-                      Text(t.shortDateYear(entry.date),
-                          style: AppTheme.d(14, weight: FontWeight.w700, color: gc.text)),
-                      const SizedBox(width: 10),
-                      Text(t.dayNumber(dayNo),
-                          style: AppTheme.s(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
-                      const Spacer(),
+                      Expanded(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Row(children: [
+                            Text(t.shortDateYear(entry.date),
+                                style: AppTheme.d(14, weight: FontWeight.w700, color: gc.text)),
+                            const SizedBox(width: 10),
+                            Text(t.dayNumber(dayNo),
+                                style: AppTheme.s(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                          ]),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
                       if (entry.weightKg != null)
                         Text(fit.weightLabel(entry.weightKg!),
                             style: AppTheme.s(12.5, weight: FontWeight.w600, color: gc.textSecondary)),

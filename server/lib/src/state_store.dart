@@ -29,6 +29,9 @@ class StateStore {
   Directory get _history => Directory('$dir/history');
 
   Snapshot? _cache;
+  Future<void> _tail = Future.value();
+
+  Future<void> get idle => _tail;
 
   Future<void> open() async {
     await Directory(dir).create(recursive: true);
@@ -63,14 +66,20 @@ class StateStore {
     }
   }
 
-  Future<WriteResult> write(String text, {int? baseRev, String source = 'web'}) async {
+  Future<WriteResult> write(String text, {int? baseRev, String source = 'web'}) {
+    final run = _tail.then((_) => _write(text, baseRev, source));
+    _tail = run.then<void>((_) {}, onError: (_) {});
+    return run;
+  }
+
+  Future<WriteResult> _write(String text, int? baseRev, String source) async {
     final now = current;
     if (baseRev != null && now.rev != 0 && baseRev != now.rev) return WriteResult.conflict(now.rev);
     final rev = now.rev + 1;
     final at = DateTime.now().toUtc();
     await _keepHistory(now);
-    await _atomic(_state, text);
     await _atomic(_meta, jsonEncode({'rev': rev, 'savedAt': at.toIso8601String(), 'source': source}));
+    await _atomic(_state, text);
     _cache = Snapshot(rev, text, at, source);
     return WriteResult.ok(rev);
   }
@@ -86,7 +95,7 @@ class StateStore {
     if (text == null) return;
     final day = DateTime.now().toUtc().toIso8601String().substring(0, 10);
     final f = File('${_history.path}/state-$day.json');
-    if (!await f.exists()) await f.writeAsString(text, flush: true);
+    if (!await f.exists()) await _atomic(f, text);
     final files = (await _history.list().toList()).whereType<File>().where((x) => x.path.endsWith('.json')).toList()
       ..sort((a, b) => b.path.compareTo(a.path));
     for (final old in files.skip(keepDays)) {

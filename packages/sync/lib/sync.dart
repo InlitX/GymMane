@@ -220,8 +220,8 @@ void _walk(String path, String key, Object? node, Map<String, int> out) {
   if (node is List) {
     switch (_kindOf(key, node)) {
       case _ListKind.keyed:
-        for (final x in node) {
-          out.putIfAbsent('$path$_sep#${_keyOf(x)}', () => _hash(x));
+        for (final e in _byKey(node).entries) {
+          out['$path$_sep#${e.key}'] = _hash(e.value);
         }
         return;
       case _ListKind.set:
@@ -372,18 +372,14 @@ class _Merger {
   }
 
   _Out _keyed(String path, List l, List r) {
-    final lk = <String, Object?>{};
-    for (final x in l) {
-      lk.putIfAbsent(_keyOf(x)!, () => x);
-    }
-    final rk = <String, Object?>{};
-    for (final x in r) {
-      rk.putIfAbsent(_keyOf(x)!, () => x);
-    }
+    final lk = _byKey(l);
+    final rk = _byKey(r);
+    final all = keys(lk, rk);
+    final seen = all.any(_isTwin) ? <String>{} : null;
     final out = <Object?>[];
-    for (final k in keys(lk, rk)) {
+    for (final k in all) {
       final res = _leaf('$path$_sep#$k', lk.containsKey(k), lk[k], rk.containsKey(k), rk[k]);
-      if (res.has) out.add(res.value);
+      if (res.has && (seen == null || seen.add(_setKey(res.value)))) out.add(res.value);
     }
     final first = out.isEmpty ? null : out.first;
     if (first is Map && first.containsKey('d') && !first.containsKey('id')) {
@@ -402,6 +398,36 @@ class _Merger {
     }
     return _Out(true, out);
   }
+}
+
+Map<String, dynamic> mergeEdits(
+    {required Map<String, dynamic> base, required Map<String, dynamic> local, required Map<String, dynamic> remote}) {
+  final before = syncRecords(base);
+  final mine = SyncLedger(hashes: {...before})..observe(local, 2);
+  final theirs = SyncLedger(hashes: {...before})..observe(remote, 1);
+  return mergeTracked(local, remote, incomingNewer: false, mine: mine, theirs: theirs).state;
+}
+
+const String _twin = '\u001e';
+
+bool _isTwin(String key) => key.contains(_twin);
+
+Map<String, Object?> _byKey(List items) {
+  final groups = <String, List<Object?>>{};
+  for (final x in items) {
+    (groups[_keyOf(x)!] ??= []).add(x);
+  }
+  final out = <String, Object?>{};
+  groups.forEach((key, group) {
+    if (group.length == 1 || !key.startsWith('d:') || group.every((x) => sameValue(x, group.first))) {
+      out[key] = group.first;
+      return;
+    }
+    for (final x in group) {
+      out['$key$_twin${_setKey(x)}'] = x;
+    }
+  });
+  return out;
 }
 
 bool sameValue(Object? a, Object? b) => jsonEncode(_canon(a)) == jsonEncode(_canon(b));

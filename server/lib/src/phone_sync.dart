@@ -29,6 +29,7 @@ class PhoneSync {
   static final _legacy = RegExp(r'^gymmane-auto-\d{4}-\d{2}-\d{2}.*\.zip$');
 
   File get _meta => File('$dataDir/sync.meta.json');
+  File get _ledgerFile => File('$dataDir/sync.ledger.json');
 
   final Map<String, int> _pulled = {};
   DateTime? lastImport;
@@ -38,10 +39,19 @@ class PhoneSync {
   Timer? _poll;
   Timer? _exportSoon;
   bool _busy = false;
+  Future<bool>? _exporting;
+  SyncLedger _ledger = SyncLedger();
+  String _ledgerSaved = '';
+  String _metaSaved = '';
+  final Map<String, (int, DateTime)> _unreadable = {};
 
   Future<void> start({Duration every = const Duration(seconds: 15)}) async {
     await Directory(syncDir).create(recursive: true);
     await _readMeta();
+    await _readLedger();
+    _observe();
+    final saved = store.current.savedAt;
+    if (saved != null && (lastExport == null || saved.isAfter(lastExport!))) changed();
     await scan();
     _poll = Timer.periodic(every, (_) => scan());
   }
@@ -74,12 +84,51 @@ class PhoneSync {
     } catch (_) {}
   }
 
-  Future<void> _writeMeta() => _meta.writeAsString(jsonEncode({
-        if (lastImport != null) 'import': lastImport!.toIso8601String(),
-        if (lastImportFile != null) 'file': lastImportFile,
-        if (lastExport != null) 'export': lastExport!.toIso8601String(),
-        'pulled': _pulled,
-      }));
+  void _writeMeta() {
+    final text = jsonEncode({
+      if (lastImport != null) 'import': lastImport!.toIso8601String(),
+      if (lastImportFile != null) 'file': lastImportFile,
+      if (lastExport != null) 'export': lastExport!.toIso8601String(),
+      'pulled': _pulled,
+    });
+    if (text == _metaSaved) return;
+    _replace(_meta, text);
+    _metaSaved = text;
+  }
+
+  Future<void> _readLedger() async {
+    if (!await _ledgerFile.exists()) return;
+    try {
+      _ledger = SyncLedger.fromJson(jsonDecode(await _ledgerFile.readAsString())) ?? SyncLedger();
+    } catch (_) {}
+  }
+
+  void _writeLedger() {
+    final text = jsonEncode(_ledger.toJson());
+    if (text == _ledgerSaved) return;
+    _replace(_ledgerFile, text);
+    _ledgerSaved = text;
+  }
+
+  void _replace(File f, String text) {
+    final tmp = File('${f.path}.tmp')..writeAsStringSync(text, flush: true);
+    tmp.renameSync(f.path);
+  }
+
+  Map<String, dynamic> _observe() {
+    final text = store.current.text;
+    if (text == null) return {};
+    final Map<String, dynamic> state;
+    try {
+      state = jsonDecode(text) as Map<String, dynamic>;
+    } catch (_) {
+      return {};
+    }
+    _ledger.observe(state, DateTime.now().millisecondsSinceEpoch);
+    _ledger.gone.clear();
+    _writeLedger();
+    return state;
+  }
 
   Future<List<(String, DateTime, File)>> _candidates() async {
     final dir = Directory(syncDir);
@@ -118,20 +167,25 @@ class PhoneSync {
         if (at.millisecondsSinceEpoch <= (_pulled[dev] ?? 0)) continue;
         final size = await f.length();
         await Future<void>.delayed(const Duration(milliseconds: 600));
-        if (await f.length() != size) continue;
+        final stat = await f.stat();
+        if (stat.size != size) continue;
+        final mark = (size, stat.modified);
+        if (_unreadable[dev] == mark) continue;
         final last = lastExport;
         final result = await mergeZip(await f.readAsBytes(), incomingNewer: last == null || at.isAfter(last));
-        _pulled[dev] = at.millisecondsSinceEpoch;
         if (result == null) {
+          _unreadable[dev] = mark;
           lastError = 'Could not read ${f.uri.pathSegments.last}';
           continue;
         }
+        _pulled[dev] = at.millisecondsSinceEpoch;
+        _unreadable.remove(dev);
         lastError = null;
         lastImport = DateTime.now().toUtc();
         lastImportFile = f.uri.pathSegments.last;
         if (result) merged = true;
       }
-      await _writeMeta();
+      _writeMeta();
       return merged;
     } catch (e) {
       lastError = '$e';
@@ -154,10 +208,14 @@ class PhoneSync {
     }
     if (json == null) return null;
     final Map<String, dynamic> incoming;
+    SyncLedger? theirs;
     try {
       final decoded = jsonDecode(utf8.decode(json.readBytes() ?? const []));
       if (decoded is! Map<String, dynamic>) return null;
       incoming = decoded;
+      final stamps = archive.findFile(syncLedgerEntry)?.readBytes();
+      if (stamps != null) theirs = SyncLedger.fromJson(jsonDecode(utf8.decode(stamps)));
+      theirs?.gone.clear();
     } catch (_) {
       return null;
     }
@@ -201,10 +259,19 @@ class PhoneSync {
       }
     }
 
-    final merged = mergeStates(local, incoming, incomingNewer: incomingNewer);
-    if (sameState(local, merged) && !added) return false;
-    await store.write(jsonEncode(merged), source: 'phone');
-    return true;
+    while (true) {
+      final rev = store.current.rev;
+      final now = _observe();
+      final merge = mergeTracked(now, incoming, incomingNewer: incomingNewer, mine: _ledger, theirs: theirs);
+      final same = sameState(now, merge.state);
+      if (!same || added) {
+        final saved = await store.write(jsonEncode(merge.state), baseRev: rev, source: 'phone');
+        if (saved.conflict) continue;
+      }
+      _ledger.adopt(merge, syncRecords(merge.state));
+      _writeLedger();
+      return !same || added;
+    }
   }
 
   void changed() {
@@ -212,11 +279,14 @@ class PhoneSync {
     _exportSoon = Timer(const Duration(seconds: 30), () => exportZip());
   }
 
-  Future<bool> exportZip() async {
-    final text = store.current.text;
-    if (text == null) return false;
+  Future<bool> exportZip() => _exporting ??= _export().whenComplete(() => _exporting = null);
+
+  Future<bool> _export() async {
+    if (store.current.text == null) return false;
     try {
-      final data = jsonDecode(text) as Map<String, dynamic>;
+      final data = _observe();
+      if (data.isEmpty) return false;
+      final stamps = jsonEncode(_ledger.exportJson());
       final archive = Archive();
       final added = <String>{};
 
@@ -253,7 +323,9 @@ class PhoneSync {
         data[entry.key] = found;
       }
 
-      archive.addFile(ArchiveFile.string('gymmane.json', const JsonEncoder.withIndent('  ').convert(data)));
+      archive
+        ..addFile(ArchiveFile.string('gymmane.json', const JsonEncoder.withIndent('  ').convert(data)))
+        ..addFile(ArchiveFile.string(syncLedgerEntry, stamps));
       final zip = ZipEncoder().encodeBytes(archive);
       final now = DateTime.now().toUtc();
       final name = syncName(device, now);
@@ -262,7 +334,7 @@ class PhoneSync {
       await tmp.rename('$syncDir/$name');
       lastExport = now;
       await _prune();
-      await _writeMeta();
+      _writeMeta();
       return true;
     } catch (e) {
       lastError = '$e';
@@ -274,7 +346,14 @@ class PhoneSync {
     final own = <SyncFile>[];
     await for (final f in Directory(syncDir).list()) {
       if (f is! File) continue;
-      final s = SyncFile.parse(f.uri.pathSegments.last);
+      final name = f.uri.pathSegments.last;
+      if (name.startsWith('.$syncPrefix$device-') && name.endsWith('.part')) {
+        try {
+          await f.delete();
+        } catch (_) {}
+        continue;
+      }
+      final s = SyncFile.parse(name);
       if (s != null && s.device == device) own.add(s);
     }
     own.sort((a, b) => b.at.compareTo(a.at));

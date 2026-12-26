@@ -30,11 +30,13 @@ class HelpTopic {
 
 String helpPlain(String s) => s
     .toLowerCase()
-    .replaceAll(RegExp('[áàäâ]'), 'a')
+    .replaceAll(RegExp('[áàäâãå]'), 'a')
     .replaceAll(RegExp('[éèëê]'), 'e')
     .replaceAll(RegExp('[íìïî]'), 'i')
-    .replaceAll(RegExp('[óòöô]'), 'o')
+    .replaceAll(RegExp('[óòöôõ]'), 'o')
     .replaceAll(RegExp('[úùüû]'), 'u')
+    .replaceAll('ç', 'c')
+    .replaceAll('ñ', 'n')
     .replaceAll(RegExp('[¿?¡!.,:;«»“”"()]'), ' ');
 
 const kHelpCommon = ['superset', 'range', 'dayOff', 'lb', 'rest', 'import', 'phone', 'homeOrder', 'custom', 'steps', 'slow'];

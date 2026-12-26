@@ -80,7 +80,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     final day = dayOf(from);
     final start = shiftDays(day, -(day.weekday - 1));
     final today = todayDate();
-    return (today.difference(start).inDays / 7).floor();
+    return (daysBetween(start, today) / 7).floor();
   }
 
   bool get deloadWeek => deloadEvery > 0 && deloadWeekIndex >= 0 && deloadWeekIndex % deloadEvery == deloadEvery - 1;

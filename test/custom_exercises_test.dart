@@ -58,6 +58,15 @@ void main() {
       fit.mergeExerciseInto(run, bench);
       expect(fit.exerciseHistory(run), hasLength(1));
     });
+
+    test('si el propio sale en dos bloques el mismo día, pasan los dos', () {
+      final mine = fit.addCustomExercise(name: 'Mi press', primary: 'chest', equipment: 'Barbell');
+      final bench = idOf('Barbell Bench Press');
+      LoggedExercise block() => LoggedExercise(mine, 'Mi press', 'chest', [LoggedSet(8, 50)]);
+      fit.sessions.add(day(1, [block(), block()]));
+      fit.mergeExerciseInto(mine, bench);
+      expect(fit.sessions.single.exercises.map((e) => e.id), [bench, bench]);
+    });
   });
 
   group('your own exercises', () {

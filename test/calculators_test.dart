@@ -209,7 +209,7 @@ void main() {
     test('ramps 40/60/80% of the target, the same ramp as the automatic warm-ups', () {
       fit.warmupTarget = 100;
       final sets = fit.warmupSets;
-      expect(sets.map((s) => s.pct), ['40%', '60%', '80%']);
+      expect(sets.map((s) => s.pct), ['40\u00A0%', '60\u00A0%', '80\u00A0%']);
       expect(sets.map((s) => s.weight), [40.0, 60.0, 80.0]);
       expect(sets.map((s) => s.reps), [10, 5, 3]);
     });

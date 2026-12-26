@@ -62,6 +62,22 @@ void main() {
     }
   });
 
+  testWidgets('the bottom bar fits on a narrow phone', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final nav = <String>[];
+    final old = FlutterError.onError;
+    FlutterError.onError = (d) {
+      if (d.toString().contains('app_shell.dart')) nav.add(d.exceptionAsString());
+    };
+    fit.route = 'home';
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pump(const Duration(milliseconds: 400));
+    FlutterError.onError = old;
+    expect(nav, isEmpty);
+  });
+
   testWidgets('every tool screen opens', (tester) async {
     for (final id in const ['rm', 'bmi', 'cal', 'bf', 'plate', 'warmup']) {
       fit.activeToolId = id;

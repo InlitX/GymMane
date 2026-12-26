@@ -21,6 +21,7 @@ import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetPlugin
 import java.util.Locale
@@ -39,6 +40,15 @@ fun nutritionIntent(context: Context, code: Int): PendingIntent = PendingIntent.
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 )
+
+private fun RemoteViews.bindNutritionCard(widgetData: SharedPreferences) {
+    if (widgetData.getString("nutri_bare", null) == "1") {
+        bindCard(widgetData)
+    } else {
+        setViewVisibility(R.id.widget_bg, View.GONE)
+        setViewVisibility(R.id.widget_bg_night, View.GONE)
+    }
+}
 
 abstract class VesselWidgetProvider(private val prefix: String, private val preview: Int) : DayWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -193,6 +203,7 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
             } else {
                 open
             }
+            bindNutritionCard(state.data)
             setOnClickPendingIntent(R.id.zone_open, open)
             setOnClickPendingIntent(R.id.zone_add, add)
             setOnClickPendingIntent(R.id.zone_add_low, add)
@@ -359,6 +370,7 @@ class KcalWidgetProvider : DayWidgetProvider() {
                     setImageViewBitmap(R.id.widget_image, day)
                     setImageViewBitmap(R.id.widget_image_night, night ?: day)
                 }
+                bindNutritionCard(widgetData)
                 val open = nutritionIntent(context, 7301)
                 setOnClickPendingIntent(R.id.widget_image, open)
                 setOnClickPendingIntent(R.id.widget_image_night, open)

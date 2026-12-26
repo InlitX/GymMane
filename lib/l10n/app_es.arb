@@ -1063,7 +1063,7 @@
   "manualStartTime": "Hora de inicio",
   "manualDuration": "Duración",
   "manualDurationUnset": "Añadir duración",
-  "stravaRow": "Exportar a Strava (beta)",
+  "stravaRow": "Exportar a Strava",
   "stravaBeta": "BETA",
   "stravaIntro": "Elige un entreno para llevarlo a Strava. Te llevas un archivo .fit: súbelo desde el navegador en strava.com/upload/select y aparece como Entrenamiento con pesas, con tus series.",
   "stravaEmpty": "Aún no hay entrenos para exportar.",
@@ -3298,5 +3298,28 @@
   "detailCreateNamed": "Añadir «{name}»",
   "@detailCreateNamed": {"placeholders": {"name": {"type": "String"}}},
   "detailUnclassifiedSets": "{count, plural, =1{1 serie aún sin detalle.} other{{count} series aún sin detalle.}}",
-  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}}
+  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}},
+
+  "healthPickHintIos": "Elige qué traer de Apple Health. Solo se lee y nunca sale del móvil.",
+  "hrStrapSearching": "Buscando pulsómetros cerca…",
+  "hrStrapNone": "No se ha encontrado ninguno. Póntelo y vuelve a probar.",
+
+  "setMoveHint": "Mantén pulsado su número para moverla",
+
+  "seeAllCount": "Ver los {n}",
+  "measureChart": "Gráfica",
+  "measureChartsOver": "Cambio en",
+  "dotsFromWorkouts": "Desde tus entrenos",
+  "dotsUseLifts": "Usar estas marcas",
+
+  "weekOlder": "Semana anterior",
+  "weekNewer": "Semana siguiente",
+  "ingredientNew": "Crear ingrediente",
+  "ingredientNewHint": "Escribe su nombre y sus números",
+  "ingredientSave": "Guardar también en mis alimentos",
+  "ingredientSaveHint": "Para volver a usarlo",
+  "ingredientEdit": "Editar ingrediente",
+
+  "addMonthWidget": "Añadir widget del mes",
+  "widgetHintMonth": "Los días que has entrenado este mes"
 }

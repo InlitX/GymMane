@@ -32,7 +32,7 @@ class _HeroCard extends StatelessWidget {
               textBaseline: TextBaseline.alphabetic,
               children: [
                 RollingText('${value.round()}', style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
-                Text('/${goal}g', style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                Text('/$goal\u00A0g', style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
               ],
             )),
             const SizedBox(height: 7),
@@ -151,7 +151,7 @@ class _RingCard extends StatelessWidget {
             const SizedBox(height: 4),
             FittedBox(
               fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Ltr(child: Row(
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
@@ -186,7 +186,7 @@ class _DetailGrid extends StatelessWidget {
           color: gc.warn,
           label: t.animalProtein,
           value: _g(total.animal),
-          sub: total.protein <= 0 ? 'g' : '${(total.animal / total.protein * 100).round()} %',
+          sub: total.protein <= 0 ? '0 %' : '${(total.animal / total.protein * 100).round()} %',
           pct: total.protein <= 0 ? 0 : total.animal / total.protein,
         ),
       if (fit.trackerOn(Tracker.fiber))
@@ -1407,7 +1407,7 @@ Future<void> showSupplementInfo(BuildContext context, Supplement supp) => _sheet
               const SizedBox(width: 12),
               Expanded(
                 child: Text(value,
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.end,
                     style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
               ),
             ]),
@@ -1583,7 +1583,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
     if (_repeat == _Repeat.days && _days == 0) _repeat = _Repeat.daily;
     _dropDrafts(keep: _photo);
     final supp = widget.supp;
-    final from = _from != _today || _repeat == _Repeat.every ? _from : null;
+    final from = _from != _today || _repeat == _Repeat.every || supp?.from != null ? _from : null;
     final until = _until;
     final amount = _parsed(_amount);
     final stock = _parsed(_stock);
@@ -1615,7 +1615,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
         clearAt: _at == null,
         days: _savedDays,
         every: _savedEvery,
-        from: from ?? supp.from,
+        from: from,
         until: until,
         clearUntil: until == null,
       );
@@ -1733,9 +1733,9 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
         );
     final at = _at;
     final start = fit.weekStartDay;
-    final tomorrow = _today.add(const Duration(days: 1));
+    final tomorrow = shiftDays(_today, 1);
     final fromCustom = _from != _today && _from != tomorrow;
-    DateTime plus(int days) => _from.add(Duration(days: days));
+    DateTime plus(int days) => shiftDays(_from, days);
     final untilWeek = plus(6), untilMonth = plus(29);
     final untilCustom = _until != null && _until != untilWeek && _until != untilMonth;
     return _sheetFrame(context, [
@@ -1774,7 +1774,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       if (_draft != null) ...[
         const SizedBox(height: 10),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: _Chip(
             label: _draft!.found ? t.cutoutEdit : t.cutoutByHand,
             icon: PhosphorIconsBold.paintBrush,
@@ -1857,7 +1857,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
                             height: 40,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: on ? gc.accent : gc.bgRaised2,
+                              color: on ? gc.ember : gc.bgRaised2,
                               borderRadius: BorderRadius.circular(13),
                             ),
                             child: Text(t.weekdayInitial(d),
@@ -2166,7 +2166,7 @@ class _Chip extends StatelessWidget {
       scale: 0.94,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-        decoration: BoxDecoration(color: selected ? gc.accent : gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+        decoration: BoxDecoration(color: selected ? gc.ember : gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) ...[
             Icon(icon, size: 12, color: selected ? gc.onEmber : gc.textSecondary),

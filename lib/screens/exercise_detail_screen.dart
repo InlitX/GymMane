@@ -275,7 +275,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => showExerciseHistorySheet(context, ex.id),
-                  child: TrendChart(values: [for (final v in oneRm) fit.toDisplayWeight(v)], height: 84, scale: fmt),
+                  child: TrendChart(values: [for (final v in oneRm) fit.toShownFor(ex.id, v)], height: 84, scale: fmt),
                 ),
               ],
               if (pr.kind == PrKind.reps && bestReps.length > 2) ...[
@@ -772,7 +772,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 children: [
                   Text(_fmtDate(h.date), style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
                   const SizedBox(height: 3),
-                  Text(fit.setsSummary(e.sets),
+                  Text(e.sets.map((s) => fit.loggedSetLabel(s, id: e.id)).join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
@@ -809,10 +809,10 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               if (e.sets.isNotEmpty && e.workingSets.isEmpty)
-                Text(fit.weightLabel(e.sets.fold(0.0, (m, s) => s.weight > m ? s.weight : m)),
+                Text(fit.weightLabelFor(e.id, e.sets.fold(0.0, (m, s) => s.weight > m ? s.weight : m)),
                     style: AppTheme.f(17, weight: FontWeight.w700, color: gc.textSecondary))
               else ...[
-                Text(fit.weightLabel(fit.headlineWeight(e)),
+                Text(fit.weightLabelFor(e.id, fit.headlineWeight(e)),
                     style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
                 const SizedBox(height: 3),
                 Text(t.volumeSuffix(fit.volumeLabel(e.volume)),
@@ -1233,7 +1233,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     return Padding(
       padding: const EdgeInsets.only(top: 16),
       child: Row(children: [
-        if (set != null) cell(t.prBestSet, ltr('${fit.weightLabel(set.set.weight)} × ${set.set.reps}'), set.date),
+        if (set != null) cell(t.prBestSet, ltr('${fit.weightLabelFor(id, set.set.weight)} × ${set.set.reps}'), set.date),
         if (set != null) const SizedBox(width: 12),
         cell(t.prBestWorkout, fit.bestWorkoutLabel(work.score, kind), work.date),
       ]),
@@ -1653,7 +1653,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                         final now = DateTime.now();
                         final picked = await showDatePicker(
                           context: sheet,
-                          initialDate: due ?? now.add(const Duration(days: 90)),
+                          initialDate: due == null ? now.add(const Duration(days: 90)) : (due!.isBefore(now) ? now : due),
                           firstDate: now,
                           lastDate: now.add(const Duration(days: 365 * 3)),
                         );

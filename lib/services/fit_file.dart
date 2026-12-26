@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -226,7 +227,7 @@ class _FitReader {
     if (f.base == 7) {
       final raw = bytes.sublist(p, p + f.size);
       final cut = raw.indexOf(0);
-      final text = String.fromCharCodes(cut < 0 ? raw : raw.sublist(0, cut));
+      final text = utf8.decode(cut < 0 ? raw : raw.sublist(0, cut), allowMalformed: true);
       return text.isEmpty ? null : text;
     }
     if (f.base >= _sizes.length || f.size < _sizes[f.base] || f.base == 8 || f.base == 9 || f.base >= 14) {

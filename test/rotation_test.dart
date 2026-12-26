@@ -217,6 +217,22 @@ void main() {
       fit.loadFromStore();
       expect(fit.rotationRoutines.map((r) => r.id), [a.id, b.id]);
     });
+
+    test('retocar un entreno viejo no mueve lo que toca', () {
+      final list = [routine('A'), routine('B'), routine('C')];
+      rotate(list);
+      for (final r in list.take(2)) {
+        fit.startRoutine(r);
+        fit.endCountdown();
+        fit.toggleSet(0, 0);
+        fit.finishSession();
+        fit.saveAndExit();
+      }
+      final next = fit.rotationNextId;
+      fit.resumeLoggedSession(fit.sessions.first);
+      fit.finishSession();
+      expect(fit.rotationNextId, next);
+    });
   });
 
   group('días de descanso en la rotación', () {

@@ -27,11 +27,12 @@ double routineFolderHeight(BuildContext context) =>
     math.max(196, 16 + 50 + 46 + 22 + MediaQuery.textScalerOf(context).scale(16) * 1.15 * 2 + 36);
 
 class RoutineFolder extends StatelessWidget {
-  const RoutineFolder({super.key, required this.routine, required this.onMenu, this.lastDone = false});
+  const RoutineFolder({super.key, required this.routine, required this.onMenu, this.lastDone = false, this.showGroup = true});
 
   final Routine routine;
   final VoidCallback onMenu;
   final bool lastDone;
+  final bool showGroup;
 
   static const _tab = 16.0;
 
@@ -171,13 +172,13 @@ class RoutineFolder extends StatelessWidget {
                       Expanded(
                         child: Text(
                           [
-                            if (r.group.isNotEmpty && ago == null) r.group,
+                            if (showGroup && r.group.isNotEmpty && ago == null) r.group,
                             t.exerciseCount(n),
                             if (ago != null) t.lastDoneAgo(ago),
                           ].join(' · '),
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+                          style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.2),
                         ),
                       ),
                       if (n > 0 && fit.showMiniBody) ...[
@@ -218,7 +219,7 @@ class RoutineFolder extends StatelessWidget {
   }
 
   Widget _line(Color c, double width) => FractionallySizedBox(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         widthFactor: width,
         child: Container(height: 2.5, decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2))),
       );

@@ -922,7 +922,7 @@
   "manualStartTime": "Başlangıç saati",
   "manualDuration": "Süre",
   "manualDurationUnset": "Süre ekle",
-  "stravaRow": "Strava’ya aktar (beta)",
+  "stravaRow": "Strava’ya aktar",
   "stravaBeta": "BETA",
   "stravaIntro": "Strava’ya götürmek için bir antrenman seç. Bir .fit dosyası alırsın: tarayıcıdan strava.com/upload/select adresine yükle, setlerinle birlikte ağırlık antrenmanı olarak görünür.",
   "stravaEmpty": "Henüz dışa aktarılacak antrenman yok.",

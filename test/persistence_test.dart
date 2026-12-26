@@ -134,6 +134,28 @@ void main() {
     expectEverythingIsThere();
   });
 
+  test('a file that is not a backup never wipes your data', () {
+    fillEverything();
+    final plan = fit.exportPlanJson(fit.routines);
+    for (final other in [plan, '{"foo":1}', '{"workouts":[],"routines":[],"unit":"kg"}', '{}']) {
+      expect(fit.importJson(other), false, reason: other);
+    }
+    expectEverythingIsThere();
+  });
+
+  test('deleting everything also drops the easy week, the pins and the photo reminder', () {
+    fit.setDeloadEvery(4);
+    fit.setPhotoInterval(7);
+    fit.setBodyTimeline(true);
+    fit.exPins = ['fav'];
+    fit.resetAllData();
+    expect(fit.deloadEvery, 0);
+    expect(fit.deloadFrom, isNull);
+    expect(fit.photoIntervalDays, 30);
+    expect(fit.bodyTimeline, isFalse);
+    expect(fit.exPins, isEmpty);
+  });
+
   test('a backup from an empty install imports without blowing up', () {
     final empty = fit.exportJson();
     expect(fit.importJson(empty), true);

@@ -355,7 +355,7 @@ mixin HealthState on FitCore, LibraryState {
   }
 
   Future<bool> allowAllHealth() async {
-    final missing = [for (final m in HealthMetric.values) if (!healthGranted.contains(m)) m.name];
+    final missing = [for (final m in HealthMetric.offered) if (!healthGranted.contains(m)) m.name];
     if (!(await HealthMetrics.grantedKeys()).contains('steps')) missing.add('steps');
     if (missing.isNotEmpty) {
       await HealthMetrics.requestKeys(missing);
@@ -372,7 +372,7 @@ mixin HealthState on FitCore, LibraryState {
     notifyListeners();
     await _healthRunning;
     await refreshHealth();
-    return now.length == HealthMetric.values.length;
+    return now.length >= HealthMetric.offered.length;
   }
 
   void loadHealth(Map<String, dynamic>? j) {

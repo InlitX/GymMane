@@ -922,7 +922,7 @@
   "manualStartTime": "開始時刻",
   "manualDuration": "時間",
   "manualDurationUnset": "時間を入力",
-  "stravaRow": "Stravaへ書き出し（ベータ）",
+  "stravaRow": "Stravaへ書き出し",
   "stravaBeta": "ベータ",
   "stravaIntro": "Stravaに送るトレーニングを選んでください。.fitファイルができるので、ブラウザで strava.com/upload/select からアップロードすると、セット付きのウェイトトレーニングとして表示されます。",
   "stravaEmpty": "書き出せるトレーニングはまだありません。",

@@ -533,4 +533,15 @@ void main() {
     expect(pick.food.kcal, 63);
     expect(pick.serving, '1 pot');
   });
+
+  test('decimales con coma sin comillas, menos de uno y energía en kJ', () {
+    final a = parseMealAi('{"items":[{"food":"Pan","grams":50,"kcal":130,"protein":4,5,"carbs":25,"fat":1,5}]}');
+    final pan = a.options.single.items.single;
+    expect((pan.protein, pan.carbs, pan.fat), (4.5, 25, 1.5));
+    final b = parseFoodAi('{"name":"Leche","grams":"1,000 ml","per100":{"energy":"197 kJ / 47 kcal","protein":"0,125 g","carbs":5,"fat":2}}')!;
+    expect((b.food.kcal, b.food.protein, b.food.grams), (47, 0.125, 1000));
+    final c = parseFoodAi('{"name":"Leche","grams":100,"per100":{"energy":"418.4 kJ","sodium":"0.4 g","protein":3}}')!;
+    expect(c.food.kcal, closeTo(100, 0.01));
+    expect(c.food.sodium, closeTo(400, 0.01));
+  });
 }

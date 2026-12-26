@@ -435,7 +435,7 @@ class GlassSurface extends StatelessWidget {
                 ],
                 stops: const [0, 0.6],
               ),
-              border: Border.all(color: Colors.white.withValues(alpha: dark ? 0.08 : 0.5), width: 0.8),
+              border: Border.all(color: dark ? Colors.white.withValues(alpha: 0.08) : gc.border.withValues(alpha: 0.7), width: 0.8),
             ),
             child: padding == null ? child : Padding(padding: padding!, child: child),
           ),

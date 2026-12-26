@@ -75,8 +75,8 @@ class CheckInRow extends StatelessWidget {
       Row(children: [
         Icon(icon, size: 15, color: v == null ? gc.textSecondary : color),
         const SizedBox(width: 7),
-        Text(label, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
-        const Spacer(),
+        Expanded(child: FitText(label, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text))),
+        const SizedBox(width: 8),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
           child: Text(v == null ? t.checkInSkip : words(v),
@@ -201,9 +201,15 @@ class SessionFeelCard extends StatelessWidget {
               ),
             ),
           ),
-        const Spacer(),
-        Text(stars == null ? t.checkInSkip : '${starsText(stars)} · ${checkInWord(stars.floor().clamp(1, 5))}',
-            style: AppTheme.f(12, weight: FontWeight.w600, color: stars == null ? gc.textTertiary : gc.accent)),
+        Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerEnd,
+            child: Text(stars == null ? t.checkInSkip : '${starsText(stars)} · ${checkInWord(stars.floor().clamp(1, 5))}',
+                maxLines: 1,
+                style: AppTheme.f(12, weight: FontWeight.w600, color: stars == null ? gc.textTertiary : gc.accent)),
+          ),
+        ),
       ]),
       const SizedBox(height: 12),
       CheckInRow(

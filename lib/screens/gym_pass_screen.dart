@@ -161,7 +161,12 @@ class GymPassEmpty extends StatelessWidget {
           painter: _DashedCard(gc.text.withValues(alpha: 0.18)),
           child: Padding(
             padding: const EdgeInsets.all(22),
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            child: LayoutBuilder(
+              builder: (context, box) => FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: box.maxWidth,
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
               Container(
                 width: 46,
                 height: 46,
@@ -174,7 +179,10 @@ class GymPassEmpty extends StatelessWidget {
               Text(t.gymPassEmpty,
                   textAlign: TextAlign.center,
                   style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
-            ]),
+                  ]),
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -219,7 +227,7 @@ Future<void> showGymPass(BuildContext context, GymPass pass) async {
     pageBuilder: (_, animation, _) => _PassView(pass: pass, animation: animation),
   ));
   ScreenAwake.bright(false);
-  if (!fit.keepScreenOn || !fit.isSessionActive) ScreenAwake.keepOn(false);
+  if (!fit.screenStaysOn) ScreenAwake.keepOn(false);
 }
 
 class _PassView extends StatelessWidget {
@@ -232,7 +240,7 @@ class _PassView extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final size = MediaQuery.sizeOf(context);
-    final side = (size.width - 64).clamp(0.0, 360.0);
+    final side = math.min(size.width - 64, size.height * 0.6).clamp(0.0, 360.0);
     return Material(
       type: MaterialType.transparency,
       child: GestureDetector(
@@ -251,9 +259,12 @@ class _PassView extends StatelessWidget {
           );
         },
         child: SafeArea(
+          minimum: const EdgeInsets.symmetric(horizontal: 24),
           child: Center(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Text(pass.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.4)),
               const SizedBox(height: 4),
@@ -279,7 +290,11 @@ class _PassView extends StatelessWidget {
               Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(PhosphorIconsRegular.sun, size: 14, color: gc.textTertiary),
                 const SizedBox(width: 6),
-                Text(t.gymPassShowHint, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
+                Flexible(
+                  child: Text(t.gymPassShowHint,
+                      textAlign: TextAlign.center,
+                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
+                ),
               ]),
             ]),
           ),
@@ -541,7 +556,7 @@ class _PassEditorState extends State<_PassEditor> {
       );
 
   Widget _label(GymColors gc, String text) => Padding(
-        padding: const EdgeInsets.only(left: 4, bottom: 8, top: 18),
+        padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8, top: 18),
         child: Text(text.toUpperCase(),
             style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
       );

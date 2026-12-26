@@ -18,7 +18,7 @@ Future<DateTime?> _pickFastStart(BuildContext context, DateTime initial) async {
   if (picked == null) return null;
   final now = DateTime.now();
   var at = DateTime(now.year, now.month, now.day, picked.hour, picked.minute);
-  if (at.isAfter(now)) at = at.subtract(const Duration(days: 1));
+  if (at.isAfter(now)) at = DateTime(at.year, at.month, at.day - 1, at.hour, at.minute);
   return at;
 }
 
@@ -447,7 +447,7 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
             ]),
             if (week != null) ...[
               const SizedBox(height: 22),
-              Padding(padding: const EdgeInsets.only(left: 4, bottom: 8), child: _kicker(gc, t.fastThisWeek.toUpperCase())),
+              Padding(padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8), child: _kicker(gc, t.fastThisWeek.toUpperCase())),
               Row(children: [
                 Expanded(child: _fastStat(gc, t.fastCount, '${week.count}')),
                 const SizedBox(width: 8),
@@ -458,7 +458,7 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
             ],
             if (recent.isNotEmpty) ...[
               const SizedBox(height: 22),
-              Padding(padding: const EdgeInsets.only(left: 4, bottom: 8), child: _kicker(gc, t.fastHistory.toUpperCase())),
+              Padding(padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8), child: _kicker(gc, t.fastHistory.toUpperCase())),
               for (final r in recent)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
@@ -484,7 +484,15 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
                       ),
                       RoundAction(
                         label: t.delete,
-                        onTap: () => fit.removeFast(r),
+                        onTap: () {
+                          fit.removeFast(r);
+                          showNotchToast(context, t.entryRemoved,
+                              subtitle: _span(r.length),
+                              icon: PhosphorIconsRegular.trash,
+                              accent: gc.danger,
+                              action: t.undo,
+                              onTap: () => fit.restoreFast(r));
+                        },
                         child: Icon(PhosphorIconsRegular.trash, size: 15, color: gc.textTertiary),
                       ),
                     ]),

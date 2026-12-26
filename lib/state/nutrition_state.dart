@@ -106,7 +106,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   bool isTrainingDay(DateTime day) {
     final key = _dayKey(day);
     if (_sessionsOnDay(key).isNotEmpty || _sessionsOnDay(shiftDays(key, -1)).any((s) => _dayKey(s.date) == key)) return true;
-    if (key != todayDate()) return false;
+    if (key.isBefore(todayDate())) return false;
     return hasPlanOn(key);
   }
 
@@ -360,11 +360,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   DateTime _stampFor(DateTime day) {
     final now = DateTime.now();
     final key = _dayKey(day);
-    return key == _dayKey(now) ? now : key.add(const Duration(hours: 12));
+    return key == _dayKey(now) ? now : DateTime(key.year, key.month, key.day, 12);
   }
 
+  Meal _mealAt(DateTime at) => mealForHour(at.hour < dayCutoffHour ? at.hour + 24 : at.hour, mealSlots);
+
   Meal get defaultMeal {
-    if (nutritionOnToday) return mealForHour(DateTime.now().hour, mealSlots);
+    if (nutritionOnToday) return _mealAt(DateTime.now());
     return mealSlots.any((s) => s.meal == Meal.lunch) ? Meal.lunch : mealSlots.first.meal;
   }
 
@@ -516,14 +518,15 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   ({int kcal, int protein, int carbs, int fat, int leftKcal, int leftProtein}) mealAiTargets(Meal meal, {required bool day}) {
     final goals = goalsFor(nutritionDay);
+    final budget = kcalBudgetOn(nutritionDay);
     final today = entriesOn(nutritionDay);
     final eaten = totalOn(nutritionDay);
-    final leftK = math.max(0.0, goals.kcal - eaten.kcal);
+    final leftK = math.max(0.0, budget - eaten.kcal);
     final leftP = math.max(0.0, goals.protein - eaten.protein);
     final leftC = math.max(0.0, goals.carbs - eaten.carbs);
     final leftF = math.max(0.0, goals.fat - eaten.fat);
     if (day) {
-      return (kcal: goals.kcal, protein: goals.protein, carbs: goals.carbs, fat: goals.fat, leftKcal: leftK.round(), leftProtein: leftP.round());
+      return (kcal: budget, protein: goals.protein, carbs: goals.carbs, fat: goals.fat, leftKcal: leftK.round(), leftProtein: leftP.round());
     }
     final empty = mealSlots.where((s) => !today.any((e) => e.meal == s.meal)).length;
     final targetEmpty = !today.any((e) => e.meal == meal);
@@ -532,7 +535,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     double share(double left, num goal) => left > 0 ? left / divisor : goal / slots;
     int tidy(double v, int lo, int hi, int step) => ((v / step).round() * step).clamp(lo, hi);
     return (
-      kcal: tidy(share(leftK, goals.kcal), 80, 1500, 10),
+      kcal: tidy(share(leftK, budget), 80, 1500, 10),
       protein: tidy(share(leftP, goals.protein), 5, 150, 1),
       carbs: tidy(share(leftC, goals.carbs), 5, 300, 1),
       fat: tidy(share(leftF, goals.fat), 3, 150, 1),
@@ -662,6 +665,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       final old = batches[i];
       final eaten = old.totalGrams - old.leftGrams;
       final next = old.copyWith(name: clean, items: items, cookedGrams: cookedGrams);
+      if (next.totalGrams <= 0) return null;
       batches[i] = next.copyWith(leftGrams: (next.totalGrams - eaten).clamp(0, next.totalGrams).toDouble());
       _persist();
       notifyListeners();
@@ -743,7 +747,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       if (ms == null) continue;
       final at = DateTime.fromMillisecondsSinceEpoch(ms);
       final day = _dayKey(at);
-      if (day.isAfter(today) || today.difference(day).inDays > 7) continue;
+      if (day.isAfter(today) || daysBetween(day, today) > 7) continue;
       if (p[0] == 'w') {
         final ml = int.tryParse(p[2]) ?? 0;
         if (ml <= 0) continue;
@@ -752,7 +756,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       } else if (p[0] == 's') {
         final food = foodById(p[2]);
         if (food == null) continue;
-        foodLog.add(entryFor(food, meal: mealForHour(at.hour, mealSlots)).copyWith(at: at));
+        foodLog.add(entryFor(food, meal: _mealAt(at)).copyWith(at: at));
         n++;
       }
     }
@@ -971,13 +975,19 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   List<Supplement> get archivedSuppList => [for (final s in supplements) if (archivedSupps.contains(s.id)) s];
 
-  void setFoodArchived(String id, bool on) {
-    if (on ? !archivedFoods.add(id) : !archivedFoods.remove(id)) return;
-    if (on) favoriteFoods.remove(id);
+  int setFoodArchived(String id, bool on, {int star = -1}) {
+    if (on ? !archivedFoods.add(id) : !archivedFoods.remove(id)) return -1;
+    final at = favoriteFoods.indexOf(id);
+    if (on) {
+      favoriteFoods.remove(id);
+    } else if (star >= 0 && at < 0) {
+      favoriteFoods.insert(math.min(star, favoriteFoods.length), id);
+    }
     if (archivedFoods.isEmpty) showArchivedFoods = false;
     _dropCaches();
     _persist();
     notifyListeners();
+    return at;
   }
 
   List<int> setPlanArchived(String id, bool on, {List<int> restore = const []}) {
@@ -1185,8 +1195,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   void moveMealPlan(String id, int dir) {
     final i = mealPlans.indexWhere((p) => p.id == id);
-    final j = i + dir;
-    if (i < 0 || j < 0 || j >= mealPlans.length) return;
+    if (i < 0) return;
+    final off = archivedPlans.contains(id);
+    var j = i + dir;
+    while (j >= 0 && j < mealPlans.length && archivedPlans.contains(mealPlans[j].id) != off) {
+      j += dir;
+    }
+    if (j < 0 || j >= mealPlans.length) return;
     final p = mealPlans.removeAt(i);
     mealPlans.insert(j, p);
     _persist();
@@ -1234,6 +1249,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
           addMealSlot(name);
       if (slot != null) mapped[id] = slot.meal;
     });
+    final spare = slotIds.contains(Meal.snacks.id) ? Meal.snacks : mealSlots.last.meal;
     var count = 0;
     final at = DateTime.now();
     for (final raw in (data['plans'] as List?) ?? const []) {
@@ -1243,7 +1259,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       for (final r in (p['i'] as List?) ?? const []) {
         if (r is! Map) continue;
         final e = FoodEntry.fromJson({...r.cast<String, dynamic>(), 'id': _newId('pe'), 'at': at.toIso8601String()});
-        final meal = mapped[e.meal.id] ?? (slotIds.contains(e.meal.id) ? e.meal : Meal.snacks);
+        final meal = mapped[e.meal.id] ?? (slotIds.contains(e.meal.id) ? e.meal : spare);
         final local = e.foodId.isEmpty || foodById(e.foodId) != null || e.foodId.startsWith('a:');
         items.add(FoodEntry(
           id: e.id,
@@ -1571,8 +1587,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       clearUntil: clearUntil,
     );
     if (next.every > 1 && next.from == null) next = next.copyWith(from: todayDate());
-    if (next.days != old.days || next.every != old.every) {
-      final yesterday = shiftDays(todayDate(), -1);
+    final yesterday = shiftDays(todayDate(), -1);
+    if ((next.days != old.days || next.every != old.every) && !(old.from?.isAfter(yesterday) ?? false)) {
       if (old.past.isEmpty || old.past.last.until.isBefore(yesterday)) {
         next = next.copyWith(past: [...old.past, (until: yesterday, days: old.days, every: old.every)]);
       }
@@ -1791,6 +1807,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final put = <FoodEntry>[];
     for (final e in foodLog) {
       if (!_hcFoodCounts(e)) continue;
+      if (e.at.isAfter(soon) && sent[e.id] != _hcFoodSig(e)) continue;
       kept.add(e.id);
       if (e.at.isBefore(since) || e.at.isAfter(soon) || sent[e.id] == _hcFoodSig(e)) continue;
       put.add(e);
@@ -1899,6 +1916,22 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     notifyListeners();
   }
 
+  final Map<String, double> _suppSpent = {};
+
+  void _spendSupp(int i, String day, bool take) {
+    final s = supplements[i];
+    final stock = s.stock;
+    if (stock == null) return;
+    final key = '$day ${s.id}';
+    if (take) {
+      final used = math.min(stock, s.perTake);
+      _suppSpent[key] = used;
+      supplements[i] = s.copyWith(stock: stock - used);
+    } else {
+      supplements[i] = s.copyWith(stock: stock + (_suppSpent.remove(key) ?? s.perTake));
+    }
+  }
+
   void toggleSupplement(String id) {
     final key = _dk(nutritionDay);
     final taken = supplementsTaken.putIfAbsent(key, () => <String>{});
@@ -1906,11 +1939,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     if (marked) taken.add(id);
     if (taken.isEmpty) supplementsTaken.remove(key);
     final i = supplements.indexWhere((s) => s.id == id);
-    final stock = i < 0 ? null : supplements[i].stock;
-    if (stock != null) {
-      final s = supplements[i];
-      supplements[i] = s.copyWith(stock: math.max(0.0, stock + (marked ? -s.perTake : s.perTake)));
-    }
+    if (i >= 0) _spendSupp(i, key, marked);
     syncSupplementReminder();
     _persist();
     notifyListeners();
@@ -1924,9 +1953,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       final i = supplements.indexWhere((s) => s.id == id);
       if (i < 0 || !taken.add(id)) continue;
       changed = true;
-      final s = supplements[i];
-      final stock = s.stock;
-      if (stock != null) supplements[i] = s.copyWith(stock: math.max(0.0, stock - s.perTake));
+      _spendSupp(i, key, true);
     }
     if (taken.isEmpty) supplementsTaken.remove(key);
     if (!changed) return;
@@ -1990,7 +2017,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   String? _lowOn(Supplement s, DateTime at) {
     final left = suppDaysLeft(s);
     if (left == null) return null;
-    final ahead = _dayKey(at).difference(todayDate()).inDays;
+    final ahead = daysBetween(todayDate(), _dayKey(at));
     final then = left - ahead;
     if (then > 7) return null;
     return then <= 0 ? t.suppRanOut : t.suppLeftFor(then);
@@ -2158,6 +2185,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     notifyListeners();
   }
 
+  void restoreFast(FastRecord r) {
+    if (fasts.contains(r)) return;
+    _keepFast(r);
+    _persist();
+    notifyListeners();
+  }
+
   void setFastGoal(int hours) {
     final h = hours.clamp(1, 72);
     if (h == fastGoalHours) return;
@@ -2213,7 +2247,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   int get ramadanDay {
     final from = ramadanFrom;
     if (from == null) return 1;
-    return todayDate().difference(from).inDays + 1;
+    return daysBetween(from, todayDate()) + 1;
   }
 
   ({int fasted, int owed}) get ramadanCount {
@@ -2356,7 +2390,10 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     useKj = j?['kj'] as bool? ?? false;
     vesselMotion = !(j?['still'] as bool? ?? false);
     hcFood = j?['hcFood'] == true;
-    _hcFoodSent = hcFood ? _hcFoodSent ?? {for (final e in foodLog) if (_hcFoodCounts(e)) e.id: _hcFoodSig(e)} : null;
+    final soon = DateTime.now().add(const Duration(minutes: 5));
+    _hcFoodSent = hcFood
+        ? _hcFoodSent ?? {for (final e in foodLog) if (_hcFoodCounts(e) && !e.at.isAfter(soon)) e.id: _hcFoodSig(e)}
+        : null;
     final suppAt = (j?['suppAt'] as num?)?.toInt();
     supplementReminderMin = suppAt?.clamp(0, 24 * 60 - 1);
     final wGoal = (j?['wGoal'] as num?)?.toDouble() ?? 0;

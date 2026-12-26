@@ -46,7 +46,7 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ScreenHeader(title: t.aiRoutine, onBack: fit.backFromAiPlan, titleSize: 22),
+            ScreenHeader(title: t.aiRoutine, onBack: fit.backFromAiPlan),
             const SizedBox(height: 20),
             SoftCard(
               radius: 22,

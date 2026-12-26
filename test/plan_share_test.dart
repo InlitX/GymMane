@@ -173,6 +173,12 @@ void main() {
       expect(items.last.sec, 45);
     });
 
+    test('el CSV conserva el rango de repeticiones y no revienta con un número enorme', () {
+      final item = parsePlan('routine,exercise,sets,reps\nPush,Bench Press,3,8-12').single.items.single;
+      expect((item.reps, item.repsMax), (8, 12));
+      expect(parsePlan('routine,exercise,sets,reps\nPush,Bench Press,3,99999999999999999999').single.items.single.reps, isNull);
+    });
+
     test('avisa cuando no hay nada que emparejar', () {
       final result = fit.importPlan('{"name":"X","exercises":["zzzz qqqq"]}');
       expect(result.added, 0);

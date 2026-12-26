@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 class Person {
   const Person(this.name, this.label, this.password);
@@ -68,7 +69,7 @@ class Config {
       webDir: read('GYMMANE_WEB') ?? '$here${Platform.pathSeparator}web',
       syncDir: sync == 'off' ? null : sync ?? '$data${Platform.pathSeparator}sync',
       password: read('GYMMANE_PASSWORD'),
-      keepDays: int.tryParse(read('GYMMANE_KEEP_DAYS') ?? '') ?? 30,
+      keepDays: max(0, int.tryParse(read('GYMMANE_KEEP_DAYS') ?? '') ?? 30),
       people: parsePeople(read('GYMMANE_PEOPLE')),
     );
   }

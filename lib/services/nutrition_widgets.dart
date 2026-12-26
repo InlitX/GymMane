@@ -13,6 +13,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../widgets/home_widget_views.dart';
 import '../widgets/nutrition_art.dart';
+import 'widget_group.dart';
 
 typedef WidgetRender = Future<void> Function(Widget view, String key, Size size);
 
@@ -27,7 +28,6 @@ class NutritionWidgets {
   static const kcalSize = Size(320, 150);
   static const _pendingKey = 'nutri_pending';
   static const _route = MethodChannel('gymmane/open');
-  static const _device = MethodChannel('gymmane/device');
   static String _signature = '';
 
   static String signature() {
@@ -68,6 +68,7 @@ class NutritionWidgets {
   static Future<void> takePending() async {
     if (kIsWeb || !(Platform.isAndroid || Platform.isIOS)) return;
     try {
+      if (Platform.isIOS && await WidgetGroup.open() == null) return;
       final raw = await HomeWidget.getWidgetData<String>(_pendingKey);
       if (raw == null || raw.isEmpty) return;
       await HomeWidget.saveWidgetData<String>(_pendingKey, '');
@@ -109,7 +110,7 @@ class NutritionWidgets {
     await HomeWidget.saveWidgetData<String>('nutri_day', _stamp(today));
     await HomeWidget.saveWidgetData<String>('nutri_dec', decimalSeparator);
     await HomeWidget.saveWidgetData<String>(
-        'nutri_geo', VesselWidgetGeometry.fractions().map((v) => v.toStringAsFixed(5)).join(','));
+        'nutri_geo', VesselWidgetGeometry.fractions(framed: framed).map((v) => v.toStringAsFixed(5)).join(','));
     await HomeWidget.saveWidgetData<String>('nutri_text', _hex(day.text));
     await HomeWidget.saveWidgetData<String>('nutri_text_night', _hex(night.text));
     await HomeWidget.saveWidgetData<String>('nutri_done', _hex(day.sage));
@@ -220,6 +221,7 @@ class NutritionWidgets {
         night,
       );
     }
+    if (providers.any(wants)) await HomeWidget.saveWidgetData<String>('nutri_bare', day.bgRaised.a == 0 ? '1' : '0');
   }
 
   static Future<void> _both(WidgetRender render, Widget Function(GymColors) build, String key, Size size,
@@ -279,7 +281,7 @@ class NutritionWidgets {
 
   static Future<Directory> _framesDir() async {
     if (!kIsWeb && Platform.isIOS) {
-      final group = await _device.invokeMethod<String>('groupDir');
+      final group = await WidgetGroup.open();
       if (group != null) return Directory('$group/home_widget/frames');
     }
     return Directory('${(await getApplicationSupportDirectory()).path}/widget_frames');

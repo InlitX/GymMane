@@ -6491,7 +6491,7 @@ abstract class AppLocalizations {
   /// No description provided for @stravaRow.
   ///
   /// In en, this message translates to:
-  /// **'Export to Strava (beta)'**
+  /// **'Export to Strava'**
   String get stravaRow;
 
   /// No description provided for @stravaBeta.
@@ -18763,6 +18763,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 set has no detail yet.} other{{count} sets have no detail yet.}}'**
   String detailUnclassifiedSets(int count);
+
+  /// No description provided for @healthPickHintIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what to bring from Apple Health. It\'s only read, and it never leaves your phone.'**
+  String get healthPickHintIos;
+
+  /// No description provided for @hrStrapSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for monitors nearby…'**
+  String get hrStrapSearching;
+
+  /// No description provided for @hrStrapNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No monitor found. Put it on and try again.'**
+  String get hrStrapNone;
+
+  /// No description provided for @setMoveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold its number to move it'**
+  String get setMoveHint;
+
+  /// No description provided for @seeAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {n}'**
+  String seeAllCount(int n);
+
+  /// No description provided for @measureChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get measureChart;
+
+  /// No description provided for @measureChartsOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Change over'**
+  String get measureChartsOver;
+
+  /// No description provided for @dotsFromWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'From your workouts'**
+  String get dotsFromWorkouts;
+
+  /// No description provided for @dotsUseLifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these lifts'**
+  String get dotsUseLifts;
+
+  /// No description provided for @weekOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get weekOlder;
+
+  /// No description provided for @weekNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get weekNewer;
+
+  /// No description provided for @ingredientNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create ingredient'**
+  String get ingredientNew;
+
+  /// No description provided for @ingredientNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type its name and numbers'**
+  String get ingredientNewHint;
+
+  /// No description provided for @ingredientSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my foods too'**
+  String get ingredientSave;
+
+  /// No description provided for @ingredientSaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'So you can use it again'**
+  String get ingredientSaveHint;
+
+  /// No description provided for @ingredientEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit ingredient'**
+  String get ingredientEdit;
+
+  /// No description provided for @addMonthWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add month widget'**
+  String get addMonthWidget;
+
+  /// No description provided for @widgetHintMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'The days you trained this month'**
+  String get widgetHintMonth;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

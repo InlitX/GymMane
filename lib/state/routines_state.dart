@@ -890,6 +890,9 @@ mixin RoutinesState on FitCore, LibraryState {
     final alts = r.alts[exId];
     final note = r.exerciseNotes[exId];
     final sides = r.sides[exId];
+    final before = at > 0 ? r.exerciseIds[at - 1] : null;
+    final linked = r.chained.contains(before);
+    final hopped = r.jumped.contains(before);
     r.dropSlot(exId);
     _persist();
     notifyListeners();
@@ -902,6 +905,8 @@ mixin RoutinesState on FitCore, LibraryState {
       if (rest != null) back.rest[exId] = rest;
       if (chained) back.chained.add(exId);
       if (jumped) back.jumped.add(exId);
+      if (linked && back.exerciseIds.contains(before)) back.chained.add(before!);
+      if (hopped && back.exerciseIds.contains(before)) back.jumped.add(before!);
       if (alts != null) back.alts[exId] = alts;
       if (note != null) back.exerciseNotes[exId] = note;
       if (sides != null) back.sides[exId] = sides;
@@ -1149,10 +1154,16 @@ mixin RoutinesState on FitCore, LibraryState {
   int routineCountOf(String routineId, String exId) => _routine(routineId)?.slotsOf(slotExercise(exId)).length ?? 0;
 
   void reorderRoutineExercise(String routineId, int from, int to) {
-    final ids = _routine(routineId)?.exerciseIds;
-    if (ids == null || from < 0 || from >= ids.length) return;
+    final r = _routine(routineId);
+    if (r == null || from < 0 || from >= r.exerciseIds.length) return;
+    final ids = r.exerciseIds;
     if (to > from) to -= 1;
-    ids.insert(to.clamp(0, ids.length), ids.removeAt(from));
+    to = to.clamp(0, ids.length - 1);
+    if (to == from) return;
+    if (from > 0) r.unchain(ids[from - 1]);
+    r.unchain(ids[from]);
+    ids.insert(to, ids.removeAt(from));
+    if (to > 0) r.unchain(ids[to - 1]);
     persistNow();
     notifyListeners();
   }

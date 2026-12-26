@@ -700,6 +700,36 @@ void main() {
       expect(s.deload, isFalse);
       expect(s.exercises.first.sets.where((x) => x.kind != SetKind.warmup).length, normal);
     });
+
+    test('en los asistidos la descarga da más ayuda, no menos', () {
+      final id = fit.allExercises.firstWhere((e) => fit.isAssisted(e.id)).id;
+      fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 3)), 1800, [
+        LoggedExercise(id, id, 'back', [LoggedSet(8, 40), LoggedSet(8, 40)]),
+      ]));
+      addTearDown(fit.sessions.clear);
+      fit.setDeloadEvery(4);
+      fit.deloadFrom = DateTime.now().subtract(const Duration(days: 21));
+      final r = fit.createRoutine('Asistida');
+      fit.toggleRoutineExercise(r, id);
+      fit.startRoutine(fit.routineById(r)!);
+      expect(fit.session!.exercises.first.sets.last.weight, greaterThan(40));
+    });
+
+    test('con placas la descarga cae en una placa que existe', () {
+      final id = fit.matchExerciseByName('Leg Extension')!.id;
+      fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 3)), 1800, [
+        LoggedExercise(id, id, 'quads', [LoggedSet(10, 52), LoggedSet(10, 52)]),
+      ]));
+      addTearDown(fit.sessions.clear);
+      fit.setWeightStack(id, [38, 45, 52, 59]);
+      addTearDown(() => fit.setWeightStack(id, const []));
+      fit.setDeloadEvery(4);
+      fit.deloadFrom = DateTime.now().subtract(const Duration(days: 21));
+      final r = fit.createRoutine('Placas');
+      fit.toggleRoutineExercise(r, id);
+      fit.startRoutine(fit.routineById(r)!);
+      expect(fit.session!.exercises.first.sets.last.weight, 52);
+    });
   });
 
   group('cada lado', () {

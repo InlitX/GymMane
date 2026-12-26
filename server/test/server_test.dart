@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:gymmane_server/gymmane_server.dart';
+import 'package:sync/sync.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -107,6 +108,14 @@ void main() {
     expect(missing, 404);
     final (escape, _, _) = await call('GET', '/../data/state.json');
     expect(escape, isNot(200));
+  });
+
+  test('una barra invertida no deja salir de la carpeta web en Windows', () async {
+    File('${tmp.path}/data/secret.txt').writeAsStringSync('secreto');
+    if (!Platform.isWindows) File('${tmp.path}/web/x\\..\\..\\data\\secret.txt').writeAsStringSync('secreto');
+    final (status, text, _) = await call('GET', '/x%5C..%5C..%5Cdata%5Csecret.txt');
+    expect(status, 404);
+    expect(text, isNot(contains('secreto')));
   });
 
   test('con contraseña enseña su propia pantalla de entrar y recuerda la sesión', () async {
@@ -234,6 +243,112 @@ void main() {
     final history = Directory('${tmp.path}/data/history').listSync().whereType<File>().toList();
     expect(history, hasLength(1));
     expect(history.single.readAsStringSync(), '{"a":1}');
+  });
+
+  test('de varios guardados a la vez sobre la misma revisión solo entra uno', () async {
+    await call('PUT', '/api/state', body: '{"a":0}');
+    final all = await Future.wait([
+      for (var i = 1; i <= 12; i++)
+        call('PUT', '/api/state', body: '{"a":$i}', headers: {'x-gymmane-base-rev': '1'}),
+    ]);
+    expect(all.where((r) => r.$1 == 200), hasLength(1));
+    expect(all.where((r) => r.$1 == 409), hasLength(11));
+    final (_, text, _) = await call('GET', '/api/state');
+    expect(File('${tmp.path}/data/state.json').readAsStringSync(), text);
+  });
+
+  test('lo que se guarda en la web mientras entra la copia del móvil no se pierde', () async {
+    await call('PUT', '/api/state', body: '{"notes":[{"id":"w1"}]}');
+    final space = server.spaces.single;
+    final zip = ZipEncoder().encodeBytes(Archive()
+      ..addFile(ArchiveFile.string('gymmane.json', '{"notes":[{"id":"p1","m":["a.jpg"]}],"noteMedia":{"a.jpg":"x/a.jpg"}}'))
+      ..addFile(ArchiveFile.noCompress('x/a.jpg', 1, [1])));
+    final web = space.store.write('{"notes":[{"id":"w1"},{"id":"w2"}]}', baseRev: 1);
+    final merging = space.sync!.mergeZip(zip, incomingNewer: true);
+    expect((await web).conflict, isFalse);
+    expect(await merging, isTrue);
+    final state = jsonDecode(space.store.current.text!) as Map<String, dynamic>;
+    expect({for (final n in state['notes'] as List) (n as Map)['id']}, {'w1', 'w2', 'p1'});
+  });
+
+  test('un cambio hecho en la web gana al que el móvil hizo antes en lo mismo', () async {
+    Map<String, dynamic> notes(String text) => {
+          'notes': [
+            {'id': 'n1', 't': text},
+          ],
+        };
+    var file = 0;
+    Future<void> phone(Map<String, dynamic> state, SyncLedger ledger) async {
+      final at = DateTime.now().toUtc().add(Duration(hours: ++file));
+      final zip = ZipEncoder().encodeBytes(Archive()
+        ..addFile(ArchiveFile.string('gymmane.json', jsonEncode(state)))
+        ..addFile(ArchiveFile.string(syncLedgerEntry, jsonEncode(ledger.exportJson()))));
+      File('${tmp.path}/sync/${syncName('phone', at)}').writeAsBytesSync(zip);
+      await call('POST', '/api/sync/scan');
+    }
+
+    final ledger = SyncLedger()..observe(notes('uno'), 1);
+    ledger.observe(notes('móvil'), DateTime.now().millisecondsSinceEpoch - 60000);
+    await phone(notes('móvil'), ledger);
+    await call('PUT', '/api/state', body: jsonEncode(notes('web')));
+    await call('POST', '/api/sync/export');
+
+    final mine = Directory('${tmp.path}/sync').listSync().whereType<File>()
+        .singleWhere((f) => f.uri.pathSegments.last.startsWith('gymmane-auto-server-'));
+    final zip = ZipDecoder().decodeBytes(mine.readAsBytesSync());
+    final theirs = SyncLedger.fromJson(jsonDecode(utf8.decode(zip.findFile(syncLedgerEntry)!.readBytes()!)))!;
+    final back = mergeTracked(notes('móvil'), notes('web'), incomingNewer: true, mine: ledger, theirs: theirs);
+    expect((back.state['notes'] as List).single, {'id': 'n1', 't': 'web'});
+
+    await phone(notes('móvil'), ledger);
+    final (_, text, _) = await call('GET', '/api/state');
+    expect(((jsonDecode(text) as Map)['notes'] as List).single, {'id': 'n1', 't': 'web'});
+  });
+
+  test('una copia a medio llegar se vuelve a leer cuando está entera', () async {
+    final zip = ZipEncoder().encodeBytes(
+        Archive()..addFile(ArchiveFile.string('gymmane.json', '{"notes":[{"id":"n1"}]}')));
+    final file = File('${tmp.path}/sync/gymmane-auto-phone-2026-11-10-120000.zip')
+      ..writeAsBytesSync(zip.sublist(0, zip.length ~/ 2));
+    final (_, first, _) = await call('POST', '/api/sync/scan');
+    expect(jsonDecode(first)['error'], contains('Could not read'));
+    file.writeAsBytesSync(zip);
+    final (_, second, _) = await call('POST', '/api/sync/scan');
+    expect(jsonDecode(second)['imported'], isTrue);
+  });
+
+  test('una dirección mal escrita es un 400, no un error del servidor', () async {
+    final socket = await Socket.connect('127.0.0.1', server.port);
+    socket.write('GET /api/media/%ff HTTP/1.1\r\nhost: localhost\r\nconnection: close\r\n\r\n');
+    expect(await utf8.decoder.bind(socket).join(), startsWith('HTTP/1.1 400'));
+  });
+
+  test('los vídeos se sirven por trozos, como pide Safari', () async {
+    await call('PUT', '/api/media/clip.mp4', bytes: [for (var i = 65; i < 75; i++) i]);
+    final (part, text, h) = await call('GET', '/api/media/clip.mp4', headers: {'range': 'bytes=2-4'});
+    expect(part, 206);
+    expect(text, 'CDE');
+    expect(h.value('content-range'), 'bytes 2-4/10');
+    final (tail, end, _) = await call('GET', '/api/media/clip.mp4', headers: {'range': 'bytes=-3'});
+    expect(tail, 206);
+    expect(end, 'HIJ');
+    final (over, _, _) = await call('GET', '/api/media/clip.mp4', headers: {'range': 'bytes=50-'});
+    expect(over, 416);
+    final (whole, all, _) = await call('GET', '/api/media/clip.mp4');
+    expect(whole, 200);
+    expect(all, 'ABCDEFGHIJ');
+  });
+
+  test('el código de la web se revalida siempre, para no mezclar versiones al actualizar', () async {
+    final (_, _, h) = await call('GET', '/main.dart.js');
+    expect(h.value('cache-control'), 'no-cache');
+  });
+
+  test('un número negativo de copias no impide guardar', () async {
+    final store = StateStore('${tmp.path}/neg', keepDays: Config.fromEnvironment({'GYMMANE_KEEP_DAYS': '-1'}).keepDays);
+    await store.open();
+    await store.write('{"a":1}');
+    expect((await store.write('{"a":2}')).rev, 2);
   });
 
   group('varias personas', () {

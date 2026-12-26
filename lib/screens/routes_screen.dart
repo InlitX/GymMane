@@ -47,7 +47,6 @@ class RoutesScreen extends StatelessWidget {
               ScreenHeader(
                 title: t.routesBeta,
                 onBack: fit.popRoute,
-                titleSize: 22,
                 badge: BetaTag(t.sectionBeta, small: true),
                 actions: [
                   if (all.isNotEmpty) ...[

@@ -274,8 +274,12 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 height: searchH,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(searchH / 2),
-                  child: ColoredBox(
+                  child: Container(
                     color: gc.bgRaised,
+                    foregroundDecoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(searchH / 2),
+                      border: Border.all(color: gc.border.withValues(alpha: gc.border.a * p)),
+                    ),
                     child: Stack(children: [
                       IgnorePointer(
                         ignoring: p > 0.5,
@@ -542,7 +546,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           ),
           if (!last)
             Container(
-              margin: const EdgeInsets.only(left: 77, right: 14),
+              margin: const EdgeInsetsDirectional.only(start: 77, end: 14),
               height: 1,
               color: gc.text.withValues(alpha: 0.06),
             ),
@@ -717,7 +721,7 @@ void showCreateExerciseSheet(BuildContext context,
                     alignment: Alignment.topLeft,
                     child: nameMissing
                         ? Padding(
-                            padding: const EdgeInsets.only(top: 8, left: 4),
+                            padding: const EdgeInsetsDirectional.only(top: 8, start: 4),
                             child: Row(children: [
                               Icon(PhosphorIconsFill.warningCircle, size: 15, color: gc.danger),
                               const SizedBox(width: 6),
@@ -971,7 +975,7 @@ void showCreateExerciseSheet(BuildContext context,
                                 ]),
                                 if (shown == 'cardio')
                                   Padding(
-                                    padding: const EdgeInsets.only(top: 10, left: 4),
+                                    padding: const EdgeInsetsDirectional.only(top: 10, start: 4),
                                     child: Row(children: [
                                       Icon(PhosphorIconsRegular.info, size: 14, color: gc.textTertiary),
                                       const SizedBox(width: 6),

@@ -70,7 +70,7 @@ Widget _schemeBlock(GymColors gc, String id, ProgressRule rule, void Function(Pr
                     Text(t.progSchemeNext.toUpperCase(),
                         style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
                     const SizedBox(height: 6),
-                    _setChips(gc, preview, 0),
+                    _setChips(gc, id, preview, 0),
                   ],
                 ]),
               ),
@@ -79,12 +79,12 @@ Widget _schemeBlock(GymColors gc, String id, ProgressRule rule, void Function(Pr
   );
 }
 
-Widget _setChips(GymColors gc, List<SessionSet> sets, int lead) => Wrap(spacing: 6, runSpacing: 6, children: [
+Widget _setChips(GymColors gc, String id, List<SessionSet> sets, int lead) => Wrap(spacing: 6, runSpacing: 6, children: [
       for (final (i, st) in sets.indexed)
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
-          child: Text(ltr('${fit.weightLabel(st.weight)} × ${st.goal ?? st.reps}'),
+          child: Text(ltr('${fit.weightLabelFor(id, st.weight)} × ${st.goal ?? st.reps}'),
               style: AppTheme.f(12.5,
                   weight: i == lead ? FontWeight.w800 : FontWeight.w600, color: i == lead ? gc.text : gc.textSecondary)),
         ),
@@ -117,7 +117,7 @@ Widget _waveBlock(GymColors gc, String id) {
             FitText(t.progWaveWeek(st.week + 1).toUpperCase(),
                 style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
             const SizedBox(height: 6),
-            _setChips(gc, preview, 2),
+            _setChips(gc, id, preview, 2),
           ]),
   );
 }
@@ -194,7 +194,7 @@ void showProgressionSheet(BuildContext context, String id) {
           ),
           if (on && wave) ...[
             line(t.progWaveTm, [
-              stepper(fit.waveState(id) == null ? '—' : fit.weightLabel(fit.waveState(id)!.tm), () => fit.bumpWaveTm(id, -1),
+              stepper(fit.waveState(id) == null ? '—' : fit.weightLabelFor(id, fit.waveState(id)!.tm), () => fit.bumpWaveTm(id, -1),
                   () => fit.bumpWaveTm(id, 1)),
             ]),
             _waveBlock(gc, id),

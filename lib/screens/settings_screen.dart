@@ -297,7 +297,7 @@ class SettingsScreen extends StatelessWidget {
                     child: Text(_perfName(fit.perfLevel),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.right,
+                        textAlign: TextAlign.end,
                         style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
                   ),
                   const SizedBox(width: 6),
@@ -715,12 +715,13 @@ class SettingsScreen extends StatelessWidget {
                       PhosphorIconsRegular.bellSimple,
                       t.trainReminder,
                       Row(mainAxisSize: MainAxisSize.min, children: [
-                        Flexible(
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 150),
                           child: Text(
                             _reminderValue(context),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.right,
+                            textAlign: TextAlign.end,
                             style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
                           ),
                         ),
@@ -768,7 +769,7 @@ class SettingsScreen extends StatelessWidget {
                             fit.alarmSoundName ?? t.alarmDefaultName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.right,
+                            textAlign: TextAlign.end,
                             style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
                           ),
                         ),
@@ -834,9 +835,9 @@ class SettingsScreen extends StatelessWidget {
                           Row(mainAxisSize: MainAxisSize.min, children: [
                             if (fit.healthShown.isNotEmpty || fit.stepsOn)
                               Text('${fit.healthShown.length + (fit.stepsOn ? 1 : 0)}',
-                                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary)),
+                                  style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
                             const SizedBox(width: 6),
-                            Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
+                            Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
                           ]),
                           hint: health(t.healthSettingHint)),
                     ),
@@ -970,15 +971,17 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.person, t.addBodyWidget, () => _addWidget(context, 'BodyWidgetProvider')),
               (PhosphorIconsRegular.checkCircle, t.addTodayWidget, () => _addWidget(context, 'TodayWidgetProvider')),
               (PhosphorIconsRegular.calendarCheck, t.addWeekWidget, () => _addWidget(context, 'WeekWidgetProvider')),
-              if (!kIsWeb && Platform.isAndroid)
+              if (!kIsWeb && Platform.isAndroid) ...[
+                (PhosphorIconsRegular.calendarBlank, t.addMonthWidget, () => _addWidget(context, 'MonthWidgetProvider')),
                 (PhosphorIconsRegular.listBullets, t.addMusclesWidget, () => _addWidget(context, 'MusclesWidgetProvider')),
+              ],
           ], hints: [
             t.widgetHintActivity,
             t.widgetHintStats,
             t.widgetHintBody,
             t.widgetHintToday,
             t.widgetHintWeek,
-            if (!kIsWeb && Platform.isAndroid) t.widgetHintMuscles,
+            if (!kIsWeb && Platform.isAndroid) ...[t.widgetHintMonth, t.widgetHintMuscles],
           ]),
           if (!kIsWeb && Platform.isAndroid) ...[
             const SizedBox(height: 12),
@@ -1016,9 +1019,12 @@ class SettingsScreen extends StatelessWidget {
                 (PhosphorIconsRegular.clockCounterClockwise, t.autoBackup, () => showAutoBackupSheet(context)),
               if (WatchLink.instance.available) (PhosphorIconsRegular.watch, t.watchRow, () => showWatchSheet(context)),
               (PhosphorIconsRegular.export, t.stravaRow, () => showStravaSheet(context)),
+          ], beta: t.stravaRow),
+          const SizedBox(height: 12),
+          _linkGroup(gc, [
               (PhosphorIconsRegular.barbell, t.clearWorkouts, () => _clearWorkouts(context)),
               (PhosphorIconsRegular.trash, t.resetData, () => _resetAll(context)),
-          ], danger: (AutoBackup.instance.supported ? 6 : 5) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0)),
+          ], danger: 0),
         ];
       default:
         return [
@@ -1092,6 +1098,7 @@ class SettingsScreen extends StatelessWidget {
         (t.theme, PhosphorIconsRegular.moon),
         (t.languageLabel, PhosphorIconsRegular.translate),
         (t.unitsLabel, PhosphorIconsRegular.scales),
+        (t.lengthUnitsLabel, PhosphorIconsRegular.ruler),
         (t.weekStartSetting, PhosphorIconsRegular.calendarBlank),
         (t.dayStartSetting, PhosphorIconsRegular.moonStars),
         (t.streakByGoalSetting, PhosphorIconsRegular.flame),
@@ -1114,6 +1121,7 @@ class SettingsScreen extends StatelessWidget {
         (t.autoProgressSetting, PhosphorIconsRegular.trendUp),
         (t.deloadSetting, PhosphorIconsRegular.feather),
         (t.voiceSetting, PhosphorIconsRegular.waveform),
+        if (fit.voiceCoach) (t.voiceLangLabel, PhosphorIconsRegular.translate),
         if (NfcTags.available) (t.nfcRow, PhosphorIconsRegular.contactlessPayment),
         if (QuickTiles.available) (t.qsRow, PhosphorIconsRegular.squaresFour),
         (t.autoAdvance, PhosphorIconsRegular.skipForward),
@@ -1129,13 +1137,13 @@ class SettingsScreen extends StatelessWidget {
         (t.levelHintsSetting, PhosphorIconsRegular.stairs),
         (t.layoutSetting, PhosphorIconsRegular.rows),
         (t.demoSizeTitle, PhosphorIconsRegular.filmStrip),
-        (t.demoLoopTitle, PhosphorIconsRegular.repeat),
+        if (fit.demoSize != 'off') (t.demoLoopTitle, PhosphorIconsRegular.repeat),
         (t.placesLabel, PhosphorIconsRegular.mapPin),
       ]),
       _Category('alerts', PhosphorIconsRegular.bellSimple, _sectionTitle('alerts'), [
-        (t.trainReminder, PhosphorIconsRegular.bellSimple),
-        (t.notifSoundSetting, PhosphorIconsRegular.musicNotes),
-        (t.alarmSound, PhosphorIconsRegular.speakerHigh),
+        if (!kIsWeb) (t.trainReminder, PhosphorIconsRegular.bellSimple),
+        if (onAndroid) (t.notifSoundSetting, PhosphorIconsRegular.musicNotes),
+        if (!kIsWeb) (t.alarmSound, PhosphorIconsRegular.speakerHigh),
         (t.alarmStyleTitle, PhosphorIconsRegular.vibrate),
         (t.restGlowSetting, PhosphorIconsRegular.sunDim),
         (t.toastSoundSetting, PhosphorIconsRegular.bellSimple),
@@ -1145,8 +1153,8 @@ class SettingsScreen extends StatelessWidget {
         (t.homeRecommended, PhosphorIconsRegular.sparkle),
         (t.homeRoutines, PhosphorIconsRegular.folders),
         (t.homeWeekStats, PhosphorIconsRegular.chartBar),
-        (health(t.stepsSetting), PhosphorIconsRegular.footprints),
-        (t.healthSetting, PhosphorIconsRegular.heartbeat),
+        if (fit.stepsAvailable) (health(t.stepsSetting), PhosphorIconsRegular.footprints),
+        if (fit.stepsAvailable) (t.healthSetting, PhosphorIconsRegular.heartbeat),
         (t.gamificationSetting, PhosphorIconsRegular.medal),
         (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
         (t.gymPass, PhosphorIconsRegular.qrCode),
@@ -1158,7 +1166,9 @@ class SettingsScreen extends StatelessWidget {
           (t.addBodyWidget, PhosphorIconsRegular.person),
           (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
-          (t.widgetGlassSetting, PhosphorIconsRegular.drop),
+          if (onAndroid) (t.addMusclesWidget, PhosphorIconsRegular.listBullets),
+          if (onAndroid) (t.widgetGlassSetting, PhosphorIconsRegular.drop),
+          if (onAndroid && fit.widgetGlass) (t.widgetOpacity, PhosphorIconsRegular.circleHalf),
         ]),
       _Category('beta', PhosphorIconsRegular.flask, _sectionTitle('beta'), [
         (t.recoveryTitle, PhosphorIconsRegular.thermometerSimple),
@@ -1169,10 +1179,10 @@ class SettingsScreen extends StatelessWidget {
         (t.reportTitle, PhosphorIconsRegular.fileText),
         (t.exportBackup, PhosphorIconsRegular.fileZip),
         (t.importBackup, PhosphorIconsRegular.downloadSimple),
-        (t.autoBackup, PhosphorIconsRegular.clockCounterClockwise),
+        if (AutoBackup.instance.supported) (t.autoBackup, PhosphorIconsRegular.clockCounterClockwise),
         if (WatchLink.instance.available) (t.watchRow, PhosphorIconsRegular.watch),
         (t.importFromApp, PhosphorIconsRegular.arrowSquareIn),
-        (t.importRoute, PhosphorIconsRegular.mapTrifold),
+        if (fit.routesOn) (t.importRoute, PhosphorIconsRegular.mapTrifold),
         (t.stravaRow, PhosphorIconsRegular.export),
         (t.clearWorkouts, PhosphorIconsRegular.barbell),
         (t.resetData, PhosphorIconsRegular.trash),
@@ -1202,8 +1212,13 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _strapTap(BuildContext context) async {
     if (fit.strapId.isEmpty) {
+      if (onIOS) showNotchToast(context, t.hrStrapSearching, icon: PhosphorIconsRegular.heartbeat);
       final picked = await HeartStrap.pair();
-      if (picked != null) fit.setStrap(picked.id, picked.name);
+      if (picked != null) {
+        fit.setStrap(picked.id, picked.name);
+      } else if (onIOS && context.mounted) {
+        showNotchToast(context, t.hrStrapNone, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+      }
       return;
     }
     final ok = await askConfirm(context,
@@ -1215,8 +1230,8 @@ class SettingsScreen extends StatelessWidget {
 
   Widget _prefRow(GymColors gc, IconData icon, String label, Widget control, {String? hint, Widget? badge}) {
     if (hint == null) {
-      return _Flash(label: label, child: SizedBox(
-        height: 52,
+      return _Flash(label: label, child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
         child: Row(
           children: [
             _rowIcon(gc, icon),
@@ -1288,7 +1303,7 @@ class SettingsScreen extends StatelessWidget {
               shown.$2,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.end,
               style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
             ),
           ),
@@ -1494,8 +1509,9 @@ class SettingsScreen extends StatelessWidget {
         ),
       );
 
-  Widget _linkGroup(GymColors gc, List<(IconData, String, VoidCallback)> items, {int? danger, List<String>? hints}) {
+  Widget _linkGroup(GymColors gc, List<(IconData, String, VoidCallback)> items, {int? danger, List<String>? hints, String? beta}) {
     return Container(
+      padding: const EdgeInsets.symmetric(vertical: 4),
       decoration: BoxDecoration(
         color: gc.bgRaised,
         borderRadius: BorderRadius.circular(26),
@@ -1509,12 +1525,7 @@ class SettingsScreen extends StatelessWidget {
               onTap: items[i].$3,
               child: Container(
                 constraints: const BoxConstraints(minHeight: 52),
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: hints == null ? 0 : 13),
-                decoration: BoxDecoration(
-                  border: i < items.length - 1
-                      ? Border(bottom: BorderSide(color: gc.border.withValues(alpha: 0.6)))
-                      : null,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: hints == null ? 0 : 10),
                 child: Row(
                   children: [
                     _rowIcon(gc, items[i].$1, color: danger != null && i >= danger ? gc.danger : null),
@@ -1522,13 +1533,22 @@ class SettingsScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(items[i].$2,
-                              style: AppTheme.f(14.5,
-                                  weight: FontWeight.w500, color: danger != null && i >= danger ? gc.danger : gc.text)),
+                          Row(children: [
+                            Flexible(
+                              child: Text(items[i].$2,
+                                  style: AppTheme.f(14.5,
+                                      weight: FontWeight.w500,
+                                      color: danger != null && i >= danger ? gc.danger : gc.text)),
+                            ),
+                            if (items[i].$2 == beta) ...[
+                              const SizedBox(width: 7),
+                              BetaTag(t.sectionBeta, small: true),
+                            ],
+                          ]),
                           if (hints != null && i < hints.length) ...[
-                            const SizedBox(height: 2),
+                            const SizedBox(height: 3),
                             Text(hints[i],
-                                style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3)),
+                                style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
                           ],
                         ],
                       ),
@@ -1563,6 +1583,7 @@ class SettingsScreen extends StatelessWidget {
       title: t.clearWorkoutsTitle(fit.sessions.length),
       body: t.clearWorkoutsBody,
       confirmLabel: t.clearWorkoutsConfirm,
+      danger: true,
     );
     if (!ok) return;
     fit.clearWorkouts();
@@ -1575,6 +1596,7 @@ class SettingsScreen extends StatelessWidget {
       title: t.resetTitle,
       body: t.resetBody,
       confirmLabel: t.resetConfirm,
+      danger: true,
     );
     if (!ok) return;
     fit.resetAllData();
@@ -1771,7 +1793,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Text(what,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                   style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
             ),
           ],
@@ -1853,7 +1875,7 @@ class SettingsScreen extends StatelessWidget {
           return;
         }
       } else {
-        raw = utf8.decode(bytes, allowMalformed: true);
+        raw = decodeImportText(bytes);
       }
     } catch (_) {
       raw = null;
@@ -1960,15 +1982,8 @@ class SettingsScreen extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (sheet) => StatefulBuilder(
-        builder: (sheet, setSheet) => Container(
-          padding: sheetPad(sheet),
-          decoration: sheetDecoration(gc),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        builder: (sheet, setSheet) => AppSheet(
             children: [
-              const SheetHandle(),
-              const SizedBox(height: 16),
               Stack(
                 alignment: Alignment.center,
                 clipBehavior: Clip.none,
@@ -1976,8 +1991,8 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(height: 36, width: double.infinity),
                   SheetTitle(t.trainReminder),
                   if (!smart)
-                    Positioned(
-                      left: 0,
+                    PositionedDirectional(
+                      start: 0,
                       child: RoundAction(
                         label: t.reminderExactTime,
                         onTap: () async {
@@ -2095,7 +2110,6 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
             ],
-          ),
         ),
       ),
     );
@@ -3019,14 +3033,6 @@ class _SettingsHomeState extends State<_SettingsHome> {
     super.dispose();
   }
 
-  static String _plain(String s) => s
-      .toLowerCase()
-      .replaceAll(RegExp('[áàä]'), 'a')
-      .replaceAll(RegExp('[éèë]'), 'e')
-      .replaceAll(RegExp('[íìï]'), 'i')
-      .replaceAll(RegExp('[óòö]'), 'o')
-      .replaceAll(RegExp('[úùü]'), 'u');
-
   void _go(_Category c, String? row) {
     _focus.unfocus();
     _flashPending = row;
@@ -3037,13 +3043,13 @@ class _SettingsHomeState extends State<_SettingsHome> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final cats = widget.screen._categories();
-    final q = _plain(_query.text.trim());
+    final q = helpPlain(_query.text).trim();
     final searching = q.isNotEmpty || _focus.hasFocus;
     final hits = <(_Category, String, IconData)>[
       if (q.isNotEmpty)
         for (final c in cats)
           for (final r in c.rows)
-            if (_plain(r.$1).contains(q) || _plain(c.title).contains(q)) (c, r.$1, r.$2),
+            if (helpPlain(r.$1).contains(q) || helpPlain(c.title).contains(q)) (c, r.$1, r.$2),
     ];
     final topics = searching ? helpTopics() : const <HelpTopic>[];
     final asked = q.isEmpty
@@ -3187,7 +3193,10 @@ class _SettingsHomeState extends State<_SettingsHome> {
                     decoration: BoxDecoration(
                       color: gc.bgRaised,
                       borderRadius: BorderRadius.circular(pillH / 2),
-                      border: Border.all(color: gc.text.withValues(alpha: _focus.hasFocus ? 0.16 : 0)),
+                      border: Border.all(
+                          color: _focus.hasFocus
+                              ? gc.text.withValues(alpha: 0.16)
+                              : gc.border.withValues(alpha: gc.border.a * p)),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: Stack(
@@ -3278,8 +3287,8 @@ class _SettingsHomeState extends State<_SettingsHome> {
       onTap: fit.toggleFestive,
       scale: 0.975,
       child: Container(
-        height: 64,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        constraints: const BoxConstraints(minHeight: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
         child: Row(
           children: [
@@ -3296,7 +3305,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
                       style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
                   const SizedBox(height: 2),
                   Text(t.festiveSettingHint,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
                 ],

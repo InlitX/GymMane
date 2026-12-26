@@ -154,4 +154,23 @@ void main() {
     expect((jsonDecode(lines.last) as Map)['error'], containsPair('code', -32700));
     expect(await call(mcp, 'personal_records'), contains('Bench Press'));
   });
+
+  test('weeks add up across the change to winter time', () {
+    final log = TrainingLog({
+      'profile': {'goal': 1},
+      'sessions': [
+        for (final day in [19, 26, 33, 40]) _session(DateTime(2026, 10, day, 0, 30), 'Squat', [
+          {'r': 5, 'w': 100},
+        ]),
+      ],
+    }, now: DateTime(2026, 11, 10, 20));
+    expect(log.goalStreak, 4);
+    expect([for (final row in log.weeks(count: 4).split('\n')) row.split(' · ')[1]], List.filled(4, '1 workout'));
+  });
+
+  test('a broken state file is a tool error, not a crash', () async {
+    final file = File('${dir.path}/state.json')..writeAsStringSync('{"units":');
+    final mcp = server(DataSource(SourceKind.state, file.path));
+    expect(await call(mcp, 'get_overview'), contains('Could not read'));
+  });
 }

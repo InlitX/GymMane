@@ -304,7 +304,7 @@ List<ReportBlock> _healthSummary(RangeReport r) {
       if (fit.stepsOnDay(d) > 0) fit.stepsOnDay(d),
   ];
   if (fit.stepsOn && steps.isNotEmpty) {
-    rows.add((t.homeCardSteps, '${(steps.reduce((a, b) => a + b) / steps.length).round()}'));
+    rows.add((t.homeCardSteps, groupedInt((steps.reduce((a, b) => a + b) / steps.length).round())));
   }
   for (final m in fit.healthMetrics) {
     final vals = [
@@ -330,7 +330,7 @@ List<LoggedSession> _sessionsIn(DateTime from, DateTime to) {
 
 String _sessionLine(LoggedSession s, {bool title = true}) => [
       if (title) ?fit.sessionTitle(s),
-      if (s.durationSec > 0) '${s.durationSec ~/ 60} min',
+      if (s.durationSec > 0) '${(s.durationSec / 60).round()} min',
       t.setCount(s.setCount),
       if (s.volume > 0) fit.volumeLabel(s.volume),
       if (s.hrAvg != null) '${s.hrAvg} ${t.healthBpm}',
@@ -399,7 +399,7 @@ List<String> _healthLines(DateTime d) {
   final out = <String>[];
   final weights = [for (final w in fit.bodyweight) if (dayOf(w.date) == dayOf(d)) w];
   if (weights.isNotEmpty) out.add('${t.bodyweightLabel} ${fit.weightLabel(weights.last.kg)}');
-  if (fit.stepsOn && fit.stepsOnDay(d) > 0) out.add('${t.homeCardSteps} ${fit.stepsOnDay(d)}');
+  if (fit.stepsOn && fit.stepsOnDay(d) > 0) out.add('${t.homeCardSteps} ${groupedInt(fit.stepsOnDay(d))}');
   final shown = fit.healthMetrics;
   for (final m in shown) {
     final v = fit.healthOnDay(m, d);

@@ -17,9 +17,22 @@ import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/ui_kit.dart';
+import 'trend_screen.dart';
 
-class MeasuresScreen extends StatelessWidget {
+const List<int> _kMeasureRanges = [30, 90, 365, 0];
+
+class MeasuresScreen extends StatefulWidget {
   const MeasuresScreen({super.key});
+
+  @override
+  State<MeasuresScreen> createState() => _MeasuresScreenState();
+}
+
+class _MeasuresScreenState extends State<MeasuresScreen> {
+  late int _range = _kMeasureRanges.firstWhere(
+    (days) => fit.allMeasureKeys.any((k) => fit.measureSeries(k, days: days).length >= 3),
+    orElse: () => 0,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -41,9 +54,28 @@ class MeasuresScreen extends StatelessWidget {
             const SizedBox(height: 14),
             Text(t.measuresHint, style: AppTheme.s(13, color: gc.textSecondary, height: 1.5)),
             const SizedBox(height: 18),
-            const _MeasureReminder(),
-            const SizedBox(height: 20),
-            _MeasureGrid(keys: fit.allMeasureKeys),
+            const _ReminderRow(),
+            const SizedBox(height: 22),
+            if (fit.allMeasureKeys.any((k) => fit.measureSeries(k).length > 1)) ...[
+              Row(children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 4, end: 12),
+                    child: SectionLabel(t.measureChartsOver),
+                  ),
+                ),
+                SegToggle([
+                  for (final days in _kMeasureRanges)
+                    SegOption(
+                      switch (days) { 30 => t.days30, 90 => t.days90, 365 => t.days365, _ => t.daysAll },
+                      days == _range,
+                      () => setState(() => _range = days),
+                    ),
+                ], hPad: 11),
+              ]),
+              const SizedBox(height: 12),
+            ],
+            _MeasureGrid(keys: fit.allMeasureKeys, range: _range),
             const SizedBox(height: 4),
             GhostButton(
               label: t.newMeasure,
@@ -58,6 +90,59 @@ class MeasuresScreen extends StatelessWidget {
 }
 
 const List<int> _kMeasureEvery = [0, 7, 14, 30];
+
+class _ReminderRow extends StatelessWidget {
+  const _ReminderRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final every = fit.measureEveryDays;
+    final left = fit.daysUntilMeasure;
+    final due = left != null && left <= 0;
+    return Pressable(
+      scale: 0.98,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        showAppSheet<void>(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (sheet) => AppSheet(children: [
+            SheetTitle(t.measureEvery),
+            const SizedBox(height: 18),
+            const _MeasureReminder(),
+            const SizedBox(height: 18),
+            PrimaryButton(label: titleCase(t.done), onTap: () => Navigator.of(sheet).pop(), height: 52),
+          ]),
+        );
+      },
+      child: SoftCard(
+        radius: 16,
+        borderColor: Colors.transparent,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+        child: Row(children: [
+          Icon(PhosphorIconsRegular.bell, size: 18, color: gc.textSecondary),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(t.measureEvery, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            every <= 0
+                ? t.photoEveryOff
+                : due
+                    ? t.measureDueNow
+                    : t.photoEveryDays(every),
+            style: AppTheme.f(13, weight: FontWeight.w600, color: due ? gc.accent : gc.textSecondary),
+          ),
+          const SizedBox(width: 8),
+          Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.textTertiary),
+        ]),
+      ),
+    );
+  }
+}
 
 class _MeasureReminder extends StatelessWidget {
   const _MeasureReminder();
@@ -115,8 +200,10 @@ class _MeasureReminder extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         Expanded(
-          child: Text('${t.measureEvery} · ${t.intervalDays}'.toUpperCase(),
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4),
+            child: SectionLabel(t.intervalDays),
+          ),
         ),
         if (left != null)
           Text(due ? t.measureDueNow : t.measureNextIn(left),
@@ -125,7 +212,7 @@ class _MeasureReminder extends StatelessWidget {
       const SizedBox(height: 10),
       Container(
         padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
         child: Row(children: [
           for (final days in _kMeasureEvery)
             tab(days <= 0 ? t.photoEveryOff : '$days', current == days, () => fit.setMeasureEvery(days)),
@@ -137,9 +224,10 @@ class _MeasureReminder extends StatelessWidget {
 }
 
 class _MeasureGrid extends StatelessWidget {
-  const _MeasureGrid({required this.keys});
+  const _MeasureGrid({required this.keys, required this.range});
 
   final List<String> keys;
+  final int range;
 
   @override
   Widget build(BuildContext context) {
@@ -149,11 +237,11 @@ class _MeasureGrid extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 10),
           child: IntrinsicHeight(
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Expanded(child: _MeasureTile(key: ValueKey(keys[i]), measureKey: keys[i])),
+              Expanded(child: _MeasureTile(key: ValueKey(keys[i]), measureKey: keys[i], range: range)),
               const SizedBox(width: 10),
               Expanded(
                 child: i + 1 < keys.length
-                    ? _MeasureTile(key: ValueKey(keys[i + 1]), measureKey: keys[i + 1])
+                    ? _MeasureTile(key: ValueKey(keys[i + 1]), measureKey: keys[i + 1], range: range)
                     : const SizedBox.shrink(),
               ),
             ]),
@@ -164,16 +252,17 @@ class _MeasureGrid extends StatelessWidget {
 }
 
 class _MeasureTile extends StatelessWidget {
-  const _MeasureTile({super.key, required this.measureKey});
+  const _MeasureTile({super.key, required this.measureKey, required this.range});
 
   final String measureKey;
+  final int range;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final latest = fit.latestMeasure(measureKey);
-    final change = fit.measureChange(measureKey);
-    final series = fit.measureSeries(measureKey);
+    final change = fit.measureChange(measureKey, days: range);
+    final series = fit.measureSeries(measureKey, days: range);
 
     return Pressable(
       onTap: () => fit.isPressure(measureKey) ? openPressureScreen(context) : showMeasureSheet(context, measureKey),
@@ -199,7 +288,7 @@ class _MeasureTile extends StatelessWidget {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
-                child: Row(
+                child: Ltr(child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(fit.measureHeadline(latest),
@@ -220,13 +309,13 @@ class _MeasureTile extends StatelessWidget {
                       ),
                     ],
                   ],
-                ),
+                )),
               ),
             const Spacer(),
             if (series.length > 1) ...[
               const SizedBox(height: 10),
               Sparkline(
-                values: [for (final v in series) fit.toDisplayMeasure(measureKey, v)],
+                values: series,
                 height: 26,
                 color: gc.accent,
                 scale: fmt,
@@ -288,13 +377,8 @@ class _MeasureSheetState extends State<_MeasureSheet> {
   bool get _free => fit.isFreeMeasure(_key);
   bool get _bp => fit.isPressure(_key);
   bool get _sided => fit.isSidedMeasure(_key);
-  double get _step => _free ? _freeStep : (_pct ? 0.5 : (fit.isInches ? 0.25 : 0.5));
-  int get _major => _free ? 10 : (_pct ? 10 : (fit.isInches ? 4 : 10));
-
-  late final double _freeStep = () {
-    final latest = fit.latestMeasure(_key)?.value ?? 0;
-    return latest > 0 && latest < 20 ? 0.1 : 0.5;
-  }();
+  double get _step => 0.1;
+  int get _major => 10;
 
   (double, double) get _baseRange {
     if (_free) return (0, 100);
@@ -339,7 +423,7 @@ class _MeasureSheetState extends State<_MeasureSheet> {
   _Field get _field => _fields[_active.clamp(0, _fields.length - 1)];
 
   String _show(double v) =>
-      _bp ? '${v.round()}' : decimalText(v.toStringAsFixed(_step < 0.25 ? 1 : (_step < 0.5 ? 2 : 1)));
+      _bp ? '${v.round()}' : decimalText(v.toStringAsFixed(1));
 
   (double, double) _around(double v) {
     final (lo, hi) = _baseRange;
@@ -589,7 +673,17 @@ class _MeasureSheetState extends State<_MeasureSheet> {
                       Text(t.measureHistory,
                           style: AppTheme.d(12, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 2)),
                       const SizedBox(height: 10),
-                      for (final m in history.take(8)) _historyRow(gc, m),
+                      for (final m in history.take(history.length > 8 ? 5 : 8)) _MeasureRow(entry: m, onDeleted: () => setState(() {})),
+                      if (history.length > 1) ...[
+                        const SizedBox(height: 12),
+                        Row(children: [
+                          if (history.length > 8) ...[
+                            Expanded(child: _more(gc, t.seeAllCount(history.length), PhosphorIconsRegular.listBullets, _openHistory)),
+                            const SizedBox(width: 8),
+                          ],
+                          Expanded(child: _more(gc, t.measureChart, PhosphorIconsRegular.chartLine, _openTrend)),
+                        ]),
+                      ],
                     ],
                     if (fit.isCustomMeasure(_key)) ...[
                       const SizedBox(height: 10),
@@ -616,42 +710,155 @@ class _MeasureSheetState extends State<_MeasureSheet> {
     );
   }
 
-  Widget _historyRow(GymColors gc, BodyMeasure m) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 7),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${t.shortDateYear(m.date)} · ${t.clockTime(m.date)}',
-                    style: AppTheme.s(12.5, color: gc.textSecondary)),
-                if (m.note.isNotEmpty) ...[
-                  const SizedBox(height: 3),
-                  Text(m.note, style: AppTheme.s(12.5, color: gc.textTertiary, height: 1.35)),
-                ],
-              ]),
-            ),
-            const SizedBox(width: 10),
-            Ltr(child: Text(fit.measureEntryLabel(m), style: AppTheme.s(13.5, weight: FontWeight.w600, color: gc.text))),
-            const SizedBox(width: 8),
-            Semantics(
-              button: true,
-              label: t.delete,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  fit.deleteMeasure(m);
-                  setState(() {});
-                },
-                child: Padding(
-                  padding: const EdgeInsets.all(6),
-                  child: SvgPathIcon(Ic.close, size: 12, color: gc.textTertiary),
-                ),
-              ),
-            ),
+  Future<void> _openHistory() async {
+    HapticFeedback.selectionClick();
+    await showAppSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _HistorySheet(measureKey: _key),
+    );
+    if (mounted) setState(() {});
+  }
+
+  void _openTrend() => openTrendScreen(context, title: fit.measureTitle(_key), series: [
+        TrendSeries(
+          name: fit.measureTitle(_key),
+          unit: fit.measureUnit(_key),
+          points: [
+            for (final m in fit.measureHistory(_key).reversed) (date: m.date, value: fit.toDisplayMeasure(_key, m.value)),
           ],
+          format: (v) => fmt((v * 10).round() / 10),
+          judged: false,
+        ),
+      ]);
+
+  Widget _more(GymColors gc, String label, IconData icon, VoidCallback onTap) => Pressable(
+        scale: 0.98,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(icon, size: 16, color: gc.textSecondary),
+              const SizedBox(width: 8),
+              Text(label, maxLines: 1, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+            ]),
+          ),
         ),
       );
+}
+
+class _HistorySheet extends StatefulWidget {
+  const _HistorySheet({required this.measureKey});
+
+  final String measureKey;
+
+  @override
+  State<_HistorySheet> createState() => _HistorySheetState();
+}
+
+class _HistorySheetState extends State<_HistorySheet> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _gone() {
+    if (fit.measureHistory(widget.measureKey).isEmpty) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() {});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final history = fit.measureHistory(widget.measureKey);
+    bool opens(int i) =>
+        i == 0 || history[i].date.month != history[i - 1].date.month || history[i].date.year != history[i - 1].date.year;
+    return AppSheet(scroll: false, bottom: 0, children: [
+      SheetTitle(fit.measureTitle(widget.measureKey), subtitle: t.measureCount(history.length)),
+      const SizedBox(height: 8),
+      Flexible(
+        child: ScrollFade(
+          controller: _scroll,
+          child: ListView.builder(
+            controller: _scroll,
+            shrinkWrap: history.length < 40,
+            padding: const EdgeInsets.only(bottom: 28),
+            itemCount: history.length,
+            itemBuilder: (context, i) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (opens(i))
+                Padding(
+                  padding: const EdgeInsets.only(top: 14, bottom: 6),
+                  child: SectionLabel(t.monthYear(history[i].date)),
+                ),
+              _MeasureRow(entry: history[i], onDeleted: _gone),
+            ]),
+          ),
+        ),
+      ),
+    ]);
+  }
+}
+
+class _MeasureRow extends StatelessWidget {
+  const _MeasureRow({required this.entry, required this.onDeleted});
+
+  final BodyMeasure entry;
+  final VoidCallback onDeleted;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Row(children: [
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('${t.shortDateYear(entry.date)} · ${t.clockTime(entry.date)}',
+                style: AppTheme.s(12.5, color: gc.textSecondary)),
+            if (entry.note.isNotEmpty) ...[
+              const SizedBox(height: 3),
+              Text(entry.note, style: AppTheme.s(12.5, color: gc.textTertiary, height: 1.35)),
+            ],
+          ]),
+        ),
+      ),
+      const SizedBox(width: 10),
+      Ltr(child: Text(fit.measureEntryLabel(entry), style: AppTheme.s(13.5, weight: FontWeight.w600, color: gc.text))),
+      Semantics(
+        button: true,
+        label: t.delete,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () async {
+            final ok = await askConfirm(context,
+                title: t.deleteEntry,
+                body: '${fit.measureEntryLabel(entry)} · ${t.shortDateYear(entry.date)}',
+                confirmLabel: t.delete,
+                danger: true);
+            if (!ok) return;
+            fit.deleteMeasure(entry);
+            if (context.mounted) onDeleted();
+          },
+          child: SizedBox(
+            width: 36,
+            height: 36,
+            child: Align(alignment: AlignmentDirectional.centerEnd, child: SvgPathIcon(Ic.close, size: 12, color: gc.textTertiary)),
+          ),
+        ),
+      ),
+    ]);
+  }
 }
 
 Future<void> showNewMeasureSheet(BuildContext context) async {
@@ -785,10 +992,12 @@ class _NewMeasureSheetState extends State<_NewMeasureSheet> {
                       ),
               ),
               const SizedBox(height: 18),
-              AnimatedOpacity(
-                duration: const Duration(milliseconds: 160),
-                opacity: ready ? 1 : 0.45,
-                child: PrimaryButton(label: t.save, onTap: _save, height: 52),
+              PrimaryButton(
+                label: t.save,
+                bg: ready ? null : gc.bgRaised2,
+                fg: ready ? null : gc.textTertiary,
+                onTap: _save,
+                height: 52,
               ),
             ],
           ),

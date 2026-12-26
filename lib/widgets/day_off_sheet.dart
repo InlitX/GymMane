@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../screens/start_sheet.dart';
 import '../state/fit_state.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
@@ -40,6 +41,16 @@ void showDayOffSheet(BuildContext context, DateTime day) {
         SheetTitle(t.longDate(day), subtitle: t.dayOffHint),
         const SizedBox(height: 16),
         OptionGroup([
+          if (dayOf(day).isBefore(todayDate()))
+            OptionItem(
+              titleCase(t.logWorkoutAction),
+              icon: PhosphorIconsRegular.barbell,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                Navigator.of(sheet).pop();
+                showStartSheet(context, day: day);
+              },
+            ),
           if (!future)
             OptionItem(
               t.dayOffTrained,

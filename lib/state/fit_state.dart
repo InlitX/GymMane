@@ -836,6 +836,22 @@ class FitState extends FitCore
     if (noteDay == was) noteDay = now;
   }
 
+  @override
+  void setLanguage(String code) {
+    super.setLanguage(code);
+    syncTrainReminder();
+    syncPhotoReminder();
+    syncMeasureReminder();
+    syncSupplementReminder();
+  }
+
+  @override
+  void setDayCutoff(int hour) {
+    if (hour.clamp(0, kMaxDayCutoff) == dayCutoffHour) return;
+    super.setDayCutoff(hour);
+    syncTrainReminder();
+  }
+
   void resetAllData() {
     _saveDebounce?.cancel();
     _sessionTimer?.cancel();
@@ -853,6 +869,11 @@ class FitState extends FitCore
     measureEveryDays = 0;
     ProgressReminder.instance.cancelMeasure();
     shots.clear();
+    photoIntervalDays = 30;
+    bodyTimeline = false;
+    deloadEvery = 0;
+    deloadFrom = null;
+    exPins = [];
     compareFromId = null;
     compareToId = null;
     notes.clear();
@@ -998,9 +1019,12 @@ class FitState extends FitCore
 
   bool importJson(String raw) {
     final map = Store.instance.tryParse(raw);
-    if (map == null) return false;
+    if (map == null || !looksLikeBackup(map)) return false;
     return tryApplyBackup(map);
   }
+
+  static bool looksLikeBackup(Map<String, dynamic> map) =>
+      !map.containsKey('gymmane') && (map['profile'] is Map || map['sessions'] is List);
 
   bool tryApplyBackup(Map<String, dynamic> backup,
       {Map<String, String>? restoredMedia,
@@ -1554,7 +1578,31 @@ class FitState extends FitCore
   }
 
   static String _sessionKey(LoggedSession s, [DateTime? at]) =>
-      '${(at ?? s.date).toIso8601String()}|${s.exercises.map((e) => '${e.id}:${e.sets.length}').join(',')}';
+      '${(at ?? s.date).microsecondsSinceEpoch}|${s.exercises.map((e) => '${_importKey(e)}:${e.sets.length}').join(',')}';
+
+  static final _otherScript = RegExp(r'(?!\p{Script=Latin})\p{L}', unicode: true);
+
+  static String _importedId(String name) {
+    final plain = _otherScript.hasMatch(name)
+        ? name.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true), ' ').trim()
+        : _normName(name);
+    return 'imp:${plain.replaceAll(' ', '-')}';
+  }
+
+  static String _importKey(LoggedExercise e) => e.id.startsWith('imp:') ? _importedId(e.name) : e.id;
+
+  static List<String> _workKeys(LoggedSession s) => [
+        for (final e in s.exercises)
+          for (final set in e.sets)
+            if (set.counts) '${_importKey(e)}|${set.reps}|${set.weight.toStringAsFixed(2)}|${set.sec ?? 0}|${(set.km ?? 0).toStringAsFixed(2)}',
+      ];
+
+  static bool _dayAlreadyHas(Map<DateTime, List<LoggedSession>> days, LoggedSession s) {
+    if (s.durationSec > 0 || s.date != dayOf(s.date)) return false;
+    final have = [for (final other in days[s.date] ?? const <LoggedSession>[]) ..._workKeys(other)];
+    return _workKeys(s).every(have.remove);
+  }
+
   int importParsedSessions(List<ParsedSession> parsed) {
     final seen = {
       for (final s in sessions) ...[
@@ -1562,13 +1610,17 @@ class FitState extends FitCore
         if (s.durationSec > 0) _sessionKey(s, s.date.add(Duration(seconds: s.durationSec))),
       ],
     };
+    final days = <DateTime, List<LoggedSession>>{};
+    for (final s in sessions) {
+      (days[dayOf(s.date.toLocal())] ??= []).add(s);
+    }
     var added = 0;
     for (final ps in parsed) {
       final exs = <LoggedExercise>[];
       for (final pe in ps.exercises) {
         if (pe.sets.isEmpty) continue;
         final match = (pe.id == null ? null : exerciseById(pe.id!)) ?? matchExerciseByName(pe.name);
-        final id = match?.id ?? 'imp:${_normName(pe.name).replaceAll(' ', '-')}';
+        final id = match?.id ?? _importedId(pe.name);
         final hint = (pe.muscle ?? '').toLowerCase();
         final primary =
             match?.primary ?? (kFilterMuscles.contains(hint) ? hint : guessMuscle(pe.name) ?? 'other');
@@ -1579,7 +1631,7 @@ class FitState extends FitCore
       final end = ps.atEnd ? ps.date : ps.date.add(Duration(seconds: ps.durationSec));
       final ls = LoggedSession(end, ps.durationSec, exs, hrAvg: ps.hrAvg, hrMax: ps.hrMax, route: ps.route, name: ps.name);
       final key = _sessionKey(ls);
-      if (seen.contains(key)) continue;
+      if (seen.contains(key) || _dayAlreadyHas(days, ls)) continue;
       sessions.add(ls);
       seen.add(key);
       added++;
@@ -1631,7 +1683,7 @@ class FitState extends FitCore
       _persist();
       notifyListeners();
     }
-    return added;
+    return added > 0 ? added : fats;
   }
 
   bool handleBack() {

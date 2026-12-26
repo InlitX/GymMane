@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/nutrition.dart';
 import 'package:gymmane/models/profile.dart';
@@ -5,6 +7,7 @@ import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/recap_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -139,6 +142,40 @@ void main() {
     expect(extras.peak?.date, DateTime(2026, 9, 20, 19));
     expect(extras.yearAgo, 0);
   });
+
+  for (final width in [320.0, 360.0, 412.0, 600.0, 1000.0]) {
+    testWidgets('#618 the recap month has seven days a week at $width', (tester) async {
+      final nunito = FontLoader('Nunito');
+      for (final w in ['Medium', 'Bold', 'ExtraBold']) {
+        nunito.addFont(rootBundle.load('assets/fonts/Nunito-$w.ttf'));
+      }
+      await nunito.load();
+      tester.view.physicalSize = Size(width, 915);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      fit.sessions.add(lift(DateTime.now(), [('EIeI8Vf', 60)]));
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const RecapScreen()));
+      await tester.pump(const Duration(seconds: 2));
+      await tester.drag(find.byType(PageView).first, const Offset(0, -700));
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      Offset at(int day) => tester.getCenter(find.descendant(
+            of: find.byType(AnimatedContainer),
+            matching: find.text('$day'),
+          ));
+      final month = fit.recapMonth;
+      final lead = (month.weekday - fit.weekStartDay + 7) % 7;
+      for (var d = 1; d <= 21; d++) {
+        expect(at(d + 7).dx, moreOrLessEquals(at(d).dx, epsilon: 0.5), reason: '$d and ${d + 7} fall on the same weekday');
+        expect(at(d + 7).dy, greaterThan(at(d).dy));
+      }
+      expect(at(8 - lead).dy, greaterThan(at(1).dy), reason: 'the second week starts on its own row');
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 3));
+    });
+  }
 
   test('the year recap covers the whole year and compares with the one before', () {
     fit.sessions.addAll([

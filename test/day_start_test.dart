@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/live_session.dart';
 import 'package:gymmane/models/nutrition.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -152,6 +153,18 @@ void main() {
       expect(fit.nutritionDay, todayDate());
       fit.setDayCutoff(0);
       expect(fit.nutritionDay, todayDate());
+    });
+
+    test('al apuntar un día pasado, empezar a la una sigue siendo ese día', () {
+      dayCutoffHour = 4;
+      final day = todayDate().subtract(const Duration(days: 3));
+      fit.session = WorkoutSession()
+        ..manual = true
+        ..exercises = [SessionExercise(bench(), 'Bench', 'chest', [SessionSet(8, 80, true)])]
+        ..loggedAt = DateTime(day.year, day.month, day.day, 18);
+      fit.setManualStart(60);
+      expect(dayOf(fit.manualStart!), day);
+      fit.saveAndExit();
     });
   });
 }

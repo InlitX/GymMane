@@ -263,6 +263,17 @@ valid_password() {
   [ "${#1}" -ge 8 ]
 }
 
+valid_people() {
+  rest=$1,
+  while [ -n "$rest" ]; do
+    one=${rest%%,*}; rest=${rest#*,}
+    case "${one%%:*}" in
+      *[A-Za-z0-9]*) ;;
+      *[!\ ]*) return 1 ;;
+    esac
+  done
+}
+
 lan_ips() {
   ips=""
   if [ "$OS" = linux ]; then
@@ -411,7 +422,8 @@ if [ "$ACTION" = uninstall ]; then
   say ""
   if [ "$TTY" = 1 ]; then yes_no "Remove GymMane? Your data stays in $HOME_DIR" n || { say ""; exit 0; }; fi
   step "Removing GymMane"
-  if [ -f "$HOME_DIR/compose.yaml" ] && [ "$DOCKER" = 1 ]; then
+  if [ -f "$HOME_DIR/compose.yaml" ]; then
+    [ "$DOCKER" = 1 ] || die "Docker is not running or not usable by this user, so the containers cannot be removed. Nothing was changed."
     (cd "$HOME_DIR" && compose --profile sync down >/dev/null 2>&1) || true
     ok "Stopped the containers"
   fi
@@ -500,7 +512,8 @@ elif [ "$TTY" = 1 ]; then
       ask "Their names, separated by commas (Ana, Pablo)" ""
       case "$REPLY" in
         *'"'*|*"'"*|*'\'*) note "Names without quotes or backslashes." ;;
-        *[A-Za-z0-9]*) PEOPLE=$REPLY; break ;;
+        *[A-Za-z0-9]*) if valid_people "$REPLY"; then PEOPLE=$REPLY; break; fi
+                       note "Every name needs a letter from a to z or a digit." ;;
         *) note "Type at least one name." ;;
       esac
     done
@@ -547,6 +560,11 @@ else
   LOGS="the terminal where you started it"
 fi
 
+if [ "$MODE" = binary ]; then
+  OLD_DATA=$(env_value GYMMANE_DATA)
+  DATA_DIR="${OLD_DATA:-$DATA_DIR}"
+fi
+
 if [ -n "$PASS" ]; then PW_TEXT="yes"; else PW_TEXT="no, open to your network"; fi
 box_fit "$HOME_DIR" "$HOW" "$(names_only "$PEOPLE")"
 [ "$TTY" = 0 ] || say ""
@@ -576,15 +594,19 @@ fi
 
 if [ "$ROOT" = 1 ]; then OWNER="${SUDO_UID:-1000}"; GROUP="${SUDO_GID:-$OWNER}"
 else OWNER=$(id -u); GROUP=$(id -g); fi
+OLD_OWNER=$(env_value PUID); OLD_GROUP=$(env_value PGID)
+OWNER="${OLD_OWNER:-$OWNER}"; GROUP="${OLD_GROUP:-$GROUP}"
 
 write_env() {
+  touch "$HOME_DIR/.env"
+  chmod 600 "$HOME_DIR/.env"
   {
-    say "GYMMANE_PASSWORD=$PASS"
+    say "GYMMANE_PASSWORD=\"$PASS\""
     say "GYMMANE_PORT=$PORT"
     [ -z "$PEOPLE" ] || say "GYMMANE_PEOPLE=\"$PEOPLE\""
     if [ "$MODE" = binary ]; then
-      say "GYMMANE_DATA=$DATA_DIR"
-      say "GYMMANE_WEB=$HOME_DIR/web"
+      say "GYMMANE_DATA=\"$DATA_DIR\""
+      say "GYMMANE_WEB=\"$HOME_DIR/web\""
     else
       say "GYMMANE_SYNCTHING=$SYNC"
       say "PUID=$OWNER"
@@ -592,7 +614,6 @@ write_env() {
     fi
     if [ -n "$EXTRA" ]; then say "$EXTRA"; fi
   } >"$HOME_DIR/.env"
-  chmod 600 "$HOME_DIR/.env"
 }
 
 docker_up() {
@@ -645,7 +666,7 @@ else
   fi
   if [ "$SYSTEMD" = 1 ]; then $SYSTEMCTL stop gymmane.service >/dev/null 2>&1 || true; fi
   if [ "$OS" = macos ] && [ -f "$PLIST" ]; then launchctl unload "$PLIST" >/dev/null 2>&1 || true; fi
-  rm -rf "$HOME_DIR/web"
+  rm -rf "$HOME_DIR/web" "$HOME_DIR/gymmane-server"
   cp -R "$TMPD/gymmane/." "$HOME_DIR/"
   chmod +x "$HOME_DIR/gymmane-server"
   mkdir -p "$DATA_DIR"
@@ -665,7 +686,7 @@ Wants=network-online.target
 
 [Service]
 EnvironmentFile=$HOME_DIR/.env
-ExecStart=$HOME_DIR/gymmane-server
+ExecStart="$HOME_DIR/gymmane-server"
 Restart=on-failure
 RestartSec=3
 
@@ -719,7 +740,7 @@ if [ "$GENERATED" = 1 ]; then box_fit "$PASS  (any user name works)"; fi
 
 say ""
 box_top
-if [ "$UP" = 1 ] || [ "$MODE" = docker ] || [ "$SYSTEMD" = 1 ] || [ "$OS" = macos ]; then
+if [ "$UP" = 1 ]; then
   box_row "+ GymMane is running" "${G}${TICK}${R} ${B}GymMane is running${R}"
   box_row ""
   box_row "Open it from any device on your network:" "${D}Open it from any device on your network:${R}"
@@ -747,7 +768,7 @@ box_bottom
 if [ "$MODE" = binary ] && [ "$SYSTEMD" = 0 ] && [ "$OS" != macos ]; then
   say ""
   say "  Start it with:"
-  say "    ${B}set -a; . $HOME_DIR/.env; set +a; $HOME_DIR/gymmane-server${R}"
+  say "    ${B}set -a; . \"$HOME_DIR/.env\"; set +a; \"$HOME_DIR/gymmane-server\"${R}"
 fi
 if [ "$SYNC" = 1 ]; then
   say ""

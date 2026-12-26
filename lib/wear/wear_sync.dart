@@ -17,6 +17,7 @@ import '../state/fit_state.dart';
 
 const Set<String> _watchOwn = {
   'keepAwake',
+  'wearHeart',
   'live',
   'liveStart',
   'liveElapsed',

@@ -161,6 +161,7 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
   } catch (_) {
     return false;
   }
+  if (!FitState.looksLikeBackup(data)) return false;
 
   final previous = MediaStore.names();
   final wanted = <String, String>{};
@@ -256,6 +257,7 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
     }
     return false;
   }
+  fit.persistNow();
   for (final name in previous) {
     if (!added.contains(name)) await MediaStore.delete(name);
   }

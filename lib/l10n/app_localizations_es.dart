@@ -3577,7 +3577,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get manualDurationUnset => 'Añadir duración';
 
   @override
-  String get stravaRow => 'Exportar a Strava (beta)';
+  String get stravaRow => 'Exportar a Strava';
 
   @override
   String get stravaBeta => 'BETA';
@@ -10632,4 +10632,60 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get healthPickHintIos => 'Elige qué traer de Apple Health. Solo se lee y nunca sale del móvil.';
+
+  @override
+  String get hrStrapSearching => 'Buscando pulsómetros cerca…';
+
+  @override
+  String get hrStrapNone => 'No se ha encontrado ninguno. Póntelo y vuelve a probar.';
+
+  @override
+  String get setMoveHint => 'Mantén pulsado su número para moverla';
+
+  @override
+  String seeAllCount(int n) {
+    return 'Ver los $n';
+  }
+
+  @override
+  String get measureChart => 'Gráfica';
+
+  @override
+  String get measureChartsOver => 'Cambio en';
+
+  @override
+  String get dotsFromWorkouts => 'Desde tus entrenos';
+
+  @override
+  String get dotsUseLifts => 'Usar estas marcas';
+
+  @override
+  String get weekOlder => 'Semana anterior';
+
+  @override
+  String get weekNewer => 'Semana siguiente';
+
+  @override
+  String get ingredientNew => 'Crear ingrediente';
+
+  @override
+  String get ingredientNewHint => 'Escribe su nombre y sus números';
+
+  @override
+  String get ingredientSave => 'Guardar también en mis alimentos';
+
+  @override
+  String get ingredientSaveHint => 'Para volver a usarlo';
+
+  @override
+  String get ingredientEdit => 'Editar ingrediente';
+
+  @override
+  String get addMonthWidget => 'Añadir widget del mes';
+
+  @override
+  String get widgetHintMonth => 'Los días que has entrenado este mes';
 }

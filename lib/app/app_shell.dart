@@ -433,6 +433,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     if (state == AppLifecycleState.resumed) {
       AutoBackup.instance.onBack();
       fit.rollNutritionDay();
+      fit.syncTrainReminder();
       NutritionWidgets.takePending();
       SupplementReminder.instance.takePending();
       fit.refreshAlarmPermission();
@@ -470,12 +471,16 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
               fit.saveAndExit();
               return;
             }
+            if (fit.route == 'note-edit') {
+              await leaveNoteEditor(context);
+              return;
+            }
             if (!fit.handleBack()) await SystemNavigator.pop();
           },
           child: AnnotatedRegion<SystemUiOverlayStyle>(
             value: fit.dark ? _overlayDark : _overlayLight,
             child: ColoredBox(
-              color: fit.dark ? const Color(0xFF16161A) : const Color(0xFF3A3A3E),
+              color: fit.dark ? const Color(0xFF16161A) : const Color(0xFF3B342D),
               child: ValueListenableBuilder<double>(
               valueListenable: sheetRecede,
               child: RepaintBoundary(
@@ -620,7 +625,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                       painter: _Corners(
                         scale: 1 - 0.08 * p,
                         radius: 32 * p,
-                        color: fit.dark ? const Color(0xFF16161A) : const Color(0xFF3A3A3E),
+                        color: fit.dark ? const Color(0xFF16161A) : const Color(0xFF3B342D),
                       ),
                     ),
                   ),
@@ -640,6 +645,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         body: t.discardBody,
         cancelLabel: t.keepTraining,
         confirmLabel: t.discard,
+        danger: true,
       );
 
   Widget _animatedScreen() {
@@ -973,13 +979,13 @@ class _NavBar extends StatefulWidget {
 
 class _NavBarState extends State<_NavBar> {
   static const height = 68.0;
-  static const _iw = 58.0;
   static const _fabW = 48.0;
   static const _routes = ['home', 'progress', 'exercises', 'settings'];
 
   double? _dragX;
   int? _hover;
   int? _pressed;
+  double _iw = 58;
   double _slotW = 0;
   double _gap = 0;
 
@@ -1035,6 +1041,7 @@ class _NavBarState extends State<_NavBar> {
     return LayoutBuilder(
         builder: (context, c) {
           _slotW = c.maxWidth - 28;
+          _iw = ((_slotW - _fabW) / 4).clamp(24.0, 58.0);
           _gap = ((_slotW - 4 * _iw - _fabW) / 4).clamp(0.0, 40.0);
           final drag = _dragX;
 
@@ -1046,7 +1053,10 @@ class _NavBarState extends State<_NavBar> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(h / 2),
                     boxShadow: [
-                      BoxShadow(color: const Color(0x66000000), blurRadius: 28, offset: const Offset(0, 10)),
+                      BoxShadow(
+                          color: fit.dark ? const Color(0x66000000) : const Color(0x2E5A4632),
+                          blurRadius: 28,
+                          offset: const Offset(0, 10)),
                     ],
                   ),
                   child: GlassSurface(
