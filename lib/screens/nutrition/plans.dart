@@ -5,7 +5,7 @@ String _planSummary(MealPlan p) {
   for (final slot in fit.mealSlots) {
     final items = p.itemsOf(slot.meal);
     if (items.isEmpty) continue;
-    lines.add('${mealName(slot.meal)}: ${[for (final e in items) '${e.name} ${_amount(e.shownGrams, e.liquid)}'].join(', ')}');
+    lines.add('${mealName(slot.meal)}: ${[for (final e in items) '${e.name.isEmpty ? t.quickAdd : e.name} ${_servingLine(e, null)}'.trim()].join(', ')}');
   }
   return lines.join('\n');
 }
@@ -35,6 +35,21 @@ void showMealPlanImportResult(BuildContext context, int n) {
     HapticFeedback.heavyImpact();
     showNotchToast(context, t.planImportNone, icon: PhosphorIconsFill.warningCircle, accent: gc.warn);
   }
+}
+
+void _logPlan(BuildContext context, VoidCallback log) {
+  final before = {for (final e in fit.foodLog) e.id};
+  log();
+  final added = [for (final e in fit.foodLog) if (!before.contains(e.id)) e.id];
+  HapticFeedback.lightImpact();
+  showNotchToast(
+    context,
+    added.isEmpty ? t.planNothingToLog : t.planLogged(added.length),
+    icon: PhosphorIconsFill.checkCircle,
+    accent: context.gc.sage,
+    action: added.isEmpty ? null : t.undo,
+    onTap: added.isEmpty ? null : () => added.forEach(fit.removeEntry),
+  );
 }
 
 String _planDetail(MealPlan p) => '${_energy(p.total.kcal)} · ${t.recipeItems(p.items.length)}';
@@ -321,11 +336,16 @@ class _PlanEditorState extends State<_PlanEditor> {
 
   void _edit(FoodEntry e) {
     final food = fit.foodById(e.foodId);
-    if (food == null) return;
-    showLogFoodSheet(context, food, e.meal, initial: e, onPick: (n) {
+    void put(FoodEntry n) {
       if (!mounted) return;
       _setItems([for (final x in _plan.items) x.id == e.id ? n.copyWith(id: e.id, meal: e.meal) : x]);
-    });
+    }
+
+    if (food == null) {
+      showIngredientSheet(context, e.meal, initial: e, onPick: put);
+    } else {
+      showLogFoodSheet(context, food, e.meal, initial: e, onPick: put);
+    }
   }
 
   void _remove(FoodEntry e) {
@@ -367,6 +387,7 @@ class _PlanEditorState extends State<_PlanEditor> {
 
   Future<void> _more() => _sheet<void>(context, (sheet) {
         final plan = fit.mealPlanById(_plan.id) ?? _plan;
+        final peers = fit.archivedPlans.contains(plan.id) ? fit.archivedPlanList : fit.activeMealPlans;
         return _sheetFrame(sheet, [
           SheetTitle(plan.name),
           const SizedBox(height: 16),
@@ -381,12 +402,12 @@ class _PlanEditorState extends State<_PlanEditor> {
               Navigator.of(context).pop();
               if (copy != null) showMealPlanEditor(context, plan: copy);
             }),
-            if (fit.mealPlans.length > 1 && fit.mealPlans.first.id != plan.id)
+            if (peers.length > 1 && peers.first.id != plan.id)
               OptionItem(t.planMoveUp, icon: PhosphorIconsRegular.arrowUp, onTap: () {
                 fit.moveMealPlan(plan.id, -1);
                 Navigator.of(sheet).pop();
               }),
-            if (fit.mealPlans.length > 1 && fit.mealPlans.last.id != plan.id)
+            if (peers.length > 1 && peers.last.id != plan.id)
               OptionItem(t.planMoveDown, icon: PhosphorIconsRegular.arrowDown, onTap: () {
                 fit.moveMealPlan(plan.id, 1);
                 Navigator.of(sheet).pop();
@@ -427,10 +448,7 @@ class _PlanEditorState extends State<_PlanEditor> {
       });
 
   void _logToday() {
-    final n = fit.logPlanDay(_plan);
-    HapticFeedback.lightImpact();
-    showNotchToast(context, n > 0 ? t.planLogged(n) : t.planNothingToLog,
-        icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);
+    _logPlan(context, () => fit.logPlanDay(_plan));
   }
 
   Widget _item(GymColors gc, FoodEntry e) => Padding(
@@ -446,7 +464,7 @@ class _PlanEditorState extends State<_PlanEditor> {
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(e.name,
+                  Text(e.name.isEmpty ? t.quickAdd : e.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
@@ -532,7 +550,7 @@ class _PlanEditorState extends State<_PlanEditor> {
                     duration: const Duration(milliseconds: 180),
                     height: 40,
                     decoration: BoxDecoration(
-                      color: on ? gc.accent : gc.bgRaised2,
+                      color: on ? gc.ember : gc.bgRaised2,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     alignment: Alignment.center,
@@ -754,9 +772,7 @@ class _TodayPlanCard extends StatelessWidget {
             Pressable(
               scale: 0.94,
               onTap: () {
-                final n = fit.logPlanDay(plan);
-                HapticFeedback.lightImpact();
-                showNotchToast(context, t.planLogged(n), icon: PhosphorIconsFill.checkCircle, accent: gc.sage);
+                _logPlan(context, () => fit.logPlanDay(plan));
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
@@ -807,8 +823,7 @@ class _PlannedMeal extends StatelessWidget {
         Pressable(
           scale: 0.94,
           onTap: () {
-            HapticFeedback.lightImpact();
-            fit.logPlanMeal(plan, meal);
+            _logPlan(context, () => fit.logPlanMeal(plan, meal));
           },
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
