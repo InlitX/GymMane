@@ -30,6 +30,8 @@ class HomeWidgetBridge {
   static const darkKey = 'widget_dark';
   static const themeKey = 'widget_theme';
   static const bodyDays = 7;
+  static const monthKey = 'month_img';
+  static const monthNextKey = 'month_next_img';
   static bool get _ios => !kIsWeb && Platform.isIOS;
   static bool get _supported => !kIsWeb && (Platform.isAndroid || Platform.isIOS);
   static bool _groupReady = false;
@@ -107,6 +109,13 @@ class HomeWidgetBridge {
       const weekSize = Size(320, 150);
       const musclesSize = Size(320, 220);
       final week = [for (var i = 0; i < 7; i++) fit.isDayDone(i) && !fit.isDayPartial(i)];
+      const monthSize = Size(240, 240);
+      final month = DateTime(todayDate().year, todayDate().month);
+      final monthNext = DateTime(month.year, month.month + 1);
+      final monthDone = [
+        for (var d = 1; d <= MonthWidgetView.daysOf(month); d++)
+          fit.isDateDone(DateTime(month.year, month.month, d)) && !fit.isDatePartial(DateTime(month.year, month.month, d)),
+      ];
       final levels = fit.heatmapWeeksFor(26);
       final heat = fit.muscleHeatOver(bodyDays);
       final todayPlan = fit.todayRoutine;
@@ -226,6 +235,17 @@ class HomeWidgetBridge {
                 framed: framed,
               ),
         ),
+        if (!_ios)
+          for (final (key, first, days) in [
+            (monthKey, month, monthDone),
+            (monthNextKey, monthNext, const <bool>[]),
+          ])
+            (
+              'MonthWidgetProvider',
+              key,
+              monthSize,
+              (gc) => MonthWidgetView(gc: gc, month: first, done: days, size: monthSize, framed: framed),
+            ),
       ];
       for (final (provider, key, size, build) in views) {
         if (!wants(provider)) continue;
@@ -248,7 +268,7 @@ class HomeWidgetBridge {
         for (var d = 1; d <= 7; d++) fit.routineOn(shiftDays(now, d - now.weekday)) != null ? '1' : '0',
       ];
       await HomeWidget.saveWidgetData<String>('today_week', plan.join());
-      await HomeWidget.saveWidgetData<String>('today_next_stamp', nextPlan == null ? null : _stamp(tomorrow));
+      await HomeWidget.saveWidgetData<String>('today_next_stamp', nextPlan == null ? (_ios ? '' : null) : _stamp(tomorrow));
       await HomeWidget.saveWidgetData<String>('week_start', _stamp(fit.weekStartDate));
       await HomeWidget.saveWidgetData<String>('week_first', '${fit.weekStartDay}');
       await HomeWidget.saveWidgetData<String>('week_done', [for (final d in week) d ? '1' : '0'].join());
@@ -256,9 +276,25 @@ class HomeWidgetBridge {
           'week_geo', WeekWidgetView.geometry(weekSize, framed: framed).map((v) => v.toStringAsFixed(5)).join(','));
       await HomeWidget.saveWidgetData<String>('week_ring', _hex(day.ember));
       await HomeWidget.saveWidgetData<String>('week_ring_night', _hex(night.ember));
+      if (!_ios) {
+        String geo(DateTime m) =>
+            MonthWidgetView.geometry(m, monthSize, framed: framed).map((v) => v.toStringAsFixed(5)).join(',');
+        await HomeWidget.saveWidgetData<String>('month_stamp', _stamp(month).substring(0, 7));
+        await HomeWidget.saveWidgetData<String>('month_next_stamp', _stamp(monthNext).substring(0, 7));
+        await HomeWidget.saveWidgetData<String>('month_geo', geo(month));
+        await HomeWidget.saveWidgetData<String>('month_next_geo', geo(monthNext));
+        await HomeWidget.saveWidgetData<String>('month_done', [for (final d in monthDone) d ? '1' : '0'].join());
+        await HomeWidget.saveWidgetData<String>('month_ring', _hex(day.ember));
+        await HomeWidget.saveWidgetData<String>('month_ring_night', _hex(night.ember));
+      }
       if (_ios) {
         await HomeWidget.saveWidgetData<bool>(darkKey, fit.dark);
         await HomeWidget.saveWidgetData<String>(themeKey, pref);
+        await HomeWidget.saveWidgetData<String>('widget_card', _hex(card(dayBase)));
+        await HomeWidget.saveWidgetData<String>('widget_card_night', _hex(card(nightBase)));
+        for (final kind in const ['WaterWidget', 'ProteinWidget', 'KcalWidget']) {
+          await HomeWidget.updateWidget(iOSName: kind);
+        }
       }
 
       for (final (android, ios) in const [
@@ -276,6 +312,7 @@ class HomeWidgetBridge {
         for (final android in NutritionWidgets.providers) {
           if (wants(android)) await _reload(android, android);
         }
+        if (wants('MonthWidgetProvider')) await _reload('MonthWidgetProvider', 'MonthWidgetProvider');
       }
     } catch (e) {
       debugPrint('HomeWidgetBridge.update falló: $e');
