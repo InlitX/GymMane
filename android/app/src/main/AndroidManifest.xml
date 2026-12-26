@@ -405,6 +405,7 @@
         </receiver>
         <receiver
             android:name=".MonthWidgetProvider"
+            android:label="@string/widget_month_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

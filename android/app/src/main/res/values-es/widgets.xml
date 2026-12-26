@@ -11,4 +11,5 @@
     <string name="widget_water_label">Agua</string>
     <string name="widget_protein_label">Proteína</string>
     <string name="widget_kcal_label">Calorías y macros</string>
+    <string name="widget_month_label">Tu mes</string>
 </resources>
