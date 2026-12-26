@@ -1,0 +1,13 @@
+GymMane 2.10.0
+
+• Widget del mes, y vuelve el 1x1 de «hecho o no»
+• Desliza en Inicio para ver semanas pasadas
+• Tus medidas en el tiempo, con todo el historial
+• Tus propios ingredientes en un plato
+• Fuerza y Wilks con tus entrenos
+• Rango de repes por lado, y mantén el número de una serie para moverla
+• Números más grandes en el entreno
+• Ruso, árabe e indonesio al día
+• Muchos arreglos
+
+Si usas tu propio servidor en Windows, actualiza.

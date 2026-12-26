@@ -1,0 +1,13 @@
+GymMane 2.10.0
+
+• Month widget, and the 1x1 "done or not" is back
+• Swipe back to past weeks on Home
+• Measurements over time, with the full history
+• Your own ingredients in a dish
+• Strength and Wilks from your workouts
+• Rep range for each side, and hold a set number to move it
+• Bigger numbers in the workout
+• Russian, Arabic and Indonesian up to date
+• Lots of fixes
+
+If you self-host on Windows, please update.
