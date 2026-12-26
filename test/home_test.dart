@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/widgets/day_off_sheet.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/workout.dart';
@@ -608,5 +609,42 @@ void main() {
       ));
       expect(find.byType(Transform), findsNothing);
     });
+  });
+
+  testWidgets('the home week goes back and a past day can be filled in', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.onboarded = true;
+    setAppLanguage('en');
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    fit.resetRoute('home');
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pump(const Duration(seconds: 1));
+    final week = find.byKey(const ValueKey('home-weeks'));
+    expect(find.text(t.nutritionToday), findsNothing);
+    await tester.fling(week, const Offset(300, 0), 1200);
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final day = shiftDays(fit.weekStartDate, -5);
+    expect(find.text(t.nutritionToday), findsOneWidget);
+    await tester.tap(find.descendant(of: week, matching: find.text('${day.day}')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(t.longDate(day)), findsOneWidget);
+    await tester.tap(find.text(dayOffLabel('travel')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(fit.dayOffOn(day), 'travel');
+    await tester.tap(find.text(t.nutritionToday));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text(t.nutritionToday), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
   });
 }

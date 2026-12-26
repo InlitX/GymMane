@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'history_screen.dart';
 import '../widgets/body_map.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -264,6 +265,7 @@ class HomeScreen extends StatelessWidget {
                 child: ListView.separated(
                   key: const PageStorageKey('home-recommended'),
                   scrollDirection: Axis.horizontal,
+                  clipBehavior: Clip.none,
                   itemCount: recommended.length,
                   separatorBuilder: (_, _) => const SizedBox(width: 12),
                   itemBuilder: (_, i) => _recCard(gc, recommended[i]),
@@ -435,9 +437,12 @@ class HomeScreen extends StatelessWidget {
           height: 30,
           child: Row(
             children: [
-              Text(titleCase(title),
-                  style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0)),
-              const Spacer(),
+              Expanded(
+                child: Text(titleCase(title),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0)),
+              ),
               if (onMore != null)
                 Container(
                   height: 28,
@@ -469,7 +474,7 @@ class HomeScreen extends StatelessWidget {
         ? t.restDayShort
         : isRoutine
             ? fit.routineTitle(routine)
-            : focus.title;
+            : titleCase(focus.title);
     final today = fit.routinesOn(todayDate());
     final done = rest == null && isRoutine && fit.pendingRoutinesOn(todayDate()).isEmpty;
     final logged = done ? fit.sessionsOn(todayDate()) : const <LoggedSession>[];
@@ -551,9 +556,13 @@ class HomeScreen extends StatelessWidget {
                       Icon(PhosphorIconsFill.bed, size: 14, color: gc.sage),
                       const SizedBox(width: 7),
                     ],
-                    Text(label.toUpperCase(),
-                        style: AppTheme.f(10.5,
-                            weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                    Flexible(
+                      child: Text(label.toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.f(10.5,
+                              weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                    ),
                   ]),
                   const SizedBox(height: 9),
                   Padding(
@@ -565,7 +574,9 @@ class HomeScreen extends StatelessWidget {
                             weight: FontWeight.w800, color: gc.text, height: 1.1)),
                   ),
                   const SizedBox(height: 7),
-                  Row(children: [
+                  Padding(
+                    padding: EdgeInsets.only(right: isRoutine && rest == null ? 0 : 84),
+                    child: Row(children: [
                     if (isRoutine && rest == null && fit.showMiniBody) ...[
                       MiniBody(sets: fit.routineMuscleSets(routine), height: 38),
                       const SizedBox(width: 10),
@@ -581,6 +592,7 @@ class HomeScreen extends StatelessWidget {
                       Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.textTertiary),
                     ],
                   ]),
+                  ),
                   const SizedBox(height: 18),
                   Row(children: [
                     Expanded(
@@ -626,11 +638,8 @@ class HomeScreen extends StatelessWidget {
     final card = SoftCard(
       radius: 22,
       borderColor: Colors.transparent,
-      padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [for (int i = 0; i < 7; i++) _weekDay(context, gc, i)],
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: _WeekPager(day: (context, date) => _weekDay(context, gc, date)),
     );
     return _cap(card, 3);
   }
@@ -638,29 +647,30 @@ class HomeScreen extends StatelessWidget {
   Widget _cap(Widget child, int seed, {double radius = 22, double from = 0, double to = 1, double depth = 1}) =>
       fit.festive ? SnowCap(seed: seed, radius: radius, from: from, to: to, depth: depth, child: child) : child;
 
-  Widget _weekDay(BuildContext context, GymColors gc, int i) {
-    final done = fit.isDayDone(i) && !fit.isDayPartial(i);
-    final isToday = i == fit.todayIndex;
-    final isFuture = i > fit.todayIndex;
-    final date = fit.dateForWeekday(i);
+  Widget _weekDay(BuildContext context, GymColors gc, DateTime date) {
+    final today = todayDate();
+    final done = fit.isDateDone(date) && !fit.isDatePartial(date);
+    final isToday = date == today;
+    final isFuture = date.isAfter(today);
+    final past = date.isBefore(fit.weekStartDate);
     final off = fit.dayOffOn(date);
-    final session = fit.isSessionDay(i);
+    final session = fit.isSessionDate(date);
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: session
           ? () => showDaySheet(context, date)
           : isToday && off == null
-              ? () => fit.toggleCheckin(i)
-              : fit.isCheckedIn(date)
-                  ? () => fit.toggleCheckin(i)
+              ? () => fit.setCheckedIn(date, !fit.isCheckedIn(date))
+              : fit.isCheckedIn(date) && !past
+                  ? () => fit.setCheckedIn(date, false)
                   : () => showDayOffSheet(context, date),
       onLongPress: session ? null : () => showDayOffSheet(context, date),
       child: Opacity(
         opacity: isFuture ? 0.5 : 1,
         child: Column(
           children: [
-            Text(t.weekdayInitial(fit.weekdayAt(i)),
+            Text(t.weekdayInitial(date.weekday),
                 style: AppTheme.f(10,
                     weight: FontWeight.w700,
                     color: isToday ? gc.text : gc.textTertiary,
@@ -682,7 +692,15 @@ class HomeScreen extends StatelessWidget {
                       ? Icon(dayOffIcon(off), size: 15, color: gc.textSecondary)
                       : fit.restOn(date)
                           ? Icon(PhosphorIconsFill.bed, size: 14, color: gc.sage)
-                          : null,
+                          : past
+                              ? Center(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text('${date.day}',
+                                        style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
+                                  ),
+                                )
+                              : null,
             ),
           ],
         ),
@@ -837,14 +855,8 @@ void showWeeklyGoalSheet(BuildContext context) {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SheetHandle(),
-            const SizedBox(height: 20),
-            Text(t.weeklyGoal,
-                textAlign: TextAlign.center,
-                style: AppTheme.f(19, color: gc.text)),
-            const SizedBox(height: 6),
-            Text(t.sessionsLogged(fit.sessionsThisWeek),
-                textAlign: TextAlign.center,
-                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+            const SizedBox(height: 16),
+            SheetTitle(titleCase(t.weeklyGoal), subtitle: t.sessionsLogged(fit.sessionsThisWeek)),
             const SizedBox(height: 20),
             Center(
               child: StepperControl(
@@ -867,3 +879,148 @@ void showWeeklyGoalSheet(BuildContext context) {
   );
 }
 
+class _WeekPager extends StatefulWidget {
+  const _WeekPager({required this.day});
+
+  final Widget Function(BuildContext context, DateTime date) day;
+
+  @override
+  State<_WeekPager> createState() => _WeekPagerState();
+}
+
+class _WeekPagerState extends State<_WeekPager> {
+  final _pages = PageController();
+  final _back = ValueNotifier(0);
+  final _past = ValueNotifier(false);
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    _back.dispose();
+    _past.dispose();
+    super.dispose();
+  }
+
+  bool _settled(ScrollEndNotification _) {
+    _past.value = (_pages.page ?? 0).round() > 0;
+    return false;
+  }
+
+  void _go(int page) => _pages.animateToPage(page, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+
+  Widget _arrow(GymColors gc, bool older) => Semantics(
+        button: true,
+        label: older ? t.weekOlder : t.weekNewer,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _go(_back.value + (older ? 1 : -1)),
+          child: SizedBox(
+            width: 22,
+            height: 44,
+            child: Align(
+              alignment: older ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Icon(older ? PhosphorIconsBold.caretLeft : PhosphorIconsBold.caretRight,
+                    size: 10, color: gc.textTertiary),
+              ),
+            ),
+          ),
+        ),
+      );
+
+  Widget _shown(bool Function(int back) when, Widget child) => ValueListenableBuilder<int>(
+        valueListenable: _back,
+        child: child,
+        builder: (context, back, child) => when(back) ? child! : const SizedBox(),
+      );
+
+  Widget _range(GymColors gc) {
+    final start = shiftDays(fit.weekStartDate, -7 * _back.value);
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      child: !_past.value
+          ? const SizedBox(width: double.infinity)
+          : Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 12, 10),
+              child: Row(children: [
+                Expanded(
+                  child: Text('${t.shortDate(start)} – ${t.shortDate(shiftDays(start, 6))}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+                ),
+                const SizedBox(width: 10),
+                Pill(
+                  label: t.nutritionToday,
+                  bg: gc.bgRaised2,
+                  fg: gc.text,
+                  hPad: 14,
+                  vPad: 6,
+                  fontSize: 12,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    _back.value > 2 ? _pages.jumpToPage(0) : _go(0);
+                  },
+                ),
+              ]),
+            ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final weeks = fit.weeksToLookBack;
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      ListenableBuilder(
+        listenable: Listenable.merge([_back, _past]),
+        builder: (context, _) => _range(gc),
+      ),
+      SizedBox(
+        height: MediaQuery.textScalerOf(context).scale(10) * 1.5 + 43,
+        child: Stack(children: [
+          NotificationListener<ScrollEndNotification>(
+            onNotification: _settled,
+            child: PageView.builder(
+            key: const ValueKey('home-weeks'),
+            controller: _pages,
+            physics: const _WeekPhysics(),
+            allowImplicitScrolling: true,
+            reverse: true,
+            itemCount: weeks + 1,
+            onPageChanged: (page) {
+              HapticFeedback.selectionClick();
+              _back.value = page;
+            },
+            itemBuilder: (context, page) {
+              final first = shiftDays(fit.weekStartDate, -7 * page);
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [for (var i = 0; i < 7; i++) widget.day(context, shiftDays(first, i))],
+                ),
+              );
+            },
+            ),
+          ),
+          PositionedDirectional(start: 0, bottom: -1.5, child: _shown((back) => back < weeks, _arrow(gc, true))),
+          PositionedDirectional(end: 0, bottom: -1.5, child: _shown((back) => back > 0, _arrow(gc, false))),
+        ]),
+      ),
+    ]);
+  }
+}
+
+class _WeekPhysics extends PageScrollPhysics {
+  const _WeekPhysics({super.parent});
+
+  @override
+  _WeekPhysics applyTo(ScrollPhysics? ancestor) => _WeekPhysics(parent: buildParent(ancestor));
+
+  @override
+  SpringDescription get spring => SpringDescription.withDampingRatio(mass: 0.5, stiffness: 320, ratio: 1);
+}
