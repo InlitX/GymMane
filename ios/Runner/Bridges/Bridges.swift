@@ -6,6 +6,7 @@ enum Bridges {
     GalleryBridge.register(with: messenger)
     ScreenBridge.register(with: messenger)
     LiveActivityBridge.register(with: messenger)
+    BackupBridge.register(with: messenger)
     SoundBridge.register(with: messenger)
     DeviceBridge.register(with: messenger)
     VoiceBridge.register(with: messenger)
