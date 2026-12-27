@@ -337,7 +337,7 @@ struct GymManeWidgetBundle: WidgetBundle {
     if #available(iOS 16.2, *) {
       return WidgetBundleBuilder.buildBlock(
         HeatmapWidget(), StatsWidget(), BodyWidget(), TodayWidget(), WeekWidget(),
-        WaterWidget(), ProteinWidget(), KcalWidget(), WorkoutLiveActivity())
+        WaterWidget(), ProteinWidget(), KcalWidget(), LiveCardWidget())
     } else {
       return WidgetBundleBuilder.buildBlock(
         HeatmapWidget(), StatsWidget(), BodyWidget(), TodayWidget(), WeekWidget(),

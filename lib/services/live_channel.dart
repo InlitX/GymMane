@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'host.dart';
+
 class LiveChannel {
   LiveChannel(String name) : _channel = MethodChannel(name);
 
@@ -10,6 +12,27 @@ class LiveChannel {
   bool _busy = false;
   bool _dirty = false;
   bool _cleared = false;
+
+  static Map<String, String> action(String id, String name) => {
+        'id': id,
+        'name': name,
+        'label': switch (id) {
+          'resume' => '▶  $name',
+          'pause' => '❚❚  $name',
+          'done' => '✓  $name',
+          'skip' || 'next' => '$name  ›',
+          _ => name,
+        },
+      };
+
+  Future<bool> get supported async {
+    if (onAndroid) return true;
+    try {
+      return await _channel.invokeMethod<bool>('supported') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
 
   Future<void> listen(
     void Function(String id) onAction,
