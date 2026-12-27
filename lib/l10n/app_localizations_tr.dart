@@ -1791,6 +1791,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get equipRings => 'Halkalar';
 
   @override
+  String get equipBench => 'Ağırlık sehpası';
+
+  @override
+  String get equipPullUpBar => 'Barfiks barı';
+
+  @override
+  String get equipDipBars => 'Paralel bar';
+
+  @override
   String get equipOther => 'Diğer';
 
   @override

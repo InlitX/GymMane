@@ -1752,6 +1752,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get equipRings => '링';
 
   @override
+  String get equipBench => '웨이트 벤치';
+
+  @override
+  String get equipPullUpBar => '철봉';
+
+  @override
+  String get equipDipBars => '딥스 바';
+
+  @override
   String get equipOther => '기타';
 
   @override

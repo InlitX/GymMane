@@ -1744,6 +1744,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get equipRings => 'Vòng treo';
 
   @override
+  String get equipBench => 'Ghế tập tạ';
+
+  @override
+  String get equipPullUpBar => 'Xà đơn';
+
+  @override
+  String get equipDipBars => 'Xà kép';
+
+  @override
   String get equipOther => 'Khác';
 
   @override

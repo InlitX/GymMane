@@ -1791,6 +1791,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get equipRings => 'Kółka';
 
   @override
+  String get equipBench => 'Ławka treningowa';
+
+  @override
+  String get equipPullUpBar => 'Drążek';
+
+  @override
+  String get equipDipBars => 'Poręcze';
+
+  @override
   String get equipOther => 'Inne';
 
   @override

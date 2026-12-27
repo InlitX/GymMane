@@ -1792,6 +1792,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get equipRings => 'रिंग्स';
 
   @override
+  String get equipBench => 'वेट बेंच';
+
+  @override
+  String get equipPullUpBar => 'पुल-अप बार';
+
+  @override
+  String get equipDipBars => 'डिप बार';
+
+  @override
   String get equipOther => 'अन्य';
 
   @override

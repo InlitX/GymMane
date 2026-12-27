@@ -7,6 +7,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../app/desktop.dart';
 import '../catalog/detailed_muscles.dart';
+import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
@@ -188,7 +189,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           const SizedBox(width: 20),
           _meta(gc, t.secondaryLabel, secondary, onTap: () => _editSecondary(context, ex.id)),
           const SizedBox(width: 20),
-          _meta(gc, t.equipmentLabel, t.equipment(ex.equipment)),
+          _meta(gc, t.equipmentLabel, gearOf(ex).map(t.equipment).join(', ')),
         ],
       ),
       if (fit.countsForMuscles(ex.id)) ...[
@@ -715,7 +716,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               Icon(PhosphorIconsRegular.mapPin, size: 16, color: gc.warn),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(t.notHere(t.equipment(ex.equipment).toLowerCase(), place.name),
+                child: Text(t.notHere(
+                    t.equipment(gearOf(ex).firstWhere((g) => !fit.gearHere.contains(g))).toLowerCase(), place.name),
                     style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
               ),
             ],

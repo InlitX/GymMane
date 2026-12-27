@@ -183,7 +183,7 @@ void main() {
         fit.toggleNoGearFilter();
         final ids = fit.exercisesMatching('').map((e) => e.id).toSet();
         expect(ids, isNot(contains(idOf('Pull-up'))));
-        expect(ids, isNot(contains('seal-jack')), reason: 'su dibujo es una estación de fondos');
+        expect(ids, contains('seal-jack'), reason: 'cuenta lo que pide el ejercicio, no su dibujo');
         expect(ids, isNot(contains('outdoor-run')), reason: 'el dibujo es una cinta');
         expect(ids, contains(idOf('Push-up')));
       });
@@ -314,6 +314,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(fit.exDifficultyFilter, 'Beginner');
 
+      await tester.ensureVisible(find.text(t.libraryCount(fit.exercisesFiltered.length)).last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text(t.libraryCount(fit.exercisesFiltered.length)).last);
       await tester.pumpAndSettle();
       expect(find.text('${t.filters} · 1'), findsOneWidget);
@@ -342,6 +344,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(fit.exPins, ['level:Beginner']);
       expect(fit.exDifficultyFilter, isNull, reason: 'fijar no lo enciende');
+      await tester.ensureVisible(find.text(t.libraryCount(fit.exercisesFiltered.length)).last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text(t.libraryCount(fit.exercisesFiltered.length)).last);
       await tester.pumpAndSettle();
 

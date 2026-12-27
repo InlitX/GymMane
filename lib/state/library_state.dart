@@ -195,7 +195,7 @@ mixin LibraryState on FitCore {
       final zone = kBodyZones[exZoneFilter];
       if (zone != null && !zone.contains(ex.primary) && !ex.secondary.any(zone.contains)) return false;
       if (exDifficultyFilter != null && ex.difficulty != exDifficultyFilter) return false;
-      if (exEquipmentFilter != null && ex.equipment != exEquipmentFilter) return false;
+      if (exEquipmentFilter != null && !gearOf(ex).contains(exEquipmentFilter)) return false;
       if (exKindFilter != null && kindOf(ex) != exKindFilter) return false;
       return true;
     }).toList();

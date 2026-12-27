@@ -1782,6 +1782,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get equipRings => 'حلقه';
 
   @override
+  String get equipBench => 'نیمکت تمرین';
+
+  @override
+  String get equipPullUpBar => 'میله بارفیکس';
+
+  @override
+  String get equipDipBars => 'پارالل';
+
+  @override
   String get equipOther => 'دیگر';
 
   @override

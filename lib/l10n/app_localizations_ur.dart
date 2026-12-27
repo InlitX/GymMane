@@ -1778,6 +1778,15 @@ class AppLocalizationsUr extends AppLocalizations {
   String get equipRings => 'رِنگز';
 
   @override
+  String get equipBench => 'ویٹ بینچ';
+
+  @override
+  String get equipPullUpBar => 'پل اپ بار';
+
+  @override
+  String get equipDipBars => 'ڈپ بارز';
+
+  @override
   String get equipOther => 'دیگر';
 
   @override

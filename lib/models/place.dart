@@ -36,6 +36,7 @@ class GymPlace {
         'id': id,
         'n': name,
         'e': equipment.toList(),
+        'v': 2,
         if (plates.isNotEmpty) 'p': plates.map((k, v) => MapEntry(k.toString(), v)),
         if (bar != null) 'b': bar,
         if (dumbbells.isNotEmpty) 'db': dumbbells,
@@ -44,7 +45,11 @@ class GymPlace {
   factory GymPlace.fromJson(Map<String, dynamic> j) => GymPlace(
         id: (j['id'] ?? '') as String,
         name: (j['n'] ?? '') as String,
-        equipment: ((j['e'] as List?) ?? const []).cast<String>().toSet(),
+        equipment: {
+          ...((j['e'] as List?) ?? const []).cast<String>(),
+          // Places saved before benches and bars existed: one with machines is a gym, so it has them.
+          if (j['v'] == null && ((j['e'] as List?) ?? const []).contains('Machine')) ...['Bench', 'Pull-up bar', 'Dip bars'],
+        },
         plates: ((j['p'] as Map?) ?? const {})
             .map((k, v) => MapEntry(double.parse(k as String), (v as num).toInt())),
         bar: (j['b'] as num?)?.toDouble(),

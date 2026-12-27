@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
+import 'package:gymmane/catalog/exercise_catalog.dart';
 import 'package:gymmane/catalog/program_templates.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/place.dart';
 import 'package:gymmane/screens/places_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -55,6 +57,49 @@ void main() {
     expect(list.any((e) => e.equipment == 'Bodyweight'), true,
         reason: 'sin material siempre se puede');
     expect(list.length, lessThan(fit.allExercises.length));
+  });
+
+  test('sin banco en casa no salen los ejercicios que lo necesitan', () {
+    final press = fit.allExercises.firstWhere((e) => e.name == 'Dumbbell Bench Press');
+    final curl = fit.allExercises.firstWhere((e) => e.name == 'Dumbbell Biceps Curl');
+    final id = fit.addPlace('Casa', equipment: {'Dumbbell'});
+    fit.setActivePlace(id);
+    expect(fit.fitsHere(press), isFalse);
+    expect(fit.fitsHere(curl), isTrue);
+    fit.togglePlaceGear(id, 'Bench');
+    expect(fit.fitsHere(press), isTrue);
+
+    fit.setActivePlace(id);
+    fit.setEquipmentFilter('Bench');
+    expect(fit.exercisesFiltered.map((e) => e.id).toSet(), kNeedsBench);
+  });
+
+  test('sin barra ni paralelas no salen dominadas ni fondos', () {
+    final byId = {for (final e in fit.allExercises) e.id: e};
+    final id = fit.addPlace('Casa');
+    fit.setActivePlace(id);
+    expect(fit.fitsHere(byId['lBDjFxJ']!), isFalse);
+    expect(fit.fitsHere(byId['9WTm7dq']!), isFalse);
+    fit.togglePlaceGear(id, 'Pull-up bar');
+    expect(fit.fitsHere(byId['lBDjFxJ']!), isTrue);
+    expect(fit.fitsHere(byId['9WTm7dq']!), isFalse);
+    fit.togglePlaceGear(id, 'Dip bars');
+    expect(fit.fitsHere(byId['9WTm7dq']!), isTrue);
+  });
+
+  test('las listas de material apuntan a ejercicios que existen', () {
+    final ids = {for (final e in kExercises) e.id};
+    expect({...kNeedsBench, ...kNeedsPullUpBar, ...kNeedsDipBars, ...kNeedsKit}.difference(ids), isEmpty);
+    expect(isNoKit(kExercises.firstWhere((e) => e.id == 'clamshell')), isTrue);
+    expect(isNoKit(kExercises.firstWhere((e) => e.id == 'chair-dip')), isFalse);
+  });
+
+  test('un sitio guardado antes del banco lo tiene solo si es un gimnasio', () {
+    GymPlace old(List<String> gear) => GymPlace.fromJson({'id': 'x', 'n': 'x', 'e': gear});
+    expect(old(['Machine', 'Barbell']).equipment, containsAll(['Bench', 'Pull-up bar', 'Dip bars']));
+    expect(old(['Dumbbell']).equipment, isNot(contains('Bench')));
+    final off = old(['Machine']).copyWith(equipment: {'Machine'});
+    expect(GymPlace.fromJson(off.toJson()).equipment, isNot(contains('Bench')));
   });
 
   test('the kettlebell preset brings the kettlebell work in', () {
@@ -188,7 +233,7 @@ void main() {
   });
 
   test('an exercise you cannot do here offers what you can', () {
-    final id = fit.addPlace('Casa', equipment: {'Dumbbell'});
+    final id = fit.addPlace('Casa', equipment: {'Dumbbell', 'Bench'});
     fit.setActivePlace(id);
     final barbell = fit.allExercises.firstWhere((e) => e.equipment == 'Barbell');
 

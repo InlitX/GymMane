@@ -1789,6 +1789,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipRings => 'Rings';
 
   @override
+  String get equipBench => 'Weight bench';
+
+  @override
+  String get equipPullUpBar => 'Pull-up bar';
+
+  @override
+  String get equipDipBars => 'Dip bars';
+
+  @override
   String get equipOther => 'Other';
 
   @override

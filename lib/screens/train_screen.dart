@@ -202,10 +202,10 @@ class _TrainScreenState extends State<TrainScreen> {
     final mine = muscle == null ? all : all.where((e) => hits(e, muscle)).toList();
     final gearHere = <String>[
       for (final e in kFilterEquipment)
-        if (mine.any((x) => x.equipment == e)) e,
+        if (mine.any((x) => gearOf(x).contains(e))) e,
     ];
     final gear = gearHere.contains(_gear) ? _gear : null;
-    final exercises = gear == null ? mine : mine.where((e) => e.equipment == gear).toList();
+    final exercises = gear == null ? mine : mine.where((e) => gearOf(e).contains(gear)).toList();
     bool side(Exercise e) => !targets.contains(e.primary) && e.secondary.any(targets.contains);
     final seeded = searching ? const <Exercise>[] : exercises.where((e) => fit.pickSeed.contains(e.id)).toList();
     final rest = searching ? exercises : exercises.where((e) => !fit.pickSeed.contains(e.id)).toList();

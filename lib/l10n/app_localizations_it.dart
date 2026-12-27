@@ -1788,6 +1788,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get equipRings => 'Anelli';
 
   @override
+  String get equipBench => 'Panca';
+
+  @override
+  String get equipPullUpBar => 'Sbarra per trazioni';
+
+  @override
+  String get equipDipBars => 'Parallele';
+
+  @override
   String get equipOther => 'Altro';
 
   @override

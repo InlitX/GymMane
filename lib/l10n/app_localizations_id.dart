@@ -1748,6 +1748,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get equipRings => 'Ring';
 
   @override
+  String get equipBench => 'Bangku beban';
+
+  @override
+  String get equipPullUpBar => 'Palang pull-up';
+
+  @override
+  String get equipDipBars => 'Palang dip';
+
+  @override
   String get equipOther => 'Lainnya';
 
   @override

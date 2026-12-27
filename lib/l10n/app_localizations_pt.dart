@@ -1793,6 +1793,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get equipRings => 'Argolas';
 
   @override
+  String get equipBench => 'Banco de musculação';
+
+  @override
+  String get equipPullUpBar => 'Barra fixa';
+
+  @override
+  String get equipDipBars => 'Barras paralelas';
+
+  @override
   String get equipOther => 'Outros';
 
   @override

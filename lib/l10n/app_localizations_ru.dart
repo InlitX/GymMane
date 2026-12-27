@@ -1839,6 +1839,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get equipRings => 'Кольца';
 
   @override
+  String get equipBench => 'Скамья';
+
+  @override
+  String get equipPullUpBar => 'Турник';
+
+  @override
+  String get equipDipBars => 'Брусья';
+
+  @override
   String get equipOther => 'Другое';
 
   @override

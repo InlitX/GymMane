@@ -615,6 +615,9 @@
   "equipBand": "Band",
   "equipKettlebell": "Kettlebell",
   "equipRings": "Rings",
+  "equipBench": "Weight bench",
+  "equipPullUpBar": "Pull-up bar",
+  "equipDipBars": "Dip bars",
   "equipOther": "Other",
 
   "diffBeginner": "Beginner",

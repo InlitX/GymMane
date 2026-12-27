@@ -1789,6 +1789,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get equipRings => 'Кільця';
 
   @override
+  String get equipBench => 'Лава';
+
+  @override
+  String get equipPullUpBar => 'Турнік';
+
+  @override
+  String get equipDipBars => 'Бруси';
+
+  @override
   String get equipOther => 'Інше';
 
   @override

@@ -5,7 +5,7 @@ const List<String> kPlacePresets = ['gym', 'home', 'outdoors'];
 const Map<String, List<String>> kPlacePresetGear = {
   'gym': kEquipment,
   'home': ['Bodyweight', 'Dumbbell', 'Kettlebell', 'Band', 'Weighted'],
-  'outdoors': ['Bodyweight', 'Band'],
+  'outdoors': ['Bodyweight', 'Band', 'Pull-up bar', 'Dip bars'],
 };
 
 mixin PlacesState on FitCore, LibraryState {
@@ -26,11 +26,11 @@ mixin PlacesState on FitCore, LibraryState {
 
   @override
   bool fitsHere(Exercise ex) =>
-      activePlace == null || gearHere.contains(ex.equipment) || isCustom(ex.id);
+      activePlace == null || gearHere.containsAll(gearOf(ex)) || isCustom(ex.id);
 
   int placeExerciseCount(GymPlace place) {
     final gear = {...place.equipment, 'Bodyweight'};
-    return allExercises.where((e) => gear.contains(e.equipment) || isCustom(e.id)).length;
+    return allExercises.where((e) => gear.containsAll(gearOf(e)) || isCustom(e.id)).length;
   }
 
   List<Exercise> alternativesHere(Exercise ex, int n) {

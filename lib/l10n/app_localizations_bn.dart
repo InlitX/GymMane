@@ -1799,6 +1799,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get equipRings => 'রিং';
 
   @override
+  String get equipBench => 'ওয়েট বেঞ্চ';
+
+  @override
+  String get equipPullUpBar => 'পুল-আপ বার';
+
+  @override
+  String get equipDipBars => 'ডিপ বার';
+
+  @override
   String get equipOther => 'অন্যান্য';
 
   @override

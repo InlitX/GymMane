@@ -1724,6 +1724,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get equipRings => '吊环';
 
   @override
+  String get equipBench => '训练凳';
+
+  @override
+  String get equipPullUpBar => '单杠';
+
+  @override
+  String get equipDipBars => '双杠';
+
+  @override
   String get equipOther => '其他';
 
   @override
@@ -12017,6 +12026,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get equipRings => '吊環';
+
+  @override
+  String get equipBench => '訓練椅';
+
+  @override
+  String get equipPullUpBar => '單槓';
+
+  @override
+  String get equipDipBars => '雙槓';
 
   @override
   String get equipOther => '其他';

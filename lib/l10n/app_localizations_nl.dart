@@ -1793,6 +1793,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get equipRings => 'Ringen';
 
   @override
+  String get equipBench => 'Halterbank';
+
+  @override
+  String get equipPullUpBar => 'Optrekstang';
+
+  @override
+  String get equipDipBars => 'Dipbars';
+
+  @override
   String get equipOther => 'Overig';
 
   @override

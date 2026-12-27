@@ -1739,6 +1739,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get equipRings => 'リング';
 
   @override
+  String get equipBench => 'トレーニングベンチ';
+
+  @override
+  String get equipPullUpBar => '懸垂バー';
+
+  @override
+  String get equipDipBars => 'ディップスバー';
+
+  @override
   String get equipOther => 'その他';
 
   @override

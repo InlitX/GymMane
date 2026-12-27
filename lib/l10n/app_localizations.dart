@@ -3308,6 +3308,24 @@ abstract class AppLocalizations {
   /// **'Rings'**
   String get equipRings;
 
+  /// No description provided for @equipBench.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight bench'**
+  String get equipBench;
+
+  /// No description provided for @equipPullUpBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull-up bar'**
+  String get equipPullUpBar;
+
+  /// No description provided for @equipDipBars.
+  ///
+  /// In en, this message translates to:
+  /// **'Dip bars'**
+  String get equipDipBars;
+
   /// No description provided for @equipOther.
   ///
   /// In en, this message translates to:

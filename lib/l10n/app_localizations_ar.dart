@@ -1781,6 +1781,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get equipRings => 'حلقات';
 
   @override
+  String get equipBench => 'مقعد تمرين';
+
+  @override
+  String get equipPullUpBar => 'عارضة سحب';
+
+  @override
+  String get equipDipBars => 'متوازي';
+
+  @override
   String get equipOther => 'أخرى';
 
   @override

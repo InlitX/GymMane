@@ -1796,6 +1796,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get equipRings => 'Anneaux';
 
   @override
+  String get equipBench => 'Banc de musculation';
+
+  @override
+  String get equipPullUpBar => 'Barre de traction';
+
+  @override
+  String get equipDipBars => 'Barres à dips';
+
+  @override
   String get equipOther => 'Autre';
 
   @override

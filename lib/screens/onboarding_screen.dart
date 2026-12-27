@@ -992,7 +992,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         final gear = <String>{'Bodyweight', for (final g in _places.values) ...g};
         final n = _places.isEmpty
             ? fit.allExercises.length
-            : fit.allExercises.where((e) => gear.contains(e.equipment)).length;
+            : fit.allExercises.where((e) => gear.containsAll(gearOf(e))).length;
         return Column(mainAxisSize: MainAxisSize.min, children: [
           Row(mainAxisSize: MainAxisSize.min, children: [
             for (final preset in kPlacePresets)
@@ -1078,7 +1078,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _placeRow(GymColors gc, String preset) {
     final on = _places.containsKey(preset);
     final gear = {...?(_places[preset] ?? kPlacePresetGear[preset]), 'Bodyweight'};
-    final n = fit.allExercises.where((e) => gear.contains(e.equipment)).length;
+    final n = fit.allExercises.where((e) => gear.containsAll(gearOf(e))).length;
     return Semantics(
       button: true,
       selected: on,

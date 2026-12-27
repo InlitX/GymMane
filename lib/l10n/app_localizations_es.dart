@@ -1789,6 +1789,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get equipRings => 'Anillas';
 
   @override
+  String get equipBench => 'Banco';
+
+  @override
+  String get equipPullUpBar => 'Barra de dominadas';
+
+  @override
+  String get equipDipBars => 'Paralelas';
+
+  @override
   String get equipOther => 'Otro';
 
   @override
