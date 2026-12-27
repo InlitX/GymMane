@@ -81,7 +81,8 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -89,24 +90,23 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -18884,6 +18884,600 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 set has no detail yet.} other{{count} sets have no detail yet.}}'**
   String detailUnclassifiedSets(int count);
 
+  /// No description provided for @periodTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Period tracking'**
+  String get periodTracking;
+
+  /// No description provided for @periodTrackingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opt in to cycle logging; otherwise it stays out of your way.'**
+  String get periodTrackingHint;
+
+  /// No description provided for @periodLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Period log'**
+  String get periodLogTitle;
+
+  /// No description provided for @periodEstimateDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar estimates only. They are not contraception or medical advice.'**
+  String get periodEstimateDisclaimer;
+
+  /// No description provided for @periodCalendarIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day to log your period and optional daily details.'**
+  String get periodCalendarIntro;
+
+  /// No description provided for @periodLegendLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged period'**
+  String get periodLegendLogged;
+
+  /// No description provided for @periodLegendProjected.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected period'**
+  String get periodLegendProjected;
+
+  /// No description provided for @periodLegendFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated fertile window'**
+  String get periodLegendFertile;
+
+  /// No description provided for @periodLegendDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Day details logged'**
+  String get periodLegendDetails;
+
+  /// No description provided for @periodShowPeriodForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Show projected period'**
+  String get periodShowPeriodForecast;
+
+  /// No description provided for @periodShowFertilityForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Show estimated fertile window'**
+  String get periodShowFertilityForecast;
+
+  /// No description provided for @periodForecastNeedsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No personal estimate yet. Log at least two cycle starts and two completed periods.'**
+  String get periodForecastNeedsHistory;
+
+  /// No description provided for @periodNextExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated next period'**
+  String get periodNextExpected;
+
+  /// No description provided for @periodEstimatedPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated phase for this day'**
+  String get periodEstimatedPhase;
+
+  /// No description provided for @periodLearnPhases.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn about phases'**
+  String get periodLearnPhases;
+
+  /// No description provided for @periodPhasesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle phases'**
+  String get periodPhasesTitle;
+
+  /// No description provided for @periodPhasesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A general guide only. Phase timing varies between people and cycles.'**
+  String get periodPhasesIntro;
+
+  /// No description provided for @periodPhaseMenstrual.
+  ///
+  /// In en, this message translates to:
+  /// **'Menstrual phase'**
+  String get periodPhaseMenstrual;
+
+  /// No description provided for @periodPhaseFollicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Follicular phase'**
+  String get periodPhaseFollicular;
+
+  /// No description provided for @periodPhaseOvulatory.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulatory phase'**
+  String get periodPhaseOvulatory;
+
+  /// No description provided for @periodPhaseLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'Luteal phase'**
+  String get periodPhaseLuteal;
+
+  /// No description provided for @periodPhaseMenstrualInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The uterine lining is shed during menstrual bleeding.'**
+  String get periodPhaseMenstrualInfo;
+
+  /// No description provided for @periodPhaseFollicularInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Follicles develop and the uterine lining may build again.'**
+  String get periodPhaseFollicularInfo;
+
+  /// No description provided for @periodPhaseOvulatoryInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation may occur around this phase; a calendar estimate cannot confirm it.'**
+  String get periodPhaseOvulatoryInfo;
+
+  /// No description provided for @periodPhaseLutealInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'This phase follows ovulation; its length and symptoms can vary.'**
+  String get periodPhaseLutealInfo;
+
+  /// No description provided for @periodPhaseCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'These descriptions are educational, not a diagnosis or a way to determine fertility. Ask a qualified clinician about health concerns.'**
+  String get periodPhaseCaveat;
+
+  /// No description provided for @periodSelectedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected day'**
+  String get periodSelectedDay;
+
+  /// No description provided for @periodEndOnSelectedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark period ended on this day'**
+  String get periodEndOnSelectedDay;
+
+  /// No description provided for @periodStartOnSelectedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark period started on this day'**
+  String get periodStartOnSelectedDay;
+
+  /// No description provided for @periodAlreadyRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'This day is already within a recorded period.'**
+  String get periodAlreadyRecorded;
+
+  /// No description provided for @periodDailyDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily details'**
+  String get periodDailyDetailsTitle;
+
+  /// No description provided for @periodFromHealthConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'From Health Connect'**
+  String get periodFromHealthConnect;
+
+  /// No description provided for @periodFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow'**
+  String get periodFlow;
+
+  /// No description provided for @periodFlowIntensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow intensity'**
+  String get periodFlowIntensity;
+
+  /// No description provided for @periodFlowSpotting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotting'**
+  String get periodFlowSpotting;
+
+  /// No description provided for @periodFlowLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get periodFlowLight;
+
+  /// No description provided for @periodFlowMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get periodFlowMedium;
+
+  /// No description provided for @periodFlowHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get periodFlowHeavy;
+
+  /// No description provided for @periodClots.
+  ///
+  /// In en, this message translates to:
+  /// **'Clots noticed'**
+  String get periodClots;
+
+  /// No description provided for @periodClotsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get periodClotsNone;
+
+  /// No description provided for @periodClotsSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get periodClotsSmall;
+
+  /// No description provided for @periodClotsMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get periodClotsMedium;
+
+  /// No description provided for @periodClotsLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get periodClotsLarge;
+
+  /// No description provided for @periodPainLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain or cramps (0–10)'**
+  String get periodPainLevel;
+
+  /// No description provided for @periodNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get periodNone;
+
+  /// No description provided for @periodSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get periodSymptoms;
+
+  /// No description provided for @periodCervicalMucus.
+  ///
+  /// In en, this message translates to:
+  /// **'Cervical mucus'**
+  String get periodCervicalMucus;
+
+  /// No description provided for @periodMucusDry.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry'**
+  String get periodMucusDry;
+
+  /// No description provided for @periodMucusSticky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticky'**
+  String get periodMucusSticky;
+
+  /// No description provided for @periodMucusCreamy.
+  ///
+  /// In en, this message translates to:
+  /// **'Creamy'**
+  String get periodMucusCreamy;
+
+  /// No description provided for @periodMucusWatery.
+  ///
+  /// In en, this message translates to:
+  /// **'Watery'**
+  String get periodMucusWatery;
+
+  /// No description provided for @periodMucusEggWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg-white-like'**
+  String get periodMucusEggWhite;
+
+  /// No description provided for @periodProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Period product'**
+  String get periodProduct;
+
+  /// No description provided for @periodProductPad.
+  ///
+  /// In en, this message translates to:
+  /// **'Pad'**
+  String get periodProductPad;
+
+  /// No description provided for @periodProductTampon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tampon'**
+  String get periodProductTampon;
+
+  /// No description provided for @periodProductCup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup'**
+  String get periodProductCup;
+
+  /// No description provided for @periodProductDisc.
+  ///
+  /// In en, this message translates to:
+  /// **'Disc'**
+  String get periodProductDisc;
+
+  /// No description provided for @periodProductOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get periodProductOther;
+
+  /// No description provided for @periodCheckProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Check product'**
+  String get periodCheckProduct;
+
+  /// No description provided for @periodChangeProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed / emptied'**
+  String get periodChangeProduct;
+
+  /// No description provided for @periodProductChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get periodProductChecked;
+
+  /// No description provided for @periodProductChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed or emptied'**
+  String get periodProductChanged;
+
+  /// No description provided for @periodPrivateNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get periodPrivateNotes;
+
+  /// No description provided for @periodHealthConnectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If enabled, supported flow and cervical mucus records can sync to Health Connect.'**
+  String get periodHealthConnectHint;
+
+  /// No description provided for @periodOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get periodOptional;
+
+  /// No description provided for @periodNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get periodNotRecorded;
+
+  /// No description provided for @periodDaySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily details saved.'**
+  String get periodDaySaved;
+
+  /// No description provided for @periodCycleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle details'**
+  String get periodCycleDetails;
+
+  /// No description provided for @periodCycleNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle notes'**
+  String get periodCycleNotes;
+
+  /// No description provided for @periodCycleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle length'**
+  String get periodCycleLength;
+
+  /// No description provided for @periodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String periodDays(int days);
+
+  /// No description provided for @periodCycleRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Period record'**
+  String get periodCycleRecord;
+
+  /// No description provided for @periodStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get periodStarted;
+
+  /// No description provided for @periodEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get periodEnded;
+
+  /// No description provided for @periodEditCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit cycle details'**
+  String get periodEditCycle;
+
+  /// No description provided for @periodSymptomCramps.
+  ///
+  /// In en, this message translates to:
+  /// **'Cramps'**
+  String get periodSymptomCramps;
+
+  /// No description provided for @periodSymptomBloating.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloating'**
+  String get periodSymptomBloating;
+
+  /// No description provided for @periodSymptomHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'Headache'**
+  String get periodSymptomHeadache;
+
+  /// No description provided for @periodSymptomFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatigue'**
+  String get periodSymptomFatigue;
+
+  /// No description provided for @periodSymptomLowMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Low mood'**
+  String get periodSymptomLowMood;
+
+  /// No description provided for @periodSymptomNausea.
+  ///
+  /// In en, this message translates to:
+  /// **'Nausea'**
+  String get periodSymptomNausea;
+
+  /// No description provided for @periodSymptomBackPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Back pain'**
+  String get periodSymptomBackPain;
+
+  /// No description provided for @periodSymptomBreastTenderness.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast tenderness'**
+  String get periodSymptomBreastTenderness;
+
+  /// No description provided for @periodSymptomDiarrhea.
+  ///
+  /// In en, this message translates to:
+  /// **'Diarrhea'**
+  String get periodSymptomDiarrhea;
+
+  /// No description provided for @periodSymptomCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings'**
+  String get periodSymptomCravings;
+
+  /// No description provided for @periodSymptomInsomnia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep difficulty'**
+  String get periodSymptomInsomnia;
+
+  /// No description provided for @periodSymptomDizziness.
+  ///
+  /// In en, this message translates to:
+  /// **'Dizziness'**
+  String get periodSymptomDizziness;
+
+  /// No description provided for @healthLinkReadPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Read period records'**
+  String get healthLinkReadPeriods;
+
+  /// No description provided for @healthLinkReadPeriodsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Import periods recorded by your other health apps.'**
+  String get healthLinkReadPeriodsHint;
+
+  /// No description provided for @healthLinkWritePeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Share periods with Health Connect'**
+  String get healthLinkWritePeriods;
+
+  /// No description provided for @healthLinkWritePeriodsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send completed periods you log here to Health Connect.'**
+  String get healthLinkWritePeriodsHint;
+
+  /// No description provided for @periodHealthPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect permission was not granted.'**
+  String get periodHealthPermissionDenied;
+
+  /// No description provided for @healthPeriodSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Jesselicious log · Health Connect'**
+  String get healthPeriodSources;
+
+  /// No description provided for @periodMarkOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ongoing'**
+  String get periodMarkOngoing;
+
+  /// No description provided for @periodAverageCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average cycle'**
+  String get periodAverageCycle;
+
+  /// No description provided for @periodOptionalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details'**
+  String get periodOptionalDetails;
+
+  /// No description provided for @periodOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get periodOngoing;
+
+  /// No description provided for @periodAddEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new entry'**
+  String get periodAddEntry;
+
+  /// No description provided for @periodAlreadyStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'A period is already recorded as starting on this day.'**
+  String get periodAlreadyStarted;
+
   /// No description provided for @healthPickHintIos.
   ///
   /// In en, this message translates to:
@@ -19413,7 +20007,8 @@ abstract class AppLocalizations {
   String get nfcIosTip;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override

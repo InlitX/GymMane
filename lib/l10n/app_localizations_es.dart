@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -88,11 +89,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tools => 'HERRAMIENTAS';
 
   @override
-  String get firstSessionHint => 'Elige tus músculos y registra tu primera sesión';
+  String get firstSessionHint =>
+      'Elige tus músculos y registra tu primera sesión';
 
   @override
   String exerciseCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ejercicios', one: '$n ejercicio');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ejercicios',
+      one: '$n ejercicio',
+    );
     return '$_temp0';
   }
 
@@ -130,7 +137,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get buildSession => 'MONTA TU SESIÓN';
 
   @override
-  String get tapMuscles => 'Toca los músculos que quieras entrenar, frente y espalda.';
+  String get tapMuscles =>
+      'Toca los músculos que quieras entrenar, frente y espalda.';
 
   @override
   String get continueBtn => 'CONTINUAR';
@@ -139,7 +147,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nothingForFocus => 'Aún no hay nada para este foco';
 
   @override
-  String get goBackPick => 'Vuelve atrás y elige un músculo con ejercicios en tu biblioteca.';
+  String get goBackPick =>
+      'Vuelve atrás y elige un músculo con ejercicios en tu biblioteca.';
 
   @override
   String pickedHint(int n) {
@@ -160,7 +169,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String startCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n EJERCICIOS', one: '$n EJERCICIO');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n EJERCICIOS',
+      one: '$n EJERCICIO',
+    );
     return 'EMPEZAR · $_temp0';
   }
 
@@ -207,7 +221,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gymPass => 'Pase del gimnasio';
 
   @override
-  String get gymPassEmpty => 'Guarda aquí el código de tu gimnasio y entra sin sacar la tarjeta';
+  String get gymPassEmpty =>
+      'Guarda aquí el código de tu gimnasio y entra sin sacar la tarjeta';
 
   @override
   String get gymPassAdd => 'Añadir pase';
@@ -222,13 +237,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gymPassPhoto => 'Desde una foto o captura';
 
   @override
-  String get gymPassPhotoHint => 'Por ejemplo, una captura de la app de tu gimnasio';
+  String get gymPassPhotoHint =>
+      'Por ejemplo, una captura de la app de tu gimnasio';
 
   @override
   String get gymPassType => 'Escribir el número';
 
   @override
-  String get gymPassTypeHint => 'Para códigos de barras: el número impreso debajo';
+  String get gymPassTypeHint =>
+      'Para códigos de barras: el número impreso debajo';
 
   @override
   String get gymPassNotFound =>
@@ -265,7 +282,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gymPassShow => 'Enseñar en la entrada';
 
   @override
-  String get gymPassPrivate => 'Se queda solo en tu móvil. No se sube a ningún sitio.';
+  String get gymPassPrivate =>
+      'Se queda solo en tu móvil. No se sube a ningún sitio.';
 
   @override
   String get gymPassColor => 'Color';
@@ -310,7 +328,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supportHintCoffee => 'Apoya el desarrollo. Gratis y sin anuncios';
 
   @override
-  String get bodyweightNoteHint => 'Añade una nota: cómo te sientes, qué estás probando… (opcional)';
+  String get bodyweightNoteHint =>
+      'Añade una nota: cómo te sientes, qué estás probando… (opcional)';
 
   @override
   String exerciseUnitSwitch(String unit) {
@@ -363,7 +382,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get finishBodyGoal => 'Has hecho las sesiones que te propusiste esta semana.';
+  String get finishBodyGoal =>
+      'Has hecho las sesiones que te propusiste esta semana.';
 
   @override
   String finishBodyStreak(int streak) {
@@ -371,7 +391,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get finishBodyDefault => 'Registrado y contado. Lo que mueve los números es la constancia.';
+  String get finishBodyDefault =>
+      'Registrado y contado. Lo que mueve los números es la constancia.';
 
   @override
   String get vsLastTime => 'VS. LA ÚLTIMA VEZ';
@@ -434,13 +455,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notifRestChannel => 'Temporizador de descanso';
 
   @override
-  String get notifRestChannelWhy => 'Te avisa cuando termina el descanso entre series';
+  String get notifRestChannelWhy =>
+      'Te avisa cuando termina el descanso entre series';
 
   @override
   String get notifAlertChannel => 'Temporizador de descanso (aviso)';
 
   @override
-  String get notifAlertChannelWhy => 'Muestra un aviso en cuanto acaba el descanso';
+  String get notifAlertChannelWhy =>
+      'Muestra un aviso en cuanto acaba el descanso';
 
   @override
   String get restOverTitle => 'Se acabó el descanso';
@@ -473,7 +496,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String streakDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'días', one: 'día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'días',
+      one: 'día',
+    );
     return 'racha de $n $_temp0';
   }
 
@@ -527,7 +555,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get heatHigh => 'Volumen pleno';
 
   @override
-  String get muscleMapEmpty => 'Registra una sesión y tu cuerpo se irá encendiendo aquí.';
+  String get muscleMapEmpty =>
+      'Registra una sesión y tu cuerpo se irá encendiendo aquí.';
 
   @override
   String get muscleSeeExercises => 'Ejercicios';
@@ -555,7 +584,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get strength1rm => 'FUERZA · 1RM EST.';
 
   @override
-  String get strengthEmpty => 'Registra un ejercicio dos veces y aquí saldrá su curva de fuerza.';
+  String get strengthEmpty =>
+      'Registra un ejercicio dos veces y aquí saldrá su curva de fuerza.';
 
   @override
   String oneRmEst(String w) {
@@ -660,7 +690,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noFavouritesYet => 'Aún no tienes favoritos';
 
   @override
-  String get noFavouritesHint => 'Toca la estrella de un ejercicio para tenerlo aquí.';
+  String get noFavouritesHint =>
+      'Toca la estrella de un ejercicio para tenerlo aquí.';
 
   @override
   String get clearFilters => 'Quitar filtros';
@@ -735,7 +766,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get history => 'HISTORIAL';
 
   @override
-  String get noHistory => 'Aún no hay sesiones. Entrena este ejercicio para crear historial.';
+  String get noHistory =>
+      'Aún no hay sesiones. Entrena este ejercicio para crear historial.';
 
   @override
   String get notes => 'NOTAS';
@@ -758,7 +790,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get places => 'MIS SITIOS';
 
   @override
-  String get placesHint => 'Di qué hay en cada sitio y la biblioteca te enseña solo lo que puedes hacer ahí.';
+  String get placesHint =>
+      'Di qué hay en cada sitio y la biblioteca te enseña solo lo que puedes hacer ahí.';
 
   @override
   String get placeAll => 'En cualquier sitio';
@@ -788,7 +821,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeDeleteTitle => 'Borrar sitio';
 
   @override
-  String get placeDeleteBody => 'Se va solo el sitio. Tus ejercicios y tus sesiones se quedan.';
+  String get placeDeleteBody =>
+      'Se va solo el sitio. Tus ejercicios y tus sesiones se quedan.';
 
   @override
   String get placeGym => 'Gimnasio';
@@ -887,7 +921,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteNoteTitle => 'Borrar nota';
 
   @override
-  String get deleteNoteBody => 'La nota y todo lo que lleve adjunto se van para siempre.';
+  String get deleteNoteBody =>
+      'La nota y todo lo que lleve adjunto se van para siempre.';
 
   @override
   String get noteToday => 'Hoy';
@@ -929,7 +964,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get measures => 'MEDIDAS';
 
   @override
-  String get measuresHint => 'Del cuello al gemelo: mira cómo cambia tu cuerpo, no solo la barra.';
+  String get measuresHint =>
+      'Del cuello al gemelo: mira cómo cambia tu cuerpo, no solo la barra.';
 
   @override
   String measureCount(int n) {
@@ -989,7 +1025,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get showPhotos => 'Mostrar fotos';
 
   @override
-  String get timelineHint => 'Misma pose, mismo sitio, misma luz. Dentro de un año no te lo vas a creer.';
+  String get timelineHint =>
+      'Misma pose, mismo sitio, misma luz. Dentro de un año no te lo vas a creer.';
 
   @override
   String get timelineEmptyTitle => 'Tu primera foto pone el contador en marcha';
@@ -1058,7 +1095,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get compare => 'COMPARAR';
 
   @override
-  String get compareNeedTwo => 'Con tu próxima foto verás aquí el antes y el después.';
+  String get compareNeedTwo =>
+      'Con tu próxima foto verás aquí el antes y el después.';
 
   @override
   String dayNumber(int n) {
@@ -1090,10 +1128,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get timelineBody => 'Muñeco';
 
   @override
-  String get timelineBodyEmpty => 'Entrena y tu mapa muscular se va llenando aquí, sin subir ninguna foto.';
+  String get timelineBodyEmpty =>
+      'Entrena y tu mapa muscular se va llenando aquí, sin subir ninguna foto.';
 
   @override
-  String get timelineBodyHint => 'Sale de tus propias series, no hay nada que subir.';
+  String get timelineBodyHint =>
+      'Sale de tus propias series, no hay nada que subir.';
 
   @override
   String timelineWindow(String from, String to) {
@@ -1116,7 +1156,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notifPhotoChannel => 'Fotos de progreso';
 
   @override
-  String get notifPhotoChannelWhy => 'Un aviso cuando toca la siguiente foto de progreso.';
+  String get notifPhotoChannelWhy =>
+      'Un aviso cuando toca la siguiente foto de progreso.';
 
   @override
   String get notifPhotoTitle => 'Toca foto de progreso';
@@ -1142,7 +1183,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shareCompare => 'Antes y después';
 
   @override
-  String get shareHint => 'La lámina se monta en tu móvil. No sale nada hasta que tú elijas dónde va.';
+  String get shareHint =>
+      'La lámina se monta en tu móvil. No sale nada hasta que tú elijas dónde va.';
 
   @override
   String get shareFailed => 'No se ha podido montar la lámina';
@@ -1208,7 +1250,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String setCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n series', one: '$n serie');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n series',
+      one: '$n serie',
+    );
     return '$_temp0';
   }
 
@@ -1224,7 +1271,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get yourRoutines => 'TUS RUTINAS';
 
   @override
-  String get noRoutines => 'Aún no hay rutinas. Crea una y añade tus ejercicios.';
+  String get noRoutines =>
+      'Aún no hay rutinas. Crea una y añade tus ejercicios.';
 
   @override
   String get newRoutine => 'NUEVA RUTINA';
@@ -1258,7 +1306,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get newRoutineName => 'Rutina nueva';
 
   @override
-  String get dragToReorder => 'Arrastra el asa de puntos para reordenar: es el orden en que entrenas.';
+  String get dragToReorder =>
+      'Arrastra el asa de puntos para reordenar: es el orden en que entrenas.';
 
   @override
   String reorderHandle(String name) {
@@ -1338,7 +1387,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionNameHint => 'Ej.: Pierna, Empuje, Cuerpo entero';
 
   @override
-  String get secondaryPickHint => 'Toca los otros músculos que trabaja este ejercicio.';
+  String get secondaryPickHint =>
+      'Toca los otros músculos que trabaja este ejercicio.';
 
   @override
   String get languageLabel => 'Idioma';
@@ -1353,7 +1403,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get alarmBlockedTitle => 'Las notificaciones están apagadas';
 
   @override
-  String get alarmBlockedBody => 'La alarma de descanso no sonará con la pantalla bloqueada';
+  String get alarmBlockedBody =>
+      'La alarma de descanso no sonará con la pantalla bloqueada';
 
   @override
   String get alarmBlockedAction => 'ACTIVAR';
@@ -1397,7 +1448,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get addStatsWidget => 'Añadir widget de estadísticas';
 
   @override
-  String get pinUnsupported => 'Añádelo desde el menú de widgets de tu lanzador';
+  String get pinUnsupported =>
+      'Añádelo desde el menú de widgets de tu lanzador';
 
   @override
   String get background => 'Fondo';
@@ -1434,7 +1486,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get importFromApp => 'Importar de otra app';
 
   @override
-  String get importUnknownFormat => 'Ese archivo necesita columnas de fecha, ejercicio, repeticiones y peso';
+  String get importUnknownFormat =>
+      'Ese archivo necesita columnas de fecha, ejercicio, repeticiones y peso';
 
   @override
   String get importZipNoWeights => 'Ese zip no trae ningún fichero de peso';
@@ -1457,7 +1510,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get importUnitTitle => '¿En qué unidad está ese archivo?';
 
   @override
-  String get importUnitBody => 'Esta exportación no dice en qué unidad están los pesos.';
+  String get importUnitBody =>
+      'Esta exportación no dice en qué unidad están los pesos.';
 
   @override
   String get importNothing => 'Nada nuevo que importar';
@@ -1483,7 +1537,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get autofills => 'Rellena las calculadoras';
 
   @override
-  String get onbUnitsWhy => 'Para pesos, medidas y distancias. Puedes cambiarlo cuando quieras en Ajustes.';
+  String get onbUnitsWhy =>
+      'Para pesos, medidas y distancias. Puedes cambiarlo cuando quieras en Ajustes.';
 
   @override
   String get nameLabel => 'NOMBRE';
@@ -1694,7 +1749,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get actModerateHint => 'Entrenas de 3 a 5 días a la semana';
 
   @override
-  String get actActiveHint => 'Entrenas 6 o 7 días a la semana o tienes un trabajo físico';
+  String get actActiveHint =>
+      'Entrenas 6 o 7 días a la semana o tienes un trabajo físico';
 
   @override
   String activityFromWorkouts(String level) {
@@ -1815,19 +1871,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get freeForever => 'Gratis para siempre';
 
   @override
-  String get freeForeverWhy => 'Sin suscripción, sin anuncios, nada escondido tras un muro de pago.';
+  String get freeForeverWhy =>
+      'Sin suscripción, sin anuncios, nada escondido tras un muro de pago.';
 
   @override
   String get fullyOffline => 'Totalmente sin conexión';
 
   @override
-  String get fullyOfflineWhy => 'Sin cuenta, sin servidores. Tu entreno no sale de este móvil.';
+  String get fullyOfflineWhy =>
+      'Sin cuenta, sin servidores. Tu entreno no sale de este móvil.';
 
   @override
   String get yoursToTake => 'Tus datos son tuyos';
 
   @override
-  String get yoursToTakeWhy => 'Expórtalos a CSV cuando quieras, y bórralos todos de un toque.';
+  String get yoursToTakeWhy =>
+      'Expórtalos a CSV cuando quieras, y bórralos todos de un toque.';
 
   @override
   String get whatsInside => 'QUÉ LLEVA DENTRO';
@@ -1838,7 +1897,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get exercisesInsideWhy => 'Cada uno con su animación y sus instrucciones paso a paso.';
+  String get exercisesInsideWhy =>
+      'Cada uno con su animación y sus instrucciones paso a paso.';
 
   @override
   String get calculatorsInside => '12 calculadoras';
@@ -1858,7 +1918,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutToolsTitle => 'Calculadoras';
 
   @override
-  String get aboutToolsWhy => '1RM, discos, calorías y más, cada una con su fórmula.';
+  String get aboutToolsWhy =>
+      '1RM, discos, calorías y más, cada una con su fórmula.';
 
   @override
   String get aboutContact => 'Contacto y apoyo';
@@ -1871,7 +1932,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String daysUnit(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'días', one: 'día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'días',
+      one: 'día',
+    );
     return '$_temp0';
   }
 
@@ -1882,7 +1948,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get welcomeKicker => 'TE DAMOS LA BIENVENIDA A';
 
   @override
-  String get welcomeBlurb => 'Todo se queda en tu móvil. Sin cuenta, sin internet, sin pagar nada.';
+  String get welcomeBlurb =>
+      'Todo se queda en tu móvil. Sin cuenta, sin internet, sin pagar nada.';
 
   @override
   String get welcomeStart => 'EMPEZAR';
@@ -1921,13 +1988,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onbBodyTitle => 'Cuatro números';
 
   @override
-  String get onbBodyWhy => 'Alimentan las calculadoras. Puedes cambiarlos cuando quieras en Ajustes.';
+  String get onbBodyWhy =>
+      'Alimentan las calculadoras. Puedes cambiarlos cuando quieras en Ajustes.';
 
   @override
   String get onbGoalTitle => '¿Cuántas veces entrenas?';
 
   @override
-  String get onbGoalWhy => 'Define tu anillo de objetivo semanal. Sé sincero, no ambicioso.';
+  String get onbGoalWhy =>
+      'Define tu anillo de objetivo semanal. Sé sincero, no ambicioso.';
 
   @override
   String perWeek(int n) {
@@ -1968,13 +2037,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noMatches => 'Ningún ejercicio coincide con la búsqueda.';
 
   @override
-  String get tapToEdit => 'Toca el lápiz para corregir algo mal anotado, o la papelera para quitarlo.';
+  String get tapToEdit =>
+      'Toca el lápiz para corregir algo mal anotado, o la papelera para quitarlo.';
 
   @override
   String get editEntry => 'Editar';
 
   @override
-  String get editEntryHint => 'Corrige las repeticiones o el peso de cualquier serie.';
+  String get editEntryHint =>
+      'Corrige las repeticiones o el peso de cualquier serie.';
 
   @override
   String get removeSet => 'Quitar serie';
@@ -1999,7 +2070,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eachSide => 'Cada lado';
 
   @override
-  String get eachSideHint => 'El tiempo corre una vez por lado y el descanso empieza tras los dos.';
+  String get eachSideHint =>
+      'El tiempo corre una vez por lado y el descanso empieza tras los dos.';
 
   @override
   String get useDefaultArt => 'Volver al dibujo original';
@@ -2022,7 +2094,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hrStrapSetting => 'Pulsómetro';
 
   @override
-  String get hrStrapHint => 'Una banda o un reloj que emita tu pulso por Bluetooth';
+  String get hrStrapHint =>
+      'Una banda o un reloj que emita tu pulso por Bluetooth';
 
   @override
   String get hrStrapConnect => 'Conectar';
@@ -2031,7 +2104,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hrStrapForgetTitle => '¿Olvidar este pulsómetro?';
 
   @override
-  String get hrStrapForgetBody => 'GymMane dejará de leer su pulso en los entrenos.';
+  String get hrStrapForgetBody =>
+      'GymMane dejará de leer su pulso en los entrenos.';
 
   @override
   String get hrStrapForget => 'Olvidar';
@@ -2049,7 +2123,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get liveChannel => 'Entreno en curso';
 
   @override
-  String get liveChannelWhy => 'Muestra el ejercicio, la serie y el descanso mientras entrenas';
+  String get liveChannelWhy =>
+      'Muestra el ejercicio, la serie y el descanso mientras entrenas';
 
   @override
   String liveSet(int n, int total) {
@@ -2073,7 +2148,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String platesOwned(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n medidas', one: '$n medida');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n medidas',
+      one: '$n medida',
+    );
     return '$_temp0';
   }
 
@@ -2089,13 +2169,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get autoWarmup => 'Empezar con calentamiento';
 
   @override
-  String get autoWarmupHint => 'Añade las series de calentamiento al abrir el entreno.';
+  String get autoWarmupHint =>
+      'Añade las series de calentamiento al abrir el entreno.';
 
   @override
   String get trainReminder => 'Aviso para entrenar';
 
   @override
-  String get trainReminderHint => 'Un aviso a esta hora, solo los días que tengas rutina.';
+  String get trainReminderHint =>
+      'Un aviso a esta hora, solo los días que tengas rutina.';
 
   @override
   String get reminderExactTime => 'Hora exacta';
@@ -2110,7 +2192,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notifTrainChannel => 'Aviso para entrenar';
 
   @override
-  String get notifTrainChannelWhy => 'Un toque para entrenar los días que has planeado.';
+  String get notifTrainChannelWhy =>
+      'Un toque para entrenar los días que has planeado.';
 
   @override
   String get notifTrainTitle => 'Toca entrenar';
@@ -2119,13 +2202,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notifTrainBody => 'Tu rutina te está esperando.';
 
   @override
-  String get planIntro => 'Hazme una rutina de entrenamiento usando solo los ejercicios de esta lista.';
+  String get planIntro =>
+      'Hazme una rutina de entrenamiento usando solo los ejercicios de esta lista.';
 
   @override
   String get planFormat => 'Responde solo con JSON, con esta forma:';
 
   @override
-  String get planNothing => 'Ningún ejercicio de ese archivo está en tu biblioteca';
+  String get planNothing =>
+      'Ningún ejercicio de ese archivo está en tu biblioteca';
 
   @override
   String get planFailed => 'Ese archivo no es una rutina que se pueda leer';
@@ -2180,7 +2265,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dimStrong => 'Fuerte';
 
   @override
-  String get bgPhotoHint => 'Va detrás de todo, oscurecida para que la app se siga leyendo.';
+  String get bgPhotoHint =>
+      'Va detrás de todo, oscurecida para que la app se siga leyendo.';
 
   @override
   String get reminderSmart => 'Inteligente';
@@ -2193,7 +2279,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usa los días y la hora a los que sueles entrenar, y calla si ese día ya entrenaste.';
 
   @override
-  String get reminderSmartEmpty => 'Entrena unas cuantas veces más y aprenderá tus días.';
+  String get reminderSmartEmpty =>
+      'Entrena unas cuantas veces más y aprenderá tus días.';
 
   @override
   String habitFocus(String day) {
@@ -2233,29 +2320,39 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get tplFullbody => 'Tres días de cuerpo entero a la semana. Por el que se empieza.';
+  String get tplFullbody =>
+      'Tres días de cuerpo entero a la semana. Por el que se empieza.';
 
   @override
   String get tplPpl => 'Empuje, tirón y pierna. Tres o seis días a la semana.';
 
   @override
-  String get tplArnold => 'Pecho y espalda, hombros y brazos, pierna. El clásico de seis días.';
+  String get tplArnold =>
+      'Pecho y espalda, hombros y brazos, pierna. El clásico de seis días.';
 
   @override
-  String get tplUpperlower => 'Tren superior e inferior, cuatro días a la semana.';
+  String get tplUpperlower =>
+      'Tren superior e inferior, cuatro días a la semana.';
 
   @override
-  String get tplStronglifts => 'Dos entrenos, cinco series de cinco, alternando.';
+  String get tplStronglifts =>
+      'Dos entrenos, cinco series de cinco, alternando.';
 
   @override
-  String get tplStartingstrength => 'Sentadilla todos los días, dos entrenos que se alternan.';
+  String get tplStartingstrength =>
+      'Sentadilla todos los días, dos entrenos que se alternan.';
 
   @override
   String get tplHome => 'Nada más que una barra de la que colgarse y el suelo.';
 
   @override
   String dayCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n días', one: '$n día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n días',
+      one: '$n día',
+    );
     return '$_temp0';
   }
 
@@ -2275,7 +2372,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supersetUnlink => 'Separar del siguiente';
 
   @override
-  String get supersetHint => 'Sin descanso entre los ejercicios encadenados: pasas directo al siguiente.';
+  String get supersetHint =>
+      'Sin descanso entre los ejercicios encadenados: pasas directo al siguiente.';
 
   @override
   String get jumpSet => 'Series alternas';
@@ -2306,7 +2404,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get importOtherCsv => 'Cualquier otro CSV con fecha, ejercicio, repeticiones y peso';
+  String get importOtherCsv =>
+      'Cualquier otro CSV con fecha, ejercicio, repeticiones y peso';
 
   @override
   String get importAppsHint =>
@@ -2319,13 +2418,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardFirstStepName => 'Primer paso';
 
   @override
-  String get awardFirstStepLine => 'Bienvenido a GymMane. Esta te la regala la casa.';
+  String get awardFirstStepLine =>
+      'Bienvenido a GymMane. Esta te la regala la casa.';
 
   @override
   String get awardFirstWorkoutName => 'Primer entreno';
 
   @override
-  String get awardFirstWorkoutLine => 'El primero ya está guardado. Ese es el difícil.';
+  String get awardFirstWorkoutLine =>
+      'El primero ya está guardado. Ese es el difícil.';
 
   @override
   String get awardFirstRoutineName => 'Primera rutina';
@@ -2337,7 +2438,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardFirstRecordName => 'Primer récord';
 
   @override
-  String get awardFirstRecordLine => 'Has superado tu mejor marca en un ejercicio.';
+  String get awardFirstRecordLine =>
+      'Has superado tu mejor marca en un ejercicio.';
 
   @override
   String get awardStreak3Name => 'Tres seguidos';
@@ -2361,7 +2463,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardHours10Name => 'Diez horas';
 
   @override
-  String get awardHours10Line => 'Diez horas de entreno con el cronómetro en marcha.';
+  String get awardHours10Line =>
+      'Diez horas de entreno con el cronómetro en marcha.';
 
   @override
   String get awardWorkouts50Name => 'Cincuenta entrenos';
@@ -2418,7 +2521,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardWorkouts100Name => 'Cien entrenos';
 
   @override
-  String get awardWorkouts100Line => 'Cien sesiones registradas de principio a fin.';
+  String get awardWorkouts100Line =>
+      'Cien sesiones registradas de principio a fin.';
 
   @override
   String get awardTonnes100Name => 'Cien toneladas';
@@ -2487,7 +2591,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setupTitle => 'Rellena esto y el resto de la página se llena sola';
 
   @override
-  String get setupHint => 'Cada número de aquí sale de lo que registras. Nada se envía a ningún sitio.';
+  String get setupHint =>
+      'Cada número de aquí sale de lo que registras. Nada se envía a ningún sitio.';
 
   @override
   String get setupWorkout => 'Registra tu primer entreno';
@@ -2514,7 +2619,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get heatToneTitle => 'Color del mapa';
 
   @override
-  String get heatToneHint => 'Solo cambia cómo se pintan la rejilla y el cuerpo.';
+  String get heatToneHint =>
+      'Solo cambia cómo se pintan la rejilla y el cuerpo.';
 
   @override
   String get thisWeekTitle => 'Esta semana';
@@ -2547,7 +2653,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardWorkouts365Name => 'Trescientos sesenta y cinco';
 
   @override
-  String get awardWorkouts365Line => 'Un entreno por cada día del año, registrados uno a uno.';
+  String get awardWorkouts365Line =>
+      'Un entreno por cada día del año, registrados uno a uno.';
 
   @override
   String get awardFood1Name => 'Primer bocado';
@@ -2613,7 +2720,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardStreak365Name => 'Un año entero';
 
   @override
-  String get awardStreak365Line => 'Una racha de 365 días. Muy pocos llegan aquí.';
+  String get awardStreak365Line =>
+      'Una racha de 365 días. Muy pocos llegan aquí.';
 
   @override
   String get awardWorkouts500Name => 'Quinientos';
@@ -2631,7 +2739,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardTonnes1000Name => 'Mil toneladas';
 
   @override
-  String get awardTonnes1000Line => 'Un millón de kilos levantados entre todas tus series.';
+  String get awardTonnes1000Line =>
+      'Un millón de kilos levantados entre todas tus series.';
 
   @override
   String get awardHours500Name => 'Quinientas horas';
@@ -2655,13 +2764,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardEarlyBirdName => 'Madrugador';
 
   @override
-  String get awardEarlyBirdLine => 'Veinticinco entrenos empezados antes de las 7.';
+  String get awardEarlyBirdLine =>
+      'Veinticinco entrenos empezados antes de las 7.';
 
   @override
   String get awardExercises75Name => 'Explorador';
 
   @override
-  String get awardExercises75Line => 'Setenta y cinco ejercicios distintos entrenados.';
+  String get awardExercises75Line =>
+      'Setenta y cinco ejercicios distintos entrenados.';
 
   @override
   String get awardSets10000Name => 'Diez mil';
@@ -2712,7 +2823,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awardHours100Name => 'Cien horas';
 
   @override
-  String get awardHours100Line => 'Cien horas bajo la barra, cronómetro en mano.';
+  String get awardHours100Line =>
+      'Cien horas bajo la barra, cronómetro en mano.';
 
   @override
   String awardWonOn(String date) {
@@ -2798,7 +2910,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hazle una foto al gimnasio, a la pizarra, a cómo cargaste la barra… lo que quieras recordar. Se quedan en el móvil y solo las ves tú.';
 
   @override
-  String get awardStreak100Line => 'Cien días seguidos. Eso ya no es motivación, eres tú.';
+  String get awardStreak100Line =>
+      'Cien días seguidos. Eso ya no es motivación, eres tú.';
 
   @override
   String get coverLabel => 'PORTADA';
@@ -2869,7 +2982,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteWorkout => 'Borrar entreno';
 
   @override
-  String get deleteWorkoutBody => 'Se borrará este entreno con todas sus series del historial.';
+  String get deleteWorkoutBody =>
+      'Se borrará este entreno con todas sus series del historial.';
 
   @override
   String get themeAuto => 'Auto';
@@ -3003,7 +3117,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get saveChanges => 'Guardar cambios';
 
   @override
-  String get noStepsYet => 'Aún no hay pasos. Escribe los tuyos para acordarte de cómo lo haces.';
+  String get noStepsYet =>
+      'Aún no hay pasos. Escribe los tuyos para acordarte de cómo lo haces.';
 
   @override
   String get addSteps => 'Escribir los pasos';
@@ -3012,14 +3127,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setTypeRestPause => 'Rest-pause';
 
   @override
-  String get setTypeNormalInfo => 'Una serie normal. Cuenta para tu volumen y tus récords.';
+  String get setTypeNormalInfo =>
+      'Una serie normal. Cuenta para tu volumen y tus récords.';
 
   @override
   String get setTypeWarmupInfo =>
       'Series ligeras para entrar en calor. No cuentan para el volumen ni para los récords.';
 
   @override
-  String get setTypeDropInfo => 'Justo al acabar una serie, bajas el peso y sigues sin descansar.';
+  String get setTypeDropInfo =>
+      'Justo al acabar una serie, bajas el peso y sigues sin descansar.';
 
   @override
   String get setTypeFailureInfo =>
@@ -3041,10 +3158,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elige el tipo, las repes y el peso de cada serie. Deja el peso en Auto para partir de tu última sesión.';
 
   @override
-  String get planHintReps => 'Elige el tipo y las repes de cada serie. Auto parte de tu última sesión.';
+  String get planHintReps =>
+      'Elige el tipo y las repes de cada serie. Auto parte de tu última sesión.';
 
   @override
-  String get planHintTime => 'Elige el tipo y el tiempo de cada serie. Auto parte de tu última sesión.';
+  String get planHintTime =>
+      'Elige el tipo y el tiempo de cada serie. Auto parte de tu última sesión.';
 
   @override
   String get planHintTimeWeight =>
@@ -3089,7 +3208,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String routineCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n rutinas', one: '1 rutina');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rutinas',
+      one: '1 rutina',
+    );
     return '$_temp0';
   }
 
@@ -3097,7 +3221,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get useTheirSchedule => 'Usar también su plan semanal';
 
   @override
-  String get useTheirScheduleHint => 'Los días que traiga sustituyen lo que tengas planificado en ellos.';
+  String get useTheirScheduleHint =>
+      'Los días que traiga sustituyen lo que tengas planificado en ellos.';
 
   @override
   String get addToMyRoutines => 'Añadir a mis rutinas';
@@ -3125,7 +3250,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Pégala en cualquier IA y dile lo que quieres: días por semana, objetivo, cuántas semanas.';
 
   @override
-  String get aiStepPaste => 'Pega su respuesta aquí abajo e impórtala. Sin crear ningún archivo.';
+  String get aiStepPaste =>
+      'Pega su respuesta aquí abajo e impórtala. Sin crear ningún archivo.';
 
   @override
   String get copyForAi => 'Copiar para la IA';
@@ -3154,7 +3280,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get recoveryAllFresh => 'Todo está recuperado. Buen día para entrenar lo que quieras.';
+  String get recoveryAllFresh =>
+      'Todo está recuperado. Buen día para entrenar lo que quieras.';
 
   @override
   String recoveryStill(String muscles) {
@@ -3182,10 +3309,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get tplAbcd => 'Cuatro días: pecho y tríceps, espalda y bíceps, pierna, hombro y abdomen.';
+  String get tplAbcd =>
+      'Cuatro días: pecho y tríceps, espalda y bíceps, pierna, hombro y abdomen.';
 
   @override
-  String get tplAbcde => 'Cinco días, un grupo cada uno: pecho, espalda, pierna, hombro y brazos.';
+  String get tplAbcde =>
+      'Cinco días, un grupo cada uno: pecho, espalda, pierna, hombro y brazos.';
 
   @override
   String get elapsedCaps => 'TRANSCURRIDO';
@@ -3194,13 +3323,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tapToChange => 'Toca para cambiar';
 
   @override
-  String get swipeToSkipHint => 'Desliza el reloj a un lado para saltar el descanso.';
+  String get swipeToSkipHint =>
+      'Desliza el reloj a un lado para saltar el descanso.';
 
   @override
   String get screenLocked => 'Pantalla bloqueada';
 
   @override
-  String get lockedHint => 'Mantén pulsada la huella de arriba para desbloquear';
+  String get lockedHint =>
+      'Mantén pulsada la huella de arriba para desbloquear';
 
   @override
   String get liveDoneSet => 'Serie hecha';
@@ -3238,7 +3369,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stickerDate => 'Fecha';
 
   @override
-  String get stickerHint => 'Arrástrala para moverla y pellizca para cambiar su tamaño o girarla';
+  String get stickerHint =>
+      'Arrástrala para moverla y pellizca para cambiar su tamaño o girarla';
 
   @override
   String get stickerSaved => 'Guardada en tu galería';
@@ -3332,7 +3464,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String repCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n reps', one: '$n rep');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n reps',
+      one: '$n rep',
+    );
     return '$_temp0';
   }
 
@@ -3360,7 +3497,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get saveChangesBody => 'La próxima vez que la empieces, la rutina tendrá estos cambios.';
+  String get saveChangesBody =>
+      'La próxima vez que la empieces, la rutina tendrá estos cambios.';
 
   @override
   String get routineOrderChanged => 'Nuevo orden de ejercicios';
@@ -3386,7 +3524,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardioFocus => 'Cardio';
 
   @override
-  String get cardioFocusHint => 'Correr, bici, remo o comba, por distancia y tiempo';
+  String get cardioFocusHint =>
+      'Correr, bici, remo o comba, por distancia y tiempo';
 
   @override
   String get homeRecommended => 'Recomendados en inicio';
@@ -3432,13 +3571,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stepsGrant => 'Toca para permitirlo en Health Connect';
 
   @override
-  String get stepsInfoRead => 'Solo lee tu número de pasos. Nunca lee nada más ni escribe en Health Connect.';
+  String get stepsInfoRead =>
+      'Solo lee tu número de pasos. Nunca lee nada más ni escribe en Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Tus pasos se quedan en el móvil. GymMane nunca se conecta a internet.';
+  String get stepsInfoLocal =>
+      'Tus pasos se quedan en el móvil. GymMane nunca se conecta a internet.';
 
   @override
-  String get stepsInfoOff => 'Puedes quitarlo cuando quieras, en Ajustes o en Health Connect.';
+  String get stepsInfoOff =>
+      'Puedes quitarlo cuando quieras, en Ajustes o en Health Connect.';
 
   @override
   String get stepsManage => 'Gestionar permiso';
@@ -3477,10 +3619,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get archivedToastHint => 'Lo tienes en Ejercicios › Archivados';
 
   @override
-  String get archivedBanner => 'Archivado. No sale en listas ni sugerencias; tu historial se conserva.';
+  String get archivedBanner =>
+      'Archivado. No sale en listas ni sugerencias; tu historial se conserva.';
 
   @override
-  String get videoMarksHint => 'Pausa en un paso y toca la chincheta para saltar ahí la próxima vez.';
+  String get videoMarksHint =>
+      'Pausa en un paso y toca la chincheta para saltar ahí la próxima vez.';
 
   @override
   String get videoMarkHere => 'Marcar este paso aquí';
@@ -3507,7 +3651,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get multiPlanSetting => 'Varias rutinas al día';
 
   @override
-  String get multiPlanHint => 'Toca cada rutina de este día. Van en el orden en que las añadas.';
+  String get multiPlanHint =>
+      'Toca cada rutina de este día. Van en el orden en que las añadas.';
 
   @override
   String routineOfDay(int n, int total) {
@@ -3693,7 +3838,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String goalDaysLeft(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Quedan $n días', one: 'Queda 1 día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Quedan $n días',
+      one: 'Queda 1 día',
+    );
     return '$_temp0';
   }
 
@@ -3762,7 +3912,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get swapKeepsDone => 'Las series que ya hiciste se quedan; el nuevo sigue con las que faltan.';
+  String get swapKeepsDone =>
+      'Las series que ya hiciste se quedan; el nuevo sigue con las que faltan.';
 
   @override
   String swapSameMuscle(String muscle) {
@@ -3773,7 +3924,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get swapDoneBefore => 'Ya lo has hecho';
 
   @override
-  String get multiPlanSettingHint => 'Más de una rutina el mismo día de la semana';
+  String get multiPlanSettingHint =>
+      'Más de una rutina el mismo día de la semana';
 
   @override
   String get levelHintsHint => 'Propone la versión más difícil';
@@ -3788,7 +3940,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exerciseSettings => 'Ajustes de este ejercicio';
 
   @override
-  String get exerciseSettingsHint => 'Descanso, progresión, calentamiento y más';
+  String get exerciseSettingsHint =>
+      'Descanso, progresión, calentamiento y más';
 
   @override
   String get appIcon => 'Icono de la app';
@@ -3803,7 +3956,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appIconDesigns => 'Diseños';
 
   @override
-  String get appIconNote => 'Tu pantalla de inicio puede tardar unos segundos en mostrar el cambio.';
+  String get appIconNote =>
+      'Tu pantalla de inicio puede tardar unos segundos en mostrar el cambio.';
 
   @override
   String get appIconDefault => 'Original';
@@ -3861,13 +4015,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nfcPoint2 => 'Si es descanso, te lo dice';
 
   @override
-  String get nfcPoint2Body => 'Si hoy toca descansar lo verás, y puedes entrenar igualmente si quieres.';
+  String get nfcPoint2Body =>
+      'Si hoy toca descansar lo verás, y puedes entrenar igualmente si quieres.';
 
   @override
   String get nfcPoint3 => 'Se graba una vez';
 
   @override
-  String get nfcPoint3Body => 'Cambia tu plan cuando quieras: la pegatina siempre abre lo que toca ese día.';
+  String get nfcPoint3Body =>
+      'Cambia tu plan cuando quieras: la pegatina siempre abre lo que toca ese día.';
 
   @override
   String get nfcUse => 'Usar la pegatina';
@@ -3885,7 +4041,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nfcOff => 'Apagada';
 
   @override
-  String get todayRestBody => 'Descansar también es parte del plan. El músculo crece mientras te recuperas.';
+  String get todayRestBody =>
+      'Descansar también es parte del plan. El músculo crece mientras te recuperas.';
 
   @override
   String get todayNotNow => 'Ahora no';
@@ -3894,22 +4051,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nfcWaitTitle => 'Acerca la pegatina al móvil';
 
   @override
-  String get nfcWaitBody => 'Ponla en la parte de atrás del móvil, cerca de la cámara, hasta que vibre.';
+  String get nfcWaitBody =>
+      'Ponla en la parte de atrás del móvil, cerca de la cámara, hasta que vibre.';
 
   @override
-  String get nfcTip => 'Sirve cualquier pegatina NTAG213, 215 o 216. Son las más comunes y cuestan muy poco.';
+  String get nfcTip =>
+      'Sirve cualquier pegatina NTAG213, 215 o 216. Son las más comunes y cuestan muy poco.';
 
   @override
   String get nfcDoneTitle => 'Pegatina lista';
 
   @override
-  String get nfcDoneBody => 'Pégala donde la veas al llegar: la bolsa, la botella o la taquilla.';
+  String get nfcDoneBody =>
+      'Pégala donde la veas al llegar: la bolsa, la botella o la taquilla.';
 
   @override
   String get nfcOffTitle => 'El NFC está apagado';
 
   @override
-  String get nfcOffBody => 'Activa el NFC en los ajustes del móvil para grabar la pegatina.';
+  String get nfcOffBody =>
+      'Activa el NFC en los ajustes del móvil para grabar la pegatina.';
 
   @override
   String get nfcOpenSettings => 'Abrir ajustes';
@@ -3918,16 +4079,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nfcFailTitle => 'No se pudo grabar';
 
   @override
-  String get nfcErrLocked => 'Esta pegatina está bloqueada y no se puede grabar.';
+  String get nfcErrLocked =>
+      'Esta pegatina está bloqueada y no se puede grabar.';
 
   @override
-  String get nfcErrSmall => 'No cabe en esta pegatina. Usa una NTAG213 o mayor.';
+  String get nfcErrSmall =>
+      'No cabe en esta pegatina. Usa una NTAG213 o mayor.';
 
   @override
-  String get nfcErrLost => 'La pegatina se movió antes de acabar. Déjala quieta y prueba otra vez.';
+  String get nfcErrLost =>
+      'La pegatina se movió antes de acabar. Déjala quieta y prueba otra vez.';
 
   @override
-  String get nfcErrUnsupported => 'Esta pegatina no es compatible. Usa una NTAG213, 215 o 216.';
+  String get nfcErrUnsupported =>
+      'Esta pegatina no es compatible. Usa una NTAG213, 215 o 216.';
 
   @override
   String get nfcRetry => 'Probar otra vez';
@@ -3956,7 +4121,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get raceThen => 'Entonces';
 
   @override
-  String get raceHint => 'Se comparan las mismas series: si llevas 2, con tus 2 primeras de aquel día.';
+  String get raceHint =>
+      'Se comparan las mismas series: si llevas 2, con tus 2 primeras de aquel día.';
 
   @override
   String get placeActiveNow => 'Estás aquí';
@@ -4007,7 +4173,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get rpeExplain => 'RPE 10 es no poder con una más; 8, que te sobraban dos.';
+  String get rpeExplain =>
+      'RPE 10 es no poder con una más; 8, que te sobraban dos.';
 
   @override
   String get dotsBestLifts => 'Tus mejores marcas';
@@ -4117,7 +4284,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Enciende el pulso de tus AirPods Pro 3 con el entreno, lo muestra en directo y lo apaga al terminar';
 
   @override
-  String get librePodsHrmMissing => 'LibrePods no está instalado, así que de momento no hace nada';
+  String get librePodsHrmMissing =>
+      'LibrePods no está instalado, así que de momento no hace nada';
 
   @override
   String get demoSizeRowHint => 'El dibujo del ejercicio durante el entreno';
@@ -4221,7 +4389,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get removeSupplementBody => 'Se borran también los días que lo marcaste.';
+  String get removeSupplementBody =>
+      'Se borran también los días que lo marcaste.';
 
   @override
   String get suppCreatine => 'Creatina';
@@ -4283,7 +4452,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get deleteFoodBody => 'Desaparece de tus alimentos. Lo que ya apuntaste se queda.';
+  String get deleteFoodBody =>
+      'Desaparece de tus alimentos. Lo que ya apuntaste se queda.';
 
   @override
   String get mealBreakfast => 'Desayuno';
@@ -4492,13 +4662,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String portionCup(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tazas', one: '1 taza');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tazas',
+      one: '1 taza',
+    );
     return '$_temp0';
   }
 
   @override
   String portionGlass(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count vasos', one: '1 vaso');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vasos',
+      one: '1 vaso',
+    );
     return '$_temp0';
   }
 
@@ -4523,7 +4703,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get repeatFrom => 'Repetir de';
 
   @override
-  String get repeatNone => 'Aún no hay nada apuntado en esta comida otros días.';
+  String get repeatNone =>
+      'Aún no hay nada apuntado en esta comida otros días.';
 
   @override
   String get restDayGoals => 'Objetivos distintos en descanso';
@@ -4553,7 +4734,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchFoodsHint => 'Buscar alimentos';
 
   @override
-  String get searchFoodsEmpty => 'Busca entre más de 500 alimentos con foto o crea los tuyos.';
+  String get searchFoodsEmpty =>
+      'Busca entre más de 500 alimentos con foto o crea los tuyos.';
 
   @override
   String searchFoodsNone(String query) {
@@ -4681,7 +4863,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get qualityNoData => 'Sin datos aún';
 
   @override
-  String get qualityNoDataHint => 'Apunta alimentos de la base para ver tus aminoácidos.';
+  String get qualityNoDataHint =>
+      'Apunta alimentos de la base para ver tus aminoácidos.';
 
   @override
   String get qualityAllCovered => 'Cubres los nueve aminoácidos esenciales.';
@@ -4732,7 +4915,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealsOfDay => 'Comidas del día';
 
   @override
-  String get mealsHint => 'Crea tantas como quieras. Si quitas una, lo apuntado pasa a la de arriba.';
+  String get mealsHint =>
+      'Crea tantas como quieras. Si quitas una, lo apuntado pasa a la de arriba.';
 
   @override
   String get trackersTitle => 'Personalizar';
@@ -4789,7 +4973,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get prepNeedWeight => 'Pon el peso cocinado: hay ingredientes sin gramos.';
+  String get prepNeedWeight =>
+      'Pon el peso cocinado: hay ingredientes sin gramos.';
 
   @override
   String prepLeftOf(String left, String total) {
@@ -4824,7 +5009,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo cambia esta entrada. Para corregir el alimento la próxima vez, edítalo desde Mis alimentos.';
 
   @override
-  String get editLibraryHint => 'Se guarda como alimento tuyo, con la misma foto';
+  String get editLibraryHint =>
+      'Se guarda como alimento tuyo, con la misma foto';
 
   @override
   String per100Line(String energy, String unit) {
@@ -4902,7 +5088,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchFoodsPrompt => '¿Qué has comido?';
 
   @override
-  String get shelfEmpty => 'Busca un alimento o hazle una foto al tuyo: aquí saldrán los que más apuntes.';
+  String get shelfEmpty =>
+      'Busca un alimento o hazle una foto al tuyo: aquí saldrán los que más apuntes.';
 
   @override
   String get repeatEntry => 'Repetir';
@@ -4984,7 +5171,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planFromDay => 'Copiar este día';
 
   @override
-  String get planNewHint => 'Planea tus días como tus rutinas y luego apunta una comida entera de un toque.';
+  String get planNewHint =>
+      'Planea tus días como tus rutinas y luego apunta una comida entera de un toque.';
 
   @override
   String get planLogDay => 'Apuntar las comidas vacías';
@@ -5091,7 +5279,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Mejoran con cada versión, en parte gracias a lo que me cuentas. Cuando estén acabadas saldrán de la beta, como hizo Nutrición.';
 
   @override
-  String get betaAboutIdeas => '¿Algo raro o echas algo en falta? Cuéntamelo en GitHub y va a la lista.';
+  String get betaAboutIdeas =>
+      '¿Algo raro o echas algo en falta? Cuéntamelo en GitHub y va a la lista.';
 
   @override
   String get nutritionAboutOk => 'Entendido';
@@ -5157,7 +5346,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String suppEveryN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Cada $n días', one: 'Cada día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Cada $n días',
+      one: 'Cada día',
+    );
     return '$_temp0';
   }
 
@@ -5188,7 +5382,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'días', one: 'día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'días',
+      one: 'día',
+    );
     return '$_temp0';
   }
 
@@ -5243,10 +5442,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planDaysQuestion => '¿Qué días?';
 
   @override
-  String get planDaysHint => 'Esos días saldrá en Nutrición para apuntarlo de un toque.';
+  String get planDaysHint =>
+      'Esos días saldrá en Nutrición para apuntarlo de un toque.';
 
   @override
-  String get planDaysNone => 'Elige al menos un día o no saldrá en ningún sitio.';
+  String get planDaysNone =>
+      'Elige al menos un día o no saldrá en ningún sitio.';
 
   @override
   String get planNothingToLog => 'Esas comidas ya están apuntadas';
@@ -5264,7 +5465,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dishNew => 'Crear mi plato';
 
   @override
-  String get dishNewHint => 'Elige ingredientes y cantidades, guárdalo y apúntalo de un toque.';
+  String get dishNewHint =>
+      'Elige ingredientes y cantidades, guárdalo y apúntalo de un toque.';
 
   @override
   String get dishEdit => 'Editar plato';
@@ -5276,7 +5478,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dishIngredients => 'Ingredientes';
 
   @override
-  String get dishEmptyHint => 'Añade lo que lleva con la cantidad que sueles comer.';
+  String get dishEmptyHint =>
+      'Añade lo que lleva con la cantidad que sueles comer.';
 
   @override
   String get dishSave => 'Guardar plato';
@@ -5345,7 +5548,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get favFoodsHint => 'Toca ☆ en un alimento';
 
   @override
-  String get favFoodsEmpty => 'Toca la estrella de cualquier alimento para tenerlo aquí, a un toque.';
+  String get favFoodsEmpty =>
+      'Toca la estrella de cualquier alimento para tenerlo aquí, a un toque.';
 
   @override
   String savedMealsCount(int count) {
@@ -5359,7 +5563,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get savedMealsEmpty => 'Guarda una comida desde su menú ••• o crea tu propio plato.';
+  String get savedMealsEmpty =>
+      'Guarda una comida desde su menú ••• o crea tu propio plato.';
 
   @override
   String get sugarLimitLabel => 'Tope de azúcar';
@@ -5396,10 +5601,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rotationTitle => 'ROTACIÓN';
 
   @override
-  String get rotationHint => 'Te toca la siguiente de la lista, sea el día que sea.';
+  String get rotationHint =>
+      'Te toca la siguiente de la lista, sea el día que sea.';
 
   @override
-  String get rotationEmpty => 'Añade tus rutinas en el orden en que las harás: A, B, C…';
+  String get rotationEmpty =>
+      'Añade tus rutinas en el orden en que las harás: A, B, C…';
 
   @override
   String rotationProgress(int done, int total) {
@@ -5462,7 +5669,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get untrainedAllRecent => 'Todos los músculos han trabajado esta semana. Bien.';
+  String get untrainedAllRecent =>
+      'Todos los músculos han trabajado esta semana. Bien.';
 
   @override
   String trainedAgo(int n) {
@@ -5493,7 +5701,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tarjetas enseña un ejercicio cada vez. Lista enseña todo el entreno en una pantalla, serie a serie.';
 
   @override
-  String get layoutRowHint => 'Un ejercicio cada vez o todo el entreno en lista';
+  String get layoutRowHint =>
+      'Un ejercicio cada vez o todo el entreno en lista';
 
   @override
   String get previousCol => 'ANTERIOR';
@@ -5511,10 +5720,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get moveDown => 'Bajar';
 
   @override
-  String get widgetNutritionOff => 'Activa Nutrición en Ajustes › Beta para usar este widget.';
+  String get widgetNutritionOff =>
+      'Activa Nutrición en Ajustes › Beta para usar este widget.';
 
   @override
-  String get widgetNutritionOffHome => 'Activa Nutrición en Ajustes › Inicio para usar este widget.';
+  String get widgetNutritionOffHome =>
+      'Activa Nutrición en Ajustes › Inicio para usar este widget.';
 
   @override
   String get widgetPickShake => 'Elige tu batido';
@@ -5536,7 +5747,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pdfPlan => 'Plan en PDF';
 
   @override
-  String get pdfPlanHint => 'Una hoja limpia con tu semana y cada rutina, lista para imprimir o enviar.';
+  String get pdfPlanHint =>
+      'Una hoja limpia con tu semana y cada rutina, lista para imprimir o enviar.';
 
   @override
   String get pdfExport => 'Exportar en PDF';
@@ -5590,7 +5802,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sale cada vez que haces este ejercicio. Ideal para la altura del asiento o la polea.';
 
   @override
-  String get workoutNoteNextHint => 'Sale solo la próxima vez y luego desaparece.';
+  String get workoutNoteNextHint =>
+      'Sale solo la próxima vez y luego desaparece.';
 
   @override
   String workoutNoteFromLast(String date) {
@@ -5625,7 +5838,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get trainAgainHint => 'Solo una vez, y solo si ese día no has apuntado ningún entreno.';
+  String get trainAgainHint =>
+      'Solo una vez, y solo si ese día no has apuntado ningún entreno.';
 
   @override
   String get notifTrainAgainBody => 'Todavía estás a tiempo de entrenar hoy.';
@@ -5640,7 +5854,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String historyWorkouts(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ENTRENOS', one: '1 ENTRENO');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ENTRENOS',
+      one: '1 ENTRENO',
+    );
     return '$_temp0';
   }
 
@@ -5648,7 +5867,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get historyEmpty => 'Ningún entreno este mes';
 
   @override
-  String get historyEmptyHint => 'Desliza de lado o usa las flechas para ver otros meses.';
+  String get historyEmptyHint =>
+      'Desliza de lado o usa las flechas para ver otros meses.';
 
   @override
   String historyMore(int n) {
@@ -5688,7 +5908,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kcalBackToEstimate => 'Volver al estimado';
 
   @override
-  String get kcalNeedsData => 'Pon distancia y tiempo para estimar las calorías';
+  String get kcalNeedsData =>
+      'Pon distancia y tiempo para estimar las calorías';
 
   @override
   String get kcalHowEstimated =>
@@ -5707,13 +5928,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planSaveWeek => 'Guardar esta semana';
 
   @override
-  String get planSaveWeekHint => 'Guarda la semana actual como un plan al que volver';
+  String get planSaveWeekHint =>
+      'Guarda la semana actual como un plan al que volver';
 
   @override
   String get planEmptyWeek => 'Empezar una semana vacía';
 
   @override
-  String get planEmptyWeekHint => 'Tu semana actual se queda guardada como plan';
+  String get planEmptyWeekHint =>
+      'Tu semana actual se queda guardada como plan';
 
   @override
   String get planName => 'Nombre del plan';
@@ -5725,7 +5948,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planDelete => 'Borrar plan';
 
   @override
-  String get plansHint => 'Los cambios en la semana se guardan en el plan elegido';
+  String get plansHint =>
+      'Los cambios en la semana se guardan en el plan elegido';
 
   @override
   String get progression => 'Progresión';
@@ -5746,13 +5970,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get progDouble => 'Doble progresión';
 
   @override
-  String get progDoubleHint => 'Más repes hasta el tope del rango y luego más peso.';
+  String get progDoubleHint =>
+      'Más repes hasta el tope del rango y luego más peso.';
 
   @override
   String get progVolume => 'Repes, series y peso';
 
   @override
-  String get progVolumeHint => 'Repes hasta el tope, luego una serie más y luego más peso.';
+  String get progVolumeHint =>
+      'Repes hasta el tope, luego una serie más y luego más peso.';
 
   @override
   String get progAmrap => 'Última serie a tope';
@@ -5775,7 +6001,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String progFails(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fallos', one: '1 fallo');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fallos',
+      one: '1 fallo',
+    );
     return '$_temp0';
   }
 
@@ -5826,7 +6057,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get byZone => 'Por zona';
 
   @override
-  String get importAlreadyHave => 'Ya tienes estas rutinas. Puedes añadirlas otra vez como copia.';
+  String get importAlreadyHave =>
+      'Ya tienes estas rutinas. Puedes añadirlas otra vez como copia.';
 
   @override
   String get importAsCopy => 'Añadir como copia';
@@ -5910,7 +6142,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get autoBackupNever => 'Aún no hay copias';
 
   @override
-  String get autoBackupLost => 'No se pudo guardar la última copia. Vuelve a elegir la carpeta.';
+  String get autoBackupLost =>
+      'No se pudo guardar la última copia. Vuelve a elegir la carpeta.';
 
   @override
   String get autoBackupSaved => 'Copia guardada';
@@ -6039,7 +6272,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fatTrans => 'Trans';
 
   @override
-  String get fatTypesHint => 'Opcional. Deja en blanco lo que no ponga la etiqueta.';
+  String get fatTypesHint =>
+      'Opcional. Deja en blanco lo que no ponga la etiqueta.';
 
   @override
   String get sessionPhotos => 'Fotos del entreno';
@@ -6155,7 +6389,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gymPassPicture => 'Guardar una foto del código';
 
   @override
-  String get gymPassPictureHint => 'Para códigos que la app no lee: enseña tu foto con el brillo al máximo';
+  String get gymPassPictureHint =>
+      'Para códigos que la app no lee: enseña tu foto con el brillo al máximo';
 
   @override
   String get gymPassPictureFormat => 'Foto';
@@ -6176,13 +6411,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rotatePhoto => 'Girar';
 
   @override
-  String get cardioNoSets => 'El cardio no suma a tus series por músculo de la semana';
+  String get cardioNoSets =>
+      'El cardio no suma a tus series por músculo de la semana';
 
   @override
   String get countsAsWater => 'Cuenta como agua';
 
   @override
-  String get countsAsWaterHint => 'Para batidos con agua: al apuntarlo también suma a tu agua';
+  String get countsAsWaterHint =>
+      'Para batidos con agua: al apuntarlo también suma a tu agua';
 
   @override
   String get waterPerServing => 'Agua por ración';
@@ -6296,7 +6533,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get holdProgress => 'Progresión por tiempo';
 
   @override
-  String get holdProgressHint => 'Suma segundos cuando aguantas todas las series';
+  String get holdProgressHint =>
+      'Suma segundos cuando aguantas todas las series';
 
   @override
   String holdProgressOn(int s) {
@@ -6458,7 +6696,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get newMeasure => 'Nueva medida';
 
   @override
-  String get newMeasureHint => 'Lo que quieras seguir: muñeca, pulso en reposo, agua corporal…';
+  String get newMeasureHint =>
+      'Lo que quieras seguir: muñeca, pulso en reposo, agua corporal…';
 
   @override
   String get measureKindLength => 'Longitud';
@@ -6490,7 +6729,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get measureDeleteBody => 'Se borran también todos los valores que apuntaste.';
+  String get measureDeleteBody =>
+      'Se borran también todos los valores que apuntaste.';
 
   @override
   String get measureDelete => 'Borrar esta medida';
@@ -6622,7 +6862,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get circuitStopTitle => '¿Parar el circuito?';
 
   @override
-  String get circuitStopBody => 'Lo que llevas hecho se guarda en tu historial.';
+  String get circuitStopBody =>
+      'Lo que llevas hecho se guarda en tu historial.';
 
   @override
   String get circuitStop => 'Parar';
@@ -6636,7 +6877,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get circuitDeleteBody => 'Los entrenos que ya hiciste con él se quedan en tu historial.';
+  String get circuitDeleteBody =>
+      'Los entrenos que ya hiciste con él se quedan en tu historial.';
 
   @override
   String get circuitPickExercise => 'Elige un ejercicio';
@@ -6674,7 +6916,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get foodGroupDeleteBody => 'Tus alimentos se quedan, solo pierden esta categoría.';
+  String get foodGroupDeleteBody =>
+      'Tus alimentos se quedan, solo pierden esta categoría.';
 
   @override
   String onbHello(String name) {
@@ -6739,7 +6982,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get readinessWaiting => 'Sigue anotando tus entrenos';
 
   @override
-  String get readinessWaitingHint => 'Con unos cuantos días buenos y malos verás cómo cambian tus marcas.';
+  String get readinessWaitingHint =>
+      'Con unos cuantos días buenos y malos verás cómo cambian tus marcas.';
 
   @override
   String readinessSleepLess(int n) {
@@ -6768,7 +7012,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get readinessEnergyNone => 'Tu energía apenas cambia tus marcas';
 
   @override
-  String get readinessHint => 'Compara cada 1RM estimado con tu mejor marca de los 90 días anteriores.';
+  String get readinessHint =>
+      'Compara cada 1RM estimado con tu mejor marca de los 90 días anteriores.';
 
   @override
   String get readinessLast30 => 'Media de los últimos 30 días';
@@ -6823,7 +7068,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reportDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n días', one: '1 día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n días',
+      one: '1 día',
+    );
     return '$_temp0';
   }
 
@@ -6837,7 +7087,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportHours => 'HORAS';
 
   @override
-  String get reportVsPrev => 'Los porcentajes comparan con los mismos días justo antes.';
+  String get reportVsPrev =>
+      'Los porcentajes comparan con los mismos días justo antes.';
 
   @override
   String get reportRecords => 'Récords nuevos';
@@ -6888,7 +7139,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reportLiftsLine(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ejercicios', one: '1 ejercicio');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ejercicios',
+      one: '1 ejercicio',
+    );
     return '$_temp0';
   }
 
@@ -7017,19 +7273,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notifFastLiveChannel => 'Ayuno en curso';
 
   @override
-  String get notifFastLiveChannelWhy => 'Una cuenta atrás silenciosa mientras ayunas.';
+  String get notifFastLiveChannelWhy =>
+      'Una cuenta atrás silenciosa mientras ayunas.';
 
   @override
   String get notifRecoveryChannel => 'Temporizador de recuperación';
 
   @override
-  String get notifRecoveryChannelWhy => 'Te avisa cuando termina una fase de sauna o de frío';
+  String get notifRecoveryChannelWhy =>
+      'Te avisa cuando termina una fase de sauna o de frío';
 
   @override
   String get notifRecoveryLiveChannel => 'Recuperación en marcha';
 
   @override
-  String get notifRecoveryLiveChannelWhy => 'Muestra el temporizador de sauna o de frío en marcha.';
+  String get notifRecoveryLiveChannelWhy =>
+      'Muestra el temporizador de sauna o de frío en marcha.';
 
   @override
   String notifRecoveryGoalAt(String time) {
@@ -7067,7 +7326,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get newExerciseHint => 'Solo hace falta el nombre. Lo demás ayuda, pero puedes añadirlo luego.';
+  String get newExerciseHint =>
+      'Solo hace falta el nombre. Lo demás ayuda, pero puedes añadirlo luego.';
 
   @override
   String get supportThanksTitle => 'Gracias por estar aquí 🤍';
@@ -7080,19 +7340,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get perfSetting => 'Rendimiento';
 
   @override
-  String get perfSheetHint => 'Cuánto exprime GymMane tu móvil. Debajo puedes cambiar cada parte.';
+  String get perfSheetHint =>
+      'Cuánto exprime GymMane tu móvil. Debajo puedes cambiar cada parte.';
 
   @override
   String get perfLite => 'Ahorro';
 
   @override
-  String get perfLiteHint => 'Sin desenfoque y con menos animación. Para móviles que van justos.';
+  String get perfLiteHint =>
+      'Sin desenfoque y con menos animación. Para móviles que van justos.';
 
   @override
   String get perfBalanced => 'Equilibrado';
 
   @override
-  String get perfBalancedHint => 'Desenfoque y animaciones sin gastar batería de más.';
+  String get perfBalancedHint =>
+      'Desenfoque y animaciones sin gastar batería de más.';
 
   @override
   String get perfMax => 'Máximo';
@@ -7103,7 +7366,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get perfMaxHintNoHz => 'Desenfoque más fino en todo. Para móviles potentes.';
+  String get perfMaxHintNoHz =>
+      'Desenfoque más fino en todo. Para móviles potentes.';
 
   @override
   String get perfCustom => 'Personalizado';
@@ -7115,7 +7379,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get perfFine => 'Desenfoque fino';
 
   @override
-  String get perfFineHint => 'Bordes más suaves y un fondo más nítido detrás de las hojas';
+  String get perfFineHint =>
+      'Bordes más suaves y un fondo más nítido detrás de las hojas';
 
   @override
   String perfHz(int hz) {
@@ -7123,7 +7388,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get perfHzHint => 'Todo se desliza más suave, a cambio de algo más de batería';
+  String get perfHzHint =>
+      'Todo se desliza más suave, a cambio de algo más de batería';
 
   @override
   String get lowEndLiteBody =>
@@ -7162,7 +7428,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get trainedWhat => '¿Qué hiciste?';
 
   @override
-  String get trainedWhatHint => 'El día ya cuenta. Si quieres, apunta también el entreno.';
+  String get trainedWhatHint =>
+      'El día ya cuenta. Si quieres, apunta también el entreno.';
 
   @override
   String get trainedJustMark => 'Dejar solo el día marcado';
@@ -7207,7 +7474,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tuneTitle => 'Volumen de hoy';
 
   @override
-  String get tuneHint => 'Dime qué tal cada músculo y ajusto las series para la próxima vez.';
+  String get tuneHint =>
+      'Dime qué tal cada músculo y ajusto las series para la próxima vez.';
 
   @override
   String get tuneLess => 'Me faltó';
@@ -7230,7 +7498,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tuneSetting => 'Ajustar series por músculo';
 
   @override
-  String get tuneSettingHint => 'Al acabar una rutina, valoras cada músculo y se ajustan las series';
+  String get tuneSettingHint =>
+      'Al acabar una rutina, valoras cada músculo y se ajustan las series';
 
   @override
   String insightLoad(int pct) {
@@ -7294,7 +7563,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recapWorkouts(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'entrenos', one: 'entreno');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'entrenos',
+      one: 'entreno',
+    );
     return '$_temp0';
   }
 
@@ -7412,7 +7686,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recapCardioTime(int minutes, int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n entrenos', one: 'un entreno');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n entrenos',
+      one: 'un entreno',
+    );
     return '$minutes min en $_temp0';
   }
 
@@ -7480,7 +7759,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recapMedalsMore(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Y $n más', one: 'Y una más');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Y $n más',
+      one: 'Y una más',
+    );
     return '$_temp0';
   }
 
@@ -7547,7 +7831,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recapBestMonth(String month, int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n entrenos', one: '1 entreno');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n entrenos',
+      one: '1 entreno',
+    );
     return 'Tu mejor mes: $month, con $_temp0';
   }
 
@@ -7558,7 +7847,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recapYearAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n entrenos', one: '1 entreno');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n entrenos',
+      one: '1 entreno',
+    );
     return 'Hace un año: $_temp0';
   }
 
@@ -7594,7 +7888,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recapFoodTimes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n días', one: '1 día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n días',
+      one: '1 día',
+    );
     return '$_temp0';
   }
 
@@ -7618,7 +7917,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onbSpeedMotionHint => 'Pantallas y hojas que entran deslizándose';
 
   @override
-  String get onbSpeedLater => 'Lo cambias cuando quieras en Ajustes › General › Rendimiento.';
+  String get onbSpeedLater =>
+      'Lo cambias cuando quieras en Ajustes › General › Rendimiento.';
 
   @override
   String get notifSoundSetting => 'Sonidos de notificación';
@@ -7649,7 +7949,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notifSoundSilent => 'Sin sonido';
 
   @override
-  String get notifSoundPhoneHint => 'Toca uno para oírlo. Se guarda al momento.';
+  String get notifSoundPhoneHint =>
+      'Toca uno para oírlo. Se guarda al momento.';
 
   @override
   String get notifSoundMore => 'Otro archivo…';
@@ -7701,7 +8002,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noteFolderDelete => '¿Borrar la carpeta?';
 
   @override
-  String get noteFolderDeleteBody => 'Las notas no se borran: se quedan sin carpeta.';
+  String get noteFolderDeleteBody =>
+      'Las notas no se borran: se quedan sin carpeta.';
 
   @override
   String get foodArchivedToast => 'Alimento archivado';
@@ -7788,13 +8090,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get voiceSheetTitle => 'Así funciona la voz';
 
   @override
-  String get voicePointRest => 'Al marcar una serie te dice cuánto descansas y qué toca después.';
+  String get voicePointRest =>
+      'Al marcar una serie te dice cuánto descansas y qué toca después.';
 
   @override
-  String get voicePointCount => 'Cuenta 3, 2, 1 al final del descanso y te avisa para volver.';
+  String get voicePointCount =>
+      'Cuenta 3, 2, 1 al final del descanso y te avisa para volver.';
 
   @override
-  String get voicePointPhone => 'Usa la voz de tu móvil y suena por encima de la música.';
+  String get voicePointPhone =>
+      'Usa la voz de tu móvil y suena por encima de la música.';
 
   @override
   String get voiceTry => 'Probar voz';
@@ -7803,7 +8108,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get voiceNoEngine => 'Tu móvil no tiene ningún motor de voz activo.';
 
   @override
-  String get voiceNoLang => 'Falta la voz de tu idioma. Descárgala en los ajustes de voz del móvil.';
+  String get voiceNoLang =>
+      'Falta la voz de tu idioma. Descárgala en los ajustes de voz del móvil.';
 
   @override
   String get voiceOpenSettings => 'Ajustes de voz';
@@ -7838,31 +8144,56 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'cápsulas', one: 'cápsula');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'cápsulas',
+      one: 'cápsula',
+    );
     return '$_temp0';
   }
 
   @override
   String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'pastillas', one: 'pastilla');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'pastillas',
+      one: 'pastilla',
+    );
     return '$_temp0';
   }
 
   @override
   String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'cazos', one: 'cazo');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'cazos',
+      one: 'cazo',
+    );
     return '$_temp0';
   }
 
   @override
   String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'gotas', one: 'gota');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'gotas',
+      one: 'gota',
+    );
     return '$_temp0';
   }
 
   @override
   String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'raciones', one: 'ración');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'raciones',
+      one: 'ración',
+    );
     return '$_temp0';
   }
 
@@ -7888,7 +8219,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String suppForDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n días', one: '1 día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n días',
+      one: '1 día',
+    );
     return '$_temp0';
   }
 
@@ -7948,7 +8284,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealAiTitle => 'Comidas con IA';
 
   @override
-  String get mealAiSubtitle => 'Vale con cualquier IA. La app sigue sin conexión.';
+  String get mealAiSubtitle =>
+      'Vale con cualquier IA. La app sigue sin conexión.';
 
   @override
   String get mealAiStepAsk => 'Pedir';
@@ -8007,7 +8344,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealAiCopied => 'Petición copiada';
 
   @override
-  String get mealAiCopiedHint => 'Pégala en tu IA y vuelve aquí con la respuesta';
+  String get mealAiCopiedHint =>
+      'Pégala en tu IA y vuelve aquí con la respuesta';
 
   @override
   String get mealAiShowText => 'Ver la petición';
@@ -8086,7 +8424,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealAiFlagNoAmount => 'Sin cantidad';
 
   @override
-  String get mealAiTruncated => 'La respuesta parece cortada. He guardado los alimentos completos.';
+  String get mealAiTruncated =>
+      'La respuesta parece cortada. He guardado los alimentos completos.';
 
   @override
   String get mealAiAmount => 'Cantidad';
@@ -8112,7 +8451,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeOrderRow => 'Orden de las secciones';
 
   @override
-  String get homeOrderHint => 'Mantén y arrastra para cambiar el orden de Inicio.';
+  String get homeOrderHint =>
+      'Mantén y arrastra para cambiar el orden de Inicio.';
 
   @override
   String get homeOrderFolders => 'Accesos';
@@ -8133,7 +8473,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get repsMaxTitle => 'Repeticiones hasta';
 
   @override
-  String get repsRangeHint => 'Mantén pulsadas las repeticiones para poner un rango como 8-12.';
+  String get repsRangeHint =>
+      'Mantén pulsadas las repeticiones para poner un rango como 8-12.';
 
   @override
   String get repsRangeClear => 'Quitar rango';
@@ -8160,7 +8501,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get changeRest => 'Descanso entre ejercicios';
 
   @override
-  String get changeRestHint => 'Tras la última serie, antes del siguiente ejercicio';
+  String get changeRestHint =>
+      'Tras la última serie, antes del siguiente ejercicio';
 
   @override
   String get notifSuppTake => 'Tomado';
@@ -8195,13 +8537,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get webSyncedPhone => 'Ya tienes los cambios de tu móvil';
 
   @override
-  String get webWelcomeBlurb => 'Todo se queda en tu propio servidor. Sin cuenta, sin nube, sin pagar nada.';
+  String get webWelcomeBlurb =>
+      'Todo se queda en tu propio servidor. Sin cuenta, sin nube, sin pagar nada.';
 
   @override
   String get webOwnServer => 'Tu servidor, tus reglas';
 
   @override
-  String get webOwnServerWhy => 'Sin cuentas ni nubes de terceros. Tus datos viven donde tú lo montas.';
+  String get webOwnServerWhy =>
+      'Sin cuentas ni nubes de terceros. Tus datos viven donde tú lo montas.';
 
   @override
   String get webServerSaved => 'Guardado en tu servidor';
@@ -8230,7 +8574,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get webPhoneExport => 'Mandar al móvil';
 
   @override
-  String get webPhoneExportDone => 'Lista en la carpeta compartida. Tu móvil la trae al sincronizar';
+  String get webPhoneExportDone =>
+      'Lista en la carpeta compartida. Tu móvil la trae al sincronizar';
 
   @override
   String get webPhoneImported => 'Ya tienes los cambios de tu móvil';
@@ -8274,16 +8619,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wearSyncNow => 'Sincronizar ahora';
 
   @override
-  String get wearSyncHow => 'En el móvil, activa Ajustes › Reloj Wear OS y abre GymMane en los dos.';
+  String get wearSyncHow =>
+      'En el móvil, activa Ajustes › Reloj Wear OS y abre GymMane en los dos.';
 
   @override
   String get routinesOrder => 'Ordenar rutinas';
 
   @override
-  String get routinesOrderHint => 'Arrastra para cambiar el orden en que salen.';
+  String get routinesOrderHint =>
+      'Arrastra para cambiar el orden en que salen.';
 
   @override
-  String get webPhoneOff => 'La sincronización con el móvil está apagada en este servidor';
+  String get webPhoneOff =>
+      'La sincronización con el móvil está apagada en este servidor';
 
   @override
   String get toolGroupBody => 'Cuerpo';
@@ -8330,7 +8678,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get autoBackupSync => 'Sincronizar ahora';
 
   @override
-  String get autoBackupMerged => 'Ya tienes los cambios de tus otros dispositivos';
+  String get autoBackupMerged =>
+      'Ya tienes los cambios de tus otros dispositivos';
 
   @override
   String get autoBackupShareHint =>
@@ -8340,7 +8689,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get autoBackupKeepSync => 'Mantener sincronizados';
 
   @override
-  String get autoBackupKeepSyncHint => 'Guarda tras cada cambio y mira la carpeta cada pocos minutos';
+  String get autoBackupKeepSyncHint =>
+      'Guarda tras cada cambio y mira la carpeta cada pocos minutos';
 
   @override
   String get webPhoneFolder => 'Carpeta compartida';
@@ -8449,7 +8799,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get keepCounting => 'Seguir contando';
 
   @override
-  String get keepCountingHint => 'Suena al llegar a tu tiempo y sigue hasta que lo pares';
+  String get keepCountingHint =>
+      'Suena al llegar a tu tiempo y sigue hasta que lo pares';
 
   @override
   String get holdOvertime => 'Tiempo extra';
@@ -8458,7 +8809,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pairSetting => 'Par de mancuernas';
 
   @override
-  String get pairSettingHint => 'Apunta el peso de una. El volumen cuenta las dos.';
+  String get pairSettingHint =>
+      'Apunta el peso de una. El volumen cuenta las dos.';
 
   @override
   String get helpCommon => 'Preguntas frecuentes';
@@ -8467,7 +8819,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpQuestions => 'Preguntas';
 
   @override
-  String get helpNoResults => 'No hay nada con ese nombre. Prueba con otra palabra';
+  String get helpNoResults =>
+      'No hay nada con ese nombre. Prueba con otra palabra';
 
   @override
   String get helpLbQ => '¿Puedo usar lb solo en un ejercicio?';
@@ -8488,7 +8841,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpRangeQ => '¿Cómo pongo un rango de repeticiones, como 8-12?';
 
   @override
-  String get helpRangeA => 'En el editor de la rutina, mantén pulsadas las repeticiones.';
+  String get helpRangeA =>
+      'En el editor de la rutina, mantén pulsadas las repeticiones.';
 
   @override
   String get helpRestQ => '¿Puede cada ejercicio tener su propio descanso?';
@@ -8515,7 +8869,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get helpKeepQ => '¿Puede una serie por tiempo seguir después de llegar?';
+  String get helpKeepQ =>
+      '¿Puede una serie por tiempo seguir después de llegar?';
 
   @override
   String helpKeepA(String keep) {
@@ -8523,13 +8878,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get helpDayOffQ => '¿Cómo marco un día de descanso, enfermo o de viaje?';
+  String get helpDayOffQ =>
+      '¿Cómo marco un día de descanso, enfermo o de viaje?';
 
   @override
-  String get helpDayOffA => 'En Inicio, mantén pulsado el día en tu semana. La racha y el aviso lo respetan.';
+  String get helpDayOffA =>
+      'En Inicio, mantén pulsado el día en tu semana. La racha y el aviso lo respetan.';
 
   @override
-  String get helpImportQ => '¿Puedo traer mis entrenos de Hevy, Strong u otra app?';
+  String get helpImportQ =>
+      '¿Puedo traer mis entrenos de Hevy, Strong u otra app?';
 
   @override
   String helpImportA(String section, String row) {
@@ -8667,13 +9025,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get watchTitle => 'Reloj Wear OS';
 
   @override
-  String get watchSubtitle => 'Tus rutinas en la muñeca y tus entrenos de vuelta en el móvil';
+  String get watchSubtitle =>
+      'Tus rutinas en la muñeca y tus entrenos de vuelta en el móvil';
 
   @override
   String get watchPoint1 => 'Instala GymMane en el reloj';
 
   @override
-  String get watchPoint1Body => 'Es la misma app del móvil. Toca para ver la guía de instalación.';
+  String get watchPoint1Body =>
+      'Es la misma app del móvil. Toca para ver la guía de instalación.';
 
   @override
   String get watchPoint2 => 'Abre GymMane en los dos';
@@ -8693,7 +9053,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get watchUse => 'Sincronizar con el reloj';
 
   @override
-  String get watchUseHint => 'Solo si tienes reloj. Pide permiso para usar el Bluetooth';
+  String get watchUseHint =>
+      'Solo si tienes reloj. Pide permiso para usar el Bluetooth';
 
   @override
   String get watchTurnOnBluetooth => 'Activar Bluetooth';
@@ -8705,13 +9066,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get watchSearching => 'Buscando el reloj…';
 
   @override
-  String get watchSearchingHint => 'Abre GymMane en el reloj si aún no lo está.';
+  String get watchSearchingHint =>
+      'Abre GymMane en el reloj si aún no lo está.';
 
   @override
   String get watchBluetoothOff => 'El Bluetooth está apagado.';
 
   @override
-  String get watchNotFound => 'No se encontró el reloj. Abre GymMane en él y vuelve a probar.';
+  String get watchNotFound =>
+      'No se encontró el reloj. Abre GymMane en él y vuelve a probar.';
 
   @override
   String get watchNever => 'Aún no se ha sincronizado.';
@@ -8727,7 +9090,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get watchTip => 'Beta: aún no se ha probado en todos los relojes. Si falla, cuéntalo en GitHub.';
+  String get watchTip =>
+      'Beta: aún no se ha probado en todos los relojes. Si falla, cuéntalo en GitHub.';
 
   @override
   String get mineralsTracker => 'Hierro y potasio';
@@ -8751,13 +9115,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get qsRow => 'Accesos en el panel';
 
   @override
-  String get qsRowHint => 'El entreno de hoy o tu pase del gimnasio, desde el panel de arriba';
+  String get qsRowHint =>
+      'El entreno de hoy o tu pase del gimnasio, desde el panel de arriba';
 
   @override
   String get qsTitle => 'Accesos en el panel';
 
   @override
-  String get qsSubtitle => 'Baja el panel de ajustes rápidos y entra de un toque, sin buscar la app';
+  String get qsSubtitle =>
+      'Baja el panel de ajustes rápidos y entra de un toque, sin buscar la app';
 
   @override
   String get qsToday => 'Entreno de hoy';
@@ -8793,7 +9159,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get qsPassUse => 'Abrir desde el panel';
 
   @override
-  String get qsPassUseHint => 'El acceso del panel de ajustes rápidos abre este pase';
+  String get qsPassUseHint =>
+      'El acceso del panel de ajustes rápidos abre este pase';
 
   @override
   String get measureAbdomen => 'Abdomen';
@@ -8847,13 +9214,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get autoHold => 'Encadenar series por tiempo';
 
   @override
-  String get autoHoldHint => 'Tras el descanso, la siguiente serie por tiempo empieza sola';
+  String get autoHoldHint =>
+      'Tras el descanso, la siguiente serie por tiempo empieza sola';
 
   @override
   String get recoveryTitle => 'Recuperación';
 
   @override
-  String get recoverySettingHint => 'Sauna, frío y respiración, aparte de tu entreno';
+  String get recoverySettingHint =>
+      'Sauna, frío y respiración, aparte de tu entreno';
 
   @override
   String get recoveryKindSauna => 'Sauna';
@@ -8927,7 +9296,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recoveryRoundsCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n rondas', one: '1 ronda');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rondas',
+      one: '1 ronda',
+    );
     return '$_temp0';
   }
 
@@ -8977,7 +9351,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealAiCutOff => 'La respuesta llegó cortada';
 
   @override
-  String get mealAiCutOffHint => 'Pídele que envíe el resto o que conteste con menos alimentos.';
+  String get mealAiCutOffHint =>
+      'Pídele que envíe el resto o que conteste con menos alimentos.';
 
   @override
   String get recoveryGoal => 'Meta';
@@ -9092,7 +9467,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get breathRetentionSafe => 'Sentado o tumbado, nunca en el agua ni conduciendo.';
+  String get breathRetentionSafe =>
+      'Sentado o tumbado, nunca en el agua ni conduciendo.';
 
   @override
   String get breathFast => 'Respira hondo';
@@ -9128,7 +9504,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineAddAgain => 'Añadir otra vez';
 
   @override
-  String get routineAddAgainHint => 'Para hacerlo otra vez más tarde en este entreno, con sus propias series';
+  String get routineAddAgainHint =>
+      'Para hacerlo otra vez más tarde en este entreno, con sus propias series';
 
   @override
   String get routineAddedAgain => 'Añadido otra vez al final';
@@ -9152,31 +9529,36 @@ class AppLocalizationsEs extends AppLocalizations {
   String get healthAddReading => 'Añadir una lectura';
 
   @override
-  String get healthFromYours => 'De Health Connect y tus lecturas · últimos 30 días';
+  String get healthFromYours =>
+      'De Health Connect y tus lecturas · últimos 30 días';
 
   @override
   String get reportKindSummary => 'Resumen';
 
   @override
-  String get reportKindSummaryHint => 'El periodo de un vistazo: totales, récords y medias';
+  String get reportKindSummaryHint =>
+      'El periodo de un vistazo: totales, récords y medias';
 
   @override
   String get reportKindTraining => 'Entrenamiento';
 
   @override
-  String get reportKindTrainingHint => 'Para tu entrenador: cada entreno con sus series, RPE y notas';
+  String get reportKindTrainingHint =>
+      'Para tu entrenador: cada entreno con sus series, RPE y notas';
 
   @override
   String get reportKindNutrition => 'Nutrición';
 
   @override
-  String get reportKindNutritionHint => 'Para tu nutricionista: objetivos, totales por día y cada comida';
+  String get reportKindNutritionHint =>
+      'Para tu nutricionista: objetivos, totales por día y cada comida';
 
   @override
   String get reportKindFull => 'Todo';
 
   @override
-  String get reportKindFullHint => 'Entreno, nutrición, cuerpo y salud, día a día';
+  String get reportKindFullHint =>
+      'Entreno, nutrición, cuerpo y salud, día a día';
 
   @override
   String get reportKindFullNoFoodHint => 'Entreno, cuerpo y salud, día a día';
@@ -9206,7 +9588,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportGoalsRest => 'Objetivo en días de descanso';
 
   @override
-  String get reportKcalOnTarget => 'Días a menos del 10 % del objetivo de calorías';
+  String get reportKcalOnTarget =>
+      'Días a menos del 10 % del objetivo de calorías';
 
   @override
   String get reportProteinMet => 'Días que llegan a la proteína';
@@ -9219,7 +9602,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reportReadings(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n lecturas', one: '1 lectura');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lecturas',
+      one: '1 lectura',
+    );
     return '$_temp0';
   }
 
@@ -9250,7 +9638,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nutritionCopyAll => 'Todo el día';
 
   @override
-  String get nutritionCopyAllHint => 'También el entreno, el peso y tus datos de salud';
+  String get nutritionCopyAllHint =>
+      'También el entreno, el peso y tus datos de salud';
 
   @override
   String get routineGroupHint =>
@@ -9270,7 +9659,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ayuno del suhoor al iftar cada día, con tus ayunos y los días por recuperar. El desayuno y la cena pasan a llamarse Suhoor e Iftar.';
 
   @override
-  String get ramadanTimesHint => 'Pon las horas de tu ciudad y ajústalas cada pocos días.';
+  String get ramadanTimesHint =>
+      'Pon las horas de tu ciudad y ajústalas cada pocos días.';
 
   @override
   String ramadanDay(int n) {
@@ -9301,7 +9691,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String ramadanFasted(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ayunos', one: '1 ayuno');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ayunos',
+      one: '1 ayuno',
+    );
     return '$_temp0';
   }
 
@@ -9320,7 +9715,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ramadanRestart => 'Empezar un Ramadán nuevo';
 
   @override
-  String get ramadanRestartBody => 'Tus ayunos y los días por recuperar vuelven a cero.';
+  String get ramadanRestartBody =>
+      'Tus ayunos y los días por recuperar vuelven a cero.';
 
   @override
   String get trendFullView => 'Ver en grande';
@@ -9384,7 +9780,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'La línea discontinua es tu tendencia. Desliza el dedo por la gráfica para ver cada día.';
 
   @override
-  String get trendNeedMore => 'Apúntalo un par de veces más en este periodo para ver la tendencia.';
+  String get trendNeedMore =>
+      'Apúntalo un par de veces más en este periodo para ver la tendencia.';
 
   @override
   String get muscleGoalsHint =>
@@ -9437,7 +9834,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get addMusclesWidget => 'Añadir widget de series por músculo';
 
   @override
-  String get widgetHintMuscles => 'Tus series de la semana por músculo, en lista';
+  String get widgetHintMuscles =>
+      'Tus series de la semana por músculo, en lista';
 
   @override
   String get bodyShareSetting => 'Parte del peso corporal';
@@ -9458,7 +9856,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recoverySpeedTitle => 'Tu recuperación';
 
   @override
-  String get recoverySpeedHint => 'Si el mapa da un músculo por listo y aún tienes agujetas, elige Lenta.';
+  String get recoverySpeedHint =>
+      'Si el mapa da un músculo por listo y aún tienes agujetas, elige Lenta.';
 
   @override
   String get recoverySpeedLabel => 'Lo rápido que te recuperas';
@@ -9518,7 +9917,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String suppDaysN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n días', one: '1 día');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n días',
+      one: '1 día',
+    );
     return '$_temp0';
   }
 
@@ -9559,10 +9963,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scannerKicker => 'App de la comunidad · no es parte de GymMane';
 
   @override
-  String get scannerBody => 'Escaneas el código y te manda el alimento listo para revisar.';
+  String get scannerBody =>
+      'Escaneas el código y te manda el alimento listo para revisar.';
 
   @override
-  String get scannerBody2 => 'Busca los productos en Internet, por eso va en su propia app.';
+  String get scannerBody2 =>
+      'Busca los productos en Internet, por eso va en su propia app.';
 
   @override
   String get scannerGet => 'Descargar GymMane Scanner';
@@ -9648,7 +10054,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aiSetting => 'Funciones con IA';
 
   @override
-  String get importPasteHintNoAi => 'Pega aquí una rutina: una compartida desde GymMane, JSON o CSV.';
+  String get importPasteHintNoAi =>
+      'Pega aquí una rutina: una compartida desde GymMane, JSON o CSV.';
 
   @override
   String get momentAddNote => 'Añadir nota';
@@ -9667,7 +10074,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stretchStartNow => 'Empezar ahora';
 
   @override
-  String get stretchStartHint => 'Un entreno solo con este estiramiento, para registrarlo';
+  String get stretchStartHint =>
+      'Un entreno solo con este estiramiento, para registrarlo';
 
   @override
   String get stretchAddToSession => 'Añadir al entreno';
@@ -9692,7 +10100,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routesBeta => 'Rutas';
 
   @override
-  String get routesBetaHint => 'Carreras, bici y rutas desde archivos GPX o FIT';
+  String get routesBetaHint =>
+      'Carreras, bici y rutas desde archivos GPX o FIT';
 
   @override
   String get routesEmpty =>
@@ -9700,7 +10109,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String routesHomeDetail(int n, String distance) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n rutas', one: '1 ruta');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rutas',
+      one: '1 ruta',
+    );
     return '$_temp0 este mes · $distance';
   }
 
@@ -9728,7 +10142,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get widgetGlassIosBody => 'Dejan ver tu fondo de pantalla';
 
   @override
-  String get widgetGlassIosStep1 => 'Mantén pulsada la pantalla de inicio, toca Editar y luego Personalizar';
+  String get widgetGlassIosStep1 =>
+      'Mantén pulsada la pantalla de inicio, toca Editar y luego Personalizar';
 
   @override
   String get widgetGlassIosStep2 => 'Elige Transparente';
@@ -9798,13 +10213,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get colorPickUse => 'Usar este color';
 
   @override
-  String get tplCalisPush => 'Progresión de 5 niveles desde flexiones negativas hasta flexiones a un brazo';
+  String get tplCalisPush =>
+      'Progresión de 5 niveles desde flexiones negativas hasta flexiones a un brazo';
 
   @override
-  String get tplCalisPull => 'Calentamiento y 5 niveles desde remos y cuelgues hasta dominadas estrictas';
+  String get tplCalisPull =>
+      'Calentamiento y 5 niveles desde remos y cuelgues hasta dominadas estrictas';
 
   @override
-  String get tplCalisSquat => 'Calentamiento y 5 niveles desde sentadillas profundas hasta sentadilla pistol';
+  String get tplCalisSquat =>
+      'Calentamiento y 5 niveles desde sentadillas profundas hasta sentadilla pistol';
 
   @override
   String get holdToFinish => 'Mantén para terminar';
@@ -9819,13 +10237,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get arrangeSpread => 'Repartir los músculos';
 
   @override
-  String get arrangeSpreadHint => 'Cambia el orden para no repetir el mismo músculo seguido';
+  String get arrangeSpreadHint =>
+      'Cambia el orden para no repetir el mismo músculo seguido';
 
   @override
   String get arrangePair => 'Crear superseries';
 
   @override
-  String get arrangePairHint => 'Une ejercicios seguidos que no comparten músculo';
+  String get arrangePairHint =>
+      'Une ejercicios seguidos que no comparten músculo';
 
   @override
   String get arrangeSpreadDone => 'Rutina reordenada';
@@ -9886,10 +10306,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bpAvgPulse => 'Pulso medio';
 
   @override
-  String get bpGuide => 'Las categorías siguen la guía de la AHA: normal es menos de 120/80.';
+  String get bpGuide =>
+      'Las categorías siguen la guía de la AHA: normal es menos de 120/80.';
 
   @override
-  String get bpEmpty => 'Anota tu tensión y la verás aquí: la última lectura, cómo cambia y cada medida.';
+  String get bpEmpty =>
+      'Anota tu tensión y la verás aquí: la última lectura, cómo cambia y cada medida.';
 
   @override
   String get bpDeleteTitle => '¿Borrar esta lectura?';
@@ -9925,7 +10347,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Marca los $count días que le tocaban, para que tus estadísticas empiecen con tu historial.',
+      other:
+          'Marca los $count días que le tocaban, para que tus estadísticas empiecen con tu historial.',
       one: 'Marca el día que le tocaba, para que tus estadísticas empiecen con tu historial.',
     );
     return '$_temp0 Luego puedes desmarcar cualquier día.';
@@ -9968,7 +10391,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weightDeleteTitle => '¿Borrar este pesaje?';
 
   @override
-  String get filterPinHint => 'Mantén pulsado un filtro para fijarlo en la barra';
+  String get filterPinHint =>
+      'Mantén pulsado un filtro para fijarlo en la barra';
 
   @override
   String get filterUnpinned => 'Quitado de la barra';
@@ -10020,7 +10444,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get progSchemePyramid => 'Pirámide';
 
   @override
-  String get progSchemeTopHint => 'Una fuerte y luego más ligeras. La fuerte decide cuándo subir.';
+  String get progSchemeTopHint =>
+      'Una fuerte y luego más ligeras. La fuerte decide cuándo subir.';
 
   @override
   String get progSchemePyramidHint =>
@@ -10060,7 +10485,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get progWaveNoTm => 'Pon tu máximo para empezar: sobre el 90 % de tu mejor repe.';
+  String get progWaveNoTm =>
+      'Pon tu máximo para empezar: sobre el 90 % de tu mejor repe.';
 
   @override
   String nextWave(int n) {
@@ -10116,13 +10542,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailTargetPectoralisMajor => 'Pectoral mayor';
 
   @override
-  String get detailTargetPectoralisMajorClavicular => 'Pectoral mayor (porción clavicular)';
+  String get detailTargetPectoralisMajorClavicular =>
+      'Pectoral mayor (porción clavicular)';
 
   @override
-  String get detailTargetPectoralisMajorSternocostal => 'Pectoral mayor (porción esternocostal)';
+  String get detailTargetPectoralisMajorSternocostal =>
+      'Pectoral mayor (porción esternocostal)';
 
   @override
-  String get detailTargetPectoralisMajorAbdominal => 'Pectoral mayor (porción abdominal)';
+  String get detailTargetPectoralisMajorAbdominal =>
+      'Pectoral mayor (porción abdominal)';
 
   @override
   String get detailTargetPectoralisMinor => 'Pectoral menor';
@@ -10197,13 +10626,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailTargetTricepsBrachii => 'Tríceps braquial';
 
   @override
-  String get detailTargetTricepsBrachiiLong => 'Tríceps braquial (cabeza larga)';
+  String get detailTargetTricepsBrachiiLong =>
+      'Tríceps braquial (cabeza larga)';
 
   @override
-  String get detailTargetTricepsBrachiiLateral => 'Tríceps braquial (cabeza lateral)';
+  String get detailTargetTricepsBrachiiLateral =>
+      'Tríceps braquial (cabeza lateral)';
 
   @override
-  String get detailTargetTricepsBrachiiMedial => 'Tríceps braquial (cabeza medial)';
+  String get detailTargetTricepsBrachiiMedial =>
+      'Tríceps braquial (cabeza medial)';
 
   @override
   String get detailTargetAnconeus => 'Ancóneo';
@@ -10239,28 +10671,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailTargetWristExtensors => 'Extensores de la muñeca';
 
   @override
-  String get detailTargetExtensorCarpiRadialisLongus => 'Extensor radial largo del carpo';
+  String get detailTargetExtensorCarpiRadialisLongus =>
+      'Extensor radial largo del carpo';
 
   @override
-  String get detailTargetExtensorCarpiRadialisBrevis => 'Extensor radial corto del carpo';
+  String get detailTargetExtensorCarpiRadialisBrevis =>
+      'Extensor radial corto del carpo';
 
   @override
   String get detailTargetExtensorCarpiUlnaris => 'Extensor cubital del carpo';
 
   @override
-  String get detailTargetExtrinsicFingerFlexors => 'Flexores extrínsecos de los dedos';
+  String get detailTargetExtrinsicFingerFlexors =>
+      'Flexores extrínsecos de los dedos';
 
   @override
-  String get detailTargetFlexorDigitorumSuperficialis => 'Flexor superficial de los dedos';
+  String get detailTargetFlexorDigitorumSuperficialis =>
+      'Flexor superficial de los dedos';
 
   @override
-  String get detailTargetFlexorDigitorumProfundus => 'Flexor profundo de los dedos';
+  String get detailTargetFlexorDigitorumProfundus =>
+      'Flexor profundo de los dedos';
 
   @override
   String get detailTargetFlexorPollicisLongus => 'Flexor largo del pulgar';
 
   @override
-  String get detailTargetExtrinsicFingerExtensors => 'Extensores extrínsecos de los dedos';
+  String get detailTargetExtrinsicFingerExtensors =>
+      'Extensores extrínsecos de los dedos';
 
   @override
   String get detailTargetExtensorDigitorum => 'Extensor de los dedos';
@@ -10347,10 +10785,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailTargetVastusIntermedius => 'Vasto intermedio';
 
   @override
-  String get detailTargetHipExtendingHamstrings => 'Isquiotibiales (extienden la cadera)';
+  String get detailTargetHipExtendingHamstrings =>
+      'Isquiotibiales (extienden la cadera)';
 
   @override
-  String get detailTargetKneeFlexingHamstrings => 'Isquiotibiales (flexionan la rodilla)';
+  String get detailTargetKneeFlexingHamstrings =>
+      'Isquiotibiales (flexionan la rodilla)';
 
   @override
   String get detailTargetBicepsFemorisLong => 'Bíceps femoral (cabeza larga)';
@@ -10449,7 +10889,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailNoSets => 'Aún no hay series en este periodo';
 
   @override
-  String get detailNoAssigned => 'Edita tus ejercicios para clasificar estas series';
+  String get detailNoAssigned =>
+      'Edita tus ejercicios para clasificar estas series';
 
   @override
   String get detailShowZero => 'Ver los que no has trabajado';
@@ -10506,10 +10947,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailTargetAdductorMagnus => 'Aductor mayor';
 
   @override
-  String get detailTargetAdductorMagnusAdductor => 'Aductor mayor (porción aductora)';
+  String get detailTargetAdductorMagnusAdductor =>
+      'Aductor mayor (porción aductora)';
 
   @override
-  String get detailTargetAdductorMagnusIschiocondylar => 'Aductor mayor (porción isquiotibial)';
+  String get detailTargetAdductorMagnusIschiocondylar =>
+      'Aductor mayor (porción isquiotibial)';
 
   @override
   String get detailTargetAdductorLongus => 'Aductor largo';
@@ -10584,22 +11027,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailTargetFibularisTertius => 'Peroneo tercero';
 
   @override
-  String get detailTargetExtrinsicToeFlexors => 'Flexores extrínsecos de los dedos del pie';
+  String get detailTargetExtrinsicToeFlexors =>
+      'Flexores extrínsecos de los dedos del pie';
 
   @override
-  String get detailTargetExtrinsicToeExtensors => 'Extensores extrínsecos de los dedos del pie';
+  String get detailTargetExtrinsicToeExtensors =>
+      'Extensores extrínsecos de los dedos del pie';
 
   @override
   String get detailTargetFlexorHallucisLongus => 'Flexor largo del dedo gordo';
 
   @override
-  String get detailTargetFlexorDigitorumLongus => 'Flexor largo de los dedos del pie';
+  String get detailTargetFlexorDigitorumLongus =>
+      'Flexor largo de los dedos del pie';
 
   @override
-  String get detailTargetExtensorHallucisLongus => 'Extensor largo del dedo gordo';
+  String get detailTargetExtensorHallucisLongus =>
+      'Extensor largo del dedo gordo';
 
   @override
-  String get detailTargetExtensorDigitorumLongus => 'Extensor largo de los dedos del pie';
+  String get detailTargetExtensorDigitorumLongus =>
+      'Extensor largo de los dedos del pie';
 
   @override
   String get detailTargetIntrinsicFootMuscles => 'Músculos intrínsecos del pie';
@@ -10614,13 +11062,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailTargetAdductorHallucis => 'Aductor del dedo gordo';
 
   @override
-  String get detailTargetAbductorDigitiMinimiFoot => 'Abductor del quinto dedo (pie)';
+  String get detailTargetAbductorDigitiMinimiFoot =>
+      'Abductor del quinto dedo (pie)';
 
   @override
-  String get detailTargetFlexorDigitiMinimiBrevisFoot => 'Flexor corto del quinto dedo (pie)';
+  String get detailTargetFlexorDigitiMinimiBrevisFoot =>
+      'Flexor corto del quinto dedo (pie)';
 
   @override
-  String get detailTargetFlexorDigitorumBrevis => 'Flexor corto de los dedos del pie';
+  String get detailTargetFlexorDigitorumBrevis =>
+      'Flexor corto de los dedos del pie';
 
   @override
   String get detailTargetQuadratusPlantae => 'Cuadrado plantar';
@@ -10635,10 +11086,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailTargetDorsalFootInterossei => 'Interóseos dorsales del pie';
 
   @override
-  String get detailTargetExtensorDigitorumBrevis => 'Extensor corto de los dedos del pie';
+  String get detailTargetExtensorDigitorumBrevis =>
+      'Extensor corto de los dedos del pie';
 
   @override
-  String get detailTargetExtensorHallucisBrevis => 'Extensor corto del dedo gordo';
+  String get detailTargetExtensorHallucisBrevis =>
+      'Extensor corto del dedo gordo';
 
   @override
   String get detailRegionNeck => 'Cuello';
@@ -10699,13 +11152,332 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get healthPickHintIos => 'Elige qué traer de Apple Health. Solo se lee y nunca sale del móvil.';
+  String get periodTracking => 'Seguimiento del ciclo menstrual';
+
+  @override
+  String get periodTrackingHint =>
+      'Opt in to cycle logging; otherwise it stays out of your way.';
+
+  @override
+  String get periodLogTitle => 'Registro de la menstruación';
+
+  @override
+  String get periodEstimateDisclaimer =>
+      'Son solo estimaciones del calendario. No sirven como anticonceptivo ni son consejo médico.';
+
+  @override
+  String get periodCalendarIntro =>
+      'Elige un día para registrar tu periodo y detalles diarios opcionales.';
+
+  @override
+  String get periodLegendLogged => 'Periodo registrado';
+
+  @override
+  String get periodLegendProjected => 'Periodo previsto';
+
+  @override
+  String get periodLegendFertile => 'Ventana fértil estimada';
+
+  @override
+  String get periodLegendDetails => 'Detalles del día registrados';
+
+  @override
+  String get periodShowPeriodForecast => 'Mostrar periodo previsto';
+
+  @override
+  String get periodShowFertilityForecast => 'Mostrar ventana fértil estimada';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Aún no hay una estimación personal. Registra al menos dos inicios de ciclo y dos periodos completos.';
+
+  @override
+  String get periodNextExpected => 'Próximo periodo estimado';
+
+  @override
+  String get periodEstimatedPhase => 'Fase estimada para este día';
+
+  @override
+  String get periodLearnPhases => 'Conocer las fases';
+
+  @override
+  String get periodPhasesTitle => 'Fases del ciclo';
+
+  @override
+  String get periodPhasesIntro =>
+      'Es solo una guía general. El momento de las fases varía según la persona y el ciclo.';
+
+  @override
+  String get periodPhaseMenstrual => 'Fase menstrual';
+
+  @override
+  String get periodPhaseFollicular => 'Fase folicular';
+
+  @override
+  String get periodPhaseOvulatory => 'Fase ovulatoria';
+
+  @override
+  String get periodPhaseLuteal => 'Fase lútea';
+
+  @override
+  String get periodPhaseMenstrualInfo =>
+      'Durante el sangrado menstrual se desprende el revestimiento del útero.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'Los folículos se desarrollan y el revestimiento uterino puede volver a formarse.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'La ovulación puede ocurrir cerca de esta fase; una estimación del calendario no puede confirmarla.';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'Esta fase sigue a la ovulación; su duración y sus síntomas pueden variar.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Estas descripciones son educativas, no son un diagnóstico ni determinan la fertilidad. Consulta a un profesional de salud si tienes dudas.';
+
+  @override
+  String get periodSelectedDay => 'Día seleccionado';
+
+  @override
+  String get periodEndOnSelectedDay =>
+      'Marcar el periodo como finalizado este día';
+
+  @override
+  String get periodStartOnSelectedDay =>
+      'Marcar el periodo como iniciado este día';
+
+  @override
+  String get periodAlreadyRecorded =>
+      'Este día ya forma parte de un periodo registrado.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Detalles diarios';
+
+  @override
+  String get periodFromHealthConnect => 'De Health Connect';
+
+  @override
+  String get periodFlow => 'Flujo';
+
+  @override
+  String get periodFlowIntensity => 'Intensidad del flujo';
+
+  @override
+  String get periodFlowSpotting => 'Manchado';
+
+  @override
+  String get periodFlowLight => 'Leve';
+
+  @override
+  String get periodFlowMedium => 'Moderado';
+
+  @override
+  String get periodFlowHeavy => 'Abundante';
+
+  @override
+  String get periodClots => 'Coágulos observados';
+
+  @override
+  String get periodClotsNone => 'Ninguno';
+
+  @override
+  String get periodClotsSmall => 'Pequeños';
+
+  @override
+  String get periodClotsMedium => 'Medianos';
+
+  @override
+  String get periodClotsLarge => 'Grandes';
+
+  @override
+  String get periodPainLevel => 'Dolor o cólicos (0–10)';
+
+  @override
+  String get periodNone => 'ninguno';
+
+  @override
+  String get periodSymptoms => 'Síntomas';
+
+  @override
+  String get periodCervicalMucus => 'Moco cervical';
+
+  @override
+  String get periodMucusDry => 'Seco';
+
+  @override
+  String get periodMucusSticky => 'Pegajoso';
+
+  @override
+  String get periodMucusCreamy => 'Cremoso';
+
+  @override
+  String get periodMucusWatery => 'Acuoso';
+
+  @override
+  String get periodMucusEggWhite => 'Similar a clara de huevo';
+
+  @override
+  String get periodProduct => 'Producto menstrual';
+
+  @override
+  String get periodProductPad => 'Compresa';
+
+  @override
+  String get periodProductTampon => 'Tampón';
+
+  @override
+  String get periodProductCup => 'Copa menstrual';
+
+  @override
+  String get periodProductDisc => 'Disco menstrual';
+
+  @override
+  String get periodProductOther => 'Otro';
+
+  @override
+  String get periodCheckProduct => 'Revisar producto';
+
+  @override
+  String get periodChangeProduct => 'Cambiar / vaciar';
+
+  @override
+  String get periodProductChecked => 'Revisado';
+
+  @override
+  String get periodProductChanged => 'Cambiado o vaciado';
+
+  @override
+  String get periodPrivateNotes => 'Notas';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Si se activa, los registros compatibles de flujo y moco cervical pueden sincronizarse con Health Connect. Las notas y otros detalles permanecen en Jesselicious.';
+
+  @override
+  String get periodOptional => 'Opcional';
+
+  @override
+  String get periodNotRecorded => 'Sin registrar';
+
+  @override
+  String get periodDaySaved => 'Detalles diarios guardados.';
+
+  @override
+  String get periodCycleDetails => 'Detalles del ciclo';
+
+  @override
+  String get periodCycleNotes => 'Notas del ciclo';
+
+  @override
+  String get periodCycleLength => 'Duración del ciclo';
+
+  @override
+  String periodDays(int days) {
+    return '$days días';
+  }
+
+  @override
+  String get periodCycleRecord => 'Registro del periodo';
+
+  @override
+  String get periodStarted => 'Inicio';
+
+  @override
+  String get periodEnded => 'Fin';
+
+  @override
+  String get periodEditCycle => 'Editar detalles del ciclo';
+
+  @override
+  String get periodSymptomCramps => 'Cólicos';
+
+  @override
+  String get periodSymptomBloating => 'Hinchazón';
+
+  @override
+  String get periodSymptomHeadache => 'Dolor de cabeza';
+
+  @override
+  String get periodSymptomFatigue => 'Fatiga';
+
+  @override
+  String get periodSymptomLowMood => 'Bajo estado de ánimo';
+
+  @override
+  String get periodSymptomNausea => 'Náuseas';
+
+  @override
+  String get periodSymptomBackPain => 'Dolor de espalda';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Sensibilidad en los pechos';
+
+  @override
+  String get periodSymptomDiarrhea => 'Diarrea';
+
+  @override
+  String get periodSymptomCravings => 'Antojos';
+
+  @override
+  String get periodSymptomInsomnia => 'Dificultad para dormir';
+
+  @override
+  String get periodSymptomDizziness => 'Mareo';
+
+  @override
+  String get healthLinkReadPeriods => 'Leer registros menstruales';
+
+  @override
+  String get healthLinkReadPeriodsHint =>
+      'Importa los periodos registrados por tus otras apps de salud.';
+
+  @override
+  String get healthLinkWritePeriods => 'Compartir periodos con Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint =>
+      'Envía los registros menstruales de Jesselicious a Health Connect.';
+
+  @override
+  String get periodHealthPermissionDenied =>
+      'Health Connect permission was not granted.';
+
+  @override
+  String get healthPeriodSources => 'Registro de Jesselicious · Health Connect';
+
+  @override
+  String get periodMarkOngoing => 'Marcar como en curso';
+
+  @override
+  String get periodAverageCycle => 'Duración media del ciclo';
+
+  @override
+  String get periodOptionalDetails => 'Detalles opcionales';
+
+  @override
+  String get periodOngoing => 'En curso';
+
+  @override
+  String get periodAddEntry => 'Añadir un nuevo registro';
+
+  @override
+  String get periodAlreadyStarted =>
+      'Ya hay un inicio de periodo registrado para este día.';
+
+  @override
+  String get healthPickHintIos =>
+      'Elige qué traer de Apple Health. Solo se lee y nunca sale del móvil.';
 
   @override
   String get hrStrapSearching => 'Buscando pulsómetros cerca…';
 
   @override
-  String get hrStrapNone => 'No se ha encontrado ninguno. Póntelo y vuelve a probar.';
+  String get hrStrapNone =>
+      'No se ha encontrado ninguno. Póntelo y vuelve a probar.';
 
   @override
   String get setMoveHint => 'Mantén pulsado su número para moverla';
@@ -10824,7 +11596,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeFixSheet => 'No se pueden hacer aquí';
 
   @override
-  String get placeFixHint => 'Cambia solo los que quieras. Nada cambia por su cuenta.';
+  String get placeFixHint =>
+      'Cambia solo los que quieras. Nada cambia por su cuenta.';
 
   @override
   String placeFixNeeds(String gear) {
@@ -10857,10 +11630,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planMuscles => 'Músculos de tu semana';
 
   @override
-  String get planMusclesHint => 'Lo que trabajas si haces todo tu plan de la semana';
+  String get planMusclesHint =>
+      'Lo que trabajas si haces todo tu plan de la semana';
 
   @override
-  String get planMusclesHintRotation => 'Lo que trabajas en una semana normal de tu rotación';
+  String get planMusclesHintRotation =>
+      'Lo que trabajas en una semana normal de tu rotación';
 
   @override
   String planMusclesMissing(String names) {
@@ -10940,7 +11715,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get addStepsWidget => 'Añadir widget de pasos';
 
   @override
-  String get widgetHintSteps => 'Huellas que se encienden al andar. Hazlo más grande y verás tu semana';
+  String get widgetHintSteps =>
+      'Huellas que se encienden al andar. Hazlo más grande y verás tu semana';
 
   @override
   String get stepsWidgetOff => 'Toca para activar';
@@ -10977,7 +11753,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pinByHand => 'Añádelo a mano';
 
   @override
-  String get pinIos => 'Mantén pulsada la pantalla de inicio, toca Editar y busca GymMane en los widgets';
+  String get pinIos =>
+      'Mantén pulsada la pantalla de inicio, toca Editar y busca GymMane en los widgets';
 
   @override
   String get notifSoundTones => 'Tonos';
@@ -10997,13 +11774,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nfcIosStep2 => 'Que se ejecute sola';
 
   @override
-  String get nfcIosStep2Body => 'Elige «Ejecutar inmediatamente» para que no te pregunte cada vez.';
+  String get nfcIosStep2Body =>
+      'Elige «Ejecutar inmediatamente» para que no te pregunte cada vez.';
 
   @override
   String get nfcIosStep3 => 'Añade la acción de GymMane';
 
   @override
-  String get nfcIosStep3Body => 'Busca GymMane y elige «Entreno de hoy» o «Pase del gimnasio».';
+  String get nfcIosStep3Body =>
+      'Busca GymMane y elige «Entreno de hoy» o «Pase del gimnasio».';
 
   @override
   String get nfcIosOpen => 'Abrir Atajos';
