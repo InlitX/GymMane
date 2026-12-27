@@ -123,15 +123,42 @@ class HomeScreen extends StatelessWidget {
             CardFlow(minColumn: 340, gap: 22, children: [
               for (var i = 0; i < risen.length; i++) wraps[i](risen[i]),
             ]),
+            if (fit.periodTrackingEnabled) ...[
+              const SizedBox(height: 18),
+              Rise(index: risen.length + 1, child: _periodShortcut(gc)),
+            ],
             if (fit.sessions.isNotEmpty) ...[
               const SizedBox(height: 30),
-              Rise(index: risen.length + 1, child: _lastWorkouts(gc)),
+              Rise(index: risen.length + (fit.periodTrackingEnabled ? 2 : 1), child: _lastWorkouts(gc)),
             ],
           ],
         ),
       ),
     );
   }
+
+  Widget _periodShortcut(GymColors gc) => GestureDetector(
+        key: const ValueKey('home-period-log'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => fit.pushRoute('period'),
+        child: SoftCard(
+          radius: 18,
+          child: Row(children: [
+            Icon(PhosphorIconsRegular.drop, size: 20, color: gc.accent),
+            const SizedBox(width: 12),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.periodLogTitle, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+              const SizedBox(height: 2),
+              Text(t.periodCalendarIntro, style: AppTheme.f(11.5, color: gc.textSecondary, height: 1.35)),
+              if (fit.takeItSlowerHint case final hint?) ...[
+                const SizedBox(height: 8),
+                Text(hint, style: AppTheme.f(11.5, color: gc.accent, height: 1.35)),
+              ],
+            ])),
+            Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
+          ]),
+        ),
+      );
 
   Widget _lastWorkouts(GymColors gc) {
     final last = [...fit.sessions]..sort((a, b) => b.day.compareTo(a.day));

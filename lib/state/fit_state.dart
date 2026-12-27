@@ -22,6 +22,7 @@ import '../models/day_clock.dart';
 import '../models/measure.dart';
 import '../models/note.dart';
 import '../models/nutrition.dart';
+import '../models/period.dart';
 import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/progression.dart';
@@ -44,6 +45,7 @@ import '../services/progress_reminder.dart';
 import '../services/plan_share.dart';
 import '../services/rest_alarm.dart';
 import '../services/supplement_reminder.dart';
+import '../services/tracking_reminder.dart';
 import '../services/train_reminder.dart';
 import '../services/voice_coach.dart';
 import '../services/workout_import.dart';
@@ -61,6 +63,7 @@ part 'measures_state.dart';
 part 'moments_state.dart';
 part 'notes_state.dart';
 part 'nutrition_state.dart';
+part 'period_state.dart';
 part 'places_state.dart';
 part 'recovery_state.dart';
 part 'report_state.dart';
@@ -73,7 +76,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, PeriodState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
   FitState() {
     setLoad = loadOf;
   }
@@ -215,6 +218,7 @@ class FitState extends FitCore
       loadNutrition((data['nutrition'] as Map?)?.cast<String, dynamic>());
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
+      loadPeriod((data['period'] as Map?)?.cast<String, dynamic>());
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       _restoreLiveSession(data);
@@ -224,6 +228,7 @@ class FitState extends FitCore
     _seedCalculatorsFromProfile();
     _loading = false;
     finishStaleRecovery();
+    syncPeriodReminder();
     refreshAwards(silent: true);
     pendingAwards.clear();
     if (gamification) pendingAwards.addAll(unseenAwards);
@@ -791,6 +796,7 @@ class FitState extends FitCore
         'recovery': recoveryJson(),
         if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
         'health': healthJson(),
+        'period': periodJson(),
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
         if (session != null && !session!.complete) ...{
           'live': session!.toJson(),
@@ -887,6 +893,8 @@ class FitState extends FitCore
     loadRecovery(null);
     recoveryLive = null;
     syncRecoveryNotice();
+    loadPeriod(null);
+    TrackingReminder.instance.cancelPeriod();
     loadHealth(null);
     circuits.clear();
     healthGranted = {};
@@ -1126,6 +1134,7 @@ class FitState extends FitCore
     loadNutrition((map['nutrition'] as Map?)?.cast<String, dynamic>(), restored: restoredFoods);
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
+    loadPeriod((map['period'] as Map?)?.cast<String, dynamic>());
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     _seedCalculatorsFromProfile();
@@ -1135,6 +1144,7 @@ class FitState extends FitCore
     syncPhotoReminder();
     syncMeasureReminder();
     syncRecoveryNotice();
+    syncPeriodReminder();
     _refreshWidgets();
     refreshAwards(silent: true);
     notifyListeners();
@@ -1729,6 +1739,8 @@ class FitState extends FitCore
         backFromNotes();
       case 'nutrition':
         backFromNutrition();
+      case 'period':
+        popRoute(fallback: 'preferences');
       case 'note-edit':
         closeNoteEditor();
       case 'train':

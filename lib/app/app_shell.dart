@@ -23,6 +23,7 @@ import '../screens/notes_screen.dart';
 import '../screens/nutrition_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/places_screen.dart';
+import '../screens/period_calendar_screen.dart';
 import '../screens/plan_import_sheet.dart';
 import '../screens/progress_screen.dart';
 import '../screens/recovery_screen.dart';
@@ -738,6 +739,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'about' => t.about,
         'health' => t.healthTitle,
         'nutrition' => t.nutrition,
+        'period' => t.periodLogTitle,
         'recovery' => t.recoveryTitle,
         'routes' => t.routesBeta,
         'routine-edit' => fit.activeRoutine?.name,
@@ -795,6 +797,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const WorkoutViewScreen();
       case 'nutrition':
         return NutritionScreen();
+      case 'period':
+        return const PeriodScreen();
       case 'recovery':
         return RecoveryScreen();
       case 'routes':
@@ -1677,7 +1681,7 @@ class _DesktopPage extends StatelessWidget {
 
   static const _sheets = {'history', 'awards'};
 
-  static const _flow = {'home', 'progress', 'settings', 'tools', 'nutrition', 'preferences', 'notes', 'routines', 'exercises', 'history', 'workout', 'awards', 'exercise-detail', 'recovery', 'routes'};
+  static const _flow = {'home', 'progress', 'settings', 'tools', 'nutrition', 'period', 'preferences', 'notes', 'routines', 'exercises', 'history', 'workout', 'awards', 'exercise-detail', 'recovery', 'routes'};
 
   @override
   Widget build(BuildContext context) {

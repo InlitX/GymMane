@@ -325,6 +325,29 @@ class SettingsScreen extends StatelessWidget {
               onTap: fit.toggleAi,
               child: _prefRow(gc, PhosphorIconsRegular.sparkle, t.aiSetting, TinySwitch(on: fit.aiOn)),
             ),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled),
+              child: _prefRow(
+                gc,
+                PhosphorIconsRegular.drop,
+                t.periodTracking,
+                TinySwitch(on: fit.periodTrackingEnabled),
+                hint: t.periodTrackingHint,
+              ),
+            ),
+            if (fit.periodTrackingEnabled)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => fit.pushRoute('period'),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.calendarBlank,
+                  t.periodLogTitle,
+                  Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                  hint: t.periodCalendarIntro,
+                ),
+              ),
           ]),
           const SizedBox(height: 22),
           const LookShowcase(),

@@ -19,6 +19,7 @@ import android.health.connect.datatypes.ActiveCaloriesBurnedRecord
 import android.health.connect.datatypes.AggregationType
 import android.health.connect.datatypes.BloodPressureRecord
 import android.health.connect.datatypes.BodyTemperatureRecord
+import android.health.connect.datatypes.CervicalMucusRecord
 import android.health.connect.datatypes.DistanceRecord
 import android.health.connect.datatypes.ElevationGainedRecord
 import android.health.connect.datatypes.ExerciseRoute
@@ -31,6 +32,8 @@ import android.health.connect.datatypes.HeartRateRecord
 import android.health.connect.datatypes.HeartRateVariabilityRmssdRecord
 import android.health.connect.datatypes.MealType
 import android.health.connect.datatypes.Metadata
+import android.health.connect.datatypes.MenstruationFlowRecord
+import android.health.connect.datatypes.MenstruationPeriodRecord
 import android.health.connect.datatypes.NutritionRecord
 import android.health.connect.datatypes.OxygenSaturationRecord
 import android.health.connect.datatypes.Record
@@ -83,6 +86,10 @@ object HealthBridge {
         "weight" to "android.permission.health.READ_WEIGHT",
         "writeWorkouts" to "android.permission.health.WRITE_EXERCISE",
         "writeNutrition" to "android.permission.health.WRITE_NUTRITION",
+        "menstruation" to "android.permission.health.READ_MENSTRUATION",
+        "writeMenstruation" to "android.permission.health.WRITE_MENSTRUATION",
+        "cervicalMucus" to "android.permission.health.READ_CERVICAL_MUCUS",
+        "writeCervicalMucus" to "android.permission.health.WRITE_CERVICAL_MUCUS",
         "steps" to "android.permission.health.READ_STEPS",
     )
 
@@ -235,6 +242,33 @@ object HealthBridge {
                     call.argument<String>("metric").orEmpty(),
                     call.argument<Number>("from")?.toLong() ?: 0L,
                     call.argument<Number>("to")?.toLong() ?: 0L,
+                    result,
+                )
+                "readPeriods" -> readPeriods(
+                    activity,
+                    call.argument<Number>("from")?.toLong() ?: 0L,
+                    call.argument<Number>("to")?.toLong() ?: 0L,
+                    result,
+                )
+                "readPeriodDetails" -> readPeriodDetails(
+                    activity,
+                    call.argument<Number>("from")?.toLong() ?: 0L,
+                    call.argument<Number>("to")?.toLong() ?: 0L,
+                    result,
+                )
+                "writePeriod" -> writePeriod(
+                    activity,
+                    call.argument<String>("id").orEmpty(),
+                    call.argument<Number>("start")?.toLong() ?: 0L,
+                    call.argument<Number>("end")?.toLong() ?: 0L,
+                    result,
+                )
+                "writePeriodDetail" -> writePeriodDetail(
+                    activity,
+                    call.argument<String>("id").orEmpty(),
+                    call.argument<Number>("date")?.toLong() ?: 0L,
+                    call.argument<String>("kind").orEmpty(),
+                    call.argument<String>("value").orEmpty(),
                     result,
                 )
                 "writeWorkout" -> writeWorkout(
@@ -401,6 +435,268 @@ object HealthBridge {
         val manager = activity.getSystemService(HealthConnectManager::class.java) ?: return null
         val granted = activity.checkSelfPermission(metrics.getValue(key)) == PackageManager.PERMISSION_GRANTED
         return if (granted) manager else null
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun readPeriods(activity: Activity, from: Long, to: Long, result: MethodChannel.Result) {
+        val manager = activity.getSystemService(HealthConnectManager::class.java)
+        if (manager == null || to <= from ||
+            activity.checkSelfPermission(metrics.getValue("menstruation")) != PackageManager.PERMISSION_GRANTED
+        ) return result.success(null)
+        val filter = TimeInstantRangeFilter.Builder()
+            .setStartTime(Instant.ofEpochMilli(from))
+            .setEndTime(Instant.ofEpochMilli(to))
+            .build()
+        val rows = mutableListOf<Map<String, Any>>()
+        fun page(token: Long?) {
+            val builder = ReadRecordsRequestUsingFilters.Builder(MenstruationPeriodRecord::class.java)
+                .setTimeRangeFilter(filter)
+                .setPageSize(1000)
+            if (token != null) builder.setPageToken(token)
+            try {
+                manager.readRecords(
+                    builder.build(),
+                    activity.mainExecutor,
+                    object : OutcomeReceiver<ReadRecordsResponse<MenstruationPeriodRecord>, HealthConnectException> {
+                        override fun onResult(response: ReadRecordsResponse<MenstruationPeriodRecord>) {
+                            response.records
+                                .filter { it.metadata.dataOrigin.packageName != activity.packageName }
+                                .forEach { record ->
+                                    rows.add(
+                                        mapOf(
+                                            "id" to record.metadata.id,
+                                            "start" to record.startTime.toEpochMilli(),
+                                            "end" to record.endTime.toEpochMilli(),
+                                        ),
+                                    )
+                                }
+                            val next = response.nextPageToken
+                            if (next != -1L && rows.size < MAX_ROWS) page(next) else result.success(rows)
+                        }
+
+                        override fun onError(error: HealthConnectException) {
+                            result.success(if (rows.isEmpty()) null else rows)
+                        }
+                    },
+                )
+            } catch (e: Exception) {
+                result.success(if (rows.isEmpty()) null else rows)
+            }
+        }
+        page(null)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun readPeriodDetails(activity: Activity, from: Long, to: Long, result: MethodChannel.Result) {
+        val manager = activity.getSystemService(HealthConnectManager::class.java)
+        if (manager == null || to <= from) return result.success(null)
+        val canReadFlow = activity.checkSelfPermission(metrics.getValue("menstruation")) == PackageManager.PERMISSION_GRANTED
+        val canReadMucus = activity.checkSelfPermission(metrics.getValue("cervicalMucus")) == PackageManager.PERMISSION_GRANTED
+        if (!canReadFlow && !canReadMucus) return result.success(emptyList<Map<String, Any>>())
+        val filter = TimeInstantRangeFilter.Builder()
+            .setStartTime(Instant.ofEpochMilli(from))
+            .setEndTime(Instant.ofEpochMilli(to))
+            .build()
+        val rows = mutableListOf<Map<String, Any>>()
+
+        fun readMucus() {
+            if (!canReadMucus) return result.success(rows)
+            fun page(token: Long?) {
+                val builder = ReadRecordsRequestUsingFilters.Builder(CervicalMucusRecord::class.java)
+                    .setTimeRangeFilter(filter)
+                    .setPageSize(1000)
+                if (token != null) builder.setPageToken(token)
+                try {
+                    manager.readRecords(
+                        builder.build(),
+                        activity.mainExecutor,
+                        object : OutcomeReceiver<ReadRecordsResponse<CervicalMucusRecord>, HealthConnectException> {
+                            override fun onResult(response: ReadRecordsResponse<CervicalMucusRecord>) {
+                                response.records
+                                    .filter { it.metadata.dataOrigin.packageName != activity.packageName }
+                                    .forEach { record ->
+                                        val appearance = when (record.appearance) {
+                                            CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_DRY -> "dry"
+                                            CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_STICKY -> "sticky"
+                                            CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_CREAMY -> "creamy"
+                                            CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_WATERY -> "watery"
+                                            CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_EGG_WHITE -> "eggWhite"
+                                            else -> "unknown"
+                                        }
+                                        if (appearance != "unknown") {
+                                            rows.add(
+                                                mapOf(
+                                                    "id" to record.metadata.id,
+                                                    "date" to record.time.toEpochMilli(),
+                                                    "kind" to "cervicalMucus",
+                                                    "value" to appearance,
+                                                ),
+                                            )
+                                        }
+                                    }
+                                val next = response.nextPageToken
+                                if (next != -1L && rows.size < MAX_ROWS) page(next) else result.success(rows)
+                            }
+
+                            override fun onError(error: HealthConnectException) {
+                                result.success(if (rows.isEmpty()) null else rows)
+                            }
+                        },
+                    )
+                } catch (e: Exception) {
+                    result.success(if (rows.isEmpty()) null else rows)
+                }
+            }
+            page(null)
+        }
+
+        fun readFlow() {
+            if (!canReadFlow) return readMucus()
+            fun page(token: Long?) {
+                val builder = ReadRecordsRequestUsingFilters.Builder(MenstruationFlowRecord::class.java)
+                    .setTimeRangeFilter(filter)
+                    .setPageSize(1000)
+                if (token != null) builder.setPageToken(token)
+                try {
+                    manager.readRecords(
+                        builder.build(),
+                        activity.mainExecutor,
+                        object : OutcomeReceiver<ReadRecordsResponse<MenstruationFlowRecord>, HealthConnectException> {
+                            override fun onResult(response: ReadRecordsResponse<MenstruationFlowRecord>) {
+                                response.records
+                                    .filter { it.metadata.dataOrigin.packageName != activity.packageName }
+                                    .forEach { record ->
+                                        val flow = when (record.flow) {
+                                            MenstruationFlowRecord.MenstruationFlowType.FLOW_LIGHT -> "light"
+                                            MenstruationFlowRecord.MenstruationFlowType.FLOW_MEDIUM -> "medium"
+                                            MenstruationFlowRecord.MenstruationFlowType.FLOW_HEAVY -> "heavy"
+                                            else -> "unknown"
+                                        }
+                                        if (flow != "unknown") {
+                                            rows.add(
+                                                mapOf(
+                                                    "id" to record.metadata.id,
+                                                    "date" to record.time.toEpochMilli(),
+                                                    "kind" to "flow",
+                                                    "value" to flow,
+                                                ),
+                                            )
+                                        }
+                                    }
+                                val next = response.nextPageToken
+                                if (next != -1L && rows.size < MAX_ROWS) page(next) else readMucus()
+                            }
+
+                            override fun onError(error: HealthConnectException) = readMucus()
+                        },
+                    )
+                } catch (e: Exception) {
+                    readMucus()
+                }
+            }
+            page(null)
+        }
+
+        readFlow()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun writePeriod(activity: Activity, id: String, start: Long, end: Long, result: MethodChannel.Result) {
+        val manager = activity.getSystemService(HealthConnectManager::class.java)
+        if (manager == null || id.isEmpty() || end <= start ||
+            activity.checkSelfPermission(metrics.getValue("writeMenstruation")) != PackageManager.PERMISSION_GRANTED
+        ) return result.success(false)
+        try {
+            val metadata = Metadata.Builder()
+                .setClientRecordId(id)
+                .setClientRecordVersion(System.currentTimeMillis())
+                .setRecordingMethod(Metadata.RECORDING_METHOD_MANUAL_ENTRY)
+                .build()
+            val startInstant = Instant.ofEpochMilli(start)
+            val endInstant = Instant.ofEpochMilli(end)
+            val zone = ZoneId.systemDefault()
+            val record = MenstruationPeriodRecord.Builder(metadata, startInstant, endInstant)
+                .setStartZoneOffset(zone.rules.getOffset(startInstant))
+                .setEndZoneOffset(zone.rules.getOffset(endInstant))
+                .build()
+            manager.insertRecords(
+                listOf(record),
+                activity.mainExecutor,
+                object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
+                    override fun onResult(response: InsertRecordsResponse) = result.success(true)
+
+                    override fun onError(error: HealthConnectException) = result.success(false)
+                },
+            )
+        } catch (e: Exception) {
+            result.success(false)
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun writePeriodDetail(
+        activity: Activity,
+        id: String,
+        date: Long,
+        kind: String,
+        value: String,
+        result: MethodChannel.Result,
+    ) {
+        val manager = activity.getSystemService(HealthConnectManager::class.java)
+        val permission = when (kind) {
+            "flow" -> metrics.getValue("writeMenstruation")
+            "cervicalMucus" -> metrics.getValue("writeCervicalMucus")
+            else -> return result.success(false)
+        }
+        if (manager == null || id.isEmpty() ||
+            activity.checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED
+        ) return result.success(false)
+        try {
+            val metadata = Metadata.Builder()
+                .setClientRecordId(id)
+                .setClientRecordVersion(System.currentTimeMillis())
+                .setRecordingMethod(Metadata.RECORDING_METHOD_MANUAL_ENTRY)
+                .build()
+            val instant = Instant.ofEpochMilli(date)
+            val record: Record = when (kind) {
+                "flow" -> {
+                    val flow = when (value) {
+                        "light" -> MenstruationFlowRecord.MenstruationFlowType.FLOW_LIGHT
+                        "medium" -> MenstruationFlowRecord.MenstruationFlowType.FLOW_MEDIUM
+                        "heavy" -> MenstruationFlowRecord.MenstruationFlowType.FLOW_HEAVY
+                        else -> return result.success(false)
+                    }
+                    MenstruationFlowRecord.Builder(metadata, instant, flow).build()
+                }
+                else -> {
+                    val appearance = when (value) {
+                        "dry" -> CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_DRY
+                        "sticky" -> CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_STICKY
+                        "creamy" -> CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_CREAMY
+                        "watery" -> CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_WATERY
+                        "eggWhite" -> CervicalMucusRecord.CervicalMucusAppearance.APPEARANCE_EGG_WHITE
+                        else -> return result.success(false)
+                    }
+                    CervicalMucusRecord.Builder(
+                        metadata,
+                        instant,
+                        CervicalMucusRecord.CervicalMucusSensation.SENSATION_UNKNOWN,
+                        appearance,
+                    ).build()
+                }
+            }
+            manager.insertRecords(
+                listOf(record),
+                activity.mainExecutor,
+                object : OutcomeReceiver<InsertRecordsResponse, HealthConnectException> {
+                    override fun onResult(response: InsertRecordsResponse) = result.success(true)
+
+                    override fun onError(error: HealthConnectException) = result.success(false)
+                },
+            )
+        } catch (e: Exception) {
+            result.success(false)
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
