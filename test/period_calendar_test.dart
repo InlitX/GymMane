@@ -38,21 +38,34 @@ void main() {
     expect(find.byWidgetPredicate((widget) => widget is DropdownButton), findsNothing);
     expect(find.byType(FilterChip), findsNothing);
     expect(find.byKey(const ValueKey('period-flow-choice-0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-pain-ruler')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-more-details')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-clots-choice-0')), findsNothing);
+    final saveButton = find.byKey(const ValueKey('period-save-day'));
+    expect(tester.getRect(saveButton).top, greaterThanOrEqualTo(0));
+    expect(
+      tester.getRect(saveButton).bottom,
+      lessThanOrEqualTo(tester.view.physicalSize.height),
+    );
+
+    await tester.tap(find.byKey(const ValueKey('period-more-details')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('period-clots-choice-0')), findsOneWidget);
-    expect(find.byKey(const ValueKey('period-pain-choice-11')), findsOneWidget);
     expect(find.byKey(const ValueKey('period-mucus-choice-0')), findsOneWidget);
     expect(find.byKey(const ValueKey('period-product-choice-0')), findsOneWidget);
 
     final flowChoice = find.byKey(const ValueKey('period-flow-choice-3'));
     await tester.tap(flowChoice);
     await tester.tap(find.byKey(const ValueKey('period-clots-choice-2')));
-    final painChoice = find.byKey(const ValueKey('period-pain-choice-6'));
-    await tester.tap(painChoice);
+    await tester.drag(
+      find.byKey(const ValueKey('period-pain-ruler')),
+      const Offset(-75, 0),
+    );
+    await tester.pumpAndSettle();
     final crampsChoice = find.byKey(const ValueKey('period-symptom-cramps'));
     await tester.tap(crampsChoice);
     await tester.tap(find.byKey(const ValueKey('period-mucus-choice-3')));
     await tester.tap(find.byKey(const ValueKey('period-product-choice-3')));
-    final saveButton = find.byKey(const ValueKey('period-save-day'));
     await tester.tap(saveButton);
     await tester.pump(const Duration(milliseconds: 500));
 

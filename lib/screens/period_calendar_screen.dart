@@ -7,6 +7,8 @@ import '../services/health_metrics.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/glass.dart';
+import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
 
 class PeriodScreen extends StatefulWidget {
@@ -156,13 +158,10 @@ class _PeriodScreenState extends State<PeriodScreen> {
 
   Future<void> _openDayLogEditor() async {
     final gc = context.gc;
-    await showModalBottomSheet<void>(
+    await showAppSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: gc.bgRaised,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
+      backgroundColor: Colors.transparent,
       builder: (sheetContext) => StatefulBuilder(
         builder: (sheetContext, setSheetState) {
           _dayEditorSetState = setSheetState;
@@ -170,54 +169,61 @@ class _PeriodScreenState extends State<PeriodScreen> {
               .periodDayLogsFor(_selectedDate)
               .where((entry) => entry.source == PeriodDayLogSource.healthConnect)
               .toList();
-          return SafeArea(
-            child: SizedBox(
-              height: MediaQuery.sizeOf(sheetContext).height * 0.92,
-              child: Column(
+          final local = fit.localPeriodDayLog(_selectedDate);
+          return AppSheet(
+            maxHeight: .92,
+            bottom: 12,
+            scroll: false,
+            children: [
+              Row(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            MaterialLocalizations.of(sheetContext)
-                                .formatFullDate(_selectedDate),
-                            style: AppTheme.f(
-                              15,
-                              weight: FontWeight.w700,
-                              color: gc.text,
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          key: const ValueKey('period-close-day-log'),
-                          onPressed: () => Navigator.of(sheetContext).pop(),
-                          icon: const Icon(PhosphorIconsRegular.x),
-                          tooltip: MaterialLocalizations.of(sheetContext)
-                              .closeButtonTooltip,
-                        ),
-                      ],
+                  Expanded(
+                    child: Text(
+                      MaterialLocalizations.of(sheetContext)
+                          .formatFullDate(_selectedDate),
+                      style: AppTheme.f(
+                        17,
+                        weight: FontWeight.w700,
+                        color: gc.text,
+                      ),
                     ),
                   ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: EdgeInsets.fromLTRB(
-                        20,
-                        0,
-                        20,
-                        MediaQuery.viewInsetsOf(sheetContext).bottom + 24,
-                      ),
-                      child: _dayEditor(
-                        gc,
-                        fit.localPeriodDayLog(_selectedDate),
-                        imported,
-                      ),
-                    ),
+                  IconButton(
+                    key: const ValueKey('period-close-day-log'),
+                    onPressed: () => Navigator.of(sheetContext).pop(),
+                    icon: const Icon(PhosphorIconsRegular.x),
+                    tooltip: MaterialLocalizations.of(sheetContext)
+                        .closeButtonTooltip,
                   ),
                 ],
               ),
-            ),
+              const SizedBox(height: 8),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.viewInsetsOf(sheetContext).bottom + 12,
+                  ),
+                  child: _dayEditor(gc, imported),
+                ),
+              ),
+              const SizedBox(height: 10),
+              PrimaryButton(
+                key: const ValueKey('period-save-day'),
+                label: t.save,
+                onTap: _saveDay,
+              ),
+              if (local != null) ...[
+                const SizedBox(height: 2),
+                Center(
+                  child: TextButton.icon(
+                    key: const ValueKey('period-delete-day'),
+                    onPressed: _deleteDayLog,
+                    icon: const Icon(PhosphorIconsRegular.trash, size: 17),
+                    label: Text(t.deleteEntry),
+                  ),
+                ),
+              ],
+            ],
           );
         },
       ),
@@ -941,16 +947,10 @@ class _PeriodScreenState extends State<PeriodScreen> {
 
   Widget _dayEditor(
     GymColors gc,
-    PeriodDayLog? local,
     List<PeriodDayLog> imported,
   ) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text(
-        t.periodDailyDetailsTitle,
-        style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text),
-      ),
-      const SizedBox(height: 8),
       if (imported.isNotEmpty) ...[
         SoftCard(
           radius: 16,
@@ -1010,144 +1010,195 @@ class _PeriodScreenState extends State<PeriodScreen> {
               ],
               onChanged: (value) => _setDayEditorState(() => _flow = value),
             ),
-            const SizedBox(height: 12),
-            _choiceField<PeriodClotLevel>(
-              id: 'clots',
-              label: t.periodClots,
-              value: _clotLevel,
-              options: [
-                (PeriodClotLevel.none, t.periodClotsNone),
-                (PeriodClotLevel.small, t.periodClotsSmall),
-                (PeriodClotLevel.medium, t.periodClotsMedium),
-                (PeriodClotLevel.large, t.periodClotsLarge),
-              ],
-              onChanged: (value) =>
-                  _setDayEditorState(() => _clotLevel = value),
-            ),
-            const SizedBox(height: 12),
-            _choiceField<int>(
-              id: 'pain',
-              label: t.periodPainLevel,
-              value: _painLevel,
-              options: [
-                for (var value = 0; value <= 10; value++)
-                  (value, value == 0 ? '$value · ${t.periodNone}' : '$value'),
-              ],
-              onChanged: (value) => _setDayEditorState(() => _painLevel = value),
-            ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
+            _painField(gc),
+            const SizedBox(height: 18),
             _symptomChoices(gc),
-            const SizedBox(height: 16),
-            _choiceField<PeriodCervicalMucus>(
-              id: 'mucus',
-              label: t.periodCervicalMucus,
-              value: _cervicalMucus,
-              options: [
-                (PeriodCervicalMucus.dry, t.periodMucusDry),
-                (PeriodCervicalMucus.sticky, t.periodMucusSticky),
-                (PeriodCervicalMucus.creamy, t.periodMucusCreamy),
-                (PeriodCervicalMucus.watery, t.periodMucusWatery),
-                (PeriodCervicalMucus.eggWhite, t.periodMucusEggWhite),
-              ],
-              onChanged: (value) =>
-                  _setDayEditorState(() => _cervicalMucus = value),
-            ),
-            const SizedBox(height: 12),
-            _choiceField<PeriodProduct>(
-              id: 'product',
-              label: t.periodProduct,
-              value: _product,
-              options: [
-                (PeriodProduct.pad, t.periodProductPad),
-                (PeriodProduct.tampon, t.periodProductTampon),
-                (PeriodProduct.cup, t.periodProductCup),
-                (PeriodProduct.disc, t.periodProductDisc),
-                (PeriodProduct.other, t.periodProductOther),
-              ],
-              onChanged: (value) => _setDayEditorState(() => _product = value),
-            ),
-            if (_product != null) ...[
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                children: [
-                  OutlinedButton.icon(
-                    key: const ValueKey('period-product-check'),
-                    onPressed: () =>
-                        _addProductEvent(PeriodProductAction.checked),
-                    icon: const Icon(PhosphorIconsRegular.eye),
-                    label: Text(t.periodCheckProduct),
-                  ),
-                  OutlinedButton.icon(
-                    key: const ValueKey('period-product-change'),
-                    onPressed: () =>
-                        _addProductEvent(PeriodProductAction.changed),
-                    icon: const Icon(PhosphorIconsRegular.arrowsClockwise),
-                    label: Text(t.periodChangeProduct),
-                  ),
-                ],
-              ),
-              for (final event in _productEvents)
-                ListTile(
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    '${event.action == PeriodProductAction.checked ? t.periodProductChecked : t.periodProductChanged} · ${_productLabel(event.product)}',
-                    style: AppTheme.f(12, color: gc.text),
-                  ),
-                  subtitle: Text(
-                    MaterialLocalizations.of(context)
-                        .formatTimeOfDay(TimeOfDay.fromDateTime(event.at)),
-                    style: AppTheme.f(11, color: gc.textSecondary),
-                  ),
-                  trailing: IconButton(
-                    tooltip: t.deleteEntry,
-                    onPressed: () => _setDayEditorState(
-                      () => _productEvents.removeWhere(
-                        (item) => item.id == event.id,
-                      ),
-                    ),
-                    icon: Icon(
-                      PhosphorIconsRegular.x,
-                      size: 16,
-                      color: gc.textSecondary,
-                    ),
-                  ),
-                ),
-            ],
-            const SizedBox(height: 12),
-            TextField(
-              controller: _notesController,
-              minLines: 2,
-              maxLines: 5,
-              decoration: InputDecoration(
-                labelText: t.periodPrivateNotes,
-                hintText: t.periodOptional,
-                filled: true,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              t.periodHealthConnectHint,
-              style: AppTheme.f(11, color: gc.textTertiary, height: 1.4),
-            ),
-            const SizedBox(height: 14),
-            PrimaryButton(
-              key: const ValueKey('period-save-day'),
-              label: t.save,
-              onTap: _saveDay,
-            ),
-            if (local != null) ...[
-              const SizedBox(height: 6),
-              TextButton.icon(
-                key: const ValueKey('period-delete-day'),
-                onPressed: _deleteDayLog,
-                icon: const Icon(PhosphorIconsRegular.trash),
-                label: Text(t.deleteEntry),
-              ),
-            ],
           ],
         ),
+      ),
+      const SizedBox(height: 10),
+      SoftCard(
+        radius: 18,
+        padding: EdgeInsets.zero,
+        child: Material(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(18),
+          clipBehavior: Clip.antiAlias,
+          child: Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              key: const ValueKey('period-more-details'),
+              initiallyExpanded: _clotLevel != null ||
+                  _cervicalMucus != null ||
+                  _product != null ||
+                  _productEvents.isNotEmpty ||
+                  _notesController.text.isNotEmpty,
+              maintainState: true,
+              tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              title: Text(
+                t.periodOptional,
+                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
+              ),
+              subtitle: Text(
+                t.periodDailyDetailsTitle,
+                style: AppTheme.f(11.5, color: gc.textSecondary),
+              ),
+              children: [_optionalDayFields(gc)],
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  Widget _painField(GymColors gc) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              t.periodPainLevel,
+              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
+            ),
+          ),
+          Text(
+            _painLevel == null ? t.periodNotRecorded : '$_painLevel/10',
+            style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary),
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      RulerPicker(
+        key: const ValueKey('period-pain-ruler'),
+        value: (_painLevel ?? 0).toDouble(),
+        min: 0,
+        max: 10,
+        step: 1,
+        majorEvery: 2,
+        label: (value) => value.round().toString(),
+        height: 72,
+        onChanged: (value) =>
+            _setDayEditorState(() => _painLevel = value.round()),
+      ),
+      Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: TextButton(
+          key: const ValueKey('period-pain-not-recorded'),
+          onPressed: () => _setDayEditorState(() => _painLevel = null),
+          child: Text(t.periodNotRecorded),
+        ),
+      ),
+    ],
+  );
+
+  Widget _optionalDayFields(GymColors gc) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _choiceField<PeriodClotLevel>(
+        id: 'clots',
+        label: t.periodClots,
+        value: _clotLevel,
+        options: [
+          (PeriodClotLevel.none, t.periodClotsNone),
+          (PeriodClotLevel.small, t.periodClotsSmall),
+          (PeriodClotLevel.medium, t.periodClotsMedium),
+          (PeriodClotLevel.large, t.periodClotsLarge),
+        ],
+        onChanged: (value) => _setDayEditorState(() => _clotLevel = value),
+      ),
+      const SizedBox(height: 16),
+      _choiceField<PeriodCervicalMucus>(
+        id: 'mucus',
+        label: t.periodCervicalMucus,
+        value: _cervicalMucus,
+        options: [
+          (PeriodCervicalMucus.dry, t.periodMucusDry),
+          (PeriodCervicalMucus.sticky, t.periodMucusSticky),
+          (PeriodCervicalMucus.creamy, t.periodMucusCreamy),
+          (PeriodCervicalMucus.watery, t.periodMucusWatery),
+          (PeriodCervicalMucus.eggWhite, t.periodMucusEggWhite),
+        ],
+        onChanged: (value) =>
+            _setDayEditorState(() => _cervicalMucus = value),
+      ),
+      const SizedBox(height: 16),
+      _choiceField<PeriodProduct>(
+        id: 'product',
+        label: t.periodProduct,
+        value: _product,
+        options: [
+          (PeriodProduct.pad, t.periodProductPad),
+          (PeriodProduct.tampon, t.periodProductTampon),
+          (PeriodProduct.cup, t.periodProductCup),
+          (PeriodProduct.disc, t.periodProductDisc),
+          (PeriodProduct.other, t.periodProductOther),
+        ],
+        onChanged: (value) => _setDayEditorState(() => _product = value),
+      ),
+      if (_product != null) ...[
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              key: const ValueKey('period-product-check'),
+              onPressed: () => _addProductEvent(PeriodProductAction.checked),
+              icon: const Icon(PhosphorIconsRegular.eye),
+              label: Text(t.periodCheckProduct),
+            ),
+            OutlinedButton.icon(
+              key: const ValueKey('period-product-change'),
+              onPressed: () => _addProductEvent(PeriodProductAction.changed),
+              icon: const Icon(PhosphorIconsRegular.arrowsClockwise),
+              label: Text(t.periodChangeProduct),
+            ),
+          ],
+        ),
+        for (final event in _productEvents)
+          ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              '${event.action == PeriodProductAction.checked ? t.periodProductChecked : t.periodProductChanged} · ${_productLabel(event.product)}',
+              style: AppTheme.f(12, color: gc.text),
+            ),
+            subtitle: Text(
+              MaterialLocalizations.of(context)
+                  .formatTimeOfDay(TimeOfDay.fromDateTime(event.at)),
+              style: AppTheme.f(11, color: gc.textSecondary),
+            ),
+            trailing: IconButton(
+              tooltip: t.deleteEntry,
+              onPressed: () => _setDayEditorState(
+                () => _productEvents.removeWhere((item) => item.id == event.id),
+              ),
+              icon: Icon(
+                PhosphorIconsRegular.x,
+                size: 16,
+                color: gc.textSecondary,
+              ),
+            ),
+          ),
+      ],
+      const SizedBox(height: 16),
+      TextField(
+        controller: _notesController,
+        minLines: 2,
+        maxLines: 5,
+        decoration: InputDecoration(
+          labelText: t.periodPrivateNotes,
+          hintText: t.periodOptional,
+          filled: true,
+        ),
+      ),
+      const SizedBox(height: 10),
+      Text(
+        t.periodHealthConnectHint,
+        style: AppTheme.f(11, color: gc.textTertiary, height: 1.4),
       ),
     ],
   );
