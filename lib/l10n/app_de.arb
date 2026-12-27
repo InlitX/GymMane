@@ -1,5 +1,8 @@
 {
   "@@locale": "de",
+  "periodTrackingHint": "Zyklusaufzeichnungen sind freiwillig; ohne Aktivierung bleibt die Funktion im Hintergrund.",
+  "periodHealthPermissionDenied": "Die Health-Connect-Berechtigung wurde nicht erteilt.",
+  "periodSlowDownHint": "Wenn es dir guttut, wähle ein leichteres Training.",
   "languageName": "Deutsch",
   "vsLastMonthLabel": "{pct}% gegenüber dem letzten Monat",
   "levelStreakLabel": "Level {level} · {streak}",

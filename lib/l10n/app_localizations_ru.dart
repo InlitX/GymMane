@@ -11333,7 +11333,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get periodTrackingHint =>
-      'Opt in to cycle logging; otherwise it stays out of your way.';
+      'Запись цикла необязательна; без включения функция не будет мешать.';
+
+  @override
+  String get periodSlowDownHint =>
+      'Если нужно, выберите более лёгкую тренировку.';
 
   @override
   String get periodLogTitle => 'Записи о менструациях';
@@ -11623,7 +11627,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get periodHealthPermissionDenied =>
-      'Health Connect permission was not granted.';
+      'Разрешение Health Connect не предоставлено.';
 
   @override
   String get healthPeriodSources => 'Записи Jesselicious · Health Connect';

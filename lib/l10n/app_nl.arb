@@ -1,5 +1,8 @@
 {
   "@@locale": "nl",
+  "periodSlowDownHint": "Kies gerust voor een lichtere training als dat beter voelt.",
+  "periodTrackingHint": "Cyclusregistratie is optioneel; zonder activering blijft de functie op de achtergrond.",
+  "periodHealthPermissionDenied": "De toestemming voor Health Connect is niet verleend.",
   "languageName": "Nederlands",
   "vsLastMonthLabel": "{pct}% t.o.v. vorige maand",
   "levelStreakLabel": "Niveau {level} · {streak}",

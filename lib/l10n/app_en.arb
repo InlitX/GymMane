@@ -3742,6 +3742,7 @@
   "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}},
   "periodTracking": "Period tracking",
   "periodTrackingHint": "Opt in to cycle logging; otherwise it stays out of your way.",
+  "periodSlowDownHint": "Consider an easier session if you need it.",
   "periodLogTitle": "Period log",
   "periodEstimateDisclaimer": "Calendar estimates only. They are not contraception or medical advice.",
   "periodCalendarIntro": "Choose a day to log your period and optional daily details.",

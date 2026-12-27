@@ -1,5 +1,6 @@
 {
   "@@locale": "ar",
+  "periodSlowDownHint": "يمكنك اختيار تمرين أخف إذا احتجت لذلك.",
   "languageName": "العربية",
   "vsLastMonthLabel": "{pct}% مقارنة بالشهر الماضي",
   "levelStreakLabel": "المستوى {level} · {streak}",
@@ -2831,6 +2832,8 @@
   "periodSymptomInsomnia": "صعوبة النوم",
   "periodSymptomDizziness": "دوخة",
   "periodTracking": "تتبع الدورة الشهرية",
+  "periodTrackingHint": "التسجيل اختياري؛ سيبقى خارج طريقك ما لم تفعّله.",
+  "periodHealthPermissionDenied": "لم يتم منح إذن Health Connect.",
   "periodLogTitle": "سجل الدورة الشهرية",
   "periodEstimateDisclaimer": "هذه تقديرات تقويمية فقط، وليست وسيلة لمنع الحمل أو نصيحة طبية.",
   "periodMarkOngoing": "تحديد الدورة على أنها مستمرة",

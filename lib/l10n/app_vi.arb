@@ -1,5 +1,6 @@
 {
   "@@locale": "vi",
+  "periodSlowDownHint": "Nếu cần, hãy cân nhắc một buổi tập nhẹ nhàng hơn.",
   "languageName": "Tiếng Việt",
   "vsLastMonthLabel": "{pct}% so với tháng trước",
   "levelStreakLabel": "Cấp {level} · {streak}",
@@ -2705,6 +2706,8 @@
   "periodSymptomInsomnia": "Khó ngủ",
   "periodSymptomDizziness": "Chóng mặt",
   "periodTracking": "Theo dõi chu kỳ kinh nguyệt",
+  "periodTrackingHint": "Bật ghi chép chu kỳ nếu bạn muốn; nếu không, tính năng sẽ không làm phiền bạn.",
+  "periodHealthPermissionDenied": "Chưa được cấp quyền Health Connect.",
   "periodLogTitle": "Nhật ký kinh nguyệt",
   "periodEstimateDisclaimer": "Đây chỉ là ước tính theo lịch, không phải biện pháp tránh thai hay lời khuyên y tế.",
   "periodMarkOngoing": "Đánh dấu là kỳ kinh hiện tại",

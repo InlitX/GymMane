@@ -1,5 +1,8 @@
 {
   "@@locale": "it",
+  "periodSlowDownHint": "Se ne senti il bisogno, valuta una sessione più leggera.",
+  "periodTrackingHint": "La registrazione del ciclo è facoltativa; se non la attivi, non ti disturberà.",
+  "periodHealthPermissionDenied": "Permesso Health Connect non concesso.",
   "languageName": "Italiano",
   "vsLastMonthLabel": "{pct}% rispetto al mese scorso",
   "levelStreakLabel": "Livello {level} · {streak}",

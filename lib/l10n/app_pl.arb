@@ -1,5 +1,8 @@
 {
   "@@locale": "pl",
+  "periodSlowDownHint": "Jeśli tego potrzebujesz, rozważ lżejszy trening.",
+  "periodTrackingHint": "Zapisywanie cyklu jest opcjonalne; bez aktywacji funkcja pozostaje w tle.",
+  "periodHealthPermissionDenied": "Nie przyznano uprawnienia Health Connect.",
   "languageName": "Polski",
   "vsLastMonthLabel": "{pct}% vs poprzedni miesiąc",
   "levelStreakLabel": "Poziom {level} · {streak}",

@@ -1,5 +1,8 @@
 {
   "@@locale": "uk",
+  "periodSlowDownHint": "За потреби обери легше тренування.",
+  "periodTrackingHint": "Запис циклу необов’язковий; без активації функція не заважатиме.",
+  "periodHealthPermissionDenied": "Дозвіл Health Connect не надано.",
   "languageName": "Українська",
   "vsLastMonthLabel": "{pct}% до минулого місяця",
   "levelStreakLabel": "Рівень {level} · {streak}",

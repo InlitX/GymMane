@@ -1,5 +1,8 @@
 {
   "@@locale": "tr",
+  "periodSlowDownHint": "İhtiyaç duyarsan daha hafif bir antrenman yapmayı düşünebilirsin.",
+  "periodTrackingHint": "Döngü kaydı isteğe bağlıdır; etkinleştirmezseniz görünmez.",
+  "periodHealthPermissionDenied": "Health Connect izni verilmedi.",
   "languageName": "Türkçe",
   "vsLastMonthLabel": "Geçen aya göre %{pct}",
   "levelStreakLabel": "Seviye {level} · {streak}",

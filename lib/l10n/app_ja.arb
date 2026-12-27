@@ -1,5 +1,8 @@
 {
   "@@locale": "ja",
+  "periodSlowDownHint": "必要に応じて、軽めのトレーニングにしてみてください。",
+  "periodTrackingHint": "周期の記録は任意です。オンにしなければ、普段の画面には表示されません。",
+  "periodHealthPermissionDenied": "Health Connect の許可がありません。",
   "languageName": "日本語",
   "vsLastMonthLabel": "先月比 {pct}%",
   "levelStreakLabel": "レベル {level} · {streak}",

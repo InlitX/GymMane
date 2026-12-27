@@ -11090,7 +11090,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get periodTrackingHint =>
-      'Opt in to cycle logging; otherwise it stays out of your way.';
+      'سائیکل ریکارڈ کرنا اختیاری ہے؛ فعال نہ کرنے پر یہ آپ کو پریشان نہیں کرے گا۔';
+
+  @override
+  String get periodSlowDownHint =>
+      'اگر ضرورت ہو تو ہلکی ورزش کرنے پر غور کریں۔';
 
   @override
   String get periodLogTitle => 'ماہواری کے ریکارڈ';
@@ -11377,7 +11381,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get periodHealthPermissionDenied =>
-      'Health Connect permission was not granted.';
+      'Health Connect کی اجازت نہیں دی گئی۔';
 
   @override
   String get healthPeriodSources => 'Jesselicious ریکارڈ · Health Connect';

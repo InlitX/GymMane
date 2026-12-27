@@ -1,5 +1,8 @@
 {
   "@@locale": "fa",
+  "periodSlowDownHint": "اگر نیاز داری، یک جلسه تمرین سبک‌تر را در نظر بگیر.",
+  "periodTrackingHint": "ثبت چرخه‌ها اختیاری است؛ اگر آن را فعال نکنید، مزاحم شما نمی‌شود.",
+  "periodHealthPermissionDenied": "اجازه دسترسی به Health Connect داده نشد.",
   "languageName": "فارسی",
   "vsLastMonthLabel": "{pct}٪ نسبت به ماه قبل",
   "levelStreakLabel": "سطح {level} · {streak}",

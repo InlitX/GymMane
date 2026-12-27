@@ -23,6 +23,7 @@ class HomeCardsPanel extends StatelessWidget {
       (t.homeCardWeek, fit.showWeekStats, fit.toggleWeekStats),
       (t.homeCardRoutines, fit.showRoutineRow, fit.toggleRoutineRow),
       (t.homeCardRecommended, fit.showRecommended, fit.toggleRecommended),
+      (t.periodLogTitle, fit.showPeriodCard, fit.togglePeriodCard),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Container(
@@ -112,6 +113,7 @@ String _blockLabel(String id) => switch (id) {
       'folders' => t.homeOrderFolders,
       'recovery' => titleCase(t.recoveryTitle),
       'routes' => titleCase(t.routesBeta),
+      'period' => t.periodLogTitle,
       _ => titleCase(t.nutrition),
     };
 

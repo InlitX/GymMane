@@ -11030,7 +11030,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get periodTrackingHint =>
-      'Opt in to cycle logging; otherwise it stays out of your way.';
+      'ثبت چرخه‌ها اختیاری است؛ اگر آن را فعال نکنید، مزاحم شما نمی‌شود.';
+
+  @override
+  String get periodSlowDownHint =>
+      'اگر نیاز داری، یک جلسه تمرین سبک‌تر را در نظر بگیر.';
 
   @override
   String get periodLogTitle => 'ثبت‌های قاعدگی';
@@ -11315,7 +11319,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get periodHealthPermissionDenied =>
-      'Health Connect permission was not granted.';
+      'اجازه دسترسی به Health Connect داده نشد.';
 
   @override
   String get healthPeriodSources => 'ثبت Jesselicious · Health Connect';

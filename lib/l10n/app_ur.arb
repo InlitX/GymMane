@@ -1,5 +1,8 @@
 {
   "@@locale": "ur",
+  "periodSlowDownHint": "اگر ضرورت ہو تو ہلکی ورزش کرنے پر غور کریں۔",
+  "periodTrackingHint": "سائیکل ریکارڈ کرنا اختیاری ہے؛ فعال نہ کرنے پر یہ آپ کو پریشان نہیں کرے گا۔",
+  "periodHealthPermissionDenied": "Health Connect کی اجازت نہیں دی گئی۔",
   "languageName": "اردو",
   "vsLastMonthLabel": "پچھلے مہینے کے مقابلے میں {pct}%",
   "levelStreakLabel": "لیول {level} · {streak}",

@@ -1,5 +1,8 @@
 {
   "@@locale": "zh",
+  "periodSlowDownHint": "如果你觉得有需要，可以选择强度较低的训练。",
+  "periodTrackingHint": "周期记录为可选功能；不启用就不会显示或打扰你。",
+  "periodHealthPermissionDenied": "尚未授予 Health Connect 权限。",
   "languageName": "简体中文",
   "vsLastMonthLabel": "较上月 {pct}%",
   "levelStreakLabel": "等级 {level} · {streak}",

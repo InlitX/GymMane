@@ -10774,8 +10774,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get periodTracking => '월경 주기 추적';
 
   @override
-  String get periodTrackingHint =>
-      'Opt in to cycle logging; otherwise it stays out of your way.';
+  String get periodTrackingHint => '주기 기록은 선택 사항이며, 켜지 않으면 표시되지 않습니다.';
+
+  @override
+  String get periodSlowDownHint => '필요하면 운동 강도를 낮춰 보세요.';
 
   @override
   String get periodLogTitle => '월경 기록';
@@ -11052,8 +11054,7 @@ class AppLocalizationsKo extends AppLocalizations {
       'Jesselicious의 생리 기록을 Health Connect로 보냅니다.';
 
   @override
-  String get periodHealthPermissionDenied =>
-      'Health Connect permission was not granted.';
+  String get periodHealthPermissionDenied => 'Health Connect 권한이 허용되지 않았습니다.';
 
   @override
   String get healthPeriodSources => 'Jesselicious 기록 · Health Connect';

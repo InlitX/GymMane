@@ -1,5 +1,8 @@
 {
   "@@locale": "bn",
+  "periodTrackingHint": "ঋতুচক্রের নথি রাখতে চাইলে চালু করুন; না হলে এটি আপনাকে বিরক্ত করবে না।",
+  "periodHealthPermissionDenied": "Health Connect-এর অনুমতি দেওয়া হয়নি।",
+  "periodSlowDownHint": "প্রয়োজন হলে হালকা ব্যায়াম করার কথা ভাবুন।",
 
   "languageName": "বাংলা",
   "vsLastMonthLabel": "গত মাসের তুলনায় {pct}%",

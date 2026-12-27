@@ -1,5 +1,8 @@
 {
   "@@locale": "ko",
+  "periodSlowDownHint": "필요하면 운동 강도를 낮춰 보세요.",
+  "periodTrackingHint": "주기 기록은 선택 사항이며, 켜지 않으면 표시되지 않습니다.",
+  "periodHealthPermissionDenied": "Health Connect 권한이 허용되지 않았습니다.",
   "languageName": "한국어",
   "vsLastMonthLabel": "지난달 대비 {pct}%",
   "levelStreakLabel": "레벨 {level} · {streak}",

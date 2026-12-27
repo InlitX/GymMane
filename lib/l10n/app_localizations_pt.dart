@@ -11165,7 +11165,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get periodTrackingHint =>
-      'Opt in to cycle logging; otherwise it stays out of your way.';
+      'O registro do ciclo é opcional; sem ativá-lo, o recurso não aparece.';
+
+  @override
+  String get periodSlowDownHint =>
+      'Se precisar, considere fazer um treino mais leve.';
 
   @override
   String get periodLogTitle => 'Registro menstrual';
@@ -11452,7 +11456,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get periodHealthPermissionDenied =>
-      'Health Connect permission was not granted.';
+      'A permissão do Health Connect não foi concedida.';
 
   @override
   String get healthPeriodSources => 'Registo Jesselicious · Health Connect';

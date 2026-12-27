@@ -1,5 +1,8 @@
 {
   "@@locale": "ru",
+  "periodSlowDownHint": "Если нужно, выберите более лёгкую тренировку.",
+  "periodTrackingHint": "Запись цикла необязательна; без включения функция не будет мешать.",
+  "periodHealthPermissionDenied": "Разрешение Health Connect не предоставлено.",
   "languageName": "Русский",
   "vsLastMonthLabel": "{pct}% к прошлому месяцу",
   "levelStreakLabel": "Уровень {level} · {streak}",

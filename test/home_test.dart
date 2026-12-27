@@ -44,6 +44,120 @@ void main() {
           routineId: routineId,
         );
 
+    test('period tracking is off by default and can be enabled independently', () {
+      expect(fit.periodTrackingEnabled, isFalse);
+      fit.setPeriodTrackingEnabled(true);
+      expect(fit.periodTrackingEnabled, isTrue);
+      fit.persistNow();
+    });
+
+    testWidgets('period home card visibility and order are independent of tracking', (tester) async {
+      fit.resetRoute('home');
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pump();
+      expect(find.byKey(const ValueKey('home-period-log')), findsNothing);
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
+
+      fit.setHomeOrder(['period', ...fit.homeOrderShown.where((id) => id != 'period')]);
+      expect(fit.periodTrackingEnabled, isFalse);
+      fit.setPeriodTrackingEnabled(true);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
+      fit.setPeriodTrackingEnabled(false);
+      await tester.pump(const Duration(milliseconds: 500));
+
+      fit.setPeriodTrackingEnabled(true);
+      fit.loadPeriod({
+        'on': true,
+        'log': [
+          {
+            'id': 'active-period',
+            's': DateTime.now().toIso8601String().split('T').first,
+          },
+        ],
+      });
+      fit.persistNow();
+      await tester.pump();
+
+      expect(fit.periodTrackingEnabled, isTrue);
+      expect(fit.showPeriodCard, isTrue);
+      expect(fit.route, 'home');
+      expect(find.byKey(const ValueKey('home-period-log')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('home-period-phase-banner')),
+          matching: find.text(t.periodSlowDownHint),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('home-period-log')),
+          matching: find.text(t.periodSlowDownHint),
+        ),
+        findsNothing,
+      );
+
+      fit.togglePeriodCard();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(fit.periodTrackingEnabled, isTrue);
+      expect(find.byKey(const ValueKey('home-period-log')), findsNothing);
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsOneWidget);
+      expect(fit.toJson()['showPeriodCard'], isFalse);
+
+      fit.togglePeriodCard();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const ValueKey('home-period-log')), findsOneWidget);
+      expect(find.text(t.periodSlowDownHint), findsOneWidget);
+
+      expect(fit.homeOrderShown.first, 'period');
+      expect(fit.toJson()['showPeriodCard'], isNull);
+
+      fit.setPeriodTrackingEnabled(false);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
+      expect(find.byKey(const ValueKey('home-period-log')), findsNothing);
+      expect(fit.periodEntries, isNotEmpty);
+    });
+
+    testWidgets('Home Cards exposes the Period visibility and reorder controls', (tester) async {
+      if (!fit.showPeriodCard) fit.togglePeriodCard();
+      fit.setHomeOrder([
+        ...fit.homeOrderShown.where((id) => id != 'period'),
+        'period',
+      ]);
+      fit.setPeriodTrackingEnabled(true);
+      fit.persistNow();
+      fit.resetRoute('preferences/home');
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pump();
+
+      final periodVisibility = find.text(t.periodLogTitle);
+      expect(periodVisibility, findsOneWidget);
+      await tester.ensureVisible(periodVisibility);
+      await tester.tap(periodVisibility);
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(fit.showPeriodCard, isFalse);
+      expect(fit.periodTrackingEnabled, isTrue);
+
+      final reorderButton = find.text(t.homeOrderRow);
+      await tester.ensureVisible(reorderButton);
+      await tester.tap(reorderButton);
+      await tester.pumpAndSettle();
+      final periodRow = find.byKey(const ValueKey('period'));
+      expect(periodRow, findsOneWidget);
+      final dragHandle = find.descendant(
+        of: periodRow,
+        matching: find.byType(ReorderableDragStartListener),
+      );
+      await tester.ensureVisible(dragHandle);
+      await tester.drag(dragHandle, const Offset(0, -700));
+      await tester.pumpAndSettle();
+      expect(fit.homeOrderShown.first, 'period');
+    });
+
     group('#174 rutina de hoy hecha', () {
       test('tras hacerla no queda nada pendiente hoy', () {
         final r = routineWith('Básica', ids.take(2).toList());

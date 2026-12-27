@@ -1,5 +1,8 @@
 {
   "@@locale": "fr",
+  "periodSlowDownHint": "Si tu en ressens le besoin, tu peux choisir une séance plus légère.",
+  "periodTrackingHint": "L’enregistrement du cycle est facultatif ; sans activation, il reste discret.",
+  "periodHealthPermissionDenied": "L’autorisation Health Connect n’a pas été accordée.",
   "languageName": "Français",
   "vsLastMonthLabel": "{pct}% vs le mois dernier",
   "levelStreakLabel": "Niveau {level} · {streak}",

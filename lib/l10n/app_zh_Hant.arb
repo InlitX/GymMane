@@ -1,5 +1,8 @@
 {
   "@@locale": "zh_Hant",
+  "periodSlowDownHint": "如果你覺得有需要，可以選擇強度較低的訓練。",
+  "periodTrackingHint": "週期記錄為選用功能；未啟用時不會顯示或打擾你。",
+  "periodHealthPermissionDenied": "尚未授予 Health Connect 權限。",
   "languageName": "繁體中文",
   "vsLastMonthLabel": "較上個月 {pct}%",
   "levelStreakLabel": "等級 {level} · {streak}",

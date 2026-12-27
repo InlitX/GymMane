@@ -10770,8 +10770,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get periodTracking => '月経周期の記録';
 
   @override
-  String get periodTrackingHint =>
-      'Opt in to cycle logging; otherwise it stays out of your way.';
+  String get periodTrackingHint => '周期の記録は任意です。オンにしなければ、普段の画面には表示されません。';
+
+  @override
+  String get periodSlowDownHint => '必要に応じて、軽めのトレーニングにしてみてください。';
 
   @override
   String get periodLogTitle => '月経の記録';
@@ -11048,8 +11050,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'Jesselicious の月経記録を Health Connect に送信します。';
 
   @override
-  String get periodHealthPermissionDenied =>
-      'Health Connect permission was not granted.';
+  String get periodHealthPermissionDenied => 'Health Connect の許可がありません。';
 
   @override
   String get healthPeriodSources => 'Jesselicious の記録 · Health Connect';

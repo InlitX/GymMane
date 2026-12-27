@@ -1,5 +1,8 @@
 {
   "@@locale": "id",
+  "periodSlowDownHint": "Jika perlu, pertimbangkan sesi latihan yang lebih ringan.",
+  "periodTrackingHint": "Pencatatan siklus bersifat opsional; jika tidak diaktifkan, fitur ini tidak akan mengganggu.",
+  "periodHealthPermissionDenied": "Izin Health Connect belum diberikan.",
 
   "languageName": "Bahasa Indonesia",
   "vsLastMonthLabel": "{pct}% vs bulan lalu",

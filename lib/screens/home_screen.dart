@@ -9,6 +9,7 @@ import '../app/desktop.dart';
 import '../widgets/medal.dart' show Medal;
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
+import '../models/period.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -52,6 +53,10 @@ class HomeScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 116),
         children: riseAll([
             _topBar(gc),
+            if (_periodPhaseBanner(gc) case final banner?) ...[
+              const SizedBox(height: 14),
+              banner,
+            ],
             const SizedBox(height: 20),
             if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
               ScrollAway(radius: 26, child: _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9)),
@@ -74,7 +79,8 @@ class HomeScreen extends StatelessWidget {
     Widget one(List<Widget> b) =>
         b.length == 1 ? b.single : Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: b);
     final year = fit.heatmapYear;
-    const slots = {'weekdays': 1, 'routines': 1, 'folders': 0, 'week': 2, 'nutrition': 2, 'steps': 2, 'activity': 2, 'recovery': 2, 'routes': 2};
+    final phaseBanner = _periodPhaseBanner(gc);
+    const slots = {'weekdays': 1, 'routines': 1, 'folders': 0, 'week': 2, 'nutrition': 2, 'steps': 2, 'activity': 2, 'recovery': 2, 'routes': 2, 'period': 2};
     final hero = fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true;
     bool shown(String id) => blocks[id]?.isNotEmpty ?? false;
     final fixed = hero &&
@@ -108,7 +114,7 @@ class HomeScreen extends StatelessWidget {
         });
       }
     }
-    final risen = riseAll(tiles, from: 1);
+    final risen = riseAll(tiles, from: phaseBanner == null ? 1 : 2);
     return RiseScope(
       id: 'home',
       child: SingleChildScrollView(
@@ -119,17 +125,20 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Rise(index: 0, child: _topBar(gc)),
+            if (phaseBanner != null) ...[
+              const SizedBox(height: 16),
+              Rise(index: 1, child: phaseBanner),
+            ],
             const SizedBox(height: 26),
             CardFlow(minColumn: 340, gap: 22, children: [
               for (var i = 0; i < risen.length; i++) wraps[i](risen[i]),
             ]),
-            if (fit.periodTrackingEnabled) ...[
-              const SizedBox(height: 18),
-              Rise(index: risen.length + 1, child: _periodShortcut(gc)),
-            ],
             if (fit.sessions.isNotEmpty) ...[
               const SizedBox(height: 30),
-              Rise(index: risen.length + (fit.periodTrackingEnabled ? 2 : 1), child: _lastWorkouts(gc)),
+              Rise(
+                index: risen.length + (phaseBanner == null ? 1 : 2),
+                child: _lastWorkouts(gc),
+              ),
             ],
           ],
         ),
@@ -150,15 +159,58 @@ class HomeScreen extends StatelessWidget {
               Text(t.periodLogTitle, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
               const SizedBox(height: 2),
               Text(t.periodCalendarIntro, style: AppTheme.f(11.5, color: gc.textSecondary, height: 1.35)),
-              if (fit.takeItSlowerHint case final hint?) ...[
-                const SizedBox(height: 8),
-                Text(hint, style: AppTheme.f(11.5, color: gc.accent, height: 1.35)),
-              ],
             ])),
             Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
           ]),
         ),
       );
+
+  Widget? _periodPhaseBanner(GymColors gc) {
+    if (!fit.periodTrackingEnabled) return null;
+    final phase = fit.currentPhase;
+    if (phase == null) return null;
+    final takeItSlower = fit.takeItSlowerHint != null;
+    return SoftCard(
+      key: const ValueKey('home-period-phase-banner'),
+      radius: 18,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      child: Row(
+        children: [
+          Icon(PhosphorIconsRegular.drop, color: gc.accent, size: 20),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t.periodEstimatedPhase,
+                  style: AppTheme.f(11.5, color: gc.textSecondary),
+                ),
+                Text(
+                  _periodPhaseLabel(phase),
+                  style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
+                ),
+                if (takeItSlower) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    t.periodSlowDownHint,
+                    style: AppTheme.f(12, color: gc.accent, height: 1.35),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _periodPhaseLabel(PeriodPhase phase) => switch (phase) {
+        PeriodPhase.menstrual => t.periodPhaseMenstrual,
+        PeriodPhase.follicular => t.periodPhaseFollicular,
+        PeriodPhase.ovulatory => t.periodPhaseOvulatory,
+        PeriodPhase.luteal => t.periodPhaseLuteal,
+      };
 
   Widget _lastWorkouts(GymColors gc) {
     final last = [...fit.sessions]..sort((a, b) => b.day.compareTo(a.day));
@@ -366,6 +418,9 @@ class HomeScreen extends StatelessWidget {
                 badge: BetaTag(t.sectionBeta, small: true),
                 onTap: fit.goRoutes,
               ),
+      ],
+      'period': [
+            if (fit.periodTrackingEnabled && fit.showPeriodCard) _periodShortcut(gc),
       ],
     };
   }

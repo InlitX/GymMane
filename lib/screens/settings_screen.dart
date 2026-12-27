@@ -326,6 +326,7 @@ class SettingsScreen extends StatelessWidget {
               child: _prefRow(gc, PhosphorIconsRegular.sparkle, t.aiSetting, TinySwitch(on: fit.aiOn)),
             ),
             GestureDetector(
+              key: const ValueKey('settings-period-tracking'),
               behavior: HitTestBehavior.opaque,
               onTap: () => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled),
               child: _prefRow(

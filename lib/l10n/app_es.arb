@@ -1,5 +1,8 @@
 {
   "@@locale": "es",
+  "periodSlowDownHint": "Si lo necesitas, considera hacer una sesión más suave.",
+  "periodTrackingHint": "Registra tus ciclos solo si lo activas; si no, no interferirá.",
+  "periodHealthPermissionDenied": "No se concedió el permiso de Health Connect.",
   "languageName": "Español",
   "vsLastMonthLabel": "{pct}% vs. mes pasado",
   "levelStreakLabel": "Nivel {level} · {streak}",

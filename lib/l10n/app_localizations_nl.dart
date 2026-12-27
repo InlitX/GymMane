@@ -11152,7 +11152,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get periodTrackingHint =>
-      'Opt in to cycle logging; otherwise it stays out of your way.';
+      'Cyclusregistratie is optioneel; zonder activering blijft de functie op de achtergrond.';
+
+  @override
+  String get periodSlowDownHint =>
+      'Kies gerust voor een lichtere training als dat beter voelt.';
 
   @override
   String get periodLogTitle => 'Menstruatieregistraties';
@@ -11440,7 +11444,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get periodHealthPermissionDenied =>
-      'Health Connect permission was not granted.';
+      'De toestemming voor Health Connect is niet verleend.';
 
   @override
   String get healthPeriodSources => 'Jesselicious-log · Health Connect';

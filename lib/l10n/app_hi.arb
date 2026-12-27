@@ -1,5 +1,8 @@
 {
   "@@locale": "hi",
+  "periodSlowDownHint": "ज़रूरत हो तो हल्का वर्कआउट करने पर विचार करें।",
+  "periodTrackingHint": "चक्र दर्ज करना वैकल्पिक है; चालू न करने पर यह आपको परेशान नहीं करेगा।",
+  "periodHealthPermissionDenied": "Health Connect की अनुमति नहीं दी गई।",
 
   "languageName": "हिन्दी",
   "vsLastMonthLabel": "पिछले महीने से {pct}%",

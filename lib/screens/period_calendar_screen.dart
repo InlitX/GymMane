@@ -27,6 +27,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
   PeriodProduct? _product;
   List<PeriodProductEvent> _productEvents = [];
   final _notesController = TextEditingController();
+  StateSetter? _dayEditorSetState;
 
   static const _symptomOptions = [
     'cramps',
@@ -109,6 +110,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
     setState(() {});
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(t.periodDaySaved)));
+    Navigator.of(context).pop();
   }
 
   void _deleteDayLog() {
@@ -116,6 +118,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
     if (log == null) return;
     fit.removePeriodDayLog(log.id);
     setState(() => _loadDay(_selectedDate));
+    Navigator.of(context).pop();
   }
 
   void _addProductEvent(PeriodProductAction action) {
@@ -129,7 +132,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
       now.hour,
       now.minute,
     );
-    setState(() {
+    _setDayEditorState(() {
       _productEvents = [
         ..._productEvents,
         PeriodProductEvent(
@@ -142,15 +145,84 @@ class _PeriodScreenState extends State<PeriodScreen> {
     });
   }
 
-  PeriodEntry? get _entryForSelectedDate {
-    for (final entry in fit.periodEntries.reversed) {
-      final start = _dateOnly(entry.startDate);
-      final end = _dateOnly(entry.endDate ?? DateTime.now());
-      if (!_selectedDate.isBefore(start) && !_selectedDate.isAfter(end)) {
-        return entry;
-      }
+  void _setDayEditorState(VoidCallback action) {
+    final setSheetState = _dayEditorSetState;
+    if (setSheetState == null) {
+      setState(action);
+    } else {
+      setSheetState(action);
     }
-    return null;
+  }
+
+  Future<void> _openDayLogEditor() async {
+    final gc = context.gc;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: gc.bgRaised,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (sheetContext, setSheetState) {
+          _dayEditorSetState = setSheetState;
+          final imported = fit
+              .periodDayLogsFor(_selectedDate)
+              .where((entry) => entry.source == PeriodDayLogSource.healthConnect)
+              .toList();
+          return SafeArea(
+            child: SizedBox(
+              height: MediaQuery.sizeOf(sheetContext).height * 0.92,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            MaterialLocalizations.of(sheetContext)
+                                .formatFullDate(_selectedDate),
+                            style: AppTheme.f(
+                              15,
+                              weight: FontWeight.w700,
+                              color: gc.text,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          key: const ValueKey('period-close-day-log'),
+                          onPressed: () => Navigator.of(sheetContext).pop(),
+                          icon: const Icon(PhosphorIconsRegular.x),
+                          tooltip: MaterialLocalizations.of(sheetContext)
+                              .closeButtonTooltip,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: EdgeInsets.fromLTRB(
+                        20,
+                        0,
+                        20,
+                        MediaQuery.viewInsetsOf(sheetContext).bottom + 24,
+                      ),
+                      child: _dayEditor(
+                        gc,
+                        fit.localPeriodDayLog(_selectedDate),
+                        imported,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+    _dayEditorSetState = null;
   }
 
   PeriodEntry? get _ongoingEntry {
@@ -261,15 +333,13 @@ class _PeriodScreenState extends State<PeriodScreen> {
                   runSpacing: 8,
                   children: [
                     for (final id in _symptomOptions)
-                      FilterChip(
-                        label: Text(_symptomLabel(id)),
+                      _periodChoice(
+                        key: ValueKey('period-cycle-symptom-$id'),
+                        label: _symptomLabel(id),
+                        semanticLabel: '${t.periodSymptoms}: ${_symptomLabel(id)}',
                         selected: symptoms.contains(id),
-                        onSelected: (selected) => setSheetState(() {
-                          if (selected) {
-                            symptoms.add(id);
-                          } else {
-                            symptoms.remove(id);
-                          }
+                        onTap: () => setSheetState(() {
+                          if (!symptoms.add(id)) symptoms.remove(id);
                         }),
                       ),
                   ],
@@ -336,102 +406,264 @@ class _PeriodScreenState extends State<PeriodScreen> {
 
     return SafeArea(
       bottom: false,
-      child: ListView(
+      child: SingleChildScrollView(
+        clipBehavior: Clip.none,
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 48),
-        children: [
-          ScreenHeader(
-            title: t.periodLogTitle,
-            onBack: fit.handleBack,
-            titleSize: 22,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            t.periodCalendarIntro,
-            style: AppTheme.f(12.5, color: gc.textSecondary, height: 1.4),
-          ),
-          const SizedBox(height: 18),
-          _calendar(gc, projected, fertile),
-          const SizedBox(height: 10),
-          _calendarLegend(gc, projected, fertile),
-          const SizedBox(height: 18),
-          _forecastTile(
-            gc,
-            title: t.periodShowPeriodForecast,
-            enabled: fit.periodForecastEnabled,
-            onChanged: fit.setPeriodForecastEnabled,
-            content: fit.periodForecastEnabled
-                ? (projected == null
-                      ? t.periodForecastNeedsHistory
-                      : '${t.periodNextExpected}: ${MaterialLocalizations.of(context).formatMediumDate(projected.start)}–${MaterialLocalizations.of(context).formatMediumDate(projected.end)}')
-                : null,
-          ),
-          const SizedBox(height: 8),
-          _forecastTile(
-            gc,
-            title: t.periodShowFertilityForecast,
-            enabled: fit.fertilityForecastEnabled,
-            onChanged: fit.setFertilityForecastEnabled,
-            content: fit.fertilityForecastEnabled
-                ? (fertile == null
-                      ? t.periodForecastNeedsHistory
-                      : '${MaterialLocalizations.of(context).formatMediumDate(fertile.start)}–${MaterialLocalizations.of(context).formatMediumDate(fertile.end)}')
-                : null,
-          ),
-          if (fit.periodForecastEnabled || fit.fertilityForecastEnabled) ...[
-            const SizedBox(height: 8),
-            Text(
-              t.periodEstimateDisclaimer,
-              style: AppTheme.f(11.5, color: gc.textTertiary, height: 1.35),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ScreenHeader(
+              title: t.periodLogTitle,
+              onBack: fit.handleBack,
+              titleSize: 22,
             ),
+            const SizedBox(height: 6),
+            Text(
+              t.periodCalendarIntro,
+              style: AppTheme.f(12.5, color: gc.textSecondary, height: 1.4),
+            ),
+            const SizedBox(height: 18),
+            _phaseSummary(gc, phase),
+            const SizedBox(height: 20),
+            _calendar(gc, projected, fertile),
+            const SizedBox(height: 10),
+            _calendarLegend(gc, projected, fertile),
+            const SizedBox(height: 16),
+            _forecastTile(
+              gc,
+              title: t.periodShowPeriodForecast,
+              enabled: fit.periodForecastEnabled,
+              onChanged: fit.setPeriodForecastEnabled,
+              content: fit.periodForecastEnabled
+                  ? (projected == null
+                        ? t.periodForecastNeedsHistory
+                        : '${t.periodNextExpected}: ${MaterialLocalizations.of(context).formatMediumDate(projected.start)}–${MaterialLocalizations.of(context).formatMediumDate(projected.end)}')
+                  : null,
+            ),
+            const SizedBox(height: 8),
+            _forecastTile(
+              gc,
+              title: t.periodShowFertilityForecast,
+              enabled: fit.fertilityForecastEnabled,
+              onChanged: fit.setFertilityForecastEnabled,
+              content: fit.fertilityForecastEnabled
+                  ? (fertile == null
+                        ? t.periodForecastNeedsHistory
+                        : '${MaterialLocalizations.of(context).formatMediumDate(fertile.start)}–${MaterialLocalizations.of(context).formatMediumDate(fertile.end)}')
+                  : null,
+            ),
+            if (fit.periodForecastEnabled || fit.fertilityForecastEnabled) ...[
+              const SizedBox(height: 8),
+              Text(
+                t.periodEstimateDisclaimer,
+                style: AppTheme.f(11.5, color: gc.textTertiary, height: 1.35),
+              ),
+            ],
+            const SizedBox(height: 20),
+            _cycleActions(gc, today),
+            const SizedBox(height: 12),
+            _dailyLogAction(gc, selectedLog, imported),
+            if (HealthMetrics.supportsPeriodSync) ...[
+              const SizedBox(height: 18),
+              _healthConnectCard(gc),
+            ],
+            const SizedBox(height: 22),
+            _recentEntries(gc),
           ],
-          if (phase != null) ...[
-            const SizedBox(height: 14),
-            SoftCard(
-              radius: 18,
-              child: Row(
+        ),
+      ),
+    );
+  }
+
+  Widget _phaseSummary(GymColors gc, PeriodPhase? phase) {
+    final cycleLength = fit.avgCycleLength;
+    return SoftCard(
+      key: const ValueKey('period-summary'),
+      radius: 20,
+      child: Row(
+        children: [
+          Icon(PhosphorIconsFill.drop, color: gc.accent, size: 22),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t.periodEstimatedPhase,
+                  style: AppTheme.f(11.5, color: gc.textSecondary),
+                ),
+                Text(
+                  phase == null
+                      ? t.periodForecastNeedsHistory
+                      : _phaseLabel(phase),
+                  style: AppTheme.f(
+                    14,
+                    weight: FontWeight.w700,
+                    color: gc.text,
+                  ),
+                ),
+                if (cycleLength != null)
+                  Text(
+                    t.periodDays(cycleLength),
+                    style: AppTheme.f(11.5, color: gc.textSecondary),
+                  ),
+              ],
+            ),
+          ),
+          TextButton(
+            onPressed: _showPhaseGuide,
+            child: Text(t.periodLearnPhases),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _dailyLogAction(
+    GymColors gc,
+    PeriodDayLog? local,
+    List<PeriodDayLog> imported,
+  ) {
+    final details = <String>[
+      if (local?.flow != null) _flowLabel(local!.flow!),
+      if (local?.painLevel != null)
+        '${t.periodPainLevel}: ${local!.painLevel}',
+      if (local?.symptoms.isNotEmpty == true)
+        local!.symptoms.map(_symptomLabel).join(', '),
+      if (local?.notes.trim().isNotEmpty == true) local!.notes.trim(),
+    ];
+    return SoftCard(
+      key: const ValueKey('period-daily-log-action'),
+      radius: 18,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            t.periodSelectedDay,
+            style: AppTheme.f(11.5, color: gc.textSecondary),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            MaterialLocalizations.of(context).formatFullDate(_selectedDate),
+            style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            details.isNotEmpty
+                ? details.join(' · ')
+                : imported.isNotEmpty
+                    ? t.periodFromHealthConnect
+                    : t.periodNotRecorded,
+            style: AppTheme.f(12, color: gc.textSecondary, height: 1.35),
+          ),
+          const SizedBox(height: 12),
+          PrimaryButton(
+            key: const ValueKey('period-open-day-log'),
+            label: t.periodDailyDetailsTitle,
+            onTap: _openDayLogEditor,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _recentEntries(GymColors gc) {
+    final cycles = [...fit.periodEntries]
+      ..sort((a, b) => b.startDate.compareTo(a.startDate));
+    final daily = [...fit.periodDayLogs]
+      ..sort((a, b) => b.date.compareTo(a.date));
+    return Column(
+      key: const ValueKey('period-recent-entries'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionLabel(t.recoveryRecent),
+        const SizedBox(height: 8),
+        if (cycles.isEmpty && daily.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(
+              t.periodForecastNeedsHistory,
+              style: AppTheme.f(12.5, color: gc.textSecondary, height: 1.4),
+            ),
+          ),
+        for (final entry in cycles.take(5)) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: _cycleEntryCard(gc, entry),
+          ),
+        ],
+        for (final log in daily.take(5)) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: _recentDayLogCard(gc, log),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _recentDayLogCard(GymColors gc, PeriodDayLog log) {
+    final details = <String>[
+      if (log.flow != null) _flowLabel(log.flow!),
+      if (log.painLevel != null) '${t.periodPainLevel}: ${log.painLevel}',
+      if (log.symptoms.isNotEmpty)
+        log.symptoms.map(_symptomLabel).join(', '),
+      if (log.cervicalMucus != null)
+        '${t.periodCervicalMucus}: ${_mucusLabel(log.cervicalMucus!)}',
+    ];
+    return SoftCard(
+      key: ValueKey('period-recent-day-${_dayKey(log.date)}'),
+      radius: 16,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () {
+          _selectDay(log.date);
+          _openDayLogEditor();
+        },
+        child: Row(
+          children: [
+            Icon(
+              log.source == PeriodDayLogSource.healthConnect
+                  ? PhosphorIconsRegular.heartbeat
+                  : PhosphorIconsRegular.notepad,
+              color: gc.textSecondary,
+              size: 18,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(PhosphorIconsFill.drop, color: gc.accent, size: 20),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          t.periodEstimatedPhase,
-                          style: AppTheme.f(11.5, color: gc.textSecondary),
-                        ),
-                        Text(
-                          _phaseLabel(phase),
-                          style: AppTheme.f(
-                            14,
-                            weight: FontWeight.w700,
-                            color: gc.text,
-                          ),
-                        ),
-                      ],
+                  Text(
+                    MaterialLocalizations.of(context)
+                        .formatMediumDate(log.date),
+                    style: AppTheme.f(
+                      13,
+                      weight: FontWeight.w700,
+                      color: gc.text,
                     ),
                   ),
-                  TextButton(
-                    onPressed: _showPhaseGuide,
-                    child: Text(t.periodLearnPhases),
+                  Text(
+                    details.isEmpty
+                        ? t.periodFromHealthConnect
+                        : details.join(' · '),
+                    style: AppTheme.f(
+                      11.5,
+                      color: gc.textSecondary,
+                      height: 1.35,
+                    ),
                   ),
                 ],
               ),
             ),
+            const SizedBox(width: 8),
+            Icon(
+              PhosphorIconsRegular.caretRight,
+              size: 16,
+              color: gc.textTertiary,
+            ),
           ],
-          const SizedBox(height: 16),
-          _cycleActions(gc, today),
-          const SizedBox(height: 18),
-          _dayEditor(gc, selectedLog, imported),
-          if (_entryForSelectedDate case final entry?) ...[
-            const SizedBox(height: 14),
-            _cycleEntryCard(gc, entry),
-          ],
-          if (HealthMetrics.supportsPeriodSync) ...[
-            const SizedBox(height: 18),
-            _healthConnectCard(gc),
-          ],
-        ],
+        ),
       ),
     );
   }
@@ -564,7 +796,14 @@ class _PeriodScreenState extends State<PeriodScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             if (actual) _dot(gc.accent),
-                            if (predicted) _dot(gc.info, hollow: true),
+                            if (predicted)
+                              _dot(
+                                gc.info,
+                                hollow: true,
+                                key: ValueKey(
+                                  'period-predicted-marker-${_dayKey(date)}',
+                                ),
+                              ),
                             if (fertileDay) _dot(gc.warn),
                             if (hasLog) _dot(gc.textSecondary),
                           ],
@@ -607,7 +846,8 @@ class _PeriodScreenState extends State<PeriodScreen> {
     ],
   );
 
-  Widget _dot(Color color, {bool hollow = false}) => Container(
+  Widget _dot(Color color, {bool hollow = false, Key? key}) => Container(
+    key: key,
     width: 5,
     height: 5,
     margin: const EdgeInsets.symmetric(horizontal: 1),
@@ -629,14 +869,19 @@ class _PeriodScreenState extends State<PeriodScreen> {
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
     child: Column(
       children: [
-        SwitchListTile.adaptive(
-          contentPadding: EdgeInsets.zero,
-          title: Text(
-            title,
-            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text),
+        Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+          clipBehavior: Clip.antiAlias,
+          child: SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              title,
+              style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text),
+            ),
+            value: enabled,
+            onChanged: (value) => setState(() => onChanged(value)),
           ),
-          value: enabled,
-          onChanged: (value) => setState(() => onChanged(value)),
         ),
         if (content != null)
           Padding(
@@ -753,7 +998,8 @@ class _PeriodScreenState extends State<PeriodScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _dropdown<PeriodFlow>(
+            _choiceField<PeriodFlow>(
+              id: 'flow',
               label: t.periodFlowIntensity,
               value: _flow,
               options: [
@@ -762,10 +1008,11 @@ class _PeriodScreenState extends State<PeriodScreen> {
                 (PeriodFlow.medium, t.periodFlowMedium),
                 (PeriodFlow.heavy, t.periodFlowHeavy),
               ],
-              onChanged: (value) => setState(() => _flow = value),
+              onChanged: (value) => _setDayEditorState(() => _flow = value),
             ),
             const SizedBox(height: 12),
-            _dropdown<PeriodClotLevel>(
+            _choiceField<PeriodClotLevel>(
+              id: 'clots',
               label: t.periodClots,
               value: _clotLevel,
               options: [
@@ -774,45 +1021,25 @@ class _PeriodScreenState extends State<PeriodScreen> {
                 (PeriodClotLevel.medium, t.periodClotsMedium),
                 (PeriodClotLevel.large, t.periodClotsLarge),
               ],
-              onChanged: (value) => setState(() => _clotLevel = value),
+              onChanged: (value) =>
+                  _setDayEditorState(() => _clotLevel = value),
             ),
             const SizedBox(height: 12),
-            _dropdown<int>(
+            _choiceField<int>(
+              id: 'pain',
               label: t.periodPainLevel,
               value: _painLevel,
               options: [
                 for (var value = 0; value <= 10; value++)
-                  (value, '$value${value == 0 ? ' · ${t.periodNone}' : ''}'),
+                  (value, value == 0 ? '$value · ${t.periodNone}' : '$value'),
               ],
-              onChanged: (value) => setState(() => _painLevel = value),
+              onChanged: (value) => _setDayEditorState(() => _painLevel = value),
             ),
             const SizedBox(height: 16),
-            Text(
-              t.periodSymptoms,
-              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 7,
-              runSpacing: 7,
-              children: [
-                for (final symptom in _symptomOptions)
-                  FilterChip(
-                    key: ValueKey('period-symptom-$symptom'),
-                    label: Text(_symptomLabel(symptom)),
-                    selected: _symptoms.contains(symptom),
-                    onSelected: (selected) => setState(() {
-                      if (selected) {
-                        _symptoms.add(symptom);
-                      } else {
-                        _symptoms.remove(symptom);
-                      }
-                    }),
-                  ),
-              ],
-            ),
+            _symptomChoices(gc),
             const SizedBox(height: 16),
-            _dropdown<PeriodCervicalMucus>(
+            _choiceField<PeriodCervicalMucus>(
+              id: 'mucus',
               label: t.periodCervicalMucus,
               value: _cervicalMucus,
               options: [
@@ -822,10 +1049,12 @@ class _PeriodScreenState extends State<PeriodScreen> {
                 (PeriodCervicalMucus.watery, t.periodMucusWatery),
                 (PeriodCervicalMucus.eggWhite, t.periodMucusEggWhite),
               ],
-              onChanged: (value) => setState(() => _cervicalMucus = value),
+              onChanged: (value) =>
+                  _setDayEditorState(() => _cervicalMucus = value),
             ),
             const SizedBox(height: 12),
-            _dropdown<PeriodProduct>(
+            _choiceField<PeriodProduct>(
+              id: 'product',
               label: t.periodProduct,
               value: _product,
               options: [
@@ -835,7 +1064,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
                 (PeriodProduct.disc, t.periodProductDisc),
                 (PeriodProduct.other, t.periodProductOther),
               ],
-              onChanged: (value) => setState(() => _product = value),
+              onChanged: (value) => _setDayEditorState(() => _product = value),
             ),
             if (_product != null) ...[
               const SizedBox(height: 8),
@@ -873,7 +1102,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
                   ),
                   trailing: IconButton(
                     tooltip: t.deleteEntry,
-                    onPressed: () => setState(
+                    onPressed: () => _setDayEditorState(
                       () => _productEvents.removeWhere(
                         (item) => item.id == event.id,
                       ),
@@ -1010,26 +1239,94 @@ class _PeriodScreenState extends State<PeriodScreen> {
     ),
   );
 
-  Widget _dropdown<T extends Object>({
+  Widget _choiceField<T extends Object>({
+    required String id,
     required String label,
     required T? value,
     required List<(T, String)> options,
     required ValueChanged<T?> onChanged,
-  }) => InputDecorator(
-    decoration: InputDecoration(labelText: label, filled: true),
-    child: DropdownButtonHideUnderline(
-      child: DropdownButton<T?>(
-        value: value,
-        isExpanded: true,
-        items: [
-          DropdownMenuItem<T?>(value: null, child: Text(t.periodNotRecorded)),
-          for (final (item, label) in options)
-            DropdownMenuItem<T?>(value: item, child: Text(label)),
-        ],
-        onChanged: onChanged,
+  }) {
+    final choices = <(T?, String)>[(null, t.periodNotRecorded), ...options];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: AppTheme.f(13, weight: FontWeight.w700, color: context.gc.text),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (var i = 0; i < choices.length; i++)
+              _periodChoice(
+                key: ValueKey('period-$id-choice-$i'),
+                label: choices[i].$2,
+                semanticLabel: '$label: ${choices[i].$2}',
+                selected: value == choices[i].$1,
+                onTap: () => onChanged(choices[i].$1),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _symptomChoices(GymColors gc) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        t.periodSymptoms,
+        style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
       ),
-    ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final symptom in _symptomOptions)
+            _periodChoice(
+              key: ValueKey('period-symptom-$symptom'),
+              label: _symptomLabel(symptom),
+              semanticLabel: '${t.periodSymptoms}: ${_symptomLabel(symptom)}',
+              selected: _symptoms.contains(symptom),
+              onTap: () => _setDayEditorState(() {
+                if (!_symptoms.add(symptom)) _symptoms.remove(symptom);
+              }),
+            ),
+        ],
+      ),
+    ],
   );
+
+  Widget _periodChoice({
+    required Key key,
+    required String label,
+    required String semanticLabel,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    final gc = context.gc;
+    return Semantics(
+      key: key,
+      button: true,
+      selected: selected,
+      label: semanticLabel,
+      child: SizedBox(
+        height: 48,
+        child: Pill(
+          label: label,
+          bg: selected ? gc.ember : gc.bgRaised2,
+          fg: selected ? gc.onEmber : gc.textSecondary,
+          onTap: onTap,
+          hPad: 12,
+          vPad: 10,
+          fontSize: 12.5,
+        ),
+      ),
+    );
+  }
 
   Future<void> _showPhaseGuide() => showModalBottomSheet<void>(
     context: context,

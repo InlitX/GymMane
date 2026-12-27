@@ -18896,6 +18896,12 @@ abstract class AppLocalizations {
   /// **'Opt in to cycle logging; otherwise it stays out of your way.'**
   String get periodTrackingHint;
 
+  /// No description provided for @periodSlowDownHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Consider an easier session if you need it.'**
+  String get periodSlowDownHint;
+
   /// No description provided for @periodLogTitle.
   ///
   /// In en, this message translates to:
