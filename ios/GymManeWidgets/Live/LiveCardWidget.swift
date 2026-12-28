@@ -21,6 +21,7 @@ struct LiveCardWidget: Widget {
               LiveClock(live: live, size: 20)
             }
             LiveProgress(live: live, knob: 16)
+            LiveButtons(live: live, height: 34)
           }
           .padding(.horizontal, 4)
         }
@@ -63,6 +64,10 @@ struct Live {
     let shown = [label, state.detail].filter { !$0.isEmpty }.joined(separator: " · ")
     return shown.isEmpty || shown == state.title ? nil : shown
   }
+
+  var actions: [LiveCard.Action] {
+    state.restEnd != nil && rest == nil && !state.paused ? state.afterRest : state.actions
+  }
 }
 
 @available(iOS 16.2, *)
@@ -78,6 +83,7 @@ private struct LockCard: View {
         LiveClock(live: live, size: 26)
       }
       LiveProgress(live: live)
+      LiveButtons(live: live)
     }
     .padding(14)
   }
@@ -254,6 +260,86 @@ private struct LiveTrack: View {
       .overlay(alignment: .leading) { Rectangle().fill(tint).frame(width: width * part) }
       .clipShape(Capsule())
       .frame(width: width, height: 7)
+  }
+}
+
+@available(iOS 16.2, *)
+private struct LiveButtons: View {
+  let live: Live
+  var height: CGFloat = 38
+
+  var body: some View {
+    if #available(iOS 17.0, *), !live.actions.isEmpty {
+      HStack(spacing: 8) {
+        ForEach(live.actions, id: \.id) { action in
+          Button(intent: LiveActionIntent(kind: live.kind, action: action.id)) {
+            LiveButton(action: action, look: look(action), waiting: live.state.waiting == action.id, height: height)
+          }
+          .buttonStyle(.plain)
+          .disabled(live.state.waiting != nil)
+          .accessibilityLabel(Text(verbatim: action.name))
+        }
+      }
+    }
+  }
+
+  private var main: LiveCard.Action? {
+    live.actions.first { $0.id != "add" && $0.id != "pause" }
+  }
+
+  private func look(_ action: LiveCard.Action) -> LiveButton.Look {
+    if action == main { return .main }
+    if action.id == "add" { return .short }
+    return action.id == "pause" && main != nil ? .icon : .plain
+  }
+}
+
+@available(iOS 16.2, *)
+private struct LiveButton: View {
+  enum Look { case main, plain, short, icon }
+
+  let action: LiveCard.Action
+  let look: Look
+  let waiting: Bool
+  let height: CGFloat
+
+  private var icon: String? {
+    if waiting { return "clock" }
+    switch action.id {
+    case "done": return "checkmark"
+    case "next", "skip": return "forward.end.fill"
+    case "pause": return "pause.fill"
+    case "resume": return "play.fill"
+    default: return nil
+    }
+  }
+
+  private var width: CGFloat? {
+    switch look {
+    case .short: return 68
+    case .icon: return 52
+    case .main, .plain: return nil
+    }
+  }
+
+  var body: some View {
+    HStack(spacing: 6) {
+      if let icon {
+        Image(systemName: icon)
+          .font(.system(size: 13, weight: .heavy))
+      }
+      if look != .icon, !(look == .short && waiting) {
+        Text(verbatim: action.name)
+          .font(LiveFont.heavy(15))
+          .lineLimit(1)
+          .minimumScaleFactor(0.75)
+      }
+    }
+    .foregroundColor(look == .main ? LiveColors.ink : LiveColors.text)
+    .padding(.horizontal, look == .icon ? 0 : 8)
+    .frame(width: width, height: height)
+    .frame(maxWidth: width == nil ? .infinity : nil)
+    .background(Capsule().fill(look == .main ? LiveColors.accent : LiveColors.track))
   }
 }
 

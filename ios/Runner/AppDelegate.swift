@@ -10,6 +10,7 @@ import UserNotifications
   ) -> Bool {
     UNUserNotificationCenter.current().delegate = self
     AppRoute.open = IncomingBridge.open
+    LiveActivityBridge.prepare()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

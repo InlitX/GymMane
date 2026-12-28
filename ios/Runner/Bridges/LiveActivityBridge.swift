@@ -2,11 +2,20 @@ import ActivityKit
 import Flutter
 
 enum LiveActivityBridge {
+  @MainActor private static var channels: [String: FlutterMethodChannel] = [:]
+  @MainActor private static var ready: Set<String> = []
+
+  @MainActor
+  static func prepare() {
+    LiveActions.deliver = deliver
+  }
+
   @MainActor
   static func register(with messenger: FlutterBinaryMessenger) {
     for kind in ["live"] {
       let channel = FlutterMethodChannel(name: "gymmane/\(kind)", binaryMessenger: messenger)
       channel.setMethodCallHandler { call, result in handle(kind, call, result) }
+      channels[kind] = channel
     }
   }
 
@@ -20,17 +29,20 @@ enum LiveActivityBridge {
     case "supported":
       result(ActivityAuthorizationInfo().areActivitiesEnabled)
     case "takePending":
-      result(nil)
+      ready.insert(kind)
+      result(LivePending.take(kind))
     case "update":
       guard let args = call.arguments as? [String: Any] else {
         result(FlutterError(code: "bad-args", message: "missing state", details: nil))
         return
       }
+      LivePending.remember(kind, args)
       Task {
         await LiveCards.update(kind, args)
         result(nil)
       }
     case "end":
+      LivePending.forget(kind)
       Task {
         await LiveCards.end(kind)
         result(nil)
@@ -39,6 +51,54 @@ enum LiveActivityBridge {
       result(FlutterMethodNotImplemented)
     }
   }
+
+  @MainActor
+  private static func deliver(_ kind: String, _ id: String) async {
+    guard #available(iOS 16.2, *) else { return }
+    guard ready.contains(kind), let channel = channels[kind] else {
+      LivePending.add(kind, id)
+      await LiveCards.wait(kind, id)
+      for _ in 0..<20 where LivePending.waits(kind) {
+        try? await Task.sleep(nanoseconds: 250_000_000)
+      }
+      if !LivePending.waits(kind) { try? await Task.sleep(nanoseconds: 1_200_000_000) }
+      return
+    }
+    await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+      channel.invokeMethod("action", arguments: id) { _ in done.resume() }
+    }
+    try? await Task.sleep(nanoseconds: 1_200_000_000)
+  }
+}
+
+private enum LivePending {
+  private static let store = UserDefaults.standard
+
+  private static func key(_ kind: String) -> String { "\(kind)_pending" }
+
+  static func remember(_ kind: String, _ args: [String: Any]) {
+    store.set(args.filter { ["index", "progress", "session"].contains($0.key) && !($0.value is NSNull) }, forKey: key(kind))
+  }
+
+  static func add(_ kind: String, _ id: String) {
+    guard var saved = store.dictionary(forKey: key(kind)) else { return }
+    saved["ids"] = (saved["ids"] as? [String] ?? []) + [id]
+    saved["at"] = (saved["at"] as? [Int] ?? []) + [Int(Date().timeIntervalSince1970 * 1000)]
+    store.set(saved, forKey: key(kind))
+  }
+
+  static func take(_ kind: String) -> [String: Any]? {
+    guard var saved = store.dictionary(forKey: key(kind)), saved["ids"] != nil else { return nil }
+    let taken = saved
+    saved["ids"] = nil
+    saved["at"] = nil
+    store.set(saved, forKey: key(kind))
+    return taken
+  }
+
+  static func waits(_ kind: String) -> Bool { store.dictionary(forKey: key(kind))?["ids"] != nil }
+
+  static func forget(_ kind: String) { store.removeObject(forKey: key(kind)) }
 }
 
 @available(iOS 16.2, *)
@@ -56,6 +116,19 @@ private enum LiveCards {
       _ = try Activity.request(attributes: LiveCard(kind: kind), content: content, pushType: nil)
     } catch {
       NSLog("Live Activity request failed: \(error.localizedDescription)")
+    }
+  }
+
+  static func wait(_ kind: String, _ id: String) async {
+    var shown = activities(kind)
+    for _ in 0..<10 where shown.isEmpty {
+      try? await Task.sleep(nanoseconds: 200_000_000)
+      shown = activities(kind)
+    }
+    for activity in shown where LivePending.waits(kind) {
+      var state = activity.content.state
+      state.waiting = id
+      await activity.update(ActivityContent(state: state, staleDate: activity.content.staleDate))
     }
   }
 
