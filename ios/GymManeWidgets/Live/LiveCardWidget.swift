@@ -202,7 +202,17 @@ private struct LiveProgress: View {
   var knob: CGFloat = 20
 
   var body: some View {
-    if live.state.segments.contains(where: { $0 > 0 }) {
+    if live.kind == "live_recovery", let rest = live.rest {
+      ProgressView(timerInterval: rest, countsDown: true) {
+        EmptyView()
+      } currentValueLabel: {
+        EmptyView()
+      }
+      .progressViewStyle(.linear)
+      .tint(LiveColors.accent)
+      .frame(height: 6)
+      .accessibilityHidden(true)
+    } else if live.state.segments.contains(where: { $0 > 0 }) {
       LiveTrack(live: live, knob: knob)
         .accessibilityHidden(true)
     }

@@ -88,15 +88,16 @@ class LiveChannel {
     }
   }
 
-  Future<void> end([Future<void> Function()? clear]) async {
+  Future<bool> end() async {
     final wasShown = forget();
-    if (!wasShown && _cleared) return;
+    if (!wasShown && _cleared) return false;
     try {
-      await (clear ?? () => _channel.invokeMethod<void>('end'))();
+      await _channel.invokeMethod<void>('end');
       _cleared = true;
     } catch (e) {
       debugPrint('LiveChannel.end falló: $e');
     }
+    return true;
   }
 
   static List<({String id, DateTime? at})> taps(Map<String, dynamic> pending) {

@@ -17,14 +17,14 @@ class LiveRecovery {
 
   static Future<void> sync() async {
     if (kIsWeb) return;
-    if (onAndroid) await _live.listen(_act, replayPending);
+    await _live.listen(_act, replayPending);
     await _live.run(_push);
   }
 
   static Future<void> _push() async {
     final live = fit.recoveryLive;
     if (live == null) {
-      await _live.end(onAndroid ? null : ProgressReminder.instance.cancelRecovery);
+      if (await _live.end() && onIOS) await ProgressReminder.instance.cancelRecovery();
       return;
     }
     final c = content(live, DateTime.now());
@@ -33,7 +33,7 @@ class LiveRecovery {
       (c['actions'] as List).length,
     ].join('|');
     if (!_live.changed(key)) return;
-    if (onAndroid) {
+    if (await _live.supported) {
       await _live.update(c);
     } else {
       await ProgressReminder.instance.showRecovery(live);
@@ -57,16 +57,16 @@ class LiveRecovery {
                 ? t.recoveryOvertime
                 : [recoveryPhaseName(plan[at.index].$1), if (next != null) t.liveUpNext(next)].join(' · ');
     List<Map<String, String>> actionsFor({required bool skip}) => [
-          for (final (id, label) in [
+          for (final (id, name) in [
             if (clock.paused)
-              ('resume', '▶  ${t.recoveryResume}')
+              ('resume', t.recoveryResume)
             else if (!ended) ...[
-              if (skip && running && next != null) ('skip', '${t.recoveryNext}  ›'),
-              ('pause', '❚❚  ${t.recoveryPause}'),
+              if (skip && running && next != null) ('skip', t.recoveryNext),
+              ('pause', t.recoveryPause),
             ],
-            ('done', '✓  ${t.recoveryFinish}'),
+            ('done', t.recoveryFinish),
           ])
-            {'id': id, 'label': label},
+            LiveChannel.action(id, name),
         ];
     final elapsed = clock.elapsedAt(now);
     return {

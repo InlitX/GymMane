@@ -12,7 +12,7 @@ enum LiveActivityBridge {
 
   @MainActor
   static func register(with messenger: FlutterBinaryMessenger) {
-    for kind in ["live"] {
+    for kind in ["live", "live_recovery"] {
       let channel = FlutterMethodChannel(name: "gymmane/\(kind)", binaryMessenger: messenger)
       channel.setMethodCallHandler { call, result in handle(kind, call, result) }
       channels[kind] = channel
