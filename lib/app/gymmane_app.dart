@@ -81,7 +81,8 @@ class _ButtonNavScrim extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bar = MediaQuery.viewPaddingOf(context).bottom;
-    final buttons = MediaQuery.systemGestureInsetsOf(context).left == 0;
+    final buttons = defaultTargetPlatform == TargetPlatform.android &&
+        MediaQuery.systemGestureInsetsOf(context).left == 0;
     return Stack(
       children: [
         child,
