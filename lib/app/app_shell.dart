@@ -454,6 +454,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         }
         final wide = DesktopScope.wideFor(MediaQuery.sizeOf(context).width);
         final parked = fit.sessionParked && fit.showNav && !wide;
+        final footer = 128 + MediaQuery.viewPaddingOf(context).bottom + (parked ? _pillSpace : 0);
 
         return PopScope(
           canPop: false,
@@ -531,6 +532,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                     width: DesktopScope.sidebarWidth - 32,
                     child: Material(type: MaterialType.transparency, child: _Sidebar()),
                   ),
+                if (fit.showNav && !wide)
+                  Positioned(left: 0, right: 0, bottom: 0, height: footer, child: const EdgeShade(top: false)),
                 PositionedDirectional(
                   start: wide ? DesktopScope.sidebarWidth : 0,
                   end: 0,
@@ -544,8 +547,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                     left: 0,
                     right: 0,
                     bottom: 0,
-                    child: EdgeBlur(
-                        top: false, height: 128 + MediaQuery.viewPaddingOf(context).bottom + (parked ? _pillSpace : 0)),
+                    child: EdgeBlur(top: false, height: footer, shade: 0, shared: true),
                   ),
                 if (!wide) Positioned.fill(child: IgnorePointer(child: SnowLayer(active: _snowing(context), still: _still(context), bar: _snowBar(context), front: false))),
                 if (fit.showNav && !wide && MediaQuery.viewInsetsOf(context).bottom < 60) ...[

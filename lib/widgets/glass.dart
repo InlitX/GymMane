@@ -258,13 +258,39 @@ class _GlassDialogRoute<T> extends DialogRoute<T> with _GlassCount<T> {
 
 final ValueNotifier<double?> edgeBlurRaster = ValueNotifier(null);
 
+class EdgeShade extends StatelessWidget {
+  const EdgeShade({super.key, this.top = true, this.shade = 1});
+
+  final bool top;
+  final double shade;
+
+  @override
+  Widget build(BuildContext context) {
+    final bg = context.gc.bg;
+    return IgnorePointer(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: top ? Alignment.topCenter : Alignment.bottomCenter,
+            end: top ? Alignment.bottomCenter : Alignment.topCenter,
+            colors: [for (final a in const [0.82, 0.62, 0.38, 0.17, 0.05, 0.0]) bg.withValues(alpha: a * shade)],
+            stops: const [0, 0.2, 0.42, 0.64, 0.84, 1],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class EdgeBlur extends StatefulWidget {
-  const EdgeBlur({super.key, required this.height, this.top = true, this.sigma = 16, this.shade = 1});
+  const EdgeBlur(
+      {super.key, required this.height, this.top = true, this.sigma = 16, this.shade = 1, this.shared = false});
 
   final double height;
   final bool top;
   final double sigma;
   final double shade;
+  final bool shared;
 
   @override
   State<EdgeBlur> createState() => _EdgeBlurState();
@@ -332,7 +358,6 @@ class _EdgeBlurState extends State<EdgeBlur> {
 
   @override
   Widget build(BuildContext context) {
-    final gc = context.gc;
     final program = _program;
     return IgnorePointer(
       child: SizedBox(
@@ -344,24 +369,15 @@ class _EdgeBlurState extends State<EdgeBlur> {
             else if (program != null)
               for (final f in _layers(program, edgeBlurRaster.value ?? MediaQuery.devicePixelRatioOf(context)))
                 Positioned.fill(
-                  child: ClipRect(child: BackdropFilter(filter: f, child: const SizedBox.expand())),
+                  child: ClipRect(
+                    child: widget.shared && !fineEffects
+                        ? BackdropFilter.grouped(filter: f, child: const SizedBox.expand())
+                        : BackdropFilter(filter: f, child: const SizedBox.expand()),
+                  ),
                 )
             else
               ..._strips(),
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: widget.top ? Alignment.topCenter : Alignment.bottomCenter,
-                    end: widget.top ? Alignment.bottomCenter : Alignment.topCenter,
-                    colors: [
-                      for (final a in const [0.82, 0.62, 0.38, 0.17, 0.05, 0.0]) gc.bg.withValues(alpha: a * widget.shade),
-                    ],
-                    stops: const [0, 0.2, 0.42, 0.64, 0.84, 1],
-                  ),
-                ),
-              ),
-            ),
+            if (widget.shade > 0) Positioned.fill(child: EdgeShade(top: widget.top, shade: widget.shade)),
           ],
         ),
       ),
