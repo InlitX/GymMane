@@ -159,7 +159,8 @@ mixin ToolsState on FitCore {
   double? get suggestedActivity {
     if (sessions.isEmpty) return null;
     final since = DateTime.now().subtract(const Duration(days: 28));
-    final perWeek = sessions.where((s) => s.date.isAfter(since)).length / 4;
+    final days = {for (final s in sessions) if (s.date.isAfter(since)) DateUtils.dateOnly(s.day)};
+    final perWeek = days.length / 4;
     if (perWeek < 1) return 1.2;
     if (perWeek < 3) return 1.375;
     if (perWeek < 5.5) return 1.55;

@@ -290,5 +290,13 @@ void main() {
     log(24);
     expect(fit.suggestedActivity, 1.725);
     fit.sessions.clear();
+    for (var i = 0; i < 8; i++) {
+      final day = DateTime(now.year, now.month, now.day - 1 - i * 3, 18);
+      for (var j = 0; j < 3; j++) {
+        fit.sessions.add(LoggedSession(day.add(Duration(minutes: 40 * j)), 1800, []));
+      }
+    }
+    expect(fit.suggestedActivity, 1.375);
+    fit.sessions.clear();
   });
 }
