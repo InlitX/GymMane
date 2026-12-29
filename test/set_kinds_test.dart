@@ -1,3 +1,9 @@
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:gymmane/screens/routine_edit_screen.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/live_session.dart';
 import 'package:gymmane/models/workout.dart';
@@ -277,5 +283,50 @@ void main() {
       ]);
       expect([for (var i = 0; i < 3; i++) fit.previousFor(0, i)?.weight], [100, 102.5, null]);
     });
+  });
+
+  testWidgets('las series de la rutina se ordenan manteniendo el número #623', (tester) async {
+    setAppLanguage('es');
+    fit.onboarded = true;
+    final id = fit.createRoutine('Orden');
+    const bench = 'EIeI8Vf';
+    fit.toggleRoutineExercise(id, bench);
+    fit.setPlannedSets(id, bench, const [
+      PlannedSet(reps: 12, kind: SetKind.warmup),
+      PlannedSet(reps: 8),
+      PlannedSet(reps: 5),
+    ]);
+    fit.openRoutine(id);
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    Future<void> settle() async {
+      for (var i = 0; i < 16; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: ListenableBuilder(listenable: fit, builder: (_, _) => const Scaffold(body: RoutineEditScreen())),
+    ));
+    await settle();
+    await tester.tap(find.byIcon(PhosphorIconsRegular.slidersHorizontal).first);
+    await settle();
+    final handles = find.byType(HoldHandle);
+    expect(handles, findsNWidgets(3));
+    final hold = await tester.startGesture(tester.getCenter(handles.at(0)));
+    await tester.pump(const Duration(milliseconds: 700));
+    final gap = tester.getCenter(handles.at(1)).dy - tester.getCenter(handles.at(0)).dy;
+    for (var i = 0; i < 12; i++) {
+      await hold.moveBy(Offset(0, gap * 1.4 / 12));
+      await tester.pump(const Duration(milliseconds: 30));
+    }
+    await hold.up();
+    await settle();
+    expect(fit.plannedSets(fit.routineById(id)!, bench).map((p) => p.reps), [8, 12, 5]);
+    fit.persistNow();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 }

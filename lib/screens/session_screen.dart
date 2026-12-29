@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../widgets/race_sheet.dart';
 import '../widgets/body_map.dart';
@@ -1785,7 +1784,7 @@ class SessionScreen extends StatelessWidget {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: locked ? null : () => _kindSheet(ctx, exIdx, j, st.kind),
-                child: _NumberHandle(
+                child: HoldHandle(
                   index: j,
                   enabled: !locked,
                   child: _setBadge(gc, exIdx, j, st),
@@ -3335,16 +3334,6 @@ Widget _addRow(BuildContext sheetCtx, GymColors gc, Exercise ex) {
       ),
     ),
   );
-}
-
-class _NumberHandle extends ReorderableDelayedDragStartListener {
-  const _NumberHandle({required super.index, required super.enabled, required super.child});
-
-  @override
-  MultiDragGestureRecognizer createRecognizer() => DelayedMultiDragGestureRecognizer(
-        delay: const Duration(milliseconds: 280),
-        debugOwner: this,
-      );
 }
 
 class _ExerciseStage extends StatefulWidget {

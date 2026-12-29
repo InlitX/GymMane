@@ -101,7 +101,7 @@ class SetKindOptions extends StatelessWidget {
   }
 }
 
-Future<SetKind?> askSetKind(BuildContext context, SetKind current) {
+Future<SetKind?> askSetKind(BuildContext context, SetKind current, {String? hint}) {
   final gc = context.gc;
   return showAppSheet<SetKind>(
     context: context,
@@ -119,6 +119,10 @@ Future<SetKind?> askSetKind(BuildContext context, SetKind current) {
             const SizedBox(height: 18),
             Text(t.setType,
                 style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 0.4)),
+            if (hint != null) ...[
+              const SizedBox(height: 4),
+              Text(hint, style: AppTheme.s(12, color: gc.textTertiary)),
+            ],
             const SizedBox(height: 12),
             SetKindOptions(current: current, onPick: (k) => Navigator.of(sheet).pop(k)),
           ],

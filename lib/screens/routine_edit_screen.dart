@@ -857,6 +857,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   }
 
   void _openPlan(String slot, Exercise ex) {
+    final rows = <Object>[];
     showAppSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -875,7 +876,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               : List.generate(fit.routineSets(routine, slot), (_) => const PlannedSet());
           void save(List<PlannedSet> next) => fit.setPlannedSets(_id, slot, next);
           void edit(int i, PlannedSet p) => save([...plan]..[i] = p);
+          while (rows.length < plan.length) {
+            rows.add(Object());
+          }
+          if (rows.length > plan.length) rows.removeRange(plan.length, rows.length);
           var working = 0;
+          final numbers = [for (final p in plan) p.kind == SetKind.warmup ? 0 : ++working];
           return Container(
             padding: sheetPad(sheet),
             constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.9),
@@ -939,9 +945,39 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                   const SizedBox(height: 16),
                   _planHeader(gc, ex.id, mode, repsOnly),
                   const SizedBox(height: 8),
-                  for (var i = 0; i < plan.length; i++)
-                    _planRow(sheet, gc, plan, i, plan[i].kind == SetKind.warmup ? 0 : ++working, ex.id, mode,
-                        repsOnly, edit, save),
+                  ReorderableListView.builder(
+                    shrinkWrap: true,
+                    primary: false,
+                    padding: EdgeInsets.zero,
+                    physics: const NeverScrollableScrollPhysics(),
+                    buildDefaultDragHandles: false,
+                    itemCount: plan.length,
+                    onReorderStart: reorderPicked,
+                    onReorderEnd: reorderDropped,
+                    onReorder: (from, to) {
+                      final at = to > from ? to - 1 : to;
+                      if (at == from) return;
+                      rows.insert(at, rows.removeAt(from));
+                      final next = [...plan];
+                      next.insert(at, next.removeAt(from));
+                      save(next);
+                    },
+                    proxyDecorator: (row, i, animation) => liftedRow(14)(
+                      DecoratedBox(
+                        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+                        child: row,
+                      ),
+                      i,
+                      animation,
+                    ),
+                    itemBuilder: (_, i) => KeyedSubtree(
+                      key: ObjectKey(rows[i]),
+                      child: _planRow(sheet, gc, plan, i, numbers[i], ex.id, mode, repsOnly, edit, () {
+                        rows.removeAt(i);
+                        save([...plan]..removeAt(i));
+                      }),
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   Row(children: [
                     Expanded(
@@ -961,7 +997,10 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                         child: GhostButton(
                           label: t.addWarmup,
                           icon: PhosphorIconsRegular.fire,
-                          onTap: () => save([const PlannedSet(reps: 10, kind: SetKind.warmup), ...plan]),
+                          onTap: () {
+                            rows.insert(0, Object());
+                            save([const PlannedSet(reps: 10, kind: SetKind.warmup), ...plan]);
+                          },
                         ),
                       ),
                     ],
@@ -1293,7 +1332,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     String mode,
     bool repsOnly,
     void Function(int, PlannedSet) edit,
-    void Function(List<PlannedSet>) save,
+    VoidCallback remove,
   ) {
     final p = plan[i];
     final auto = t.autoValue;
@@ -1433,21 +1472,25 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () async {
-              final kind = await askSetKind(sheet, p.kind);
+              final kind = await askSetKind(sheet, p.kind, hint: plan.length > 1 ? t.setMoveHint : null);
               if (kind != null) edit(i, p.copyWith(kind: kind));
             },
-            child: Container(
-              width: 40,
-              height: 34,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: gc.bgRaised2,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                    color: p.kind == SetKind.normal ? Colors.transparent : setKindColor(gc, p.kind)),
+            child: HoldHandle(
+              index: i,
+              enabled: plan.length > 1,
+              child: Container(
+                width: 40,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: gc.bgRaised2,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                      color: p.kind == SetKind.normal ? Colors.transparent : setKindColor(gc, p.kind)),
+                ),
+                child: Text(p.kind == SetKind.warmup ? tag : (tag.isEmpty ? '$number' : '$number$tag'),
+                    style: AppTheme.f(12.5, weight: FontWeight.w700, color: setKindColor(gc, p.kind))),
               ),
-              child: Text(p.kind == SetKind.warmup ? tag : (tag.isEmpty ? '$number' : '$number$tag'),
-                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: setKindColor(gc, p.kind))),
             ),
           ),
         ),
@@ -1455,7 +1498,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         for (final c in cells) ...[c, const SizedBox(width: 6)],
         GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: plan.length > 1 ? () => save([...plan]..removeAt(i)) : null,
+          onTap: plan.length > 1 ? remove : null,
           child: SizedBox(
             width: 30,
             height: 34,

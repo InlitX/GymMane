@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -905,6 +906,16 @@ ReorderItemProxyDecorator liftedRow(double radius) => (child, _, animation) => A
         );
       },
     );
+
+class HoldHandle extends ReorderableDelayedDragStartListener {
+  const HoldHandle({super.key, required super.index, required super.enabled, required super.child});
+
+  @override
+  MultiDragGestureRecognizer createRecognizer() => DelayedMultiDragGestureRecognizer(
+        delay: const Duration(milliseconds: 280),
+        debugOwner: this,
+      );
+}
 
 void reorderPicked(int _) => HapticFeedback.selectionClick();
 
