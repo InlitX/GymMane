@@ -2634,6 +2634,7 @@ class SessionScreen extends StatelessWidget {
               gc.brass,
               '${named(e.ex, e.slot)} · ${e.detail} ${t.statSets.toLowerCase()}'
             ),
+          'kinds' => (PhosphorIconsBold.tag, gc.brass, '${named(e.ex, e.slot)} · ${e.detail}'),
           'reps' => (
               PhosphorIconsBold.repeat,
               gc.brass,

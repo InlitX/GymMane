@@ -10893,6 +10893,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String get warmupRestHint => 'After each warm-up set';
 
   @override
+  String setKindEdit(int count, String sets, String kind) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sets $sets: $kind',
+      one: 'set $sets: $kind',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get hideSwap => 'Don\'t suggest this exercise again';
 
   @override

@@ -3741,6 +3741,8 @@
 
   "warmupRest": "Warm-up rest",
   "warmupRestHint": "After each warm-up set",
+  "setKindEdit": "{count, plural, one{set {sets}: {kind}} other{sets {sets}: {kind}}}",
+  "@setKindEdit": {"placeholders": {"count": {"type": "int"}, "sets": {"type": "String"}, "kind": {"type": "String"}}},
   "hideSwap": "Don't suggest this exercise again",
   "hideSwapHint": "Get it back in Exercises › Archived"
 

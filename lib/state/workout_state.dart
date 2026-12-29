@@ -2581,7 +2581,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (r == null) return false;
     final now = [for (final l in _routineLayout) l.keep ? l.slot! : '+${l.e.id}'];
     final before = [for (final x in routineSlots(r)) x.slot];
-    return now.join('|') != before.join('|') || _sessionSetChanges.isNotEmpty || _sessionValueChanges.isNotEmpty;
+    return now.join('|') != before.join('|') || _sessionSetChanges.isNotEmpty || _sessionKindChanges.isNotEmpty || _sessionValueChanges.isNotEmpty;
   }
 
   static String _valuesLabel(List<String> v) => v.toSet().length == 1 ? v.first : v.join(' · ');
@@ -2673,6 +2673,9 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     for (final c in _sessionSetChanges) {
       out.add((key: 'sets:${c.slot}', kind: 'sets', ex: c.ex, was: null, slot: c.slot, detail: '${c.from} → ${c.to}', down: false));
     }
+    for (final c in _sessionKindChanges) {
+      out.add((key: 'kinds:${c.slot}', kind: 'kinds', ex: c.ex, was: null, slot: c.slot, detail: c.label, down: false));
+    }
     for (final c in _sessionValueChanges) {
       final kind = c.reps ? 'reps' : 'weight';
       out.add((key: '$kind:${c.slot}', kind: kind, ex: c.ex, was: null, slot: c.slot, detail: '${c.from} → ${c.to}', down: c.down));
@@ -2698,6 +2701,65 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     setPlannedSets(r.id, slot, planned);
   }
 
+  bool _retyped(Routine r, String slot, SessionExercise e) {
+    final planned = plannedSets(r, slot);
+    return planned.isNotEmpty && planned.length == e.sets.length && !_drivesSets(e.id);
+  }
+
+  List<({Exercise ex, String slot, bool whole, List<SetKind> kinds, String label})> get _sessionKindChanges {
+    final r = sessionRoutine;
+    final s = session;
+    if (r == null || s == null || s.deload) return const [];
+    final out = <({Exercise ex, String slot, bool whole, List<SetKind> kinds, String label})>[];
+    final tuned = {for (final v in _votes.values) v.exId};
+    for (final l in _routineLayout) {
+      final slot = l.slot;
+      if (!l.keep || slot == null || slotExercise(slot) != l.e.id || tuned.contains(slot) || _drivesSets(l.e.id)) continue;
+      final ex = exerciseById(l.e.id);
+      if (ex == null) continue;
+      final whole = _retyped(r, slot, l.e);
+      final planned = plannedSets(r, slot);
+      final before = [
+        if (planned.isEmpty) for (var i = 0; i < routineSets(r, slot); i++) SetKind.normal,
+        for (final p in planned) if (whole || p.kind != SetKind.warmup) p.kind,
+      ];
+      final kinds = [for (final st in l.e.sets) if (whole || st.kind != SetKind.warmup) st.kind];
+      final moved = <SetKind, List<int>>{};
+      var n = 0;
+      for (var i = 0; i < kinds.length; i++) {
+        final was = i < before.length ? before[i] : SetKind.normal;
+        if (was != SetKind.warmup || kinds[i] != SetKind.warmup) n++;
+        if (was != kinds[i]) (moved[kinds[i]] ??= []).add(n);
+      }
+      if (moved.isEmpty) continue;
+      out.add((
+        ex: ex,
+        slot: slot,
+        whole: whole,
+        kinds: kinds,
+        label: [for (final m in moved.entries) t.setKindEdit(m.value.length, m.value.join(', '), setKindName(m.key))].join(' · '),
+      ));
+    }
+    return out;
+  }
+
+  void _saveKinds(Routine r, String slot, SessionExercise e, List<SetKind> kinds, {required bool whole}) {
+    final planned = plannedSets(r, slot).isNotEmpty
+        ? [...plannedSets(r, slot)]
+        : [
+            if (warmsUp(e.id))
+              for (final st in e.sets)
+                if (st.kind == SetKind.warmup) PlannedSet(reps: st.weakReps, kind: SetKind.warmup),
+            for (var i = 0; i < routineSets(r, slot); i++) const PlannedSet(),
+          ];
+    var k = 0;
+    for (var i = 0; i < planned.length && k < kinds.length; i++) {
+      if (!whole && planned[i].kind == SetKind.warmup) continue;
+      planned[i] = planned[i].copyWith(kind: kinds[k++]);
+    }
+    setPlannedSets(r.id, slot, planned);
+  }
+
   List<({Exercise ex, String slot, int from, int to})> get _sessionSetChanges {
     final r = sessionRoutine;
     if (r == null) return const [];
@@ -2708,7 +2770,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       if (!l.keep || slot == null || slotExercise(slot) != l.e.id || tuned.contains(slot)) continue;
       final to = l.e.sets.where((st) => st.kind != SetKind.warmup).length;
       final from = routineSets(r, slot);
-      if (to > 0 && to != from) out.add((ex: exerciseById(l.e.id)!, slot: slot, from: from, to: to));
+      if (to > 0 && to != from && !_retyped(r, slot, l.e)) out.add((ex: exerciseById(l.e.id)!, slot: slot, from: from, to: to));
     }
     return out;
   }
@@ -2774,6 +2836,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (r == null) return;
     final layout = _routineLayout;
     final counts = _sessionSetChanges;
+    final kinds = _sessionKindChanges;
     final values = _sessionValueChanges;
     final before = [...r.exerciseIds];
     for (final c in values) {
@@ -2834,6 +2897,11 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     for (final c in counts) {
       if (skip.contains('sets:${c.slot}')) continue;
       bumpRoutineSets(r.id, c.slot, c.to - c.from);
+    }
+    for (final c in kinds) {
+      if (skip.contains('kinds:${c.slot}')) continue;
+      final l = layout.where((x) => x.keep && x.slot == c.slot).firstOrNull;
+      if (l != null) _saveKinds(r, c.slot, l.e, c.kinds, whole: c.whole);
     }
     persistNow();
     notifyListeners();

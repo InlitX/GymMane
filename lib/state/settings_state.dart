@@ -458,6 +458,15 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  String setKindName(SetKind kind) => switch (kind) {
+        SetKind.warmup => t.setTypeWarmup,
+        SetKind.drop => t.setTypeDrop,
+        SetKind.failure => t.setTypeFailure,
+        SetKind.restPause => t.setTypeRestPause,
+        SetKind.cluster => t.setTypeCluster,
+        SetKind.normal => t.setTypeNormal,
+      };
+
   bool warmsUp(String exerciseId) => autoWarmup.contains(exerciseId);
 
   void toggleAutoWarmup(String exerciseId) {

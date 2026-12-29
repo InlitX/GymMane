@@ -473,5 +473,6 @@ addTodayMiniWidget
 widgetHintTodayMini
 warmupRest
 warmupRestHint
+setKindEdit
 hideSwap
 hideSwapHint

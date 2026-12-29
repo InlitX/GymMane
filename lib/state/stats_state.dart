@@ -411,14 +411,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       return x.weight > 0 ? '${weightLabel(x.weight)} × ${x.reps}' : t.repCount(x.reps);
     }
 
-    final kind = switch (x.kind) {
-      SetKind.warmup => t.setTypeWarmup,
-      SetKind.drop => t.setTypeDrop,
-      SetKind.failure => t.setTypeFailure,
-      SetKind.restPause => t.setTypeRestPause,
-      SetKind.cluster => t.setTypeCluster,
-      SetKind.normal => null,
-    };
+    final kind = x.kind == SetKind.normal ? null : setKindName(x.kind);
     return [line(), if (x.rpe != null) effortTag(x.rpe!), if (kind != null) '($kind)'].join(' ');
   }
 

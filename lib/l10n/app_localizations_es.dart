@@ -10702,6 +10702,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get warmupRestHint => 'Después de cada serie de calentamiento';
 
   @override
+  String setKindEdit(int count, String sets, String kind) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'series $sets: $kind',
+      one: 'serie $sets: $kind',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get hideSwap => 'No proponerme más este ejercicio';
 
   @override

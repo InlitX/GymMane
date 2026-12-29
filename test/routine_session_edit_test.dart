@@ -1,3 +1,4 @@
+import 'package:gymmane/models/workout.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/profile.dart';
 import 'package:gymmane/models/note.dart';
@@ -322,4 +323,26 @@ void main() {
       fit.muscleTune = true;
     });
   });
+
+  group('el tipo de serie se queda en la rutina #698', () {
+    test('cambiar una serie a drop sale como cambio y se guarda', () {
+      final r = routineWithThree();
+      fit.startRoutine(fit.routines.single);
+      fit.setSetKind(0, 1, SetKind.drop);
+      final edit = fit.sessionRoutineEdits.single;
+      expect(edit.key, startsWith('kinds:'));
+      fit.saveSessionIntoRoutine();
+      expect(fit.plannedSets(fit.routineById(r)!, a).map((p) => p.kind).toList()[1], SetKind.drop);
+      expect(fit.sessionRoutineEdits, isEmpty);
+      fit.saveAndExit();
+    });
+
+    test('sin tocar el tipo no sale nada', () {
+      routineWithThree();
+      fit.startRoutine(fit.routines.single);
+      expect(fit.sessionRoutineEdits, isEmpty);
+      fit.saveAndExit();
+    });
+  });
+
 }

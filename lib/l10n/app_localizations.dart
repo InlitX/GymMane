@@ -18896,6 +18896,12 @@ abstract class AppLocalizations {
   /// **'After each warm-up set'**
   String get warmupRestHint;
 
+  /// No description provided for @setKindEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{set {sets}: {kind}} other{sets {sets}: {kind}}}'**
+  String setKindEdit(int count, String sets, String kind);
+
   /// No description provided for @hideSwap.
   ///
   /// In en, this message translates to:
