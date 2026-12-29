@@ -824,8 +824,10 @@ class RouteHeroCard extends StatelessWidget {
 }
 
 class RouteAddCard extends StatelessWidget {
-  const RouteAddCard({super.key, required this.onTap});
+  const RouteAddCard({super.key, required this.onTap, this.title, this.hint});
 
+  final String? title;
+  final String? hint;
   final VoidCallback onTap;
 
   @override
@@ -854,9 +856,9 @@ class RouteAddCard extends StatelessWidget {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(t.routeAdd, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+                    Text(title ?? t.routeAdd, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
                     const SizedBox(height: 3),
-                    Text(t.routeAddHint,
+                    Text(hint ?? t.routeAddHint,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3)),

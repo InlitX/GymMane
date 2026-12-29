@@ -55,6 +55,7 @@ mixin CircuitState on FitCore, LibraryState {
     if (exercises.isEmpty) return null;
     final seconds = end.difference(start).inSeconds.clamp(1, 24 * 3600);
     final entry = LoggedSession(end, seconds, exercises, name: c.name);
+    dropWatchTwin(entry);
     sessions.add(entry);
     sessions.sort((a, b) => a.date.compareTo(b.date));
     healthSave(entry);

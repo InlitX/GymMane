@@ -6415,7 +6415,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get healthLinkWorkoutsHint =>
-      'Carreras, bici, natación y deportes de los últimos 30 días. Nunca duplica uno que hayas apuntado aquí.';
+      'Fuerza, carreras, bici, natación y deportes de los últimos 30 días. Nunca duplica uno que hayas apuntado aquí.';
 
   @override
   String get healthLinkWeight => 'Pesajes de otras apps';
@@ -10832,4 +10832,42 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planMusclesGoals => 'Cambiar mis metas';
+
+  @override
+  String get routeWatch => 'Traer la ruta del reloj';
+
+  @override
+  String get routeWatchHint => 'Android te pide permiso antes';
+
+  @override
+  String get routeFromFile => 'O añadirla desde un archivo';
+
+  @override
+  String get routeWatchNone => 'No se ha añadido la ruta';
+
+  @override
+  String watchUnnamed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tu reloj mandó $n entrenos sin decir qué eran',
+      one: 'Tu reloj mandó un entreno sin decir qué era',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get watchUnnamedRope => 'Era comba';
+
+  @override
+  String get watchUnnamedSkip => 'Otra cosa, no lo metas';
+
+  @override
+  String get watchUnnamedHint => 'Lo recordaré para la próxima';
+
+  @override
+  String get watchUnnamedRow => 'Los entrenos sin nombre son comba';
+
+  @override
+  String get watchUnnamedRowHint => 'Cuando tu reloj solo dice «otro entreno»';
 }

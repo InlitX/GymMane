@@ -2263,6 +2263,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     notifyListeners();
   }
 
+  @override
   bool get sessionOpen => session != null && !session!.complete;
 
   void startWithExercise(String id) {
@@ -2508,6 +2509,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         entry.strain = rated.strain;
       }
       _checkInBefore = null;
+      dropWatchTwin(entry);
       sessions.add(entry);
       sessions.sort((a, b) => a.date.compareTo(b.date));
       final again = s.reopened;

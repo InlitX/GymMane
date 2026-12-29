@@ -348,6 +348,7 @@ class MainActivity : FlutterActivity() {
             return
         }
         if (BackupBridge.onActivityResult(this, requestCode, resultCode, data)) return
+        if (HealthBridge.onActivityResult(requestCode, resultCode, data)) return
         if (StrapBridge.onActivityResult(requestCode, resultCode, data)) return
         super.onActivityResult(requestCode, resultCode, data)
     }

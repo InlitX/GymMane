@@ -21,6 +21,7 @@ import android.health.connect.datatypes.BloodPressureRecord
 import android.health.connect.datatypes.BodyTemperatureRecord
 import android.health.connect.datatypes.DistanceRecord
 import android.health.connect.datatypes.ElevationGainedRecord
+import android.health.connect.datatypes.ExerciseRoute
 import android.health.connect.datatypes.ExerciseSegment
 import android.health.connect.datatypes.ExerciseSegmentType
 import android.health.connect.datatypes.ExerciseSessionRecord
@@ -54,7 +55,9 @@ import java.util.concurrent.atomic.AtomicInteger
 object HealthBridge {
     const val CHANNEL = "gymmane/health"
     private const val REQUEST_CODE = 4271
+    private const val ROUTE_REQUEST = 4272
     private var pending: MethodChannel.Result? = null
+    private var pendingRoute: MethodChannel.Result? = null
     var channel: MethodChannel? = null
 
     private val supported get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
@@ -72,6 +75,7 @@ object HealthBridge {
         "sleep" to "android.permission.health.READ_SLEEP",
         "distance" to "android.permission.health.READ_DISTANCE",
         "workouts" to "android.permission.health.READ_EXERCISE",
+        "workoutRoutes" to "android.permission.health.READ_EXERCISE_ROUTES",
         "floors" to "android.permission.health.READ_FLOORS_CLIMBED",
         "elevation" to "android.permission.health.READ_ELEVATION_GAINED",
         "activeKcal" to "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
@@ -151,6 +155,28 @@ object HealthBridge {
         ExerciseSessionType.EXERCISE_SESSION_TYPE_GOLF to "golf",
     )
 
+    private val strengthTypes = setOf(
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_STRENGTH_TRAINING,
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_WEIGHTLIFTING,
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_CALISTHENICS,
+    )
+
+    private val ropeTitle = Regex("jump.?rope|rope.?(jump|skip)|skipping|comba", RegexOption.IGNORE_CASE)
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun importKind(record: ExerciseSessionRecord): Int {
+        val known = importKinds.indexOfFirst { it.first == record.exerciseType }
+        if (known >= 0) return known
+        val rope = record.segments.any { it.segmentType == ExerciseSegmentType.EXERCISE_SEGMENT_TYPE_JUMP_ROPE } ||
+            ropeTitle.containsMatchIn(record.title ?: "")
+        return when {
+            rope -> importKinds.size
+            record.exerciseType in strengthTypes -> importKinds.size + 2
+            record.exerciseType == ExerciseSessionType.EXERCISE_SESSION_TYPE_OTHER_WORKOUT -> importKinds.size + 1
+            else -> -1
+        }
+    }
+
     private val sessionTypes = mapOf(
         "strength" to ExerciseSessionType.EXERCISE_SESSION_TYPE_STRENGTH_TRAINING,
         "running" to ExerciseSessionType.EXERCISE_SESSION_TYPE_RUNNING,
@@ -222,6 +248,13 @@ object HealthBridge {
                     call.argument<List<Map<String, Any?>>>("segments").orEmpty(),
                     result,
                 )
+                "workoutRoute" -> workoutRoute(
+                    activity,
+                    call.argument<Number>("start")?.toLong() ?: 0L,
+                    call.argument<Number>("end")?.toLong() ?: 0L,
+                    call.argument<Boolean>("ask") ?: false,
+                    result,
+                )
                 "deleteWorkout" -> deleteWorkout(activity, call.argument<String>("id").orEmpty(), result)
                 "writeFoods" -> writeFoods(activity, call.argument<List<Map<String, Any?>>>("foods").orEmpty(), result)
                 "deleteFoods" -> deleteFoods(activity, call.argument<List<String>>("ids").orEmpty(), result)
@@ -236,6 +269,84 @@ object HealthBridge {
         pending = null
         result.success(results.isNotEmpty() && results.all { it == PackageManager.PERMISSION_GRANTED })
         return true
+    }
+
+    fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Boolean {
+        if (requestCode != ROUTE_REQUEST) return false
+        val result = pendingRoute ?: return true
+        pendingRoute = null
+        if (!supported || resultCode != Activity.RESULT_OK || data == null) {
+            result.success(null)
+            return true
+        }
+        val route = if (Build.VERSION.SDK_INT >= 33) {
+            data.getParcelableExtra(HealthConnectManager.EXTRA_EXERCISE_ROUTE, ExerciseRoute::class.java)
+        } else {
+            null
+        }
+        result.success(route?.let { routeRows(it) })
+        return true
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun routeRows(route: ExerciseRoute): List<List<Double>> = route.routeLocations.map {
+        listOf(it.time.toEpochMilli().toDouble(), it.latitude, it.longitude, it.altitude?.inMeters ?: Double.NaN)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun workoutRoute(activity: Activity, start: Long, end: Long, ask: Boolean, result: MethodChannel.Result) {
+        val manager = activity.getSystemService(HealthConnectManager::class.java)
+        if (manager == null || end <= start ||
+            activity.checkSelfPermission(metrics.getValue("workouts")) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return result.success(null)
+        }
+        val request = ReadRecordsRequestUsingFilters.Builder(ExerciseSessionRecord::class.java)
+            .setTimeRangeFilter(
+                TimeInstantRangeFilter.Builder()
+                    .setStartTime(Instant.ofEpochMilli(start - 60_000))
+                    .setEndTime(Instant.ofEpochMilli(end + 60_000))
+                    .build(),
+            )
+            .setPageSize(50)
+            .build()
+        try {
+            manager.readRecords(
+                request,
+                activity.mainExecutor,
+                object : OutcomeReceiver<ReadRecordsResponse<ExerciseSessionRecord>, HealthConnectException> {
+                    override fun onResult(response: ReadRecordsResponse<ExerciseSessionRecord>) {
+                        val record = response.records
+                            .filter { it.hasRoute() && it.metadata.dataOrigin.packageName != activity.packageName }
+                            .maxByOrNull { minOf(end, it.endTime.toEpochMilli()) - maxOf(start, it.startTime.toEpochMilli()) }
+                            ?: return result.success(null)
+                        record.route?.let { return result.success(routeRows(it)) }
+                        if (ask) askRoute(activity, record.metadata.id, result) else result.success(null)
+                    }
+
+                    override fun onError(error: HealthConnectException) = result.success(null)
+                },
+            )
+        } catch (e: Exception) {
+            result.success(null)
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    @Suppress("DEPRECATION")
+    private fun askRoute(activity: Activity, id: String, result: MethodChannel.Result) {
+        pendingRoute?.success(null)
+        pendingRoute = result
+        try {
+            activity.startActivityForResult(
+                Intent(HealthConnectManager.ACTION_REQUEST_EXERCISE_ROUTE)
+                    .putExtra(HealthConnectManager.EXTRA_SESSION_ID, id),
+                ROUTE_REQUEST,
+            )
+        } catch (e: Exception) {
+            pendingRoute = null
+            result.success(null)
+        }
     }
 
     fun takeUsage(intent: Intent?): Boolean {
@@ -494,7 +605,7 @@ object HealthBridge {
                 record.samples.map { listOf(it.time.toEpochMilli().toDouble(), it.beatsPerMinute.toDouble()) }
             }
             "workouts" -> reader.flat(ExerciseSessionRecord::class.java) { record ->
-                val kind = importKinds.indexOfFirst { it.first == record.exerciseType }
+                val kind = importKind(record)
                 if (kind < 0 || record.metadata.dataOrigin.packageName == activity.packageName) {
                     emptyList()
                 } else {
@@ -503,6 +614,7 @@ object HealthBridge {
                             record.startTime.toEpochMilli().toDouble(),
                             record.endTime.toEpochMilli().toDouble(),
                             kind.toDouble(),
+                            if (record.hasRoute()) 1.0 else 0.0,
                         ),
                     )
                 }

@@ -10936,4 +10936,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get planMusclesGoals => 'Change my goals';
+
+  @override
+  String get routeWatch => 'Bring the route from your watch';
+
+  @override
+  String get routeWatchHint => 'Android asks you first';
+
+  @override
+  String get routeFromFile => 'Or add it from a file';
+
+  @override
+  String get routeWatchNone => 'The route was not added';
+
+  @override
+  String watchUnnamed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Your watch sent $n workouts without saying what they were',
+      one: 'Your watch sent a workout without saying what it was',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get watchUnnamedRope => 'It was jump rope';
+
+  @override
+  String get watchUnnamedSkip => 'Something else, leave it out';
+
+  @override
+  String get watchUnnamedHint => 'I will remember it for next time';
+
+  @override
+  String get watchUnnamedRow => 'Unnamed workouts are jump rope';
+
+  @override
+  String get watchUnnamedRowHint => 'When your watch only says \"other workout\"';
 }

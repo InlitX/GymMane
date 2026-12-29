@@ -505,3 +505,13 @@ planMusclesShort
 planMusclesFine
 planMusclesNobody
 planMusclesGoals
+routeWatch
+routeWatchHint
+routeFromFile
+routeWatchNone
+watchUnnamed
+watchUnnamedRope
+watchUnnamedSkip
+watchUnnamedHint
+watchUnnamedRow
+watchUnnamedRowHint

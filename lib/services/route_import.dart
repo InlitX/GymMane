@@ -69,6 +69,12 @@ Future<void> addRouteTo(BuildContext context, LoggedSession session) async {
   fit.attachRoute(session, parsed.first);
 }
 
+Future<void> addWatchRoute(BuildContext context, LoggedSession session) async {
+  final ok = await fit.pullWatchRoute(session);
+  if (!context.mounted) return;
+  _toast(context, ok ? t.routesAdded(1) : t.routeWatchNone, ok: ok);
+}
+
 final _indoor = RegExp(r'treadmill|indoor|stationary|spin|row|ellip|ski|stair|bike-erg|air-bike|assault');
 
 bool canAddRoute(LoggedSession s) =>

@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin HealthState on FitCore, LibraryState {
+mixin HealthState on FitCore, LibraryState, SettingsState, StatsState {
   static const healthDays = 30;
 
   final Set<HealthMetric> healthShown = {};
@@ -47,7 +47,15 @@ mixin HealthState on FitCore, LibraryState {
     'surfing',
     'dance',
     'golf',
+    'jump-rope',
   ];
+
+  static const hcOtherKind = 31;
+  static const hcStrengthKind = 32;
+
+  final Map<int, int> hcRoutes = {};
+  final List<({DateTime start, int seconds})> hcUnnamed = [];
+  String hcOther = '';
 
   Future<bool> setHcWrite(bool on) async {
     if (on && !(await HealthMetrics.grantedKeys()).contains('writeWorkouts')) {
@@ -170,10 +178,11 @@ mixin HealthState on FitCore, LibraryState {
 
   bool isWatchImport(LoggedSession s) =>
       s.routineId == null &&
-      s.name == null &&
-      s.exercises.length == 1 &&
-      s.exercises.single.sets.length == 1 &&
-      s.exercises.single.sets.single.sec == s.durationSec &&
+      (s.bare ||
+          s.name == null &&
+              s.exercises.length == 1 &&
+              s.exercises.single.sets.length == 1 &&
+              s.exercises.single.sets.single.sec == s.durationSec) &&
       hcSeenWorkouts.contains(s.day.millisecondsSinceEpoch ~/ 60000);
 
   Future<bool> _sendWorkout(LoggedSession s) async {
@@ -230,33 +239,97 @@ mixin HealthState on FitCore, LibraryState {
     return true;
   }
 
+  @override
+  void dropWatchTwin(LoggedSession s) {
+    sessions.removeWhere((x) {
+      if (identical(x, s) || !x.bare || !isWatchImport(x)) return false;
+      if (_shared(x.day, x.date, s) <= x.durationSec ~/ 2) return false;
+      s.hrAvg ??= x.hrAvg;
+      s.hrMax ??= x.hrMax;
+      return true;
+    });
+  }
+
+  int _shared(DateTime start, DateTime end, LoggedSession s) {
+    final from = s.day.isAfter(start) ? s.day : start;
+    final to = s.date.isBefore(end) ? s.date : end;
+    return to.difference(from).inSeconds;
+  }
+
   int importWatchWorkouts(List<List<double>> rows) {
     var added = 0;
+    hcUnnamed.clear();
     for (final r in rows) {
       if (r.length < 3) continue;
       final kind = r[2].round();
-      if (kind < 0 || kind >= hcWorkoutKinds.length) continue;
-      final ex = exerciseById(hcWorkoutKinds[kind]);
+      final other = kind == hcOtherKind;
+      final strength = kind == hcStrengthKind;
+      if (strength && sessionOpen) continue;
+      if (!other && !strength && (kind < 0 || kind >= hcWorkoutKinds.length)) continue;
+      if (r.length > 3 && r[3] > 0) hcRoutes[r[0].round() ~/ 60000] = r[1].round() ~/ 60000;
+      if (other && hcOther == 'skip') continue;
+      final ex = strength ? null : exerciseById(other ? 'jump-rope' : hcWorkoutKinds[kind]);
       final start = DateTime.fromMillisecondsSinceEpoch(r[0].round());
       final seconds = (r[1] - r[0]) ~/ 1000;
       final end = start.add(Duration(seconds: seconds));
-      if (ex == null || seconds < 180 || seconds > 24 * 3600) continue;
+      if ((ex == null && !strength) || seconds < 180 || seconds > 24 * 3600) continue;
       final key = r[0].round() ~/ 60000;
       if (hcSeenWorkouts.contains(key)) continue;
-      final overlaps = sessions.any((s) {
-        final from = s.day.isAfter(start) ? s.day : start;
-        final to = s.date.isBefore(end) ? s.date : end;
-        return to.difference(from).inSeconds > seconds ~/ 2;
-      });
-      if (overlaps) continue;
+      if (sessions.any((s) => _shared(start, end, s) > seconds ~/ 2)) continue;
+      if (other && hcOther.isEmpty) {
+        hcUnnamed.add((start: start, seconds: seconds));
+        continue;
+      }
       hcSeenWorkouts.add(key);
       sessions.add(LoggedSession(end, seconds, [
-        LoggedExercise(ex.id, ex.name, ex.primary, [LoggedSet(0, 0, sec: seconds)]),
+        if (ex != null) LoggedExercise(ex.id, ex.name, ex.primary, [LoggedSet(0, 0, sec: seconds)]),
       ]));
       added++;
     }
     if (added > 0) sessions.sort((a, b) => a.date.compareTo(b.date));
     return added;
+  }
+
+  Future<void> setHcOther(String answer) async {
+    hcOther = answer;
+    final rows = [
+      for (final w in hcUnnamed)
+        [
+          w.start.millisecondsSinceEpoch.toDouble(),
+          w.start.add(Duration(seconds: w.seconds)).millisecondsSinceEpoch.toDouble(),
+          hcOtherKind.toDouble(),
+        ],
+    ];
+    importWatchWorkouts(rows);
+    _persist();
+    notifyListeners();
+    if (rows.isEmpty) await refreshHealth();
+  }
+
+  bool hasWatchRoute(LoggedSession s) {
+    final from = s.day.millisecondsSinceEpoch ~/ 60000, to = s.date.millisecondsSinceEpoch ~/ 60000;
+    return hcWorkouts &&
+        s.route == null &&
+        hcRoutes.entries.any((e) => math.min(to, e.value) - math.max(from, e.key) > (to - from) / 2);
+  }
+
+  Future<bool> pullWatchRoute(LoggedSession s, {bool ask = true}) async {
+    final rows = await HealthMetrics.workoutRoute(s.day, s.date, ask: ask);
+    return rows != null && applyWatchRoute(s, rows);
+  }
+
+  bool applyWatchRoute(LoggedSession s, List<List<double>> rows) {
+    final built = RouteTrack.fromSamples([
+      for (final r in rows)
+        RouteSample(r[1], r[2],
+            time: DateTime.fromMillisecondsSinceEpoch(r[0].round()), ele: r[3].isFinite ? r[3] : null),
+    ]);
+    if (built == null || s.route != null) return false;
+    attachRoute(
+        s,
+        ParsedSession(s.date, s.durationSec, route: built.track)
+          ..exercises.add(ParsedExercise('', null)..sets.add(ParsedSet(0, 0, km: _round3(built.meters / 1000)))));
+    return s.route != null;
   }
 
   Future<bool> setHcHeart(bool on) async {
@@ -313,7 +386,16 @@ mixin HealthState on FitCore, LibraryState {
     }
     if (hcWorkouts && keys.contains('workouts')) {
       final rows = await HealthMetrics.readKey('workouts', now.subtract(const Duration(days: 30)), now);
-      if (rows != null && importWatchWorkouts(rows) > 0) dirty = true;
+      if (rows != null) {
+        final known = hcRoutes.length, waiting = hcUnnamed.length;
+        if (importWatchWorkouts(rows) > 0 || hcRoutes.length != known || hcUnnamed.length != waiting) dirty = true;
+      }
+      if (routesOn && keys.contains('workoutRoutes')) {
+        final since = now.subtract(const Duration(days: 30));
+        for (final s in sessions.where((s) => s.date.isAfter(since) && hasWatchRoute(s)).toList()) {
+          await pullWatchRoute(s, ask: false);
+        }
+      }
     }
     if (hcHeart && keys.contains('workoutHr')) {
       final since = now.subtract(const Duration(days: 2));
@@ -380,6 +462,13 @@ mixin HealthState on FitCore, LibraryState {
     hcHeart = j?['hr'] == true;
     hcWrite = j?['wo'] == true;
     hcWorkouts = j?['imp'] == true;
+    hcOther = j?['other'] as String? ?? '';
+    hcUnnamed.clear();
+    hcRoutes.clear();
+    ((j?['routes'] as Map?) ?? const {}).forEach((k, v) {
+      final from = int.tryParse('$k');
+      if (from != null && v is num) hcRoutes[from] = v.toInt();
+    });
     hcSeenWorkouts
       ..clear()
       ..addAll([for (final k in (j?['seenWo'] as List?) ?? const []) if (k is num) k.toInt()]);
@@ -409,6 +498,8 @@ mixin HealthState on FitCore, LibraryState {
         if (hcHeart) 'hr': true,
         if (hcWrite) 'wo': true,
         if (hcWorkouts) 'imp': true,
+        if (hcOther.isNotEmpty) 'other': hcOther,
+        if (hcRoutes.isNotEmpty) 'routes': {for (final k in ([...hcRoutes.keys]..sort()).reversed.take(200)) '$k': hcRoutes[k]},
         if (hcSeenWorkouts.isNotEmpty) 'seenWo': [...hcSeenWorkouts.toList()..sort()].reversed.take(400).toList(),
         if (hcSeenWeights.isNotEmpty) 'seen': [...hcSeenWeights.toList()..sort()].reversed.take(400).toList(),
       };

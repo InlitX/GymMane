@@ -46,6 +46,10 @@ abstract class FitCore extends ChangeNotifier {
 
   void healthForget(LoggedSession s) {}
 
+  void dropWatchTwin(LoggedSession s) {}
+
+  bool get sessionOpen => false;
+
   void afterSave() {}
 
   Future<void> stepsAllowed() async {}

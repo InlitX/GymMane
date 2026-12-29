@@ -11495,7 +11495,7 @@ abstract class AppLocalizations {
   /// No description provided for @healthLinkWorkoutsHint.
   ///
   /// In en, this message translates to:
-  /// **'Runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.'**
+  /// **'Strength, runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.'**
   String get healthLinkWorkoutsHint;
 
   /// No description provided for @healthLinkWeight.
@@ -19087,6 +19087,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change my goals'**
   String get planMusclesGoals;
+
+  /// No description provided for @routeWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the route from your watch'**
+  String get routeWatch;
+
+  /// No description provided for @routeWatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Android asks you first'**
+  String get routeWatchHint;
+
+  /// No description provided for @routeFromFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Or add it from a file'**
+  String get routeFromFile;
+
+  /// No description provided for @routeWatchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The route was not added'**
+  String get routeWatchNone;
+
+  /// No description provided for @watchUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Your watch sent a workout without saying what it was} other{Your watch sent {n} workouts without saying what they were}}'**
+  String watchUnnamed(int n);
+
+  /// No description provided for @watchUnnamedRope.
+  ///
+  /// In en, this message translates to:
+  /// **'It was jump rope'**
+  String get watchUnnamedRope;
+
+  /// No description provided for @watchUnnamedSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else, leave it out'**
+  String get watchUnnamedSkip;
+
+  /// No description provided for @watchUnnamedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I will remember it for next time'**
+  String get watchUnnamedHint;
+
+  /// No description provided for @watchUnnamedRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed workouts are jump rope'**
+  String get watchUnnamedRow;
+
+  /// No description provided for @watchUnnamedRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When your watch only says \"other workout\"'**
+  String get watchUnnamedRowHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

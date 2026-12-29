@@ -605,6 +605,7 @@ class ProgressScreen extends StatelessWidget {
       if (prs.isNotEmpty) _PrCard(prs),
       if (fit.shotCount > 0) _timelineCard(gc),
       if (fit.measures.isNotEmpty) _measuresCard(gc),
+      if (fit.hcWorkouts && fit.hcUnnamed.isNotEmpty) const WatchUnnamedCard(),
       if (fit.healthShown.isNotEmpty) const HealthCard(),
     ];
   }

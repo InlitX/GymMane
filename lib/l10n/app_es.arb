@@ -1908,7 +1908,7 @@
   "healthLinkHeart": "Pulso de tu reloj",
   "healthLinkHeartHint": "Pulso medio y máximo de cada entreno, sea cual sea el reloj que lo grabó",
   "healthLinkWorkouts": "Entrenos de tu reloj",
-  "healthLinkWorkoutsHint": "Carreras, bici, natación y deportes de los últimos 30 días. Nunca duplica uno que hayas apuntado aquí.",
+  "healthLinkWorkoutsHint": "Fuerza, carreras, bici, natación y deportes de los últimos 30 días. Nunca duplica uno que hayas apuntado aquí.",
   "healthLinkWeight": "Pesajes de otras apps",
   "healthLinkWeightHint": "Los pesajes de tu báscula de los últimos 30 días. Nunca pisa uno que hayas escrito tú.",
   "healthLinkDenied": "Health Connect no dio permiso",
@@ -3360,6 +3360,17 @@
   "planMusclesShort": "Se quedan cortos",
   "planMusclesFine": "Van bien",
   "planMusclesNobody": "Ninguna rutina de tu plan lo trabaja",
-  "planMusclesGoals": "Cambiar mis metas"
+  "planMusclesGoals": "Cambiar mis metas",
+
+  "routeWatch": "Traer la ruta del reloj",
+  "routeWatchHint": "Android te pide permiso antes",
+  "routeFromFile": "O añadirla desde un archivo",
+  "routeWatchNone": "No se ha añadido la ruta",
+  "watchUnnamed": "{n, plural, one{Tu reloj mandó un entreno sin decir qué era} other{Tu reloj mandó {n} entrenos sin decir qué eran}}",
+  "watchUnnamedRope": "Era comba",
+  "watchUnnamedSkip": "Otra cosa, no lo metas",
+  "watchUnnamedHint": "Lo recordaré para la próxima",
+  "watchUnnamedRow": "Los entrenos sin nombre son comba",
+  "watchUnnamedRowHint": "Cuando tu reloj solo dice «otro entreno»"
 
 }

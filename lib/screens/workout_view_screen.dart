@@ -67,7 +67,18 @@ class WorkoutViewScreen extends StatelessWidget {
           ),
           if (canAddRoute(s)) ...[
             const SizedBox(height: 12),
-            Rise(index: 1, child: RouteAddCard(onTap: () => addRouteTo(context, s))),
+            if (fit.hasWatchRoute(s)) ...[
+              Rise(
+                index: 1,
+                child: RouteAddCard(
+                  title: t.routeWatch,
+                  hint: t.routeWatchHint,
+                  onTap: () => addWatchRoute(context, s),
+                ),
+              ),
+              Center(child: LinkButton(t.routeFromFile, onTap: () => addRouteTo(context, s))),
+            ] else
+              Rise(index: 1, child: RouteAddCard(onTap: () => addRouteTo(context, s))),
           ],
           if (RouteSplitsCard.shows(s)) ...[
             const SizedBox(height: 12),

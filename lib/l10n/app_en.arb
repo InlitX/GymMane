@@ -2186,7 +2186,7 @@
   "healthLinkHeart": "Heart rate from your watch",
   "healthLinkHeartHint": "Average and peak heart rate of each workout, from whatever watch recorded it",
   "healthLinkWorkouts": "Workouts from your watch",
-  "healthLinkWorkoutsHint": "Runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.",
+  "healthLinkWorkoutsHint": "Strength, runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.",
   "healthLinkWeight": "Weigh-ins from other apps",
   "healthLinkWeightHint": "Your scale's weigh-ins from the last 30 days. Never overwrites one you typed.",
   "healthLinkDenied": "Health Connect did not give permission",
@@ -3783,6 +3783,18 @@
   "planMusclesShort": "Falling short",
   "planMusclesFine": "Going well",
   "planMusclesNobody": "No routine in your plan trains it",
-  "planMusclesGoals": "Change my goals"
+  "planMusclesGoals": "Change my goals",
+
+  "routeWatch": "Bring the route from your watch",
+  "routeWatchHint": "Android asks you first",
+  "routeFromFile": "Or add it from a file",
+  "routeWatchNone": "The route was not added",
+  "watchUnnamed": "{n, plural, one{Your watch sent a workout without saying what it was} other{Your watch sent {n} workouts without saying what they were}}",
+  "@watchUnnamed": {"placeholders": {"n": {"type": "int"}}},
+  "watchUnnamedRope": "It was jump rope",
+  "watchUnnamedSkip": "Something else, leave it out",
+  "watchUnnamedHint": "I will remember it for next time",
+  "watchUnnamedRow": "Unnamed workouts are jump rope",
+  "watchUnnamedRowHint": "When your watch only says \"other workout\""
 
 }

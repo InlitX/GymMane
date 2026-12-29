@@ -819,6 +819,34 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
   );
 }
 
+class WatchUnnamedCard extends StatelessWidget {
+  const WatchUnnamedCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final all = fit.hcUnnamed;
+    if (all.isEmpty) return const SizedBox.shrink();
+    return SoftCard(
+    radius: 22,
+    padding: const EdgeInsets.all(16),
+    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(t.watchUnnamed(all.length),
+          style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.3)),
+      const SizedBox(height: 4),
+      Text('${t.longDate(all.last.start)} · ${durationLabel(all.last.seconds)}',
+          style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+      const SizedBox(height: 14),
+      PrimaryButton(label: t.watchUnnamedRope, height: 44, onTap: () => fit.setHcOther('jump-rope')),
+      Center(child: LinkButton(t.watchUnnamedSkip, onTap: () => fit.setHcOther('skip'))),
+      Text(t.watchUnnamedHint,
+          textAlign: TextAlign.center,
+          style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3)),
+    ]),
+    );
+  }
+}
+
 class _HealthLinks extends StatefulWidget {
   const _HealthLinks();
 
@@ -877,6 +905,14 @@ class _HealthLinksState extends State<_HealthLinks> {
           row(PhosphorIconsRegular.heartbeat, t.healthLinkHeart, t.healthLinkHeartHint, fit.hcHeart, fit.setHcHeart),
           Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6), indent: 14, endIndent: 14),
           row(PhosphorIconsRegular.watch, t.healthLinkWorkouts, t.healthLinkWorkoutsHint, fit.hcWorkouts, fit.setHcWorkouts),
+          if (fit.hcWorkouts && fit.hcOther.isNotEmpty) ...[
+            Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6), indent: 14, endIndent: 14),
+            row(PhosphorIconsRegular.question, t.watchUnnamedRow, t.watchUnnamedRowHint, fit.hcOther == 'jump-rope',
+                (on) async {
+              await fit.setHcOther(on ? 'jump-rope' : 'skip');
+              return true;
+            }),
+          ],
           Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6), indent: 14, endIndent: 14),
           row(PhosphorIconsRegular.scales, t.healthLinkWeight, t.healthLinkWeightHint, fit.hcWeights, fit.setHcWeights),
           Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6), indent: 14, endIndent: 14),
