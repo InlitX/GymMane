@@ -19430,14 +19430,56 @@ abstract class AppLocalizations {
   /// No description provided for @periodInsightsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Cycle & training patterns'**
+  /// **'Workouts on period dates'**
   String get periodInsightsTitle;
 
   /// No description provided for @periodInsightsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Explore your daily wellbeing and workout check-ins across estimated cycle phases and days.'**
+  /// **'Compare average workout volume, working sets, and duration on logged period dates with other workout days.'**
   String get periodInsightsIntro;
+
+  /// No description provided for @periodInsightsOnPeriodDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged period dates'**
+  String get periodInsightsOnPeriodDates;
+
+  /// No description provided for @periodInsightsOtherDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Other workout dates'**
+  String get periodInsightsOtherDates;
+
+  /// No description provided for @periodInsightsSessionDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{sessions} sessions across {days} workout days'**
+  String periodInsightsSessionDays(int sessions, int days);
+
+  /// No description provided for @periodInsightsVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Average workout volume'**
+  String get periodInsightsVolume;
+
+  /// No description provided for @periodInsightsSetCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Average working sets'**
+  String get periodInsightsSetCount;
+
+  /// No description provided for @periodInsightsDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Average duration'**
+  String get periodInsightsDuration;
+
+  /// No description provided for @periodInsightsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} · {count} observations'**
+  String periodInsightsValue(String value, int count);
 
   /// No description provided for @periodInsightsDailyDays.
   ///
@@ -19502,13 +19544,13 @@ abstract class AppLocalizations {
   /// No description provided for @periodInsightsNoData.
   ///
   /// In en, this message translates to:
-  /// **'Add day-level energy or sleep in the period calendar, or rate a workout, to build your cycle charts.'**
+  /// **'Log period dates and workouts to compare training on period dates with other workout days.'**
   String get periodInsightsNoData;
 
   /// No description provided for @periodInsightsNoMetric.
   ///
   /// In en, this message translates to:
-  /// **'There are no observations for this measure yet. Choose another measure or add a rating.'**
+  /// **'There are no comparable workouts for this measure yet.'**
   String get periodInsightsNoMetric;
 
   /// No description provided for @periodInsightsNoPhase.
@@ -19562,7 +19604,7 @@ abstract class AppLocalizations {
   /// No description provided for @periodInsightsAssociationNote.
   ///
   /// In en, this message translates to:
-  /// **'These are patterns in your records, not evidence that your cycle caused a change in wellbeing or training.'**
+  /// **'These are patterns in your records, not evidence that your period caused a change in training.'**
   String get periodInsightsAssociationNote;
 
   /// No description provided for @periodInsightsCount.

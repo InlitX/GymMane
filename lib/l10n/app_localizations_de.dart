@@ -11024,11 +11024,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get periodProductRequiredValue => 'Enter a valid value.';
 
   @override
-  String get periodInsightsTitle => 'Cycle & training patterns';
+  String get periodInsightsTitle => 'Workouts on period dates';
 
   @override
   String get periodInsightsIntro =>
-      'Explore your daily wellbeing and workout check-ins across estimated cycle phases and days.';
+      'Compare average workout volume, working sets, and duration on logged period dates with other workout days.';
+
+  @override
+  String get periodInsightsOnPeriodDates => 'Logged period dates';
+
+  @override
+  String get periodInsightsOtherDates => 'Other workout dates';
+
+  @override
+  String periodInsightsSessionDays(int sessions, int days) {
+    return '$sessions sessions across $days workout days';
+  }
+
+  @override
+  String get periodInsightsVolume => 'Average workout volume';
+
+  @override
+  String get periodInsightsSetCount => 'Average working sets';
+
+  @override
+  String get periodInsightsDuration => 'Average duration';
+
+  @override
+  String periodInsightsValue(String value, int count) {
+    return '$value · $count observations';
+  }
 
   @override
   String periodInsightsDailyDays(int count) {
@@ -11080,11 +11105,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get periodInsightsNoData =>
-      'Add day-level energy or sleep in the period calendar, or rate a workout, to build your cycle charts.';
+      'Log period dates and workouts to compare training on period dates with other workout days.';
 
   @override
-  String get periodInsightsNoMetric =>
-      'There are no observations for this measure yet. Choose another measure or add a rating.';
+  String get periodInsightsNoMetric => 'There are no comparable workouts for this measure yet.';
 
   @override
   String get periodInsightsNoPhase =>
@@ -11136,7 +11160,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get periodInsightsAssociationNote =>
-      'These are patterns in your records, not evidence that your cycle caused a change in wellbeing or training.';
+      'These are patterns in your records, not evidence that your period caused a change in training.';
 
   @override
   String periodInsightsCount(int count) {

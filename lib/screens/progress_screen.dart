@@ -12,6 +12,7 @@ import '../models/exercise.dart' show exerciseName;
 import '../models/workout.dart';
 import '../services/food_library.dart' show foldText;
 import '../services/media_store.dart';
+import '../services/period_workout_insights.dart';
 import '../state/fit_state.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
 import '../theme/app_colors.dart';
@@ -27,6 +28,7 @@ import '../widgets/exercise_media.dart';
 import '../widgets/file_thumb.dart';
 import '../widgets/glass.dart';
 import '../widgets/health_cards.dart';
+import '../widgets/period_workout_insights_card.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/report_sheet.dart';
 import '../widgets/muscle_radar.dart';
@@ -69,6 +71,10 @@ class ProgressScreen extends StatelessWidget {
       if (fit.sessions.isEmpty) _setupCard(context, gc),
       _heroRow(context, gc, change, bw),
       _consistency(context, gc),
+      if (fit.periodTrackingEnabled)
+        PeriodWorkoutInsightsCard(
+          insights: PeriodWorkoutInsights.calculate(sessions: fit.sessions, isPeriodDay: fit.isPeriodDay),
+        ),
       _totals(gc),
       _MuscleMapCard(),
       if (fit.sessions.isNotEmpty) MuscleRadarCard(),
@@ -124,6 +130,15 @@ class ProgressScreen extends StatelessWidget {
             _heroRow(context, gc, change, bw),
             const SizedBox(height: 12),
             _consistency(context, gc),
+            if (fit.periodTrackingEnabled) ...[
+              const SizedBox(height: 12),
+              PeriodWorkoutInsightsCard(
+                insights: PeriodWorkoutInsights.calculate(
+                  sessions: fit.sessions,
+                  isPeriodDay: fit.isPeriodDay,
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
             _totals(gc),
             const SizedBox(height: 12),

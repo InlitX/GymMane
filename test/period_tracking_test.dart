@@ -55,7 +55,7 @@ void main() {
     setAppLanguage('ar');
     addTearDown(() => setAppLanguage('en'));
 
-    expect(t.periodInsightsTitle, 'Cycle & training patterns');
+    expect(t.periodInsightsTitle, 'Workouts on period dates');
     expect(
       t.periodHealthReadOnly,
       'Import dates only. GymMane will not write period data to Health Connect.',
