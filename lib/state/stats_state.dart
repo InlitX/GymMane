@@ -127,16 +127,21 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsSta
   int get statsYear => todayDate().year;
 
   List<int> get sessionsByMonth {
-    final out = List.filled(12, 0);
-    for (final s in sessions) {
-      if (s.dayKey.year == statsYear) out[s.dayKey.month - 1]++;
-    }
-    return out;
+    final year = statsYear;
+    return List.of(_remember('byMonth', () {
+      final out = List.filled(12, 0);
+      for (final s in sessions) {
+        if (s.dayKey.year == year) out[s.dayKey.month - 1]++;
+      }
+      return out;
+    }, year));
   }
 
-  double get volumeThisYearKg => sessions
-      .where((s) => s.dayKey.year == statsYear)
-      .fold(0.0, (a, s) => a + s.volume);
+  double get volumeThisYearKg {
+    final year = statsYear;
+    return _remember(
+        'volumeYear', () => sessions.where((s) => s.dayKey.year == year).fold(0.0, (a, s) => a + _volumeOf(s)), year);
+  }
 
   int get sessionsThisYear => sessionsByMonth.fold(0, (a, b) => a + b);
 
