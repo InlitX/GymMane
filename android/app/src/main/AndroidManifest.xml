@@ -52,7 +52,7 @@
     <uses-feature android:name="android.hardware.sensor.heartrate" android:required="false"/>
 
     <application
-        android:label="GymMane"
+        android:label="${appName}"
         android:name=".GymManeApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"

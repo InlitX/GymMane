@@ -1,0 +1,5713 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<map><string name="flutter.gymmane_v1">{
+  &quot;profile&quot;: {
+    &quot;name&quot;: &quot;Maya (Demo)&quot;,
+    &quot;sex&quot;: &quot;female&quot;,
+    &quot;age&quot;: 32,
+    &quot;born&quot;: 1994,
+    &quot;h&quot;: 166.0,
+    &quot;w&quot;: 63.0,
+    &quot;act&quot;: 1.55,
+    &quot;goal&quot;: 3,
+    &quot;badge&quot;: &quot;blue&quot;,
+    &quot;since&quot;: &quot;2026-09-30T00:00:00.000&quot;
+  },
+  &quot;onboarded&quot;: true,
+  &quot;language&quot;: &quot;en&quot;,
+  &quot;theme&quot;: &quot;dark&quot;,
+  &quot;units&quot;: &quot;kg&quot;,
+  &quot;sessions&quot;: [
+    {
+      &quot;d&quot;: &quot;2026-10-01T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 2,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-03T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 29.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 52.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 52.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 52.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-06T18:00:00.000&quot;,
+      &quot;dur&quot;: 2280,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 28.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 51.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 51.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 51.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-08T18:00:00.000&quot;,
+      &quot;dur&quot;: 2640,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 28.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 2,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-10T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-13T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-15T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-17T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-20T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 22.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-22T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-24T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-27T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 29.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 53.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 53.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 53.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-29T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 29.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 15.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 2,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-31T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 29.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 53.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 53.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 53.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 29.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-03T18:00:00.000&quot;,
+      &quot;dur&quot;: 2280,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 29.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 52.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 52.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 52.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-05T18:00:00.000&quot;,
+      &quot;dur&quot;: 2640,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 15.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-07T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-10T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-12T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-14T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-17T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-19T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-21T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-24T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 29.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 54.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 54.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 54.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-26T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 2,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-28T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-01T18:00:00.000&quot;,
+      &quot;dur&quot;: 2280,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 54.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 54.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 54.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-03T18:00:00.000&quot;,
+      &quot;dur&quot;: 2640,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 29.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 2,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-05T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-08T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-10T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-12T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-15T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 13.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-17T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-19T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-22T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 22.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-24T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 2,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-26T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-29T15:57:24.168080&quot;,
+      &quot;dur&quot;: 2280,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 55.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    }
+  ],
+  &quot;period&quot;: {
+    &quot;on&quot;: true,
+    &quot;showPeriodForecast&quot;: true,
+    &quot;showFertilityForecast&quot;: true,
+    &quot;productReminderOn&quot;: true,
+    &quot;productReminderLeadMinutes&quot;: 30,
+    &quot;productReminderTargetPercent&quot;: 75,
+    &quot;productFallbackIntervalHours&quot;: 12,
+    &quot;log&quot;: [
+      {
+        &quot;id&quot;: &quot;demo-cycle-2026-09-06&quot;,
+        &quot;s&quot;: &quot;2026-09-06&quot;,
+        &quot;e&quot;: &quot;2026-09-10&quot;,
+        &quot;c&quot;: 28,
+        &quot;n&quot;: &quot;Synthetic period-tracking demo record.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-cycle-2026-10-04&quot;,
+        &quot;s&quot;: &quot;2026-10-04&quot;,
+        &quot;e&quot;: &quot;2026-10-08&quot;,
+        &quot;c&quot;: 28,
+        &quot;n&quot;: &quot;Synthetic period-tracking demo record.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-cycle-2026-11-01&quot;,
+        &quot;s&quot;: &quot;2026-11-01&quot;,
+        &quot;e&quot;: &quot;2026-11-05&quot;,
+        &quot;c&quot;: 28,
+        &quot;n&quot;: &quot;Synthetic period-tracking demo record.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-cycle-2026-11-29&quot;,
+        &quot;s&quot;: &quot;2026-11-29&quot;,
+        &quot;e&quot;: &quot;2026-12-03&quot;,
+        &quot;c&quot;: 28,
+        &quot;n&quot;: &quot;Synthetic period-tracking demo record.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-cycle-2026-12-27&quot;,
+        &quot;s&quot;: &quot;2026-12-27&quot;,
+        &quot;c&quot;: 28,
+        &quot;n&quot;: &quot;Synthetic period-tracking demo record.&quot;
+      }
+    ],
+    &quot;daily&quot;: [
+      {
+        &quot;id&quot;: &quot;demo-day-2026-09-30&quot;,
+        &quot;date&quot;: &quot;2026-09-30&quot;,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-01&quot;,
+        &quot;date&quot;: &quot;2026-10-01&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-02&quot;,
+        &quot;date&quot;: &quot;2026-10-02&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-03&quot;,
+        &quot;date&quot;: &quot;2026-10-03&quot;,
+        &quot;sleep&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-04&quot;,
+        &quot;date&quot;: &quot;2026-10-04&quot;,
+        &quot;flow&quot;: &quot;medium&quot;,
+        &quot;clots&quot;: &quot;small&quot;,
+        &quot;pain&quot;: 6,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;fatigue&quot;,
+          &quot;bloating&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-1&quot;,
+            &quot;at&quot;: &quot;2026-10-04T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-2&quot;,
+            &quot;at&quot;: &quot;2026-10-04T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 44.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-3&quot;,
+            &quot;at&quot;: &quot;2026-10-04T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 68.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-4&quot;,
+            &quot;at&quot;: &quot;2026-10-04T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: daytime pad checked and changed; overnight pad started in the evening.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-05&quot;,
+        &quot;date&quot;: &quot;2026-10-05&quot;,
+        &quot;flow&quot;: &quot;heavy&quot;,
+        &quot;clots&quot;: &quot;small&quot;,
+        &quot;pain&quot;: 5,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;fatigue&quot;,
+          &quot;headache&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-5&quot;,
+            &quot;at&quot;: &quot;2026-10-05T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 51.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-6&quot;,
+            &quot;at&quot;: &quot;2026-10-05T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-7&quot;,
+            &quot;at&quot;: &quot;2026-10-05T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 60.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-8&quot;,
+            &quot;at&quot;: &quot;2026-10-05T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 84.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-9&quot;,
+            &quot;at&quot;: &quot;2026-10-05T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-06&quot;,
+        &quot;date&quot;: &quot;2026-10-06&quot;,
+        &quot;flow&quot;: &quot;medium&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 4,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;bloating&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-10&quot;,
+            &quot;at&quot;: &quot;2026-10-06T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 53.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-11&quot;,
+            &quot;at&quot;: &quot;2026-10-06T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-12&quot;,
+            &quot;at&quot;: &quot;2026-10-06T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 44.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-13&quot;,
+            &quot;at&quot;: &quot;2026-10-06T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 68.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-14&quot;,
+            &quot;at&quot;: &quot;2026-10-06T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-07&quot;,
+        &quot;date&quot;: &quot;2026-10-07&quot;,
+        &quot;flow&quot;: &quot;light&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 2,
+        &quot;energy&quot;: 2,
+        &quot;symptoms&quot;: [
+          &quot;fatigue&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-15&quot;,
+            &quot;at&quot;: &quot;2026-10-07T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 55.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-16&quot;,
+            &quot;at&quot;: &quot;2026-10-07T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-17&quot;,
+            &quot;at&quot;: &quot;2026-10-07T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 26.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-18&quot;,
+            &quot;at&quot;: &quot;2026-10-07T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 50.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-19&quot;,
+            &quot;at&quot;: &quot;2026-10-07T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-08&quot;,
+        &quot;date&quot;: &quot;2026-10-08&quot;,
+        &quot;flow&quot;: &quot;spotting&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 1,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4,
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-20&quot;,
+            &quot;at&quot;: &quot;2026-10-08T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 57.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-21&quot;,
+            &quot;at&quot;: &quot;2026-10-08T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-22&quot;,
+            &quot;at&quot;: &quot;2026-10-08T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 16.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-23&quot;,
+            &quot;at&quot;: &quot;2026-10-08T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 40.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-24&quot;,
+            &quot;at&quot;: &quot;2026-10-08T20:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;stopped&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: final daytime change recorded; product use stopped in the evening.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-09&quot;,
+        &quot;date&quot;: &quot;2026-10-09&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4,
+        &quot;mucus&quot;: &quot;sticky&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-10&quot;,
+        &quot;date&quot;: &quot;2026-10-10&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3,
+        &quot;mucus&quot;: &quot;sticky&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-11&quot;,
+        &quot;date&quot;: &quot;2026-10-11&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-12&quot;,
+        &quot;date&quot;: &quot;2026-10-12&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4,
+        &quot;mucus&quot;: &quot;creamy&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-13&quot;,
+        &quot;date&quot;: &quot;2026-10-13&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3,
+        &quot;mucus&quot;: &quot;creamy&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-14&quot;,
+        &quot;date&quot;: &quot;2026-10-14&quot;,
+        &quot;sleep&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-15&quot;,
+        &quot;date&quot;: &quot;2026-10-15&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4,
+        &quot;mucus&quot;: &quot;watery&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-16&quot;,
+        &quot;date&quot;: &quot;2026-10-16&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3,
+        &quot;mucus&quot;: &quot;eggWhite&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-17&quot;,
+        &quot;date&quot;: &quot;2026-10-17&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5,
+        &quot;mucus&quot;: &quot;eggWhite&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-18&quot;,
+        &quot;date&quot;: &quot;2026-10-18&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-19&quot;,
+        &quot;date&quot;: &quot;2026-10-19&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-20&quot;,
+        &quot;date&quot;: &quot;2026-10-20&quot;,
+        &quot;energy&quot;: 4,
+        &quot;mucus&quot;: &quot;creamy&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-21&quot;,
+        &quot;date&quot;: &quot;2026-10-21&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-22&quot;,
+        &quot;date&quot;: &quot;2026-10-22&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-23&quot;,
+        &quot;date&quot;: &quot;2026-10-23&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-24&quot;,
+        &quot;date&quot;: &quot;2026-10-24&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-25&quot;,
+        &quot;date&quot;: &quot;2026-10-25&quot;,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-26&quot;,
+        &quot;date&quot;: &quot;2026-10-26&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-27&quot;,
+        &quot;date&quot;: &quot;2026-10-27&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-28&quot;,
+        &quot;date&quot;: &quot;2026-10-28&quot;,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-29&quot;,
+        &quot;date&quot;: &quot;2026-10-29&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-30&quot;,
+        &quot;date&quot;: &quot;2026-10-30&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-10-31&quot;,
+        &quot;date&quot;: &quot;2026-10-31&quot;,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-01&quot;,
+        &quot;date&quot;: &quot;2026-11-01&quot;,
+        &quot;flow&quot;: &quot;heavy&quot;,
+        &quot;clots&quot;: &quot;small&quot;,
+        &quot;pain&quot;: 7,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;fatigue&quot;,
+          &quot;bloating&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-25&quot;,
+            &quot;at&quot;: &quot;2026-11-01T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-26&quot;,
+            &quot;at&quot;: &quot;2026-11-01T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 58.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-27&quot;,
+            &quot;at&quot;: &quot;2026-11-01T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 82.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-28&quot;,
+            &quot;at&quot;: &quot;2026-11-01T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: daytime pad checked and changed; overnight pad started in the evening.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-02&quot;,
+        &quot;date&quot;: &quot;2026-11-02&quot;,
+        &quot;flow&quot;: &quot;heavy&quot;,
+        &quot;clots&quot;: &quot;small&quot;,
+        &quot;pain&quot;: 6,
+        &quot;energy&quot;: 3,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;fatigue&quot;,
+          &quot;backPain&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-29&quot;,
+            &quot;at&quot;: &quot;2026-11-02T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 46.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-30&quot;,
+            &quot;at&quot;: &quot;2026-11-02T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-31&quot;,
+            &quot;at&quot;: &quot;2026-11-02T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 56.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-32&quot;,
+            &quot;at&quot;: &quot;2026-11-02T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 80.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-33&quot;,
+            &quot;at&quot;: &quot;2026-11-02T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-03&quot;,
+        &quot;date&quot;: &quot;2026-11-03&quot;,
+        &quot;flow&quot;: &quot;medium&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 5,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;bloating&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-34&quot;,
+            &quot;at&quot;: &quot;2026-11-03T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 48.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-35&quot;,
+            &quot;at&quot;: &quot;2026-11-03T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-36&quot;,
+            &quot;at&quot;: &quot;2026-11-03T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 40.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-37&quot;,
+            &quot;at&quot;: &quot;2026-11-03T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 64.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-38&quot;,
+            &quot;at&quot;: &quot;2026-11-03T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-04&quot;,
+        &quot;date&quot;: &quot;2026-11-04&quot;,
+        &quot;flow&quot;: &quot;light&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 3,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2,
+        &quot;symptoms&quot;: [
+          &quot;fatigue&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-39&quot;,
+            &quot;at&quot;: &quot;2026-11-04T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 50.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-40&quot;,
+            &quot;at&quot;: &quot;2026-11-04T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-41&quot;,
+            &quot;at&quot;: &quot;2026-11-04T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 22.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-42&quot;,
+            &quot;at&quot;: &quot;2026-11-04T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 46.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-43&quot;,
+            &quot;at&quot;: &quot;2026-11-04T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-05&quot;,
+        &quot;date&quot;: &quot;2026-11-05&quot;,
+        &quot;flow&quot;: &quot;spotting&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 2,
+        &quot;sleep&quot;: 4,
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-44&quot;,
+            &quot;at&quot;: &quot;2026-11-05T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 52.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-45&quot;,
+            &quot;at&quot;: &quot;2026-11-05T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-46&quot;,
+            &quot;at&quot;: &quot;2026-11-05T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 12.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-47&quot;,
+            &quot;at&quot;: &quot;2026-11-05T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 36.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-48&quot;,
+            &quot;at&quot;: &quot;2026-11-05T20:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;stopped&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: final daytime change recorded; product use stopped in the evening.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-06&quot;,
+        &quot;date&quot;: &quot;2026-11-06&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4,
+        &quot;mucus&quot;: &quot;sticky&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-07&quot;,
+        &quot;date&quot;: &quot;2026-11-07&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3,
+        &quot;mucus&quot;: &quot;sticky&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-08&quot;,
+        &quot;date&quot;: &quot;2026-11-08&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-09&quot;,
+        &quot;date&quot;: &quot;2026-11-09&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4,
+        &quot;mucus&quot;: &quot;creamy&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-10&quot;,
+        &quot;date&quot;: &quot;2026-11-10&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3,
+        &quot;mucus&quot;: &quot;creamy&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-11&quot;,
+        &quot;date&quot;: &quot;2026-11-11&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-12&quot;,
+        &quot;date&quot;: &quot;2026-11-12&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4,
+        &quot;mucus&quot;: &quot;watery&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-13&quot;,
+        &quot;date&quot;: &quot;2026-11-13&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3,
+        &quot;mucus&quot;: &quot;eggWhite&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-14&quot;,
+        &quot;date&quot;: &quot;2026-11-14&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5,
+        &quot;mucus&quot;: &quot;eggWhite&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-15&quot;,
+        &quot;date&quot;: &quot;2026-11-15&quot;,
+        &quot;energy&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-16&quot;,
+        &quot;date&quot;: &quot;2026-11-16&quot;,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-17&quot;,
+        &quot;date&quot;: &quot;2026-11-17&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5,
+        &quot;mucus&quot;: &quot;creamy&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-18&quot;,
+        &quot;date&quot;: &quot;2026-11-18&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-19&quot;,
+        &quot;date&quot;: &quot;2026-11-19&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-20&quot;,
+        &quot;date&quot;: &quot;2026-11-20&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-21&quot;,
+        &quot;date&quot;: &quot;2026-11-21&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-22&quot;,
+        &quot;date&quot;: &quot;2026-11-22&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-23&quot;,
+        &quot;date&quot;: &quot;2026-11-23&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-24&quot;,
+        &quot;date&quot;: &quot;2026-11-24&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-25&quot;,
+        &quot;date&quot;: &quot;2026-11-25&quot;,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-26&quot;,
+        &quot;date&quot;: &quot;2026-11-26&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-27&quot;,
+        &quot;date&quot;: &quot;2026-11-27&quot;,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-28&quot;,
+        &quot;date&quot;: &quot;2026-11-28&quot;,
+        &quot;energy&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-29&quot;,
+        &quot;date&quot;: &quot;2026-11-29&quot;,
+        &quot;flow&quot;: &quot;medium&quot;,
+        &quot;clots&quot;: &quot;small&quot;,
+        &quot;pain&quot;: 5,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;fatigue&quot;,
+          &quot;bloating&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-49&quot;,
+            &quot;at&quot;: &quot;2026-11-29T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-50&quot;,
+            &quot;at&quot;: &quot;2026-11-29T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 44.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-51&quot;,
+            &quot;at&quot;: &quot;2026-11-29T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 68.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-52&quot;,
+            &quot;at&quot;: &quot;2026-11-29T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: daytime pad checked and changed; overnight pad started in the evening.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-11-30&quot;,
+        &quot;date&quot;: &quot;2026-11-30&quot;,
+        &quot;flow&quot;: &quot;heavy&quot;,
+        &quot;clots&quot;: &quot;small&quot;,
+        &quot;pain&quot;: 4,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;fatigue&quot;,
+          &quot;headache&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-53&quot;,
+            &quot;at&quot;: &quot;2026-11-30T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 51.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-54&quot;,
+            &quot;at&quot;: &quot;2026-11-30T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-55&quot;,
+            &quot;at&quot;: &quot;2026-11-30T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 60.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-56&quot;,
+            &quot;at&quot;: &quot;2026-11-30T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 84.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-57&quot;,
+            &quot;at&quot;: &quot;2026-11-30T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-01&quot;,
+        &quot;date&quot;: &quot;2026-12-01&quot;,
+        &quot;flow&quot;: &quot;medium&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 3,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;bloating&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-58&quot;,
+            &quot;at&quot;: &quot;2026-12-01T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 53.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-59&quot;,
+            &quot;at&quot;: &quot;2026-12-01T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-60&quot;,
+            &quot;at&quot;: &quot;2026-12-01T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 44.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-61&quot;,
+            &quot;at&quot;: &quot;2026-12-01T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 68.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-62&quot;,
+            &quot;at&quot;: &quot;2026-12-01T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-02&quot;,
+        &quot;date&quot;: &quot;2026-12-02&quot;,
+        &quot;flow&quot;: &quot;light&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 1,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2,
+        &quot;symptoms&quot;: [
+          &quot;fatigue&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-63&quot;,
+            &quot;at&quot;: &quot;2026-12-02T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 55.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-64&quot;,
+            &quot;at&quot;: &quot;2026-12-02T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-65&quot;,
+            &quot;at&quot;: &quot;2026-12-02T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 26.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-66&quot;,
+            &quot;at&quot;: &quot;2026-12-02T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 50.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-67&quot;,
+            &quot;at&quot;: &quot;2026-12-02T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-03&quot;,
+        &quot;date&quot;: &quot;2026-12-03&quot;,
+        &quot;flow&quot;: &quot;spotting&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 0,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4,
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-68&quot;,
+            &quot;at&quot;: &quot;2026-12-03T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 57.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-69&quot;,
+            &quot;at&quot;: &quot;2026-12-03T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-70&quot;,
+            &quot;at&quot;: &quot;2026-12-03T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 16.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-71&quot;,
+            &quot;at&quot;: &quot;2026-12-03T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 40.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-72&quot;,
+            &quot;at&quot;: &quot;2026-12-03T20:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;stopped&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: final daytime change recorded; product use stopped in the evening.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-04&quot;,
+        &quot;date&quot;: &quot;2026-12-04&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4,
+        &quot;mucus&quot;: &quot;sticky&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-05&quot;,
+        &quot;date&quot;: &quot;2026-12-05&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3,
+        &quot;mucus&quot;: &quot;sticky&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-06&quot;,
+        &quot;date&quot;: &quot;2026-12-06&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-07&quot;,
+        &quot;date&quot;: &quot;2026-12-07&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4,
+        &quot;mucus&quot;: &quot;creamy&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-08&quot;,
+        &quot;date&quot;: &quot;2026-12-08&quot;,
+        &quot;sleep&quot;: 3,
+        &quot;mucus&quot;: &quot;creamy&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-09&quot;,
+        &quot;date&quot;: &quot;2026-12-09&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-10&quot;,
+        &quot;date&quot;: &quot;2026-12-10&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4,
+        &quot;mucus&quot;: &quot;watery&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-11&quot;,
+        &quot;date&quot;: &quot;2026-12-11&quot;,
+        &quot;energy&quot;: 3,
+        &quot;mucus&quot;: &quot;eggWhite&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-12&quot;,
+        &quot;date&quot;: &quot;2026-12-12&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5,
+        &quot;mucus&quot;: &quot;eggWhite&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-13&quot;,
+        &quot;date&quot;: &quot;2026-12-13&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-14&quot;,
+        &quot;date&quot;: &quot;2026-12-14&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-15&quot;,
+        &quot;date&quot;: &quot;2026-12-15&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5,
+        &quot;mucus&quot;: &quot;creamy&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-16&quot;,
+        &quot;date&quot;: &quot;2026-12-16&quot;,
+        &quot;energy&quot;: 5,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-17&quot;,
+        &quot;date&quot;: &quot;2026-12-17&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-18&quot;,
+        &quot;date&quot;: &quot;2026-12-18&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-19&quot;,
+        &quot;date&quot;: &quot;2026-12-19&quot;,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-20&quot;,
+        &quot;date&quot;: &quot;2026-12-20&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-21&quot;,
+        &quot;date&quot;: &quot;2026-12-21&quot;,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-22&quot;,
+        &quot;date&quot;: &quot;2026-12-22&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-23&quot;,
+        &quot;date&quot;: &quot;2026-12-23&quot;,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-24&quot;,
+        &quot;date&quot;: &quot;2026-12-24&quot;,
+        &quot;energy&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-25&quot;,
+        &quot;date&quot;: &quot;2026-12-25&quot;,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-26&quot;,
+        &quot;date&quot;: &quot;2026-12-26&quot;,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-27&quot;,
+        &quot;date&quot;: &quot;2026-12-27&quot;,
+        &quot;flow&quot;: &quot;heavy&quot;,
+        &quot;clots&quot;: &quot;small&quot;,
+        &quot;pain&quot;: 6,
+        &quot;energy&quot;: 2,
+        &quot;sleep&quot;: 2,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;fatigue&quot;,
+          &quot;bloating&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-73&quot;,
+            &quot;at&quot;: &quot;2026-12-27T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-74&quot;,
+            &quot;at&quot;: &quot;2026-12-27T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 58.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-75&quot;,
+            &quot;at&quot;: &quot;2026-12-27T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 82.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-76&quot;,
+            &quot;at&quot;: &quot;2026-12-27T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: daytime pad checked and changed; overnight pad started in the evening.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-28&quot;,
+        &quot;date&quot;: &quot;2026-12-28&quot;,
+        &quot;flow&quot;: &quot;heavy&quot;,
+        &quot;clots&quot;: &quot;small&quot;,
+        &quot;pain&quot;: 5,
+        &quot;energy&quot;: 3,
+        &quot;sleep&quot;: 4,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;fatigue&quot;,
+          &quot;backPain&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-77&quot;,
+            &quot;at&quot;: &quot;2026-12-28T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 46.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-78&quot;,
+            &quot;at&quot;: &quot;2026-12-28T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-79&quot;,
+            &quot;at&quot;: &quot;2026-12-28T11:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 56.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-80&quot;,
+            &quot;at&quot;: &quot;2026-12-28T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 80.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-81&quot;,
+            &quot;at&quot;: &quot;2026-12-28T21:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo use: overnight pad checked on waking; daytime pad changed after observed fullness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-day-2026-12-29&quot;,
+        &quot;date&quot;: &quot;2026-12-29&quot;,
+        &quot;flow&quot;: &quot;medium&quot;,
+        &quot;clots&quot;: &quot;none&quot;,
+        &quot;pain&quot;: 4,
+        &quot;energy&quot;: 4,
+        &quot;sleep&quot;: 3,
+        &quot;symptoms&quot;: [
+          &quot;cramps&quot;,
+          &quot;bloating&quot;
+        ],
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;productEvents&quot;: [
+          {
+            &quot;id&quot;: &quot;demo-product-event-82&quot;,
+            &quot;at&quot;: &quot;2026-12-29T06:30:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 48.0,
+            &quot;profileId&quot;: &quot;demo-pad-night-super&quot;,
+            &quot;profileName&quot;: &quot;Overnight pad · super absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;superAbsorbency&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-83&quot;,
+            &quot;at&quot;: &quot;2026-12-29T07:00:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 0.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-84&quot;,
+            &quot;at&quot;: &quot;2026-12-29T17:27:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;checked&quot;,
+            &quot;fullnessPercent&quot;: 40.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          },
+          {
+            &quot;id&quot;: &quot;demo-product-event-85&quot;,
+            &quot;at&quot;: &quot;2026-12-29T16:15:00.000&quot;,
+            &quot;product&quot;: &quot;pad&quot;,
+            &quot;action&quot;: &quot;changed&quot;,
+            &quot;fullnessPercent&quot;: 64.0,
+            &quot;profileId&quot;: &quot;demo-pad-day-regular&quot;,
+            &quot;profileName&quot;: &quot;Day pad · regular absorbency&quot;,
+            &quot;profileAbsorbency&quot;: &quot;regular&quot;
+          }
+        ],
+        &quot;notes&quot;: &quot;Demo: overnight pad checked on waking; daytime pad changed and checked later.&quot;
+      }
+    ],
+    &quot;productProfiles&quot;: [
+      {
+        &quot;id&quot;: &quot;demo-pad-day-regular&quot;,
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;name&quot;: &quot;Day pad · regular absorbency&quot;,
+        &quot;absorbency&quot;: &quot;regular&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-pad-night-super&quot;,
+        &quot;product&quot;: &quot;pad&quot;,
+        &quot;name&quot;: &quot;Overnight pad · super absorbency&quot;,
+        &quot;absorbency&quot;: &quot;superAbsorbency&quot;
+      }
+    ]
+  }
+}</string></map>

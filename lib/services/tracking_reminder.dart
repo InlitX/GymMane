@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../l10n/l10n.dart';
 import 'notif_sound.dart';
+import 'period_product_reminder_plan.dart';
 import 'train_reminder.dart';
 
 class TrackingReminder {
@@ -9,6 +11,8 @@ class TrackingReminder {
   static final TrackingReminder instance = TrackingReminder._();
 
   static const _periodId = 1121;
+  static const _periodProductPreDueId = 1122;
+  static const _periodProductOverdueId = 1123;
 
   final _plugin = FlutterLocalNotificationsPlugin();
   bool enabled = true;
@@ -26,6 +30,44 @@ class TrackingReminder {
     body: 'Review or update your cycle log if anything changed.',
     channel: 'period_reminder',
   );
+
+  Future<void> cancelPeriodProduct() async {
+    try {
+      await _plugin.cancel(id: _periodProductPreDueId);
+    } catch (_) {}
+    try {
+      await _plugin.cancel(id: _periodProductOverdueId);
+    } catch (_) {}
+  }
+
+  Future<void> schedulePeriodProduct({required DateTime dueAt, required int leadMinutes}) async {
+    await cancelPeriodProduct();
+    final plan = PeriodProductReminderPlan.calculate(
+      dueAt: dueAt,
+      now: DateTime.now(),
+      leadMinutes: leadMinutes,
+    );
+    final preDueAt = plan.preDueAt;
+    if (preDueAt != null) {
+      await _schedule(
+        id: _periodProductPreDueId,
+        at: preDueAt,
+        title: t.periodProductReminderTitle,
+        body: t.periodProductReminderBody,
+        channel: 'period_product_reminder',
+      );
+    }
+    final overdueAt = plan.overdueAt;
+    if (overdueAt != null) {
+      await _schedule(
+        id: _periodProductOverdueId,
+        at: overdueAt,
+        title: t.periodProductOverdueTitle,
+        body: t.periodProductOverdueBody,
+        channel: 'period_product_reminder',
+      );
+    }
+  }
 
   Future<void> _schedule({
     required int id,
@@ -51,11 +93,7 @@ class TrackingReminder {
             playSound: NotifSound.plays(SoundGroup.other),
             sound: NotifSound.soundOf(SoundGroup.other),
           ),
-          iOS: const DarwinNotificationDetails(
-            presentAlert: true,
-            presentBanner: true,
-            presentList: true,
-          ),
+          iOS: const DarwinNotificationDetails(presentAlert: true, presentBanner: true, presentList: true),
         ),
         androidScheduleMode: await reminderMode(_plugin),
       );

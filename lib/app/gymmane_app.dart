@@ -20,19 +20,31 @@ class GymManeApp extends StatefulWidget {
   State<GymManeApp> createState() => _GymManeAppState();
 }
 
-class _GymManeAppState extends State<GymManeApp> {
+class _GymManeAppState extends State<GymManeApp> with WidgetsBindingObserver {
   var _look = (fit.themeMode, fit.locale, fit.themePref == 'amoled', fit.textSize, fit.calmMotion);
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     fit.addListener(_watch);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) fit.syncPeriodProductReminder();
+    });
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     fit.removeListener(_watch);
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      fit.syncPeriodProductReminder();
+    }
   }
 
   void _watch() {

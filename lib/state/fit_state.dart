@@ -41,6 +41,7 @@ import '../services/local_store.dart';
 import '../services/media_store.dart';
 import '../services/merged_ids.dart';
 import '../services/notif_sound.dart';
+import '../services/period_product_timer.dart';
 import '../services/progress_reminder.dart';
 import '../services/plan_share.dart';
 import '../services/rest_alarm.dart';

@@ -6,8 +6,13 @@ mixin PeriodState on FitCore {
   bool hcPeriodsWrite = false;
   bool periodForecastEnabled = false;
   bool fertilityForecastEnabled = false;
+  bool periodProductRemindersEnabled = false;
+  int periodProductReminderLeadMinutes = 30;
+  int periodProductReminderTargetPercent = 80;
+  int? periodProductFallbackIntervalHours;
   final List<PeriodEntry> periodEntries = [];
   final List<PeriodDayLog> periodDayLogs = [];
+  final List<PeriodProductProfile> periodProductProfiles = [];
   int _periodSeq = 0;
 
   void loadPeriod(Map<String, dynamic>? json) {
@@ -16,6 +21,27 @@ mixin PeriodState on FitCore {
     hcPeriodsWrite = json?['hcWrite'] as bool? ?? false;
     periodForecastEnabled = json?['showPeriodForecast'] as bool? ?? false;
     fertilityForecastEnabled = json?['showFertilityForecast'] as bool? ?? false;
+    periodProductRemindersEnabled = json?['productReminderOn'] as bool? ?? false;
+    final configuredLeadMinutes =
+        ((json?['productReminderLeadMinutes'] as num?)?.toInt() ?? 30)
+            .clamp(15, 60)
+            .toInt();
+    periodProductReminderLeadMinutes = const [15, 30, 45, 60].reduce(
+      (nearest, value) => (value - configuredLeadMinutes).abs() <
+              (nearest - configuredLeadMinutes).abs()
+          ? value
+          : nearest,
+    );
+    periodProductReminderTargetPercent =
+        ((json?['productReminderTargetPercent'] as num?)?.toInt() ?? 80)
+            .clamp(50, 100)
+            .toInt();
+    final fallbackHours =
+        (json?['productFallbackIntervalHours'] as num?)?.toInt();
+    periodProductFallbackIntervalHours =
+        fallbackHours != null && fallbackHours > 0 && fallbackHours <= 24
+        ? fallbackHours
+        : null;
     periodEntries
       ..clear()
       ..addAll([
@@ -31,6 +57,17 @@ mixin PeriodState on FitCore {
             PeriodDayLog.fromJson(entry.cast<String, dynamic>()),
       ])
       ..sort((a, b) => a.date.compareTo(b.date));
+    periodProductProfiles
+      ..clear()
+      ..addAll([
+        for (final profile in (json?['productProfiles'] as List?) ?? const [])
+          if (profile is Map)
+            PeriodProductProfile.fromJson(profile.cast<String, dynamic>()),
+      ])
+      ..sort((a, b) {
+        final productOrder = a.product.index.compareTo(b.product.index);
+        return productOrder == 0 ? a.name.compareTo(b.name) : productOrder;
+      });
     _periodSeq = periodEntries.length;
   }
 
@@ -40,11 +77,89 @@ mixin PeriodState on FitCore {
     if (hcPeriodsWrite) 'hcWrite': true,
     if (periodForecastEnabled) 'showPeriodForecast': true,
     if (fertilityForecastEnabled) 'showFertilityForecast': true,
+    if (periodProductRemindersEnabled) 'productReminderOn': true,
+    if (periodProductReminderLeadMinutes != 30)
+      'productReminderLeadMinutes': periodProductReminderLeadMinutes,
+    if (periodProductReminderTargetPercent != 80)
+      'productReminderTargetPercent': periodProductReminderTargetPercent,
+    if (periodProductFallbackIntervalHours != null)
+      'productFallbackIntervalHours': periodProductFallbackIntervalHours,
     if (periodEntries.isNotEmpty)
       'log': periodEntries.map((entry) => entry.toJson()).toList(),
     if (periodDayLogs.isNotEmpty)
       'daily': periodDayLogs.map((entry) => entry.toJson()).toList(),
+    if (periodProductProfiles.isNotEmpty)
+      'productProfiles': periodProductProfiles
+          .map((profile) => profile.toJson())
+          .toList(),
   };
+
+  PeriodProductTimerResult get periodProductTimer =>
+      PeriodProductTimer.calculate(
+        logs: periodDayLogs,
+        now: DateTime.now(),
+        targetFullnessPercent: periodProductReminderTargetPercent,
+        fallbackIntervalHours: periodProductFallbackIntervalHours,
+      );
+
+  void syncPeriodProductReminder() {
+    if (!periodTrackingEnabled || !periodProductRemindersEnabled) {
+      unawaited(TrackingReminder.instance.cancelPeriodProduct());
+      return;
+    }
+    final dueAt = periodProductTimer.dueAt;
+    if (dueAt == null) {
+      unawaited(TrackingReminder.instance.cancelPeriodProduct());
+      return;
+    }
+    unawaited(
+      TrackingReminder.instance.schedulePeriodProduct(
+        dueAt: dueAt,
+        leadMinutes: periodProductReminderLeadMinutes,
+      ),
+    );
+  }
+
+  void setPeriodProductRemindersEnabled(bool enabled) {
+    if (periodProductRemindersEnabled == enabled) return;
+    periodProductRemindersEnabled = enabled;
+    _persist();
+    notifyListeners();
+    syncPeriodProductReminder();
+  }
+
+  void setPeriodProductReminderLeadMinutes(int minutes) {
+    if (![15, 30, 45, 60].contains(minutes)) {
+      throw ArgumentError.value(minutes, 'minutes');
+    }
+    if (periodProductReminderLeadMinutes == minutes) return;
+    periodProductReminderLeadMinutes = minutes;
+    _persist();
+    notifyListeners();
+    syncPeriodProductReminder();
+  }
+
+  void setPeriodProductReminderTargetPercent(int percent) {
+    if (percent < 50 || percent > 100) {
+      throw ArgumentError.value(percent, 'percent');
+    }
+    if (periodProductReminderTargetPercent == percent) return;
+    periodProductReminderTargetPercent = percent;
+    _persist();
+    notifyListeners();
+    syncPeriodProductReminder();
+  }
+
+  void setPeriodProductFallbackIntervalHours(int? hours) {
+    if (hours != null && (hours < 1 || hours > 24)) {
+      throw ArgumentError.value(hours, 'hours');
+    }
+    if (periodProductFallbackIntervalHours == hours) return;
+    periodProductFallbackIntervalHours = hours;
+    _persist();
+    notifyListeners();
+    syncPeriodProductReminder();
+  }
 
   void setPeriodForecastEnabled(bool on) {
     if (periodForecastEnabled == on) return;
@@ -94,6 +209,8 @@ mixin PeriodState on FitCore {
       estimatedBleedingMl: log.estimatedBleedingMl,
       clotLevel: log.clotLevel,
       painLevel: log.painLevel,
+      energy: log.energy,
+      sleep: log.sleep,
       symptoms: log.symptoms,
       cervicalMucus: log.cervicalMucus,
       product: log.product,
@@ -109,6 +226,7 @@ mixin PeriodState on FitCore {
     _persist();
     notifyListeners();
     if (hcPeriodsWrite) unawaited(sharePeriodDayLog(saved));
+    syncPeriodProductReminder();
   }
 
   void removePeriodDayLog(String id) {
@@ -117,6 +235,43 @@ mixin PeriodState on FitCore {
     );
     _persist();
     notifyListeners();
+    syncPeriodProductReminder();
+  }
+
+  void savePeriodProductProfile(PeriodProductProfile profile) {
+    final name = profile.name.trim();
+    if (name.isEmpty) throw ArgumentError('Product profile name is required');
+    final saved = PeriodProductProfile(
+      id: profile.id,
+      product: profile.product,
+      name: name,
+      capacityMl: profile.capacityMl,
+      absorbency: profile.absorbency,
+    );
+    final index = periodProductProfiles.indexWhere(
+      (current) => current.id == saved.id,
+    );
+    if (index < 0) {
+      periodProductProfiles.add(saved);
+    } else {
+      periodProductProfiles[index] = saved;
+    }
+    periodProductProfiles.sort((a, b) {
+      final productOrder = a.product.index.compareTo(b.product.index);
+      return productOrder == 0 ? a.name.compareTo(b.name) : productOrder;
+    });
+    _persist();
+    notifyListeners();
+    syncPeriodProductReminder();
+  }
+
+  void removePeriodProductProfile(String id) {
+    final previousLength = periodProductProfiles.length;
+    periodProductProfiles.removeWhere((profile) => profile.id == id);
+    if (periodProductProfiles.length == previousLength) return;
+    _persist();
+    notifyListeners();
+    syncPeriodProductReminder();
   }
 
   void setPeriodTrackingEnabled(bool on) {
@@ -125,6 +280,7 @@ mixin PeriodState on FitCore {
     _persist();
     notifyListeners();
     syncPeriodReminder();
+    syncPeriodProductReminder();
   }
 
   PeriodEntry addPeriodEntry({
@@ -491,6 +647,16 @@ mixin PeriodState on FitCore {
       cycleLength: cycle.cycleLength ?? avgCycleLength ?? 28,
       periodLength: avgPeriodDuration ?? 5,
     );
+  }
+
+  int? cycleDayOn(DateTime date) {
+    final day = _periodDate(date);
+    for (final entry in periodEntries.reversed) {
+      if (!_periodDate(entry.startDate).isAfter(day)) {
+        return _periodDaysBetween(entry.startDate, day) + 1;
+      }
+    }
+    return null;
   }
 
   int? get currentCycleDay {

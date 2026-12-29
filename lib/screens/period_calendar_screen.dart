@@ -8,6 +8,9 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
+import '../widgets/check_in.dart';
+import '../widgets/period_product_editor.dart';
+import '../widgets/period_product_timer_card.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
 
@@ -24,6 +27,9 @@ class _PeriodScreenState extends State<PeriodScreen> {
   PeriodFlow? _flow;
   PeriodClotLevel? _clotLevel;
   int? _painLevel;
+  int? _energy;
+  int? _sleep;
+  String? _productProfileId;
   final Set<String> _symptoms = {};
   PeriodCervicalMucus? _cervicalMucus;
   PeriodProduct? _product;
@@ -63,12 +69,21 @@ class _PeriodScreenState extends State<PeriodScreen> {
     _flow = log?.flow;
     _clotLevel = log?.clotLevel;
     _painLevel = log?.painLevel;
+    _energy = log?.energy;
+    _sleep = log?.sleep;
     _symptoms
       ..clear()
       ..addAll(log?.symptoms ?? const []);
     _cervicalMucus = log?.cervicalMucus;
     _product = log?.product;
     _productEvents = [...?log?.productEvents];
+    _productProfileId = null;
+    for (final event in _productEvents.reversed) {
+      if (event.product == _product && event.profileId != null) {
+        _productProfileId = event.profileId;
+        break;
+      }
+    }
     _notesController.text = log?.notes ?? '';
   }
 
@@ -101,6 +116,8 @@ class _PeriodScreenState extends State<PeriodScreen> {
         flow: _flow,
         clotLevel: _clotLevel,
         painLevel: _painLevel,
+        energy: _energy,
+        sleep: _sleep,
         symptoms: _symptoms.toList()..sort(),
         cervicalMucus: _cervicalMucus,
         product: _product,
@@ -123,29 +140,6 @@ class _PeriodScreenState extends State<PeriodScreen> {
     Navigator.of(context).pop();
   }
 
-  void _addProductEvent(PeriodProductAction action) {
-    final product = _product;
-    if (product == null) return;
-    final now = DateTime.now();
-    final at = DateTime(
-      _selectedDate.year,
-      _selectedDate.month,
-      _selectedDate.day,
-      now.hour,
-      now.minute,
-    );
-    _setDayEditorState(() {
-      _productEvents = [
-        ..._productEvents,
-        PeriodProductEvent(
-          id: '${at.microsecondsSinceEpoch}-${_productEvents.length}',
-          at: at,
-          product: product,
-          action: action,
-        ),
-      ];
-    });
-  }
 
   void _setDayEditorState(VoidCallback action) {
     final setSheetState = _dayEditorSetState;
@@ -430,6 +424,30 @@ class _PeriodScreenState extends State<PeriodScreen> {
             ),
             const SizedBox(height: 18),
             _phaseSummary(gc, phase),
+            const SizedBox(height: 12),
+            PeriodProductTimerCard(
+              timer: fit.periodProductTimer,
+              remindersEnabled: fit.periodProductRemindersEnabled,
+              leadMinutes: fit.periodProductReminderLeadMinutes,
+              targetPercent: fit.periodProductReminderTargetPercent,
+              fallbackIntervalHours: fit.periodProductFallbackIntervalHours,
+              onRemindersChanged: (enabled) {
+                fit.setPeriodProductRemindersEnabled(enabled);
+                setState(() {});
+              },
+              onLeadMinutesChanged: (minutes) {
+                fit.setPeriodProductReminderLeadMinutes(minutes);
+                setState(() {});
+              },
+              onTargetPercentChanged: (percent) {
+                fit.setPeriodProductReminderTargetPercent(percent);
+                setState(() {});
+              },
+              onFallbackChanged: (hours) {
+                fit.setPeriodProductFallbackIntervalHours(hours);
+                setState(() {});
+              },
+            ),
             const SizedBox(height: 20),
             _calendar(gc, projected, fertile),
             const SizedBox(height: 10),
@@ -753,7 +771,20 @@ class _PeriodScreenState extends State<PeriodScreen> {
               final fertileDay =
                   fit.fertilityForecastEnabled && _inRange(date, fertile);
               final selected = _sameDay(date, _selectedDate);
-              final hasLog = fit.periodDayLogsFor(date).isNotEmpty;
+              final dayLogs = fit.periodDayLogsFor(date);
+              final hasLog = dayLogs.isNotEmpty;
+              final hasWellbeing = dayLogs.any(
+                (entry) => entry.energy != null || entry.sleep != null,
+              );
+              final hasProductEvents = dayLogs.any(
+                (entry) => entry.productEvents.isNotEmpty,
+              );
+              final tooltip = [
+                MaterialLocalizations.of(context).formatFullDate(date),
+                if (hasLog) t.periodLegendDetails,
+                if (hasWellbeing) t.periodLegendWellbeing,
+                if (hasProductEvents) t.periodLegendProduct,
+              ].join('\n');
               final color = actual
                   ? gc.accent
                   : predicted
@@ -762,7 +793,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
                   ? gc.warn
                   : gc.text;
               return Tooltip(
-                message: MaterialLocalizations.of(context).formatFullDate(date),
+                message: tooltip,
                 child: InkWell(
                   key: ValueKey('period-day-${_dayKey(date)}'),
                   borderRadius: BorderRadius.circular(14),
@@ -811,7 +842,21 @@ class _PeriodScreenState extends State<PeriodScreen> {
                                 ),
                               ),
                             if (fertileDay) _dot(gc.warn),
-                            if (hasLog) _dot(gc.textSecondary),
+                            if (hasLog)
+                              _dot(
+                                gc.textSecondary,
+                                key: ValueKey('period-details-marker-${_dayKey(date)}'),
+                              ),
+                            if (hasWellbeing)
+                              _dot(
+                                gc.sage,
+                                key: ValueKey('period-wellbeing-marker-${_dayKey(date)}'),
+                              ),
+                            if (hasProductEvents)
+                              _dot(
+                                gc.brass,
+                                key: ValueKey('period-product-marker-${_dayKey(date)}'),
+                              ),
                           ],
                         ),
                       ],
@@ -840,6 +885,8 @@ class _PeriodScreenState extends State<PeriodScreen> {
       if (fit.fertilityForecastEnabled && fertile != null)
         _legend(gc.warn, t.periodLegendFertile),
       _legend(gc.textSecondary, t.periodLegendDetails),
+      _legend(gc.sage, t.periodLegendWellbeing),
+      _legend(gc.brass, t.periodLegendProduct),
     ],
   );
 
@@ -1013,6 +1060,34 @@ class _PeriodScreenState extends State<PeriodScreen> {
             const SizedBox(height: 18),
             _painField(gc),
             const SizedBox(height: 18),
+            Text(
+              t.periodDailyWellbeing,
+              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              t.periodDailyWellbeingHint,
+              style: AppTheme.f(11.5, color: gc.textSecondary),
+            ),
+            const SizedBox(height: 12),
+            CheckInRow(
+              key: const ValueKey('period-day-sleep'),
+              icon: PhosphorIconsRegular.moon,
+              label: t.checkInSleep,
+              value: _sleep,
+              color: gc.sage,
+              onPick: (value) => _setDayEditorState(() => _sleep = value),
+            ),
+            const SizedBox(height: 12),
+            CheckInRow(
+              key: const ValueKey('period-day-energy'),
+              icon: PhosphorIconsRegular.lightning,
+              label: t.checkInEnergy,
+              value: _energy,
+              color: gc.brass,
+              onPick: (value) => _setDayEditorState(() => _energy = value),
+            ),
+            const SizedBox(height: 18),
             _symptomChoices(gc),
           ],
         ),
@@ -1136,54 +1211,37 @@ class _PeriodScreenState extends State<PeriodScreen> {
           (PeriodProduct.disc, t.periodProductDisc),
           (PeriodProduct.other, t.periodProductOther),
         ],
-        onChanged: (value) => _setDayEditorState(() => _product = value),
+        onChanged: (value) => _setDayEditorState(() {
+          _product = value;
+          _productProfileId = null;
+        }),
       ),
-      if (_product != null) ...[
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            OutlinedButton.icon(
-              key: const ValueKey('period-product-check'),
-              onPressed: () => _addProductEvent(PeriodProductAction.checked),
-              icon: const Icon(PhosphorIconsRegular.eye),
-              label: Text(t.periodCheckProduct),
-            ),
-            OutlinedButton.icon(
-              key: const ValueKey('period-product-change'),
-              onPressed: () => _addProductEvent(PeriodProductAction.changed),
-              icon: const Icon(PhosphorIconsRegular.arrowsClockwise),
-              label: Text(t.periodChangeProduct),
-            ),
-          ],
-        ),
-        for (final event in _productEvents)
-          ListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            title: Text(
-              '${event.action == PeriodProductAction.checked ? t.periodProductChecked : t.periodProductChanged} · ${_productLabel(event.product)}',
-              style: AppTheme.f(12, color: gc.text),
-            ),
-            subtitle: Text(
-              MaterialLocalizations.of(context)
-                  .formatTimeOfDay(TimeOfDay.fromDateTime(event.at)),
-              style: AppTheme.f(11, color: gc.textSecondary),
-            ),
-            trailing: IconButton(
-              tooltip: t.deleteEntry,
-              onPressed: () => _setDayEditorState(
-                () => _productEvents.removeWhere((item) => item.id == event.id),
-              ),
-              icon: Icon(
-                PhosphorIconsRegular.x,
-                size: 16,
-                color: gc.textSecondary,
-              ),
-            ),
+      if (_product != null)
+        PeriodProductEditor(
+          product: _product!,
+          eventDate: _selectedDate,
+          profiles: fit.periodProductProfiles,
+          selectedProfileId: _productProfileId,
+          events: _productEvents,
+          onProfileSelected: (id) =>
+              _setDayEditorState(() => _productProfileId = id),
+          onProfileSaved: (profile) {
+            fit.savePeriodProductProfile(profile);
+            _setDayEditorState(() => _productProfileId = profile.id);
+          },
+          onProfileRemoved: (id) {
+            fit.removePeriodProductProfile(id);
+            if (_productProfileId == id) {
+              _setDayEditorState(() => _productProfileId = null);
+            }
+          },
+          onEventAdded: (event) => _setDayEditorState(
+            () => _productEvents = [..._productEvents, event],
           ),
-      ],
+          onEventRemoved: (id) => _setDayEditorState(
+            () => _productEvents.removeWhere((event) => event.id == id),
+          ),
+        ),
       const SizedBox(height: 16),
       TextField(
         controller: _notesController,
@@ -1458,13 +1516,6 @@ class _PeriodScreenState extends State<PeriodScreen> {
     PeriodCervicalMucus.eggWhite => t.periodMucusEggWhite,
   };
 
-  String _productLabel(PeriodProduct product) => switch (product) {
-    PeriodProduct.pad => t.periodProductPad,
-    PeriodProduct.tampon => t.periodProductTampon,
-    PeriodProduct.cup => t.periodProductCup,
-    PeriodProduct.disc => t.periodProductDisc,
-    PeriodProduct.other => t.periodProductOther,
-  };
 
   String _symptomLabel(String id) => switch (id) {
     'cramps' => t.periodSymptomCramps,
