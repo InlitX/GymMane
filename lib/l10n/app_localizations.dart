@@ -18913,6 +18913,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get it back in Exercises › Archived'**
   String get hideSwapHint;
+
+  /// No description provided for @equipBike.
+  ///
+  /// In en, this message translates to:
+  /// **'Stationary bike'**
+  String get equipBike;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

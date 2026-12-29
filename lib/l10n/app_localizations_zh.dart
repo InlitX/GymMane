@@ -10352,6 +10352,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hideSwapHint => 'Get it back in Exercises › Archived';
+
+  @override
+  String get equipBike => 'Stationary bike';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).

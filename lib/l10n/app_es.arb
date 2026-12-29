@@ -3329,6 +3329,7 @@
   "warmupRestHint": "Después de cada serie de calentamiento",
   "setKindEdit": "{count, plural, one{serie {sets}: {kind}} other{series {sets}: {kind}}}",
   "hideSwap": "No proponerme más este ejercicio",
-  "hideSwapHint": "Lo recuperas en Ejercicios › Archivados"
+  "hideSwapHint": "Lo recuperas en Ejercicios › Archivados",
 
+  "equipBike": "Bici estática"
 }

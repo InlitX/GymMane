@@ -3744,6 +3744,7 @@
   "setKindEdit": "{count, plural, one{set {sets}: {kind}} other{sets {sets}: {kind}}}",
   "@setKindEdit": {"placeholders": {"count": {"type": "int"}, "sets": {"type": "String"}, "kind": {"type": "String"}}},
   "hideSwap": "Don't suggest this exercise again",
-  "hideSwapHint": "Get it back in Exercises › Archived"
+  "hideSwapHint": "Get it back in Exercises › Archived",
 
+  "equipBike": "Stationary bike"
 }

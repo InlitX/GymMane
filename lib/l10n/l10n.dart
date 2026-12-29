@@ -307,6 +307,7 @@ extension GymL10n on AppLocalizations {
         'Band' => equipBand,
         'Kettlebell' => equipKettlebell,
         'Rings' => equipRings,
+        'Bike' => equipBike,
         'Other' => equipOther,
         _ => id.isEmpty ? equipOther : id,
       };

@@ -476,3 +476,4 @@ warmupRestHint
 setKindEdit
 hideSwap
 hideSwapHint
+equipBike

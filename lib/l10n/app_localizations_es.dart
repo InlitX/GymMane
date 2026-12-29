@@ -10717,4 +10717,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hideSwapHint => 'Lo recuperas en Ejercicios › Archivados';
+
+  @override
+  String get equipBike => 'Bici estática';
 }

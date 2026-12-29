@@ -1,3 +1,4 @@
+import 'package:gymmane/catalog/exercise_catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
@@ -250,4 +251,20 @@ void main() {
     expect(fit.activePlaceId, '');
     fit.persistNow();
   });
+
+  test('la bici estática se puede tener en casa sin tener máquinas #630', () {
+    final bike = fit.exerciseById('cycling')!;
+    final id = fit.addPlace('Casa', equipment: {...?kPlacePresetGear['home']});
+    fit.setActivePlace(id);
+    expect(fit.fitsHere(bike), isTrue);
+    expect(fit.allExercises.where((e) => e.equipment == 'Machine' && fit.fitsHere(e) && !fit.isCustom(e.id)).map((e) => e.id),
+        ['cycling']);
+    fit.togglePlaceGear(id, kBikeGear);
+    expect(fit.fitsHere(bike), isFalse);
+    fit.togglePlaceGear(id, 'Machine');
+    expect(fit.fitsHere(bike), isTrue);
+    expect(placeGearChoices({'Machine'}, kEquipment), isNot(contains(kBikeGear)));
+    expect(placeGearChoices({}, kEquipment), contains(kBikeGear));
+  });
+
 }

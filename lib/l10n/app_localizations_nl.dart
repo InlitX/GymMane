@@ -10732,4 +10732,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hideSwapHint => 'Get it back in Exercises › Archived';
+
+  @override
+  String get equipBike => 'Stationary bike';
 }

@@ -209,7 +209,7 @@ class PlacesScreen extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    for (final gear in kEquipment)
+                    for (final gear in placeGearChoices(place.equipment, kEquipment))
                       _gearChip(gc, place, gear),
                   ],
                 ),
