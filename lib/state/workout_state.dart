@@ -2305,6 +2305,31 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     ];
   }
 
+  List<RoutineMisfit> get routineMisfits => [
+        for (final r in activeRoutines)
+          for (final x in routineSlots(r))
+            if (!fitsHere(x.ex) &&
+                !(r.alts[x.slot] ?? const <String>[]).any((id) => switch (exerciseById(id)) { final e? => fitsHere(e), _ => false }))
+              (routine: r, slot: x.slot, ex: x.ex),
+      ];
+
+  List<Exercise> replacementsHere(Routine r, Exercise ex) =>
+      [for (final e in swapOptions(ex.id, n: allExercises.length)) if (fitsHere(e) && !r.hasExercise(e.id)) e];
+
+  VoidCallback? swapInRoutine(String routineId, String slot, String to) {
+    final at = routines.indexWhere((r) => r.id == routineId);
+    if (at < 0) return null;
+    final before = Routine.fromJson(jsonDecode(jsonEncode(routines[at].toJson())) as Map<String, dynamic>);
+    if (replaceRoutineExercise(routineId, slot, to) == null) return null;
+    return () {
+      final i = routines.indexWhere((r) => r.id == routineId);
+      if (i < 0) return;
+      routines[i] = before;
+      persistNow();
+      notifyListeners();
+    };
+  }
+
   List<Exercise> swapOptions(String exId, {int n = 15}) {
     final from = exerciseById(exId);
     if (from == null) return const [];

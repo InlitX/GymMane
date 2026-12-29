@@ -22,6 +22,8 @@ const Map<String, List<String>> kPlacePresetGear = {
   'outdoors': ['Bodyweight', 'Band'],
 };
 
+typedef RoutineMisfit = ({Routine routine, String slot, Exercise ex});
+
 mixin PlacesState on FitCore, LibraryState {
   String activePlaceId = '';
   int _placeSeq = 0;

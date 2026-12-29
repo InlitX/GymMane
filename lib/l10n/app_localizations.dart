@@ -18902,6 +18902,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{set {sets}: {kind}} other{sets {sets}: {kind}}}'**
   String setKindEdit(int count, String sets, String kind);
 
+  /// No description provided for @placesGear.
+  ///
+  /// In en, this message translates to:
+  /// **'My places and their equipment'**
+  String get placesGear;
+
+  /// No description provided for @placesGearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What your gym has, or what you have at home'**
+  String get placesGearHint;
+
   /// No description provided for @hideSwap.
   ///
   /// In en, this message translates to:
@@ -18943,6 +18955,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} W'**
   String wattsValue(int n);
+
+  /// No description provided for @placeFixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} exercise in your routines can\'t be done here} other{{n} exercises in your routines can\'t be done here}}'**
+  String placeFixTitle(int n);
+
+  /// No description provided for @placeFixSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See and swap'**
+  String get placeFixSee;
+
+  /// No description provided for @placeFixSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not possible here'**
+  String get placeFixSheet;
+
+  /// No description provided for @placeFixHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap only the ones you want. Nothing changes on its own.'**
+  String get placeFixHint;
+
+  /// No description provided for @placeFixNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs: {gear}'**
+  String placeFixNeeds(String gear);
+
+  /// No description provided for @placeFixSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get placeFixSwap;
+
+  /// No description provided for @placeFixOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another'**
+  String get placeFixOther;
+
+  /// No description provided for @placeFixNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing similar with this equipment'**
+  String get placeFixNone;
+
+  /// No description provided for @placeFixDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Swapped in {routine}'**
+  String placeFixDone(String routine);
+
+  /// No description provided for @placeFixClear.
+  ///
+  /// In en, this message translates to:
+  /// **'All set: every routine works here'**
+  String get placeFixClear;
+
+  /// No description provided for @placeFixInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of {name}'**
+  String placeFixInstead(String name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -10713,6 +10713,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get placesGear => 'Mis sitios y su material';
+
+  @override
+  String get placesGearHint => 'Qué hay en tu gimnasio o en casa';
+
+  @override
   String get hideSwap => 'No proponerme más este ejercicio';
 
   @override
@@ -10733,5 +10739,52 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String wattsValue(int n) {
     return '$n W';
+  }
+
+  @override
+  String placeFixTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ejercicios de tus rutinas no se pueden hacer aquí',
+      one: '$n ejercicio de tus rutinas no se puede hacer aquí',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get placeFixSee => 'Ver y cambiar';
+
+  @override
+  String get placeFixSheet => 'No se pueden hacer aquí';
+
+  @override
+  String get placeFixHint => 'Cambia solo los que quieras. Nada cambia por su cuenta.';
+
+  @override
+  String placeFixNeeds(String gear) {
+    return 'Necesita: $gear';
+  }
+
+  @override
+  String get placeFixSwap => 'Cambiar';
+
+  @override
+  String get placeFixOther => 'Elegir otro';
+
+  @override
+  String get placeFixNone => 'No hay nada parecido con este material';
+
+  @override
+  String placeFixDone(String routine) {
+    return 'Cambiado en $routine';
+  }
+
+  @override
+  String get placeFixClear => 'Listo: aquí puedes hacer todas tus rutinas';
+
+  @override
+  String placeFixInstead(String name) {
+    return 'En lugar de $name';
   }
 }

@@ -3743,6 +3743,8 @@
   "warmupRestHint": "After each warm-up set",
   "setKindEdit": "{count, plural, one{set {sets}: {kind}} other{sets {sets}: {kind}}}",
   "@setKindEdit": {"placeholders": {"count": {"type": "int"}, "sets": {"type": "String"}, "kind": {"type": "String"}}},
+  "placesGear": "My places and their equipment",
+  "placesGearHint": "What your gym has, or what you have at home",
   "hideSwap": "Don't suggest this exercise again",
   "hideSwapHint": "Get it back in Exercises › Archived",
 
@@ -3751,5 +3753,21 @@
   "wattsHint": "The number your bike shows when you finish",
   "wattsClear": "Remove",
   "wattsValue": "{n} W",
-  "@wattsValue": {"placeholders": {"n": {"type": "int"}}}
+  "@wattsValue": {"placeholders": {"n": {"type": "int"}}},
+  "placeFixTitle": "{n, plural, one{{n} exercise in your routines can't be done here} other{{n} exercises in your routines can't be done here}}",
+  "@placeFixTitle": {"placeholders": {"n": {"type": "int"}}},
+  "placeFixSee": "See and swap",
+  "placeFixSheet": "Not possible here",
+  "placeFixHint": "Swap only the ones you want. Nothing changes on its own.",
+  "placeFixNeeds": "Needs: {gear}",
+  "@placeFixNeeds": {"placeholders": {"gear": {"type": "String"}}},
+  "placeFixSwap": "Swap",
+  "placeFixOther": "Pick another",
+  "placeFixNone": "Nothing similar with this equipment",
+  "placeFixDone": "Swapped in {routine}",
+  "@placeFixDone": {"placeholders": {"routine": {"type": "String"}}},
+  "placeFixClear": "All set: every routine works here",
+  "placeFixInstead": "Instead of {name}",
+  "@placeFixInstead": {"placeholders": {"name": {"type": "String"}}}
+
 }

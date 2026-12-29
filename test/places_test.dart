@@ -267,4 +267,47 @@ void main() {
     expect(placeGearChoices({}, kEquipment), contains(kBikeGear));
   });
 
+  group('rutinas que no caben en el sitio #696', () {
+    late String rid;
+    final bench = fit.matchExerciseByName('Bench Press')!;
+
+    setUp(() {
+      fit.routines.clear();
+      rid = fit.createRoutine('Pecho');
+      fit.toggleRoutineExercise(rid, bench.id);
+    });
+
+    tearDown(() => fit.routines.clear());
+
+    test('salen solo los que no se pueden hacer y nada cambia solo', () {
+      expect(fit.routineMisfits, isEmpty, reason: 'sin sitio no hay nada que avisar');
+      fit.setActivePlace(fit.addPlace('Casa', equipment: {'Dumbbell'}));
+      expect(fit.routineMisfits.map((m) => m.ex.id), [bench.id]);
+      expect(fit.routines.single.exerciseIds, [bench.id]);
+    });
+
+    test('cambiar pone uno que cabe y deshacer lo devuelve', () {
+      fit.setActivePlace(fit.addPlace('Casa', equipment: {'Dumbbell'}));
+      final m = fit.routineMisfits.single;
+      final to = fit.replacementsHere(m.routine, m.ex).first;
+      expect(fit.fitsHere(to), isTrue);
+      expect(to.primary, bench.primary);
+      final undo = fit.swapInRoutine(m.routine.id, m.slot, to.id)!;
+      expect(fit.routineMisfits, isEmpty);
+      expect(fit.routines.single.hasExercise(to.id), isTrue);
+      undo();
+      expect(fit.routines.single.exerciseIds, [bench.id]);
+      expect(fit.routineMisfits, hasLength(1));
+    });
+
+    test('los archivados no se proponen #693', () {
+      fit.setActivePlace(fit.addPlace('Casa', equipment: {'Dumbbell'}));
+      final m = fit.routineMisfits.single;
+      final to = fit.replacementsHere(m.routine, m.ex).first;
+      fit.toggleArchived(to.id);
+      addTearDown(() => fit.toggleArchived(to.id));
+      expect(fit.replacementsHere(m.routine, m.ex).map((e) => e.id), isNot(contains(to.id)));
+      expect(fit.alternativesHere(bench, 40).map((e) => e.id), isNot(contains(to.id)));
+    });
+  });
 }

@@ -10726,6 +10726,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get placesGear => 'My places and their equipment';
+
+  @override
+  String get placesGearHint => 'What your gym has, or what you have at home';
+
+  @override
   String get hideSwap => 'Don\'t suggest this exercise again';
 
   @override
@@ -10746,5 +10752,52 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String wattsValue(int n) {
     return '$n W';
+  }
+
+  @override
+  String placeFixTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n exercises in your routines can\'t be done here',
+      one: '$n exercise in your routines can\'t be done here',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get placeFixSee => 'See and swap';
+
+  @override
+  String get placeFixSheet => 'Not possible here';
+
+  @override
+  String get placeFixHint => 'Swap only the ones you want. Nothing changes on its own.';
+
+  @override
+  String placeFixNeeds(String gear) {
+    return 'Needs: $gear';
+  }
+
+  @override
+  String get placeFixSwap => 'Swap';
+
+  @override
+  String get placeFixOther => 'Pick another';
+
+  @override
+  String get placeFixNone => 'Nothing similar with this equipment';
+
+  @override
+  String placeFixDone(String routine) {
+    return 'Swapped in $routine';
+  }
+
+  @override
+  String get placeFixClear => 'All set: every routine works here';
+
+  @override
+  String placeFixInstead(String name) {
+    return 'Instead of $name';
   }
 }

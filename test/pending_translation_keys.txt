@@ -474,6 +474,8 @@ widgetHintTodayMini
 warmupRest
 warmupRestHint
 setKindEdit
+placesGear
+placesGearHint
 hideSwap
 hideSwapHint
 equipBike
@@ -481,3 +483,14 @@ wattsTitle
 wattsHint
 wattsClear
 wattsValue
+placeFixTitle
+placeFixSee
+placeFixSheet
+placeFixHint
+placeFixNeeds
+placeFixSwap
+placeFixOther
+placeFixNone
+placeFixDone
+placeFixClear
+placeFixInstead

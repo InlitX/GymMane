@@ -727,8 +727,8 @@ class SettingsScreen extends StatelessWidget {
           ]),
           const SizedBox(height: 18),
           _linkGroup(gc, [
-              (PhosphorIconsRegular.mapPin, t.placesLabel, fit.goPlaces),
-          ]),
+              (PhosphorIconsRegular.mapPin, t.placesGear, fit.goPlaces),
+          ], hints: [t.placesGearHint]),
         ];
       case 'alerts':
         return [
@@ -1167,7 +1167,7 @@ class SettingsScreen extends StatelessWidget {
         (t.layoutSetting, PhosphorIconsRegular.rows),
         (t.demoSizeTitle, PhosphorIconsRegular.filmStrip),
         if (fit.demoSize != 'off') (t.demoLoopTitle, PhosphorIconsRegular.repeat),
-        (t.placesLabel, PhosphorIconsRegular.mapPin),
+        (t.placesGear, PhosphorIconsRegular.mapPin),
       ]),
       _Category('alerts', PhosphorIconsRegular.bellSimple, _sectionTitle('alerts'), [
         if (!kIsWeb) (t.trainReminder, PhosphorIconsRegular.bellSimple),

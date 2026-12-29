@@ -3328,6 +3328,8 @@
   "warmupRest": "Descanso de calentamiento",
   "warmupRestHint": "Después de cada serie de calentamiento",
   "setKindEdit": "{count, plural, one{serie {sets}: {kind}} other{series {sets}: {kind}}}",
+  "placesGear": "Mis sitios y su material",
+  "placesGearHint": "Qué hay en tu gimnasio o en casa",
   "hideSwap": "No proponerme más este ejercicio",
   "hideSwapHint": "Lo recuperas en Ejercicios › Archivados",
 
@@ -3335,5 +3337,17 @@
   "wattsTitle": "Vatios de media",
   "wattsHint": "Los que marca la bici al acabar",
   "wattsClear": "Quitar",
-  "wattsValue": "{n} W"
+  "wattsValue": "{n} W",
+  "placeFixTitle": "{n, plural, one{{n} ejercicio de tus rutinas no se puede hacer aquí} other{{n} ejercicios de tus rutinas no se pueden hacer aquí}}",
+  "placeFixSee": "Ver y cambiar",
+  "placeFixSheet": "No se pueden hacer aquí",
+  "placeFixHint": "Cambia solo los que quieras. Nada cambia por su cuenta.",
+  "placeFixNeeds": "Necesita: {gear}",
+  "placeFixSwap": "Cambiar",
+  "placeFixOther": "Elegir otro",
+  "placeFixNone": "No hay nada parecido con este material",
+  "placeFixDone": "Cambiado en {routine}",
+  "placeFixClear": "Listo: aquí puedes hacer todas tus rutinas",
+  "placeFixInstead": "En lugar de {name}"
+
 }
