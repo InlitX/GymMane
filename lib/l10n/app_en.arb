@@ -3740,5 +3740,8 @@
   "widgetHintTodayMini": "Only the tick, in a single square.",
 
   "warmupRest": "Warm-up rest",
-  "warmupRestHint": "After each warm-up set"
+  "warmupRestHint": "After each warm-up set",
+  "hideSwap": "Don't suggest this exercise again",
+  "hideSwapHint": "Get it back in Exercises › Archived"
+
 }

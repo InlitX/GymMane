@@ -3209,6 +3209,10 @@ void showSwapExerciseSheet(BuildContext context, int exIdx) {
                       padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
                       shrinkWrap: true,
                       children: [
+                        if (q.isEmpty) ...[
+                          _hideRow(gc, from.id, () => setSheet(() {})),
+                          const SizedBox(height: 16),
+                        ],
                         if (alts.isNotEmpty) ...[
                           label(t.altsTitle),
                           for (final ex in alts) _swapRow(sheetCtx, gc, ex, () => pick(ex)),
@@ -3230,6 +3234,39 @@ void showSwapExerciseSheet(BuildContext context, int exIdx) {
             ),
           );
         },
+      ),
+    ),
+  );
+}
+
+Widget _hideRow(GymColors gc, String id, VoidCallback changed) {
+  final on = fit.isArchived(id);
+  return Semantics(
+    toggled: on,
+    label: t.hideSwap,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        fit.toggleArchived(id);
+        changed();
+      },
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        child: Row(children: [
+          Icon(PhosphorIconsRegular.eyeSlash, size: 18, color: on ? gc.accent : gc.textSecondary),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.hideSwap, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.25)),
+              const SizedBox(height: 2),
+              Text(t.hideSwapHint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+            ]),
+          ),
+          const SizedBox(width: 10),
+          TinySwitch(on: on),
+        ]),
       ),
     ),
   );
@@ -3263,7 +3300,7 @@ Widget _swapRow(BuildContext sheetCtx, GymColors gc, Exercise ex, VoidCallback o
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(exerciseName(ex),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text)),
                   const SizedBox(height: 2),

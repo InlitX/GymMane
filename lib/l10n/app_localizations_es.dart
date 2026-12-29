@@ -10700,4 +10700,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get warmupRestHint => 'Después de cada serie de calentamiento';
+
+  @override
+  String get hideSwap => 'No proponerme más este ejercicio';
+
+  @override
+  String get hideSwapHint => 'Lo recuperas en Ejercicios › Archivados';
 }

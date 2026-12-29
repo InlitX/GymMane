@@ -18895,6 +18895,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'After each warm-up set'**
   String get warmupRestHint;
+
+  /// No description provided for @hideSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t suggest this exercise again'**
+  String get hideSwap;
+
+  /// No description provided for @hideSwapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it back in Exercises › Archived'**
+  String get hideSwapHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

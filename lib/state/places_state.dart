@@ -36,7 +36,7 @@ mixin PlacesState on FitCore, LibraryState {
   List<Exercise> alternativesHere(Exercise ex, int n) {
     if (fitsHere(ex)) return const [];
     final pool = allExercises
-        .where((e) => e.id != ex.id && e.primary == ex.primary && fitsHere(e))
+        .where((e) => e.id != ex.id && e.primary == ex.primary && fitsHere(e) && !isArchived(e.id))
         .toList();
     pool.sort((a, b) {
       int rank(Exercise e) {

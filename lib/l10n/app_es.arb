@@ -3326,5 +3326,8 @@
   "widgetHintTodayMini": "Solo la marca, en un único hueco.",
 
   "warmupRest": "Descanso de calentamiento",
-  "warmupRestHint": "Después de cada serie de calentamiento"
+  "warmupRestHint": "Después de cada serie de calentamiento",
+  "hideSwap": "No proponerme más este ejercicio",
+  "hideSwapHint": "Lo recuperas en Ejercicios › Archivados"
+
 }

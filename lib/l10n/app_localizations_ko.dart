@@ -10414,4 +10414,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get warmupRestHint => 'After each warm-up set';
+
+  @override
+  String get hideSwap => 'Don\'t suggest this exercise again';
+
+  @override
+  String get hideSwapHint => 'Get it back in Exercises › Archived';
 }

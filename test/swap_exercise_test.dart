@@ -1,3 +1,7 @@
+import 'package:gymmane/screens/session_screen.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/live_session.dart';
 import 'package:gymmane/models/workout.dart';
@@ -132,5 +136,33 @@ void main() {
       fit.toggleRoutineExercise(r, bench);
       expect(fit.routines.single.alts, isEmpty);
     });
+  });
+
+  testWidgets('desde cambiar se puede dejar de proponer y volver atrás #693', (tester) async {
+    setAppLanguage('es');
+    fit.onboarded = true;
+    fit.startCountdown = false;
+    fit.startRoutine(fit.routines.single);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Builder(
+        builder: (context) => Scaffold(body: TextButton(onPressed: () => showSwapExerciseSheet(context, 0), child: const Text('abrir'))),
+      ),
+    ));
+    await tester.tap(find.text('abrir'));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.tap(find.text(t.hideSwap));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(fit.isArchived(bench), isTrue);
+    expect(fit.session!.exercises.first.id, bench);
+    await tester.tap(find.text(t.hideSwap));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(fit.isArchived(bench), isFalse);
+    fit.saveAndExit();
+    fit.persistNow();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 }
