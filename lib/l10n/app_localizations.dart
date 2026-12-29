@@ -81,8 +81,7 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -90,8 +89,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -102,11 +100,10 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -18896,6 +18893,12 @@ abstract class AppLocalizations {
   /// **'Opt in to cycle logging; otherwise it stays out of your way.'**
   String get periodTrackingHint;
 
+  /// No description provided for @periodSettingsOpenCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Open period calendar'**
+  String get periodSettingsOpenCalendar;
+
   /// No description provided for @periodSlowDownHint.
   ///
   /// In en, this message translates to:
@@ -19958,6 +19961,42 @@ abstract class AppLocalizations {
   /// **'Health Connect permission was not granted.'**
   String get periodHealthPermissionDenied;
 
+  /// No description provided for @periodHealthReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Import dates only. GymMane will not write period data to Health Connect.'**
+  String get periodHealthReadOnly;
+
+  /// No description provided for @periodRecentEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent periods'**
+  String get periodRecentEntries;
+
+  /// No description provided for @periodNoEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No period dates logged yet.'**
+  String get periodNoEntries;
+
+  /// No description provided for @periodEntryOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'No end date recorded'**
+  String get periodEntryOngoing;
+
+  /// No description provided for @periodEntryRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String periodEntryRange(String start, String end);
+
+  /// No description provided for @periodDeleteEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this period date range? You can add it again later.'**
+  String get periodDeleteEntryBody;
+
   /// No description provided for @healthPeriodSources.
   ///
   /// In en, this message translates to:
@@ -20529,8 +20568,7 @@ abstract class AppLocalizations {
   String get nfcIosTip;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override

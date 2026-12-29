@@ -34,10 +34,7 @@
     <uses-permission android:name="android.permission.health.READ_EXERCISE"/>
     <uses-permission android:name="android.permission.health.READ_EXERCISE_ROUTES"/>
     <uses-permission android:name="android.permission.health.READ_MENSTRUATION"/>
-    <uses-permission android:name="android.permission.health.READ_CERVICAL_MUCUS"/>
     <uses-permission android:name="android.permission.health.WRITE_EXERCISE"/>
-    <uses-permission android:name="android.permission.health.WRITE_MENSTRUATION"/>
-    <uses-permission android:name="android.permission.health.WRITE_CERVICAL_MUCUS"/>
     <uses-permission android:name="android.permission.health.WRITE_NUTRITION"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
 
@@ -52,7 +49,7 @@
     <uses-feature android:name="android.hardware.sensor.heartrate" android:required="false"/>
 
     <application
-        android:label="${appName}"
+        android:label="GymMane"
         android:name=".GymManeApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"

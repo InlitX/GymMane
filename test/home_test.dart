@@ -37,12 +37,10 @@ void main() {
       return r;
     }
 
-    LoggedSession done(String routineId, int ago) => LoggedSession(
-          DateTime.now().copyWith(hour: 12).subtract(Duration(days: ago)),
-          1800,
-          [LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60)])],
-          routineId: routineId,
-        );
+    LoggedSession done(String routineId, int ago) =>
+        LoggedSession(DateTime.now().copyWith(hour: 12).subtract(Duration(days: ago)), 1800, [
+          LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60)]),
+        ], routineId: routineId);
 
     test('period tracking is off by default and can be enabled independently', () {
       expect(fit.periodTrackingEnabled, isFalse);
@@ -70,10 +68,7 @@ void main() {
       fit.loadPeriod({
         'on': true,
         'log': [
-          {
-            'id': 'active-period',
-            's': DateTime.now().toIso8601String().split('T').first,
-          },
+          {'id': 'active-period', 's': DateTime.now().toIso8601String().split('T').first},
         ],
       });
       fit.persistNow();
@@ -83,33 +78,25 @@ void main() {
       expect(fit.showPeriodCard, isTrue);
       expect(fit.route, 'home');
       expect(find.byKey(const ValueKey('home-period-log')), findsOneWidget);
-      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('home-period-phase-banner')),
-          matching: find.text(t.periodSlowDownHint),
-        ),
-        findsOneWidget,
-      );
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('home-period-log')),
-          matching: find.text(t.periodSlowDownHint),
+          matching: find.text(t.periodCalendarIntro),
         ),
-        findsNothing,
+        findsOneWidget,
       );
 
       fit.togglePeriodCard();
       await tester.pump(const Duration(milliseconds: 500));
       expect(fit.periodTrackingEnabled, isTrue);
       expect(find.byKey(const ValueKey('home-period-log')), findsNothing);
-      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
       expect(fit.toJson()['showPeriodCard'], isFalse);
 
       fit.togglePeriodCard();
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byKey(const ValueKey('home-period-log')), findsOneWidget);
-      expect(find.text(t.periodSlowDownHint), findsOneWidget);
+      expect(find.text(t.periodCalendarIntro), findsOneWidget);
 
       expect(fit.homeOrderShown.first, 'period');
       expect(fit.toJson()['showPeriodCard'], isNull);
@@ -123,10 +110,7 @@ void main() {
 
     testWidgets('Home Cards exposes the Period visibility and reorder controls', (tester) async {
       if (!fit.showPeriodCard) fit.togglePeriodCard();
-      fit.setHomeOrder([
-        ...fit.homeOrderShown.where((id) => id != 'period'),
-        'period',
-      ]);
+      fit.setHomeOrder([...fit.homeOrderShown.where((id) => id != 'period'), 'period']);
       fit.setPeriodTrackingEnabled(true);
       fit.persistNow();
       fit.resetRoute('preferences/home');
@@ -148,10 +132,7 @@ void main() {
       await tester.pumpAndSettle();
       final periodRow = find.byKey(const ValueKey('period'));
       expect(periodRow, findsOneWidget);
-      final dragHandle = find.descendant(
-        of: periodRow,
-        matching: find.byType(ReorderableDragStartListener),
-      );
+      final dragHandle = find.descendant(of: periodRow, matching: find.byType(ReorderableDragStartListener));
       await tester.ensureVisible(dragHandle);
       await tester.drag(dragHandle, const Offset(0, -700));
       await tester.pumpAndSettle();
@@ -172,8 +153,9 @@ void main() {
       testWidgets('#593 tocar la tarjeta de la rutina hecha abre su registro', (tester) async {
         final r = routineWith('Pecho', ids.take(2).toList());
         fit.weeklyPlan[DateTime.now().weekday] = r;
-        final other = LoggedSession(DateTime.now().copyWith(hour: 12, minute: 30), 600,
-            [LoggedExercise(ids[3], 'y', 'back', [LoggedSet(5, 40)])]);
+        final other = LoggedSession(DateTime.now().copyWith(hour: 12, minute: 30), 600, [
+          LoggedExercise(ids[3], 'y', 'back', [LoggedSet(5, 40)]),
+        ]);
         final mine = done(r, 0);
         fit.sessions.addAll([mine, other]);
         fit.resetRoute('home');
@@ -223,9 +205,11 @@ void main() {
       });
 
       test('las series de la tarjeta semanal son las de la semana', () {
-        fit.sessions.add(LoggedSession(DateTime.now(), 600, [
-          LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
-        ]));
+        fit.sessions.add(
+          LoggedSession(DateTime.now(), 600, [
+            LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
+          ]),
+        );
         expect(fit.weekSetCount, 2);
       });
     });
@@ -249,15 +233,19 @@ void main() {
       fit.togglePlanDay(today, b);
       expect(fit.isDayPartial(fit.todayIndex), isFalse);
 
-      fit.sessions.add(LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
-        LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
-      ], routineId: a));
+      fit.sessions.add(
+        LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
+          LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
+        ], routineId: a),
+      );
       expect(fit.isDayDone(fit.todayIndex), isTrue);
       expect(fit.isDayPartial(fit.todayIndex), isTrue);
 
-      fit.sessions.add(LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
-        LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
-      ], routineId: b));
+      fit.sessions.add(
+        LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
+          LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
+        ], routineId: b),
+      );
       expect(fit.isDayPartial(fit.todayIndex), isFalse);
     });
 
@@ -302,9 +290,11 @@ void main() {
     test('un día con una sola rutina sigue igual que antes', () {
       final a = fit.createRoutine('A');
       fit.togglePlanDay(DateTime.now().weekday, a);
-      fit.sessions.add(LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
-        LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
-      ], routineId: a));
+      fit.sessions.add(
+        LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
+          LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
+        ], routineId: a),
+      );
       expect(fit.isDayPartial(fit.todayIndex), isFalse);
     });
   });
@@ -322,10 +312,14 @@ void main() {
     });
 
     testWidgets('el widget de hoy dice hecho o no sin poner el día', (tester) async {
-      Future<void> show(bool done) => tester.pumpWidget(Directionality(
-            textDirection: TextDirection.ltr,
-            child: Center(child: TodayWidgetView(gc: GymColors.dark, done: done, planned: true, streak: 0)),
-          ));
+      Future<void> show(bool done) => tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: TodayWidgetView(gc: GymColors.dark, done: done, planned: true, streak: 0),
+          ),
+        ),
+      );
       await show(false);
       expect(find.text('${DateTime.now().day}'), findsNothing);
       expect(find.byIcon(Icons.fitness_center_rounded), findsOneWidget);
@@ -334,23 +328,29 @@ void main() {
     });
 
     testWidgets('el widget de la semana cuenta los días hechos', (tester) async {
-      await tester.pumpWidget(Directionality(
-        textDirection: TextDirection.ltr,
-        child: Center(
-          child: WeekWidgetView(
-            gc: GymColors.dark,
-            done: const [true, false, true, false, false, false, false],
-            goal: 4,
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: WeekWidgetView(
+              gc: GymColors.dark,
+              done: const [true, false, true, false, false, false, false],
+              goal: 4,
+            ),
           ),
         ),
-      ));
+      );
       expect(find.text('2'), findsOneWidget);
       expect(find.text('/4'), findsOneWidget);
       expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
       final geo = WeekWidgetView.geometry(const Size(320, 150));
       final origin = tester.getTopLeft(find.byType(WeekWidgetView));
       final dots = find.byWidgetPredicate(
-          (w) => w is Container && w.decoration is BoxDecoration && (w.decoration as BoxDecoration).shape == BoxShape.circle);
+        (w) =>
+            w is Container &&
+            w.decoration is BoxDecoration &&
+            (w.decoration as BoxDecoration).shape == BoxShape.circle,
+      );
       expect(dots, findsNWidgets(7));
       for (var i = 0; i < 7; i++) {
         final c = tester.getCenter(dots.at(i)) - origin;
@@ -570,8 +570,11 @@ void main() {
 
     group('hábitos (recordatorio inteligente)', () {
       void logAt(DateTime when, int minutes) {
-        fit.sessions.add(LoggedSession(when, minutes * 60,
-            [LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)])]));
+        fit.sessions.add(
+          LoggedSession(when, minutes * 60, [
+            LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)]),
+          ]),
+        );
       }
 
       test('sin historial no hay hábito', () {
@@ -594,8 +597,11 @@ void main() {
       test('el foco de hoy sigue siendo uno de los tres días', () {
         final today = DateTime.now();
         for (var week = 1; week <= 3; week++) {
-          fit.sessions.add(LoggedSession(today.copyWith(hour: 12).subtract(Duration(days: 7 * week)), 3600,
-              [LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)])]));
+          fit.sessions.add(
+            LoggedSession(today.copyWith(hour: 12).subtract(Duration(days: 7 * week)), 3600, [
+              LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)]),
+            ]),
+          );
         }
         expect(fit.familyOnWeekday(today.weekday), 'push');
         expect(fit.suggestedFocus.muscles, contains('chest'));
@@ -633,18 +639,22 @@ void main() {
   group('tarjeta que se aleja', () {
     Future<ScrollController> pump(WidgetTester tester) async {
       final ctrl = ScrollController();
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            controller: ctrl,
-            child: Column(children: [
-              const SizedBox(height: 80),
-              const ScrollAway(child: SizedBox(key: Key('card'), height: 200)),
-              const SizedBox(height: 2000),
-            ]),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              controller: ctrl,
+              child: Column(
+                children: [
+                  const SizedBox(height: 80),
+                  const ScrollAway(child: SizedBox(key: Key('card'), height: 200)),
+                  const SizedBox(height: 2000),
+                ],
+              ),
+            ),
           ),
         ),
-      ));
+      );
       await tester.pump();
       return ctrl;
     }
@@ -683,18 +693,22 @@ void main() {
 
     testWidgets('en cascada: cada tarjeta espera a llegar arriba para irse', (tester) async {
       final ctrl = ScrollController();
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            controller: ctrl,
-            child: const Column(children: [
-              ScrollAway(key: Key('a'), child: SizedBox(height: 200)),
-              ScrollAway(key: Key('b'), child: SizedBox(height: 200)),
-              SizedBox(height: 2000),
-            ]),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              controller: ctrl,
+              child: const Column(
+                children: [
+                  ScrollAway(key: Key('a'), child: SizedBox(height: 200)),
+                  ScrollAway(key: Key('b'), child: SizedBox(height: 200)),
+                  SizedBox(height: 2000),
+                ],
+              ),
+            ),
           ),
         ),
-      ));
+      );
       await tester.pump();
       double of(String k) => tester.state<ScrollAwayState>(find.byKey(Key(k))).progress.value;
 
@@ -714,13 +728,15 @@ void main() {
     });
 
     testWidgets('sin animaciones del sistema no se mueve', (tester) async {
-      await tester.pumpWidget(const MediaQuery(
-        data: MediaQueryData(disableAnimations: true),
-        child: Directionality(
-          textDirection: TextDirection.ltr,
-          child: SingleChildScrollView(child: ScrollAway(child: SizedBox(height: 200))),
+      await tester.pumpWidget(
+        const MediaQuery(
+          data: MediaQueryData(disableAnimations: true),
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: SingleChildScrollView(child: ScrollAway(child: SizedBox(height: 200))),
+          ),
         ),
-      ));
+      );
       expect(find.byType(Transform), findsNothing);
     });
   });

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -138,8 +137,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get buildSession => 'СОБЕРИ ТРЕНИРОВКУ';
 
   @override
-  String get tapMuscles =>
-      'Нажми на мышцы, которые хочешь нагрузить — спереди и сзади.';
+  String get tapMuscles => 'Нажми на мышцы, которые хочешь нагрузить — спереди и сзади.';
 
   @override
   String get continueBtn => 'ДАЛЬШЕ';
@@ -148,8 +146,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nothingForFocus => 'Для этого фокуса пока ничего нет';
 
   @override
-  String get goBackPick =>
-      'Вернись и выбери мышцу, для которой в библиотеке есть упражнения.';
+  String get goBackPick => 'Вернись и выбери мышцу, для которой в библиотеке есть упражнения.';
 
   @override
   String pickedHint(int n) {
@@ -224,8 +221,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gymPass => 'Абонемент в зал';
 
   @override
-  String get gymPassEmpty =>
-      'Храните здесь код своего зала и проходите без карты';
+  String get gymPassEmpty => 'Храните здесь код своего зала и проходите без карты';
 
   @override
   String get gymPassAdd => 'Добавить абонемент';
@@ -249,8 +245,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gymPassTypeHint => 'Для штрихкодов: номер, напечатанный под ним';
 
   @override
-  String get gymPassNotFound =>
-      'На этом изображении нет QR-кода. Попробуйте более чёткое или введите номер.';
+  String get gymPassNotFound => 'На этом изображении нет QR-кода. Попробуйте более чёткое или введите номер.';
 
   @override
   String get gymPassName => 'Название зала';
@@ -268,8 +263,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gymPassInvalid => 'Этот номер не подходит для этого типа кода';
 
   @override
-  String get gymPassShowHint =>
-      'Поднесите к считывателю. Яркость поднимется сама.';
+  String get gymPassShowHint => 'Поднесите к считывателю. Яркость поднимется сама.';
 
   @override
   String get gymPassMoveHint => 'Drag it up or down if you need to.';
@@ -284,8 +278,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gymPassShow => 'Показать на входе';
 
   @override
-  String get gymPassPrivate =>
-      'Хранится только на вашем телефоне. Ничего не загружается.';
+  String get gymPassPrivate => 'Хранится только на вашем телефоне. Ничего не загружается.';
 
   @override
   String get gymPassColor => 'Цвет';
@@ -327,12 +320,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supportHintStar => 'Помогает другим его найти';
 
   @override
-  String get supportHintCoffee =>
-      'Поддержка разработки. Бесплатно и без рекламы';
+  String get supportHintCoffee => 'Поддержка разработки. Бесплатно и без рекламы';
 
   @override
-  String get bodyweightNoteHint =>
-      'Добавьте заметку: самочувствие, что пробуете… (необязательно)';
+  String get bodyweightNoteHint => 'Добавьте заметку: самочувствие, что пробуете… (необязательно)';
 
   @override
   String exerciseUnitSwitch(String unit) {
@@ -387,8 +378,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get finishBodyGoal =>
-      'Ты сделал столько тренировок, сколько наметил на эту неделю.';
+  String get finishBodyGoal => 'Ты сделал столько тренировок, сколько наметил на эту неделю.';
 
   @override
   String finishBodyStreak(int streak) {
@@ -396,8 +386,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get finishBodyDefault =>
-      'Записано и учтено. Цифры двигает регулярность.';
+  String get finishBodyDefault => 'Записано и учтено. Цифры двигает регулярность.';
 
   @override
   String get vsLastTime => 'ПО СРАВНЕНИЮ С ПРОШЛЫМ РАЗОМ';
@@ -462,15 +451,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifRestChannel => 'Таймер отдыха';
 
   @override
-  String get notifRestChannelWhy =>
-      'Сообщает, когда отдых между подходами закончился';
+  String get notifRestChannelWhy => 'Сообщает, когда отдых между подходами закончился';
 
   @override
   String get notifAlertChannel => 'Таймер отдыха (сигнал)';
 
   @override
-  String get notifAlertChannelWhy =>
-      'Показывает баннер, как только отдых закончился';
+  String get notifAlertChannelWhy => 'Показывает баннер, как только отдых закончился';
 
   @override
   String get restOverTitle => 'Отдых окончен';
@@ -558,15 +545,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get heatHigh => 'Полный объём';
 
   @override
-  String get muscleMapEmpty =>
-      'Запиши тренировку — и тело начнёт подсвечиваться здесь.';
+  String get muscleMapEmpty => 'Запиши тренировку — и тело начнёт подсвечиваться здесь.';
 
   @override
   String get muscleSeeExercises => 'Упражнения';
 
   @override
-  String get muscleMapHint =>
-      'Нажми на мышцу, чтобы увидеть, сколько ей досталось.';
+  String get muscleMapHint => 'Нажми на мышцу, чтобы увидеть, сколько ей досталось.';
 
   @override
   String muscleMapBehind(String names) {
@@ -588,8 +573,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get strength1rm => 'СИЛА · ОЦЕНКА 1ПМ';
 
   @override
-  String get strengthEmpty =>
-      'Запиши упражнение дважды — и здесь появится кривая силы.';
+  String get strengthEmpty => 'Запиши упражнение дважды — и здесь появится кривая силы.';
 
   @override
   String oneRmEst(String w) {
@@ -696,8 +680,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noFavouritesYet => 'Пока нет избранного';
 
   @override
-  String get noFavouritesHint =>
-      'Нажми на звёздочку у упражнения, чтобы оно осталось здесь.';
+  String get noFavouritesHint => 'Нажми на звёздочку у упражнения, чтобы оно осталось здесь.';
 
   @override
   String get clearFilters => 'Сбросить фильтры';
@@ -772,8 +755,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get history => 'ИСТОРИЯ';
 
   @override
-  String get noHistory =>
-      'Тренировок пока нет. Записывай это упражнение, чтобы здесь появилась история.';
+  String get noHistory => 'Тренировок пока нет. Записывай это упражнение, чтобы здесь появилась история.';
 
   @override
   String get notes => 'ЗАМЕТКИ';
@@ -787,8 +769,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get notHereWhy =>
-      'Замени на упражнение с инвентарём, который доступен сегодня.';
+  String get notHereWhy => 'Замени на упражнение с инвентарём, который доступен сегодня.';
 
   @override
   String get altHere => 'ЧТО МОЖНО ДЕЛАТЬ ЗДЕСЬ';
@@ -828,8 +809,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get placeDeleteTitle => 'Удалить место';
 
   @override
-  String get placeDeleteBody =>
-      'Удалится только место — упражнения и тренировки останутся.';
+  String get placeDeleteBody => 'Удалится только место — упражнения и тренировки останутся.';
 
   @override
   String get placeGym => 'Зал';
@@ -974,8 +954,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get measures => 'ЗАМЕРЫ';
 
   @override
-  String get measuresHint =>
-      'От шеи до икр — следи за изменениями тела, а не только за весом штанги.';
+  String get measuresHint => 'От шеи до икр — следи за изменениями тела, а не только за весом штанги.';
 
   @override
   String measureCount(int n) {
@@ -1037,8 +1016,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get showPhotos => 'Показать фото';
 
   @override
-  String get timelineHint =>
-      'Та же поза, то же место, тот же свет. Через год сам не поверишь.';
+  String get timelineHint => 'Та же поза, то же место, тот же свет. Через год сам не поверишь.';
 
   @override
   String get timelineEmptyTitle => 'Первое фото запускает отсчёт';
@@ -1111,8 +1089,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get compare => 'СРАВНИТЬ';
 
   @override
-  String get compareNeedTwo =>
-      'Сними одну и ту же позу в два разных дня — и сможешь сравнить их здесь.';
+  String get compareNeedTwo => 'Сними одну и ту же позу в два разных дня — и сможешь сравнить их здесь.';
 
   @override
   String dayNumber(int n) {
@@ -1150,8 +1127,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Запиши тренировку — и карта мышц начнёт заполняться здесь, без всяких фото.';
 
   @override
-  String get timelineBodyHint =>
-      'Построена по твоим подходам — ничего загружать не нужно.';
+  String get timelineBodyHint => 'Построена по твоим подходам — ничего загружать не нужно.';
 
   @override
   String timelineWindow(String from, String to) {
@@ -1176,8 +1152,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifPhotoChannel => 'Фото прогресса';
 
   @override
-  String get notifPhotoChannelWhy =>
-      'Напоминание, когда пора сделать следующее фото прогресса.';
+  String get notifPhotoChannelWhy => 'Напоминание, когда пора сделать следующее фото прогресса.';
 
   @override
   String get notifPhotoTitle => 'Пора сделать фото прогресса';
@@ -1293,8 +1268,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get yourRoutines => 'ТВОИ ПРОГРАММЫ';
 
   @override
-  String get noRoutines =>
-      'Программ пока нет. Создай одну и добавь упражнения.';
+  String get noRoutines => 'Программ пока нет. Создай одну и добавь упражнения.';
 
   @override
   String get newRoutine => 'НОВАЯ ПРОГРАММА';
@@ -1409,8 +1383,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sessionNameHint => 'напр. Ноги, Жимы, Всё тело';
 
   @override
-  String get secondaryPickHint =>
-      'Отметь другие мышцы, которые работают в этом упражнении.';
+  String get secondaryPickHint => 'Отметь другие мышцы, которые работают в этом упражнении.';
 
   @override
   String get languageLabel => 'Язык';
@@ -1425,8 +1398,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get alarmBlockedTitle => 'Уведомления выключены';
 
   @override
-  String get alarmBlockedBody =>
-      'Сигнал отдыха не сработает при заблокированном экране';
+  String get alarmBlockedBody => 'Сигнал отдыха не сработает при заблокированном экране';
 
   @override
   String get alarmBlockedAction => 'ВКЛЮЧИТЬ';
@@ -1507,8 +1479,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get importFromApp => 'Импорт из другого приложения';
 
   @override
-  String get importUnknownFormat =>
-      'В файле нужны столбцы с датой, упражнением, числом повторений и весом';
+  String get importUnknownFormat => 'В файле нужны столбцы с датой, упражнением, числом повторений и весом';
 
   @override
   String get importZipNoWeights => 'В этом zip нет файла с весом';
@@ -1533,8 +1504,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get importUnitTitle => 'В каких единицах этот файл?';
 
   @override
-  String get importUnitBody =>
-      'В этой выгрузке не сказано, в каких единицах указан вес.';
+  String get importUnitBody => 'В этой выгрузке не сказано, в каких единицах указан вес.';
 
   @override
   String get importNothing => 'Нового для загрузки нет';
@@ -1623,8 +1593,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupFailed => 'Не удалось прочитать эту копию';
 
   @override
-  String get nothingToExport =>
-      'Выгружать пока нечего — сначала запиши тренировку';
+  String get nothingToExport => 'Выгружать пока нечего — сначала запиши тренировку';
 
   @override
   String calculatorsCount(int n) {
@@ -1775,8 +1744,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actModerateHint => 'Тренируешься 3–5 дней в неделю';
 
   @override
-  String get actActiveHint =>
-      'Тренируешься 6–7 дней в неделю или работаешь физически';
+  String get actActiveHint => 'Тренируешься 6–7 дней в неделю или работаешь физически';
 
   @override
   String activityFromWorkouts(String level) {
@@ -1903,15 +1871,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fullyOffline => 'Полностью офлайн';
 
   @override
-  String get fullyOfflineWhy =>
-      'Без аккаунта и серверов. Твои тренировки не покидают этот телефон.';
+  String get fullyOfflineWhy => 'Без аккаунта и серверов. Твои тренировки не покидают этот телефон.';
 
   @override
   String get yoursToTake => 'Данные — твои';
 
   @override
-  String get yoursToTakeWhy =>
-      'Выгружай их в CSV когда захочешь и удали всё одним нажатием.';
+  String get yoursToTakeWhy => 'Выгружай их в CSV когда захочешь и удали всё одним нажатием.';
 
   @override
   String get whatsInside => 'ЧТО ВНУТРИ';
@@ -1922,8 +1888,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get exercisesInsideWhy =>
-      'Каждое с анимацией и пошаговой инструкцией.';
+  String get exercisesInsideWhy => 'Каждое с анимацией и пошаговой инструкцией.';
 
   @override
   String get calculatorsInside => '12 калькуляторов';
@@ -1943,8 +1908,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get aboutToolsTitle => 'Калькуляторы';
 
   @override
-  String get aboutToolsWhy =>
-      '1ПМ, блины, калории и другое — у каждого есть своя формула.';
+  String get aboutToolsWhy => '1ПМ, блины, калории и другое — у каждого есть своя формула.';
 
   @override
   String get aboutContact => 'Связь и поддержка';
@@ -1975,8 +1939,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get welcomeKicker => 'ДОБРО ПОЖАЛОВАТЬ В';
 
   @override
-  String get welcomeBlurb =>
-      'Всё остаётся на твоём телефоне. Без аккаунта, без интернета, без оплаты.';
+  String get welcomeBlurb => 'Всё остаётся на твоём телефоне. Без аккаунта, без интернета, без оплаты.';
 
   @override
   String get welcomeStart => 'НАЧАТЬ';
@@ -2009,22 +1972,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onbPhotoLater => 'ПОЗЖЕ';
 
   @override
-  String get onbNameWhy =>
-      'Нужно только для приветствия. Телефон оно не покидает.';
+  String get onbNameWhy => 'Нужно только для приветствия. Телефон оно не покидает.';
 
   @override
   String get onbBodyTitle => 'Пара цифр';
 
   @override
-  String get onbBodyWhy =>
-      'Эти данные нужны калькуляторам. Их можно изменить в настройках в любой момент.';
+  String get onbBodyWhy => 'Эти данные нужны калькуляторам. Их можно изменить в настройках в любой момент.';
 
   @override
   String get onbGoalTitle => 'Как часто ты тренируешься?';
 
   @override
-  String get onbGoalWhy =>
-      'От этого зависит кольцо недельной цели. Выбери реалистичное число тренировок.';
+  String get onbGoalWhy => 'От этого зависит кольцо недельной цели. Выбери реалистичное число тренировок.';
 
   @override
   String perWeek(int n) {
@@ -2067,8 +2027,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noMatches => 'По этому запросу упражнений нет.';
 
   @override
-  String get tapToEdit =>
-      'Нажми на карандаш, чтобы исправить запись, или на корзину, чтобы удалить.';
+  String get tapToEdit => 'Нажми на карандаш, чтобы исправить запись, или на корзину, чтобы удалить.';
 
   @override
   String get editEntry => 'Изменить';
@@ -2099,8 +2058,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get eachSide => 'Каждая сторона';
 
   @override
-  String get eachSideHint =>
-      'Таймер идёт на каждую сторону, отдых начинается после обеих.';
+  String get eachSideHint => 'Таймер идёт на каждую сторону, отдых начинается после обеих.';
 
   @override
   String get useDefaultArt => 'Вернуть стандартную картинку';
@@ -2123,8 +2081,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hrStrapSetting => 'Пульсометр';
 
   @override
-  String get hrStrapHint =>
-      'Нагрудный датчик или часы, передающие пульс по Bluetooth';
+  String get hrStrapHint => 'Нагрудный датчик или часы, передающие пульс по Bluetooth';
 
   @override
   String get hrStrapConnect => 'Подключить';
@@ -2133,8 +2090,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hrStrapForgetTitle => 'Забыть этот пульсометр?';
 
   @override
-  String get hrStrapForgetBody =>
-      'GymMane перестанет считывать с него пульс во время тренировок.';
+  String get hrStrapForgetBody => 'GymMane перестанет считывать с него пульс во время тренировок.';
 
   @override
   String get hrStrapForget => 'Забыть';
@@ -2152,8 +2108,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get liveChannel => 'Текущая тренировка';
 
   @override
-  String get liveChannelWhy =>
-      'Показывает упражнение, подход и отдых во время тренировки';
+  String get liveChannelWhy => 'Показывает упражнение, подход и отдых во время тренировки';
 
   @override
   String liveSet(int n, int total) {
@@ -2200,15 +2155,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get autoWarmup => 'Начинать с разминки';
 
   @override
-  String get autoWarmupHint =>
-      'Добавляет разминочные подходы при открытии тренировки.';
+  String get autoWarmupHint => 'Добавляет разминочные подходы при открытии тренировки.';
 
   @override
   String get trainReminder => 'Напоминание о тренировке';
 
   @override
-  String get trainReminderHint =>
-      'Напомнит в это время, только в те дни, на которые стоит программа.';
+  String get trainReminderHint => 'Напомнит в это время, только в те дни, на которые стоит программа.';
 
   @override
   String get reminderExactTime => 'Точное время';
@@ -2223,8 +2176,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifTrainChannel => 'Напоминание о тренировке';
 
   @override
-  String get notifTrainChannelWhy =>
-      'Напоминание о тренировках в запланированные дни.';
+  String get notifTrainChannelWhy => 'Напоминание о тренировках в запланированные дни.';
 
   @override
   String get notifTrainTitle => 'Пора тренироваться';
@@ -2233,15 +2185,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifTrainBody => 'Твоя программа ждёт.';
 
   @override
-  String get planIntro =>
-      'Составь мне программу тренировок, используя только упражнения из этого списка.';
+  String get planIntro => 'Составь мне программу тренировок, используя только упражнения из этого списка.';
 
   @override
   String get planFormat => 'Ответь только в JSON, вот в таком виде:';
 
   @override
-  String get planNothing =>
-      'Ни одного упражнения из этого файла нет в твоей библиотеке';
+  String get planNothing => 'Ни одного упражнения из этого файла нет в твоей библиотеке';
 
   @override
   String get planFailed => 'Этот файл — не программа, его не прочитать';
@@ -2262,8 +2212,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get filters => 'Фильтры';
 
   @override
-  String get setsPlannedHint =>
-      'Выбери, сколько подходов хочешь в каждом. Тренировка откроется уже с ними.';
+  String get setsPlannedHint => 'Выбери, сколько подходов хочешь в каждом. Тренировка откроется уже с ними.';
 
   @override
   String get nextTime => 'В СЛЕДУЮЩИЙ РАЗ';
@@ -2296,8 +2245,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dimStrong => 'Сильно';
 
   @override
-  String get bgPhotoHint =>
-      'Фото будет фоном. Затемнение сохранит текст читаемым.';
+  String get bgPhotoHint => 'Фото будет фоном. Затемнение сохранит текст читаемым.';
 
   @override
   String get reminderSmart => 'Умное';
@@ -2359,19 +2307,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tplPpl => 'Жим, тяга и ноги. Три или шесть дней в неделю.';
 
   @override
-  String get tplArnold =>
-      'Грудь и спина, плечи и руки, ноги. Классический шестидневный сплит.';
+  String get tplArnold => 'Грудь и спина, плечи и руки, ноги. Классический шестидневный сплит.';
 
   @override
   String get tplUpperlower => 'Верх и низ, четыре дня в неделю.';
 
   @override
-  String get tplStronglifts =>
-      'Две тренировки, пять подходов по пять, по очереди.';
+  String get tplStronglifts => 'Две тренировки, пять подходов по пять, по очереди.';
 
   @override
-  String get tplStartingstrength =>
-      'Присед каждый раз, две чередующиеся тренировки.';
+  String get tplStartingstrength => 'Присед каждый раз, две чередующиеся тренировки.';
 
   @override
   String get tplHome => 'Только перекладина и пол.';
@@ -2393,8 +2338,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get logRpe => 'Записывать усилие (RPE)';
 
   @override
-  String get rpeHint =>
-      '10 — больше ни одного повторения; 8 — оставалось ещё два.';
+  String get rpeHint => '10 — больше ни одного повторения; 8 — оставалось ещё два.';
 
   @override
   String get superset => 'Суперсет';
@@ -2406,15 +2350,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supersetUnlink => 'Отвязать от следующего';
 
   @override
-  String get supersetHint =>
-      'Между связанными упражнениями отдыха нет: сразу идёшь к следующему.';
+  String get supersetHint => 'Между связанными упражнениями отдыха нет: сразу идёшь к следующему.';
 
   @override
   String get jumpSet => 'Прыжковый сет';
 
   @override
-  String get jumpSetHint =>
-      'Отдыхай и после каждого связанного упражнения, потом переходи к следующему.';
+  String get jumpSetHint => 'Отдыхай и после каждого связанного упражнения, потом переходи к следующему.';
 
   @override
   String get jumpSetLink => 'Сделать прыжковым сетом';
@@ -2440,8 +2382,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get importOtherCsv =>
-      'Любой другой CSV с датой, упражнением, повторениями и весом';
+  String get importOtherCsv => 'Любой другой CSV с датой, упражнением, повторениями и весом';
 
   @override
   String get importAppsHint =>
@@ -2454,29 +2395,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get awardFirstStepName => 'Первый шаг';
 
   @override
-  String get awardFirstStepLine =>
-      'Добро пожаловать в GymMane. Эта медаль — за счёт заведения.';
+  String get awardFirstStepLine => 'Добро пожаловать в GymMane. Эта медаль — за счёт заведения.';
 
   @override
   String get awardFirstWorkoutName => 'Первая тренировка';
 
   @override
-  String get awardFirstWorkoutLine =>
-      'Первая записана. Она и есть самая трудная.';
+  String get awardFirstWorkoutLine => 'Первая записана. Она и есть самая трудная.';
 
   @override
   String get awardFirstRoutineName => 'Первая программа';
 
   @override
-  String get awardFirstRoutineLine =>
-      'Теперь есть план, к которому возвращаться.';
+  String get awardFirstRoutineLine => 'Теперь есть план, к которому возвращаться.';
 
   @override
   String get awardFirstRecordName => 'Первый рекорд';
 
   @override
-  String get awardFirstRecordLine =>
-      'Ты побил свой лучший результат в упражнении.';
+  String get awardFirstRecordLine => 'Ты побил свой лучший результат в упражнении.';
 
   @override
   String get awardStreak3Name => 'Три подряд';
@@ -2563,8 +2500,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get awardTonnes100Name => 'Сто тонн';
 
   @override
-  String get awardTonnes100Line =>
-      'Всё, что ты поднял, складывается в 100 000 кг.';
+  String get awardTonnes100Line => 'Всё, что ты поднял, складывается в 100 000 кг.';
 
   @override
   String get awardSets1000Name => 'Тысяча подходов';
@@ -2655,8 +2591,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get heatToneTitle => 'Цвет карты';
 
   @override
-  String get heatToneHint =>
-      'Меняет только то, каким цветом рисуются сетка и тело.';
+  String get heatToneHint => 'Меняет только то, каким цветом рисуются сетка и тело.';
 
   @override
   String get thisWeekTitle => 'Эта неделя';
@@ -2689,8 +2624,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get awardWorkouts365Name => 'Триста шестьдесят пять';
 
   @override
-  String get awardWorkouts365Line =>
-      'Тренировка на каждый день года — одна за другой.';
+  String get awardWorkouts365Line => 'Тренировка на каждый день года — одна за другой.';
 
   @override
   String get awardFood1Name => 'Первый кусочек';
@@ -2768,15 +2702,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get awardWorkouts1000Name => 'Тысяча';
 
   @override
-  String get awardWorkouts1000Line =>
-      'Тысяча тренировок. Целая жизнь в спорте.';
+  String get awardWorkouts1000Line => 'Тысяча тренировок. Целая жизнь в спорте.';
 
   @override
   String get awardTonnes1000Name => 'Тысяча тонн';
 
   @override
-  String get awardTonnes1000Line =>
-      'Миллион килограммов, поднятый за все подходы.';
+  String get awardTonnes1000Line => 'Миллион килограммов, поднятый за все подходы.';
 
   @override
   String get awardHours500Name => 'Пятьсот часов';
@@ -2800,29 +2732,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get awardEarlyBirdName => 'Ранняя пташка';
 
   @override
-  String get awardEarlyBirdLine =>
-      'Двадцать пять тренировок, начатых до 7 утра.';
+  String get awardEarlyBirdLine => 'Двадцать пять тренировок, начатых до 7 утра.';
 
   @override
   String get awardExercises75Name => 'Исследователь';
 
   @override
-  String get awardExercises75Line =>
-      'Семьдесят пять разных упражнений выполнено.';
+  String get awardExercises75Line => 'Семьдесят пять разных упражнений выполнено.';
 
   @override
   String get awardSets10000Name => 'Десять тысяч';
 
   @override
-  String get awardSets10000Line =>
-      'Десять тысяч подходов сделано, по одному за раз.';
+  String get awardSets10000Line => 'Десять тысяч подходов сделано, по одному за раз.';
 
   @override
   String get awardWinterName => 'Зимний выпуск';
 
   @override
-  String get awardWinterLine =>
-      'Пять тренировок с 20 декабря по 6 января. Только пока длится зима.';
+  String get awardWinterLine => 'Пять тренировок с 20 декабря по 6 января. Только пока длится зима.';
 
   @override
   String get festiveSetting => 'Рождество';
@@ -2854,15 +2782,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get awardTonnes10Name => 'Десять тонн';
 
   @override
-  String get awardTonnes10Line =>
-      'Десять тысяч килограммов прошли через твои руки.';
+  String get awardTonnes10Line => 'Десять тысяч килограммов прошли через твои руки.';
 
   @override
   String get awardHours100Name => 'Сто часов';
 
   @override
-  String get awardHours100Line =>
-      'Сто часов под штангой, с секундомером в руке.';
+  String get awardHours100Line => 'Сто часов под штангой, с секундомером в руке.';
 
   @override
   String awardWonOn(String date) {
@@ -2950,8 +2876,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сфотографируй зал, доску с планом или собранную штангу — всё, что хочешь запомнить. Фото останутся в телефоне, и видишь их только ты.';
 
   @override
-  String get awardStreak100Line =>
-      'Сто дней подряд. Это уже не мотивация, это ты.';
+  String get awardStreak100Line => 'Сто дней подряд. Это уже не мотивация, это ты.';
 
   @override
   String get coverLabel => 'ОБЛОЖКА';
@@ -3022,8 +2947,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deleteWorkout => 'Удалить тренировку';
 
   @override
-  String get deleteWorkoutBody =>
-      'Тренировка и все её подходы будут удалены из истории.';
+  String get deleteWorkoutBody => 'Тренировка и все её подходы будут удалены из истории.';
 
   @override
   String get themeAuto => 'Авто';
@@ -3157,8 +3081,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get saveChanges => 'Сохранить';
 
   @override
-  String get noStepsYet =>
-      'Шагов пока нет. Запиши свои, чтобы не забыть, как ты это делаешь.';
+  String get noStepsYet => 'Шагов пока нет. Запиши свои, чтобы не забыть, как ты это делаешь.';
 
   @override
   String get addSteps => 'Записать шаги';
@@ -3167,24 +3090,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get setTypeRestPause => 'Отдых-пауза';
 
   @override
-  String get setTypeNormalInfo =>
-      'Обычный подход. Учитывается в объёме и рекордах.';
+  String get setTypeNormalInfo => 'Обычный подход. Учитывается в объёме и рекордах.';
 
   @override
-  String get setTypeWarmupInfo =>
-      'Лёгкие подходы для разминки. Не учитываются в объёме и рекордах.';
+  String get setTypeWarmupInfo => 'Лёгкие подходы для разминки. Не учитываются в объёме и рекордах.';
 
   @override
-  String get setTypeDropInfo =>
-      'Сразу после подхода снизь вес и продолжай без отдыха.';
+  String get setTypeDropInfo => 'Сразу после подхода снизь вес и продолжай без отдыха.';
 
   @override
   String get setTypeFailureInfo =>
       'Продолжай, пока не сможешь сделать ещё одно повторение с правильной техникой. Запиши, сколько повторений удалось выполнить.';
 
   @override
-  String get setTypeRestPauseInfo =>
-      'Отдохни 10–20 секунд после подхода и сделай ещё несколько повторений.';
+  String get setTypeRestPauseInfo => 'Отдохни 10–20 секунд после подхода и сделай ещё несколько повторений.';
 
   @override
   String get planFormatNotes =>
@@ -3202,8 +3121,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выбери тип и число повторений каждого подхода. «Авто» берёт данные прошлой тренировки.';
 
   @override
-  String get planHintTime =>
-      'Выбери тип и время каждого подхода. «Авто» берёт данные прошлой тренировки.';
+  String get planHintTime => 'Выбери тип и время каждого подхода. «Авто» берёт данные прошлой тренировки.';
 
   @override
   String get planHintTimeWeight =>
@@ -3229,8 +3147,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareWeek => 'Поделиться неделей';
 
   @override
-  String get shareWeekHint =>
-      'Все твои программы и дни, на которые они назначены.';
+  String get shareWeekHint => 'Все твои программы и дни, на которые они назначены.';
 
   @override
   String shareMessage(String name) {
@@ -3241,8 +3158,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get importRoutines => 'Импорт программ';
 
   @override
-  String get importPasteHint =>
-      'Вставь сюда программу: из GymMane, из ответа ИИ, в формате JSON или CSV.';
+  String get importPasteHint => 'Вставь сюда программу: из GymMane, из ответа ИИ, в формате JSON или CSV.';
 
   @override
   String get pasteAction => 'Вставить';
@@ -3264,8 +3180,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get useTheirSchedule => 'Применить и расписание по дням';
 
   @override
-  String get useTheirScheduleHint =>
-      'Дни из файла заменят то, что у тебя на них запланировано.';
+  String get useTheirScheduleHint => 'Дни из файла заменят то, что у тебя на них запланировано.';
 
   @override
   String get addToMyRoutines => 'Добавить в мои программы';
@@ -3284,16 +3199,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport =>
-      'Здесь нет ничего, что GymMane может импортировать';
+  String get nothingToImport => 'Здесь нет ничего, что GymMane может импортировать';
 
   @override
   String get aiStepCopy =>
       'Скопируй запрос. В нём твой список упражнений и формат, который понимает GymMane.';
 
   @override
-  String get aiStepAsk =>
-      'Вставь его в любой ИИ и скажи, что нужно: дни в неделю, цель, сколько недель.';
+  String get aiStepAsk => 'Вставь его в любой ИИ и скажи, что нужно: дни в неделю, цель, сколько недель.';
 
   @override
   String get aiStepPaste => 'Вставь ответ ниже и импортируй. Никаких файлов.';
@@ -3325,8 +3238,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get recoveryAllFresh =>
-      'Всё восстановлено. Хороший день, чтобы тренировать что угодно.';
+  String get recoveryAllFresh => 'Всё восстановлено. Хороший день, чтобы тренировать что угодно.';
 
   @override
   String recoveryStill(String muscles) {
@@ -3354,12 +3266,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get tplAbcd =>
-      'Четыре дня: грудь и трицепс, спина и бицепс, ноги, плечи и пресс.';
+  String get tplAbcd => 'Четыре дня: грудь и трицепс, спина и бицепс, ноги, плечи и пресс.';
 
   @override
-  String get tplAbcde =>
-      'Пять дней, по группе мышц на каждый: грудь, спина, ноги, плечи, руки.';
+  String get tplAbcde => 'Пять дней, по группе мышц на каждый: грудь, спина, ноги, плечи, руки.';
 
   @override
   String get elapsedCaps => 'ПРОШЛО';
@@ -3368,15 +3278,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tapToChange => 'Нажми, чтобы изменить';
 
   @override
-  String get swipeToSkipHint =>
-      'Смахни таймер в сторону, чтобы пропустить отдых.';
+  String get swipeToSkipHint => 'Смахни таймер в сторону, чтобы пропустить отдых.';
 
   @override
   String get screenLocked => 'Экран заблокирован';
 
   @override
-  String get lockedHint =>
-      'Нажми и удерживай отпечаток сверху, чтобы разблокировать';
+  String get lockedHint => 'Нажми и удерживай отпечаток сверху, чтобы разблокировать';
 
   @override
   String get liveDoneSet => 'Подход готов';
@@ -3414,8 +3322,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stickerDate => 'Дата';
 
   @override
-  String get stickerHint =>
-      'Перетащи, чтобы сдвинуть, и сведи пальцы, чтобы изменить размер или повернуть';
+  String get stickerHint => 'Перетащи, чтобы сдвинуть, и сведи пальцы, чтобы изменить размер или повернуть';
 
   @override
   String get stickerSaved => 'Сохранено в галерею';
@@ -3544,8 +3451,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get saveChangesBody =>
-      'В следующий раз, когда ты её начнёшь, в программе будут эти изменения.';
+  String get saveChangesBody => 'В следующий раз, когда ты её начнёшь, в программе будут эти изменения.';
 
   @override
   String get routineOrderChanged => 'Новый порядок упражнений';
@@ -3571,8 +3477,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cardioFocus => 'Кардио';
 
   @override
-  String get cardioFocusHint =>
-      'Бег, велосипед, гребля или скакалка — по дистанции и времени';
+  String get cardioFocusHint => 'Бег, велосипед, гребля или скакалка — по дистанции и времени';
 
   @override
   String get homeRecommended => 'Рекомендации на главной';
@@ -3622,12 +3527,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Читает только число шагов. Больше ничего не читает и ничего не пишет в Health Connect.';
 
   @override
-  String get stepsInfoLocal =>
-      'Шаги остаются на телефоне. GymMane никогда не подключается к интернету.';
+  String get stepsInfoLocal => 'Шаги остаются на телефоне. GymMane никогда не подключается к интернету.';
 
   @override
-  String get stepsInfoOff =>
-      'Можно отключить в любой момент в Настройках или в Health Connect.';
+  String get stepsInfoOff => 'Можно отключить в любой момент в Настройках или в Health Connect.';
 
   @override
   String get stepsManage => 'Управлять разрешением';
@@ -3668,8 +3571,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get archivedToastHint => 'Оно в разделе Упражнения › Архив';
 
   @override
-  String get archivedBanner =>
-      'В архиве. Не показывается в списках и подсказках; история сохраняется.';
+  String get archivedBanner => 'В архиве. Не показывается в списках и подсказках; история сохраняется.';
 
   @override
   String get videoMarksHint =>
@@ -3700,8 +3602,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get multiPlanSetting => 'Несколько программ в день';
 
   @override
-  String get multiPlanHint =>
-      'Отметь все программы на этот день. Они идут в порядке добавления.';
+  String get multiPlanHint => 'Отметь все программы на этот день. Они идут в порядке добавления.';
 
   @override
   String routineOfDay(int n, int total) {
@@ -3967,8 +3868,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get swapKeepsDone =>
-      'Сделанные подходы останутся; новое продолжит оставшиеся.';
+  String get swapKeepsDone => 'Сделанные подходы останутся; новое продолжит оставшиеся.';
 
   @override
   String swapSameMuscle(String muscle) {
@@ -3979,8 +3879,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get swapDoneBefore => 'Уже делали';
 
   @override
-  String get multiPlanSettingHint =>
-      'Больше одной программы в один день недели';
+  String get multiPlanSettingHint => 'Больше одной программы в один день недели';
 
   @override
   String get levelHintsHint => 'Предлагает более сложный вариант';
@@ -4010,8 +3909,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appIconDesigns => 'Дизайны';
 
   @override
-  String get appIconNote =>
-      'Главному экрану может понадобиться несколько секунд, чтобы показать изменение.';
+  String get appIconNote => 'Главному экрану может понадобиться несколько секунд, чтобы показать изменение.';
 
   @override
   String get appIconDefault => 'Оригинал';
@@ -4095,8 +3993,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nfcOff => 'Выкл.';
 
   @override
-  String get todayRestBody =>
-      'Отдых тоже часть плана. Мышцы растут, пока вы восстанавливаетесь.';
+  String get todayRestBody => 'Отдых тоже часть плана. Мышцы растут, пока вы восстанавливаетесь.';
 
   @override
   String get todayNotNow => 'Не сейчас';
@@ -4116,15 +4013,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nfcDoneTitle => 'Метка готова';
 
   @override
-  String get nfcDoneBody =>
-      'Приклейте её там, где увидите, когда придёте: на сумку, бутылку или шкафчик.';
+  String get nfcDoneBody => 'Приклейте её там, где увидите, когда придёте: на сумку, бутылку или шкафчик.';
 
   @override
   String get nfcOffTitle => 'NFC выключен';
 
   @override
-  String get nfcOffBody =>
-      'Включите NFC в настройках телефона, чтобы записать метку.';
+  String get nfcOffBody => 'Включите NFC в настройках телефона, чтобы записать метку.';
 
   @override
   String get nfcOpenSettings => 'Открыть настройки';
@@ -4136,16 +4031,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nfcErrLocked => 'Эта метка заблокирована, на неё нельзя записать.';
 
   @override
-  String get nfcErrSmall =>
-      'Не помещается на эту метку. Используйте NTAG213 или больше.';
+  String get nfcErrSmall => 'Не помещается на эту метку. Используйте NTAG213 или больше.';
 
   @override
-  String get nfcErrLost =>
-      'Метка сдвинулась раньше времени. Держите её неподвижно и попробуйте ещё раз.';
+  String get nfcErrLost => 'Метка сдвинулась раньше времени. Держите её неподвижно и попробуйте ещё раз.';
 
   @override
-  String get nfcErrUnsupported =>
-      'Эта метка не поддерживается. Используйте NTAG213, 215 или 216.';
+  String get nfcErrUnsupported => 'Эта метка не поддерживается. Используйте NTAG213, 215 или 216.';
 
   @override
   String get nfcRetry => 'Попробовать ещё раз';
@@ -4226,8 +4118,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get rpeExplain =>
-      'RPE 10 — больше ни одного повтора; 8 — оставалось два.';
+  String get rpeExplain => 'RPE 10 — больше ни одного повтора; 8 — оставалось два.';
 
   @override
   String get dotsBestLifts => 'Твои лучшие результаты';
@@ -4337,8 +4228,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Включает пульсометр AirPods Pro 3 вместе с тренировкой, показывает пульс в реальном времени и выключает в конце';
 
   @override
-  String get librePodsHrmMissing =>
-      'LibrePods не установлен, поэтому эта настройка пока ничего не делает';
+  String get librePodsHrmMissing => 'LibrePods не установлен, поэтому эта настройка пока ничего не делает';
 
   @override
   String get demoSizeRowHint => 'Рисунок упражнения во время тренировки';
@@ -4356,8 +4246,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get alarmStyleRowHint => 'Звонит ли в беззвучном режиме';
 
   @override
-  String get recommendedRowHint =>
-      'Упражнения, которые мы предлагаем на главной';
+  String get recommendedRowHint => 'Упражнения, которые мы предлагаем на главной';
 
   @override
   String get weightStepSetting => 'Шаг веса';
@@ -4443,8 +4332,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get removeSupplementBody =>
-      'Дни, когда ты её отмечал, удалятся вместе с ней.';
+  String get removeSupplementBody => 'Дни, когда ты её отмечал, удалятся вместе с ней.';
 
   @override
   String get suppCreatine => 'Креатин';
@@ -4506,8 +4394,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get deleteFoodBody =>
-      'Исчезнет из твоих продуктов. Уже записанное останется.';
+  String get deleteFoodBody => 'Исчезнет из твоих продуктов. Уже записанное останется.';
 
   @override
   String get mealBreakfast => 'Завтрак';
@@ -4553,8 +4440,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get goalsFromProfile => 'Рассчитать по профилю';
 
   @override
-  String get goalsFromProfileHint =>
-      'Калории из профиля, 1,8 г белка и 35 мл воды на кг веса.';
+  String get goalsFromProfileHint => 'Калории из профиля, 1,8 г белка и 35 мл воды на кг веса.';
 
   @override
   String get kcalEaten => 'Съедено';
@@ -4789,8 +4675,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchFoodsHint => 'Поиск продуктов';
 
   @override
-  String get searchFoodsEmpty =>
-      'Ищи среди более чем 500 продуктов с фото или добавь свои.';
+  String get searchFoodsEmpty => 'Ищи среди более чем 500 продуктов с фото или добавь свои.';
 
   @override
   String searchFoodsNone(String query) {
@@ -4920,12 +4805,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get qualityNoData => 'Данных пока нет';
 
   @override
-  String get qualityNoDataHint =>
-      'Записывай продукты из базы, чтобы видеть свои аминокислоты.';
+  String get qualityNoDataHint => 'Записывай продукты из базы, чтобы видеть свои аминокислоты.';
 
   @override
-  String get qualityAllCovered =>
-      'Все девять незаменимых аминокислот — в достаточном количестве.';
+  String get qualityAllCovered => 'Все девять незаменимых аминокислот — в достаточном количестве.';
 
   @override
   String qualityLimiting(String amino) {
@@ -4973,8 +4856,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mealsOfDay => 'Приёмы пищи за день';
 
   @override
-  String get mealsHint =>
-      'Создавай сколько хочешь. При удалении его записи переходят в тот, что выше.';
+  String get mealsHint => 'Создавай сколько хочешь. При удалении его записи переходят в тот, что выше.';
 
   @override
   String get trackersTitle => 'Настроить';
@@ -5031,8 +4913,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get prepNeedWeight =>
-      'Укажи вес готового: у некоторых ингредиентов нет граммов.';
+  String get prepNeedWeight => 'Укажи вес готового: у некоторых ингредиентов нет граммов.';
 
   @override
   String prepLeftOf(String left, String total) {
@@ -5191,8 +5072,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get useValue => 'Использовать';
 
   @override
-  String get suppRowHint =>
-      'Нажми, чтобы отметить · удерживай для подробностей';
+  String get suppRowHint => 'Нажми, чтобы отметить · удерживай для подробностей';
 
   @override
   String get suppPhoto => 'Фото';
@@ -5512,8 +5392,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'В эти дни план появится в разделе «Питание», чтобы записать его одним нажатием.';
 
   @override
-  String get planDaysNone =>
-      'Выбери хотя бы один день, иначе план нигде не появится.';
+  String get planDaysNone => 'Выбери хотя бы один день, иначе план нигде не появится.';
 
   @override
   String get planNothingToLog => 'Эти приёмы пищи уже записаны';
@@ -5544,8 +5423,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dishIngredients => 'Ингредиенты';
 
   @override
-  String get dishEmptyHint =>
-      'Добавь ингредиенты в том количестве, которое обычно съедаешь.';
+  String get dishEmptyHint => 'Добавь ингредиенты в том количестве, которое обычно съедаешь.';
 
   @override
   String get dishSave => 'Сохранить блюдо';
@@ -5616,8 +5494,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get favFoodsHint => 'Нажми ☆ на продукте';
 
   @override
-  String get favFoodsEmpty =>
-      'Нажми на звёздочку у продукта — он появится здесь для быстрого доступа.';
+  String get favFoodsEmpty => 'Нажми на звёздочку у продукта — он появится здесь для быстрого доступа.';
 
   @override
   String savedMealsCount(int count) {
@@ -5633,8 +5510,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get savedMealsEmpty =>
-      'Сохрани приём пищи через его меню ••• или создай своё блюдо.';
+  String get savedMealsEmpty => 'Сохрани приём пищи через его меню ••• или создай своё блюдо.';
 
   @override
   String get sugarLimitLabel => 'Лимит сахара';
@@ -5671,12 +5547,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get rotationTitle => 'РОТАЦИЯ';
 
   @override
-  String get rotationHint =>
-      'Следующая — та, что идёт после последней тренировки, в любой день.';
+  String get rotationHint => 'Следующая — та, что идёт после последней тренировки, в любой день.';
 
   @override
-  String get rotationEmpty =>
-      'Добавь программы в том порядке, в каком будешь их делать: A, B, C…';
+  String get rotationEmpty => 'Добавь программы в том порядке, в каком будешь их делать: A, B, C…';
 
   @override
   String rotationProgress(int done, int total) {
@@ -5690,8 +5564,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get rotationAdd => 'Добавить программы';
 
   @override
-  String get rotationPickHint =>
-      'Добавляются в том порядке, в каком нажимаешь.';
+  String get rotationPickHint => 'Добавляются в том порядке, в каком нажимаешь.';
 
   @override
   String get rotationSkip => 'Перейти к следующей';
@@ -5740,8 +5613,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get untrainedAllRecent =>
-      'Все мышцы поработали на этой неделе. Отлично.';
+  String get untrainedAllRecent => 'Все мышцы поработали на этой неделе. Отлично.';
 
   @override
   String trainedAgo(int n) {
@@ -5870,12 +5742,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get workoutNoteNext => 'В следующий раз';
 
   @override
-  String get workoutNoteEveryHint =>
-      'Показывается каждый раз. Удобно для настроек сиденья или блока.';
+  String get workoutNoteEveryHint => 'Показывается каждый раз. Удобно для настроек сиденья или блока.';
 
   @override
-  String get workoutNoteNextHint =>
-      'Покажется только в следующий раз, потом исчезнет.';
+  String get workoutNoteNextHint => 'Покажется только в следующий раз, потом исчезнет.';
 
   @override
   String workoutNoteFromLast(String date) {
@@ -5910,8 +5780,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get trainAgainHint =>
-      'Один раз и только если в этот день ты ещё не записал тренировку.';
+  String get trainAgainHint => 'Один раз и только если в этот день ты ещё не записал тренировку.';
 
   @override
   String get notifTrainAgainBody => 'Ещё есть время потренироваться сегодня.';
@@ -5941,8 +5810,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get historyEmpty => 'В этом месяце тренировок нет';
 
   @override
-  String get historyEmptyHint =>
-      'Листай вбок или нажимай стрелки, чтобы увидеть другие месяцы.';
+  String get historyEmptyHint => 'Листай вбок или нажимай стрелки, чтобы увидеть другие месяцы.';
 
   @override
   String historyMore(int n) {
@@ -5982,12 +5850,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kcalBackToEstimate => 'Вернуть оценку';
 
   @override
-  String get kcalNeedsData =>
-      'Добавь дистанцию и время, чтобы оценить расход калорий';
+  String get kcalNeedsData => 'Добавь дистанцию и время, чтобы оценить расход калорий';
 
   @override
-  String get kcalHowEstimated =>
-      'Оценка по дистанции, времени, наклону и твоему весу (формула ACSM).';
+  String get kcalHowEstimated => 'Оценка по дистанции, времени, наклону и твоему весу (формула ACSM).';
 
   @override
   String get kcalOwnTitle => 'Активные калории';
@@ -6002,15 +5868,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planSaveWeek => 'Сохранить эту неделю';
 
   @override
-  String get planSaveWeekHint =>
-      'Сохрани текущую неделю как план, к которому можно вернуться';
+  String get planSaveWeekHint => 'Сохрани текущую неделю как план, к которому можно вернуться';
 
   @override
   String get planEmptyWeek => 'Начать пустую неделю';
 
   @override
-  String get planEmptyWeekHint =>
-      'Текущая неделя останется сохранённой как план';
+  String get planEmptyWeekHint => 'Текущая неделя останется сохранённой как план';
 
   @override
   String get planName => 'Название плана';
@@ -6043,15 +5907,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get progDouble => 'Двойная прогрессия';
 
   @override
-  String get progDoubleHint =>
-      'Больше повторений до верхней границы, затем больший вес.';
+  String get progDoubleHint => 'Больше повторений до верхней границы, затем больший вес.';
 
   @override
   String get progVolume => 'Повторы, подходы и вес';
 
   @override
-  String get progVolumeHint =>
-      'Повторы до верхней границы, затем ещё один подход, затем больший вес.';
+  String get progVolumeHint => 'Повторы до верхней границы, затем ещё один подход, затем больший вес.';
 
   @override
   String get progAmrap => 'Последний подход до отказа';
@@ -6132,8 +5994,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get byZone => 'По зонам';
 
   @override
-  String get importAlreadyHave =>
-      'Эти программы у тебя уже есть. Можно добавить их ещё раз как копию.';
+  String get importAlreadyHave => 'Эти программы у тебя уже есть. Можно добавить их ещё раз как копию.';
 
   @override
   String get importAsCopy => 'Добавить копию';
@@ -6217,8 +6078,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get autoBackupNever => 'Копий пока нет';
 
   @override
-  String get autoBackupLost =>
-      'Не удалось сохранить последнюю копию. Выбери папку заново.';
+  String get autoBackupLost => 'Не удалось сохранить последнюю копию. Выбери папку заново.';
 
   @override
   String get autoBackupSaved => 'Копия сохранена';
@@ -6347,8 +6207,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fatTrans => 'Транс';
 
   @override
-  String get fatTypesHint =>
-      'Необязательно. Оставь пустым то, чего нет на этикетке.';
+  String get fatTypesHint => 'Необязательно. Оставь пустым то, чего нет на этикетке.';
 
   @override
   String get sessionPhotos => 'Фото тренировки';
@@ -6439,8 +6298,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lowEndTitle => 'На телефоне мало памяти';
 
   @override
-  String get lowEndBody =>
-      'Без размытия всё работает плавнее. Вернуть можно в Настройки → Общие.';
+  String get lowEndBody => 'Без размытия всё работает плавнее. Вернуть можно в Настройки → Общие.';
 
   @override
   String get lowEndOff => 'Отключить размытие';
@@ -6492,8 +6350,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get countsAsWater => 'Считается водой';
 
   @override
-  String get countsAsWaterHint =>
-      'Для шейков на воде: запись добавляется и к твоей воде';
+  String get countsAsWaterHint => 'Для шейков на воде: запись добавляется и к твоей воде';
 
   @override
   String get waterPerServing => 'Вода на порцию';
@@ -6607,8 +6464,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get holdProgress => 'Прогресс по времени';
 
   @override
-  String get holdProgressHint =>
-      'Добавляет секунды, когда ты выдерживаешь все подходы';
+  String get holdProgressHint => 'Добавляет секунды, когда ты выдерживаешь все подходы';
 
   @override
   String holdProgressOn(int s) {
@@ -6637,8 +6493,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paceSetAim => 'Нажми, чтобы выбрать цель';
 
   @override
-  String get paceBasis =>
-      'Тренд взвешиваний за последние 3 недели, чтобы солёный ужин тебя не обманул.';
+  String get paceBasis => 'Тренд взвешиваний за последние 3 недели, чтобы солёный ужин тебя не обманул.';
 
   @override
   String get paceAimTitle => 'Какая у тебя цель?';
@@ -6696,8 +6551,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stackFill => 'Заполнить стек';
 
   @override
-  String get stackTapToFix =>
-      'Нажми на вес, чтобы исправить странный или удалить.';
+  String get stackTapToFix => 'Нажми на вес, чтобы исправить странный или удалить.';
 
   @override
   String get stackAddWeight => 'Добавить вес';
@@ -6720,8 +6574,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthLinkHeart => 'Пульс с часов';
 
   @override
-  String get healthLinkHeartHint =>
-      'Средний и максимальный пульс каждой тренировки, с любых часов';
+  String get healthLinkHeartHint => 'Средний и максимальный пульс каждой тренировки, с любых часов';
 
   @override
   String get healthLinkWorkouts => 'Тренировки с часов';
@@ -6771,8 +6624,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get newMeasure => 'Новый замер';
 
   @override
-  String get newMeasureHint =>
-      'Что хочешь отслеживать: запястье, пульс в покое, воду в теле…';
+  String get newMeasureHint => 'Что хочешь отслеживать: запястье, пульс в покое, воду в теле…';
 
   @override
   String get measureKindLength => 'Длина';
@@ -6833,8 +6685,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifMeasureChannel => 'Замеры тела';
 
   @override
-  String get notifMeasureChannelWhy =>
-      'Напоминание, когда пора снова замериться.';
+  String get notifMeasureChannelWhy => 'Напоминание, когда пора снова замериться.';
 
   @override
   String get notifMeasureTitle => 'Пора замериться';
@@ -6957,8 +6808,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get circuitDeleteBody =>
-      'Тренировки, уже сделанные с ней, останутся в истории.';
+  String get circuitDeleteBody => 'Тренировки, уже сделанные с ней, останутся в истории.';
 
   @override
   String get circuitPickExercise => 'Выбери упражнение';
@@ -6998,8 +6848,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get foodGroupDeleteBody =>
-      'Твои продукты останутся, просто без этой категории.';
+  String get foodGroupDeleteBody => 'Твои продукты останутся, просто без этой категории.';
 
   @override
   String onbHello(String name) {
@@ -7094,8 +6943,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get readinessEnergyNone => 'Энергия почти не влияет на твои веса';
 
   @override
-  String get readinessHint =>
-      'Сравнивает каждый оценённый 1ПМ с твоим лучшим за предыдущие 90 дней.';
+  String get readinessHint => 'Сравнивает каждый оценённый 1ПМ с твоим лучшим за предыдущие 90 дней.';
 
   @override
   String get readinessLast30 => 'Среднее за последние 30 дней';
@@ -7173,8 +7021,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reportHours => 'ЧАСЫ';
 
   @override
-  String get reportVsPrev =>
-      'Проценты сравниваются с таким же числом дней сразу перед этим.';
+  String get reportVsPrev => 'Проценты сравниваются с таким же числом дней сразу перед этим.';
 
   @override
   String get reportRecords => 'Новые рекорды';
@@ -7365,22 +7212,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifFastLiveChannel => 'Идёт голодание';
 
   @override
-  String get notifFastLiveChannelWhy =>
-      'Тихий обратный отсчёт, пока ты голодаешь.';
+  String get notifFastLiveChannelWhy => 'Тихий обратный отсчёт, пока ты голодаешь.';
 
   @override
   String get notifRecoveryChannel => 'Таймер восстановления';
 
   @override
-  String get notifRecoveryChannelWhy =>
-      'Сообщает, когда этап сауны или холодной ванны закончился';
+  String get notifRecoveryChannelWhy => 'Сообщает, когда этап сауны или холодной ванны закончился';
 
   @override
   String get notifRecoveryLiveChannel => 'Идёт восстановление';
 
   @override
-  String get notifRecoveryLiveChannelWhy =>
-      'Показывает текущий таймер сауны или холодной ванны.';
+  String get notifRecoveryLiveChannelWhy => 'Показывает текущий таймер сауны или холодной ванны.';
 
   @override
   String notifRecoveryGoalAt(String time) {
@@ -7418,8 +7262,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get newExerciseHint =>
-      'Нужно только название. Остальное помогает, но его можно добавить позже.';
+  String get newExerciseHint => 'Нужно только название. Остальное помогает, но его можно добавить позже.';
 
   @override
   String get supportThanksTitle => 'Спасибо, что ты здесь 🤍';
@@ -7439,8 +7282,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get perfLite => 'Экономный';
 
   @override
-  String get perfLiteHint =>
-      'Без размытия и со спокойными движениями. Для телефонов, которым тяжело.';
+  String get perfLiteHint => 'Без размытия и со спокойными движениями. Для телефонов, которым тяжело.';
 
   @override
   String get perfBalanced => 'Сбалансированный';
@@ -7477,8 +7319,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get perfHzHint =>
-      'Всё прокручивается плавнее, за чуть больший расход батареи';
+  String get perfHzHint => 'Всё прокручивается плавнее, за чуть больший расход батареи';
 
   @override
   String get lowEndLiteBody =>
@@ -7517,8 +7358,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get trainedWhat => 'What did you do?';
 
   @override
-  String get trainedWhatHint =>
-      'The day already counts. Log the workout too, if you like.';
+  String get trainedWhatHint => 'The day already counts. Log the workout too, if you like.';
 
   @override
   String get trainedJustMark => 'Just keep the day marked';
@@ -7563,8 +7403,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tuneTitle => 'Объём сегодня';
 
   @override
-  String get tuneHint =>
-      'Расскажи, как ощущалась каждая мышца, и я подстрою подходы на следующий раз.';
+  String get tuneHint => 'Расскажи, как ощущалась каждая мышца, и я подстрою подходы на следующий раз.';
 
   @override
   String get tuneLess => 'Мало';
@@ -7587,8 +7426,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tuneSetting => 'Подходы под каждую мышцу';
 
   @override
-  String get tuneSettingHint =>
-      'После тренировки оцени каждую мышцу, и подходы подстроятся';
+  String get tuneSettingHint => 'После тренировки оцени каждую мышцу, и подходы подстроятся';
 
   @override
   String insightLoad(int pct) {
@@ -7858,12 +7696,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String recapMedalsMore(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'И ещё $n',
-      one: 'И ещё одна',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'И ещё $n', one: 'И ещё одна');
     return '$_temp0';
   }
 
@@ -8026,8 +7859,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onbSpeedMotionHint => 'Выезжающие экраны и панели';
 
   @override
-  String get onbSpeedLater =>
-      'Изменить можно в любой момент в Настройки › Общие › Производительность.';
+  String get onbSpeedLater => 'Изменить можно в любой момент в Настройки › Общие › Производительность.';
 
   @override
   String get notifSoundSetting => 'Звуки уведомлений';
@@ -8058,8 +7890,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifSoundSilent => 'Без звука';
 
   @override
-  String get notifSoundPhoneHint =>
-      'Нажми, чтобы послушать. Сохраняется сразу.';
+  String get notifSoundPhoneHint => 'Нажми, чтобы послушать. Сохраняется сразу.';
 
   @override
   String get notifSoundMore => 'Другой файл…';
@@ -8111,8 +7942,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noteFolderDelete => 'Удалить папку?';
 
   @override
-  String get noteFolderDeleteBody =>
-      'Заметки останутся: они просто выйдут из папки.';
+  String get noteFolderDeleteBody => 'Заметки останутся: они просто выйдут из папки.';
 
   @override
   String get foodArchivedToast => 'Продукт в архиве';
@@ -8127,8 +7957,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get voiceSetting => 'Голос тренировки';
 
   @override
-  String get voiceSettingHint =>
-      'Называет следующий подход и отсчитывает конец отдыха голосом телефона';
+  String get voiceSettingHint => 'Называет следующий подход и отсчитывает конец отдыха голосом телефона';
 
   @override
   String get voiceHello => 'Голос включён';
@@ -8201,16 +8030,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get voiceSheetTitle => 'Как работает голос';
 
   @override
-  String get voicePointRest =>
-      'Когда ты отмечаешь подход, он называет время отдыха и что будет дальше.';
+  String get voicePointRest => 'Когда ты отмечаешь подход, он называет время отдыха и что будет дальше.';
 
   @override
-  String get voicePointCount =>
-      'Он считает 3, 2, 1 в конце отдыха и зовёт тебя обратно.';
+  String get voicePointCount => 'Он считает 3, 2, 1 в конце отдыха и зовёт тебя обратно.';
 
   @override
-  String get voicePointPhone =>
-      'Он использует голос твоего телефона и звучит поверх музыки.';
+  String get voicePointPhone => 'Он использует голос твоего телефона и звучит поверх музыки.';
 
   @override
   String get voiceTry => 'Проверить голос';
@@ -8219,8 +8045,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get voiceNoEngine => 'На твоём телефоне не включён синтезатор речи.';
 
   @override
-  String get voiceNoLang =>
-      'Нет голоса для твоего языка. Скачай его в настройках голоса телефона.';
+  String get voiceNoLang => 'Нет голоса для твоего языка. Скачай его в настройках голоса телефона.';
 
   @override
   String get voiceOpenSettings => 'Настройки голоса';
@@ -8364,8 +8189,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lightSession => 'Лёгкая тренировка';
 
   @override
-  String get lightSessionHint =>
-      'Сохраняется в истории и статистике, но не меняет твои следующие цели.';
+  String get lightSessionHint => 'Сохраняется в истории и статистике, но не меняет твои следующие цели.';
 
   @override
   String get lightSessionNote => 'Не засчитывается в прогрессию';
@@ -8413,8 +8237,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mealAiTitle => 'Еда с ИИ';
 
   @override
-  String get mealAiSubtitle =>
-      'Работает с любым чат-ботом. Приложение остаётся офлайн.';
+  String get mealAiSubtitle => 'Работает с любым чат-ботом. Приложение остаётся офлайн.';
 
   @override
   String get mealAiStepAsk => 'Спросить';
@@ -8473,8 +8296,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mealAiCopied => 'Запрос скопирован';
 
   @override
-  String get mealAiCopiedHint =>
-      'Вставь его в свой ИИ и вернись сюда с ответом';
+  String get mealAiCopiedHint => 'Вставь его в свой ИИ и вернись сюда с ответом';
 
   @override
   String get mealAiShowText => 'Показать запрос';
@@ -8492,8 +8314,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mealAiUnreadable => 'Я не нашёл в этом тексте ни одного продукта';
 
   @override
-  String get mealAiUnreadableHint =>
-      'Попроси ИИ прислать только JSON, одним блоком кода, в формате запроса.';
+  String get mealAiUnreadableHint => 'Попроси ИИ прислать только JSON, одним блоком кода, в формате запроса.';
 
   @override
   String get mealAiCopyFix => 'Скопировать эту фразу';
@@ -8555,8 +8376,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mealAiFlagNoAmount => 'Количество не указано';
 
   @override
-  String get mealAiTruncated =>
-      'Похоже, ответ обрезан. Я оставил полные продукты.';
+  String get mealAiTruncated => 'Похоже, ответ обрезан. Я оставил полные продукты.';
 
   @override
   String get mealAiAmount => 'Количество';
@@ -8582,8 +8402,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeOrderRow => 'Порядок разделов';
 
   @override
-  String get homeOrderHint =>
-      'Удерживай и перетаскивай, чтобы изменить порядок на Главной.';
+  String get homeOrderHint => 'Удерживай и перетаскивай, чтобы изменить порядок на Главной.';
 
   @override
   String get homeOrderFolders => 'Ярлыки';
@@ -8604,8 +8423,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get repsMaxTitle => 'Повторов до';
 
   @override
-  String get repsRangeHint =>
-      'Удерживай повторы, чтобы задать диапазон, например 8-12.';
+  String get repsRangeHint => 'Удерживай повторы, чтобы задать диапазон, например 8-12.';
 
   @override
   String get repsRangeClear => 'Убрать диапазон';
@@ -8632,8 +8450,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get changeRest => 'Отдых между упражнениями';
 
   @override
-  String get changeRestHint =>
-      'После последнего подхода, перед следующим упражнением';
+  String get changeRestHint => 'После последнего подхода, перед следующим упражнением';
 
   @override
   String get notifSuppTake => 'Принято';
@@ -8642,8 +8459,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sideRest => 'Отдых между сторонами';
 
   @override
-  String get sideRestHint =>
-      'Упражнения на каждую сторону: первая ✓ завершает одну сторону';
+  String get sideRestHint => 'Упражнения на каждую сторону: первая ✓ завершает одну сторону';
 
   @override
   String get gfxCompat => 'Совместимая графика';
@@ -8706,8 +8522,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get webPhoneExport => 'Отправить на телефон';
 
   @override
-  String get webPhoneExportDone =>
-      'Оставлено в общей папке. Телефон заберёт это при синхронизации';
+  String get webPhoneExportDone => 'Оставлено в общей папке. Телефон заберёт это при синхронизации';
 
   @override
   String get webPhoneImported => 'Изменения с телефона уже здесь';
@@ -8753,8 +8568,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wearSyncNow => 'Синхронизировать';
 
   @override
-  String get wearSyncHow =>
-      'На телефоне включи Настройки › Часы Wear OS и открой GymMane на обоих.';
+  String get wearSyncHow => 'На телефоне включи Настройки › Часы Wear OS и открой GymMane на обоих.';
 
   @override
   String get routinesOrder => 'Изменить порядок программ';
@@ -8763,8 +8577,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get routinesOrderHint => 'Перетаскивай, чтобы поменять порядок.';
 
   @override
-  String get webPhoneOff =>
-      'Синхронизация с телефоном на этом сервере выключена';
+  String get webPhoneOff => 'Синхронизация с телефоном на этом сервере выключена';
 
   @override
   String get toolGroupBody => 'Тело';
@@ -8876,8 +8689,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Скопируй запрос и вставь его в любой чат-бот вместе с фото этикетки с пищевой ценностью, скриншотом продукта или ссылкой на него. Затем вставь ответ сюда.';
 
   @override
-  String get foodAiCheck =>
-      'Форма заполнится сама. Сверь значения с этикеткой перед сохранением.';
+  String get foodAiCheck => 'Форма заполнится сама. Сверь значения с этикеткой перед сохранением.';
 
   @override
   String get foodAiFill => 'Заполнить продукт';
@@ -8933,8 +8745,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get keepCounting => 'Считать дальше';
 
   @override
-  String get keepCountingHint =>
-      'Сигналит на твоём времени и идёт дальше, пока не остановишь';
+  String get keepCountingHint => 'Сигналит на твоём времени и идёт дальше, пока не остановишь';
 
   @override
   String get holdOvertime => 'Сверх времени';
@@ -8955,8 +8766,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get helpNoResults => 'Ничего не нашлось. Попробуй другое слово';
 
   @override
-  String get helpLbQ =>
-      'Можно ли использовать фунты только для одного упражнения?';
+  String get helpLbQ => 'Можно ли использовать фунты только для одного упражнения?';
 
   @override
   String helpLbA(String option) {
@@ -9012,12 +8822,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get helpDayOffQ => 'Как отметить день отдыха, болезни или поездки?';
 
   @override
-  String get helpDayOffA =>
-      'На главной зажми день в своей неделе. Серия и напоминание его не тронут.';
+  String get helpDayOffA => 'На главной зажми день в своей неделе. Серия и напоминание его не тронут.';
 
   @override
-  String get helpImportQ =>
-      'Можно перенести тренировки из Hevy, Strong или другого приложения?';
+  String get helpImportQ => 'Можно перенести тренировки из Hevy, Strong или другого приложения?';
 
   @override
   String helpImportA(String section, String row) {
@@ -9092,8 +8900,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get helpWarmupQ =>
-      'Может ли приложение само добавить разминочные подходы?';
+  String get helpWarmupQ => 'Может ли приложение само добавить разминочные подходы?';
 
   @override
   String helpWarmupA(String settings, String warm, String tool) {
@@ -9156,8 +8963,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get watchTitle => 'Часы Wear OS';
 
   @override
-  String get watchSubtitle =>
-      'Программы на запястье, тренировки обратно на телефоне';
+  String get watchSubtitle => 'Программы на запястье, тренировки обратно на телефоне';
 
   @override
   String get watchPoint1 => 'Установи GymMane на часы';
@@ -9184,8 +8990,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get watchUse => 'Синхронизация с часами';
 
   @override
-  String get watchUseHint =>
-      'Только если у тебя есть часы. Попросит доступ к Bluetooth';
+  String get watchUseHint => 'Только если у тебя есть часы. Попросит доступ к Bluetooth';
 
   @override
   String get watchTurnOnBluetooth => 'Включить Bluetooth';
@@ -9197,15 +9002,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get watchSearching => 'Ищу часы…';
 
   @override
-  String get watchSearchingHint =>
-      'Открой GymMane на часах, если ещё не открыто.';
+  String get watchSearchingHint => 'Открой GymMane на часах, если ещё не открыто.';
 
   @override
   String get watchBluetoothOff => 'Bluetooth выключен.';
 
   @override
-  String get watchNotFound =>
-      'Часы не найдены. Открой на них GymMane и попробуй снова.';
+  String get watchNotFound => 'Часы не найдены. Открой на них GymMane и попробуй снова.';
 
   @override
   String get watchNever => 'Ещё не синхронизировано.';
@@ -9221,8 +9024,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get watchTip =>
-      'Бета: ещё проверено не на всех часах. Если не работает, напиши на GitHub.';
+  String get watchTip => 'Бета: ещё проверено не на всех часах. Если не работает, напиши на GitHub.';
 
   @override
   String get mineralsTracker => 'Железо и калий';
@@ -9246,22 +9048,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get qsRow => 'Плитки в быстрых настройках';
 
   @override
-  String get qsRowHint =>
-      'Тренировка на сегодня или абонемент, из верхней панели';
+  String get qsRowHint => 'Тренировка на сегодня или абонемент, из верхней панели';
 
   @override
   String get qsTitle => 'Плитки в быстрых настройках';
 
   @override
-  String get qsSubtitle =>
-      'Опустите быстрые настройки и попадайте туда одним нажатием, не ища приложение';
+  String get qsSubtitle => 'Опустите быстрые настройки и попадайте туда одним нажатием, не ища приложение';
 
   @override
   String get qsToday => 'Тренировка на сегодня';
 
   @override
-  String get qsTodayHint =>
-      'Как NFC-метка: открывает то, что запланировано на сегодня';
+  String get qsTodayHint => 'Как NFC-метка: открывает то, что запланировано на сегодня';
 
   @override
   String get qsPass => 'Абонемент в зал';
@@ -9291,8 +9090,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get qsPassUse => 'Открывать из быстрых настроек';
 
   @override
-  String get qsPassUseHint =>
-      'Плитка в быстрых настройках открывает этот абонемент';
+  String get qsPassUseHint => 'Плитка в быстрых настройках открывает этот абонемент';
 
   @override
   String get measureAbdomen => 'Живот';
@@ -9346,15 +9144,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get autoHold => 'Связывать подходы на время';
 
   @override
-  String get autoHoldHint =>
-      'После отдыха следующий подход на время начнётся сам';
+  String get autoHoldHint => 'После отдыха следующий подход на время начнётся сам';
 
   @override
   String get recoveryTitle => 'Восстановление';
 
   @override
-  String get recoverySettingHint =>
-      'Сауна, холод и дыхание отдельно от силовых';
+  String get recoverySettingHint => 'Сауна, холод и дыхание отдельно от силовых';
 
   @override
   String get recoveryKindSauna => 'Сауна';
@@ -9484,8 +9280,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mealAiCutOff => 'Ответ оборвался';
 
   @override
-  String get mealAiCutOffHint =>
-      'Попроси прислать остаток или ответить с меньшим числом продуктов.';
+  String get mealAiCutOffHint => 'Попроси прислать остаток или ответить с меньшим числом продуктов.';
 
   @override
   String get recoveryGoal => 'Цель';
@@ -9600,8 +9395,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get breathRetentionSafe =>
-      'Сидя или лёжа, никогда в воде или за рулём.';
+  String get breathRetentionSafe => 'Сидя или лёжа, никогда в воде или за рулём.';
 
   @override
   String get breathFast => 'Дыши глубоко';
@@ -9637,8 +9431,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get routineAddAgain => 'Добавить ещё раз';
 
   @override
-  String get routineAddAgainHint =>
-      'Сделать ещё раз позже в этой тренировке, со своими подходами';
+  String get routineAddAgainHint => 'Сделать ещё раз позже в этой тренировке, со своими подходами';
 
   @override
   String get routineAddedAgain => 'Добавлено ещё раз в конец';
@@ -9662,36 +9455,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthAddReading => 'Добавить замер';
 
   @override
-  String get healthFromYours =>
-      'Из Health Connect и твоих замеров · последние 30 дней';
+  String get healthFromYours => 'Из Health Connect и твоих замеров · последние 30 дней';
 
   @override
   String get reportKindSummary => 'Сводка';
 
   @override
-  String get reportKindSummaryHint =>
-      'Период с первого взгляда: итоги, рекорды и средние';
+  String get reportKindSummaryHint => 'Период с первого взгляда: итоги, рекорды и средние';
 
   @override
   String get reportKindTraining => 'Тренировки';
 
   @override
-  String get reportKindTrainingHint =>
-      'Для тренера: каждая тренировка с подходами, RPE и заметками';
+  String get reportKindTrainingHint => 'Для тренера: каждая тренировка с подходами, RPE и заметками';
 
   @override
   String get reportKindNutrition => 'Питание';
 
   @override
-  String get reportKindNutritionHint =>
-      'Для диетолога: цели, итоги по дням и каждый приём пищи';
+  String get reportKindNutritionHint => 'Для диетолога: цели, итоги по дням и каждый приём пищи';
 
   @override
   String get reportKindFull => 'Всё';
 
   @override
-  String get reportKindFullHint =>
-      'Тренировки, питание, тело и здоровье по дням';
+  String get reportKindFullHint => 'Тренировки, питание, тело и здоровье по дням';
 
   @override
   String get reportKindFullNoFoodHint => 'Тренировки, тело и здоровье по дням';
@@ -9771,8 +9559,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nutritionCopyAll => 'Весь день';
 
   @override
-  String get nutritionCopyAllHint =>
-      'А также тренировка, вес и данные о здоровье';
+  String get nutritionCopyAllHint => 'А также тренировка, вес и данные о здоровье';
 
   @override
   String get routineGroupHint =>
@@ -9792,8 +9579,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пост от сухура до ифтара каждый день, учёт постов и дней, которые нужно восполнить. Завтрак и ужин становятся Сухуром и Ифтаром.';
 
   @override
-  String get ramadanTimesHint =>
-      'Укажи время для своего города и корректируй его раз в несколько дней.';
+  String get ramadanTimesHint => 'Укажи время для своего города и корректируй его раз в несколько дней.';
 
   @override
   String ramadanDay(int n) {
@@ -9850,8 +9636,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ramadanRestart => 'Начать новый Рамадан';
 
   @override
-  String get ramadanRestartBody =>
-      'Счётчик постов и дней к восполнению обнулится.';
+  String get ramadanRestartBody => 'Счётчик постов и дней к восполнению обнулится.';
 
   @override
   String get trendFullView => 'Полный вид';
@@ -9911,12 +9696,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get trendLineHint =>
-      'Пунктир — это твой тренд. Проведи по графику, чтобы увидеть каждый день.';
+  String get trendLineHint => 'Пунктир — это твой тренд. Проведи по графику, чтобы увидеть каждый день.';
 
   @override
-  String get trendNeedMore =>
-      'Запиши это ещё пару раз за период, чтобы увидеть тренд.';
+  String get trendNeedMore => 'Запиши это ещё пару раз за период, чтобы увидеть тренд.';
 
   @override
   String get muscleGoalsHint =>
@@ -9969,8 +9752,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addMusclesWidget => 'Добавить виджет подходов по мышцам';
 
   @override
-  String get widgetHintMuscles =>
-      'Твои подходы за неделю по каждой мышце, списком';
+  String get widgetHintMuscles => 'Твои подходы за неделю по каждой мышце, списком';
 
   @override
   String get bodyShareSetting => 'Доля веса тела';
@@ -9991,8 +9773,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recoverySpeedTitle => 'Твоё восстановление';
 
   @override
-  String get recoverySpeedHint =>
-      'Если карта говорит, что мышца готова, а она ещё болит, выбери Медленно.';
+  String get recoverySpeedHint => 'Если карта говорит, что мышца готова, а она ещё болит, выбери Медленно.';
 
   @override
   String get recoverySpeedLabel => 'Как быстро ты восстанавливаешься';
@@ -10100,12 +9881,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scannerKicker => 'Приложение сообщества · не входит в GymMane';
 
   @override
-  String get scannerBody =>
-      'Отсканируй штрихкод, и приложение пришлёт продукт для проверки.';
+  String get scannerBody => 'Отсканируй штрихкод, и приложение пришлёт продукт для проверки.';
 
   @override
-  String get scannerBody2 =>
-      'Оно ищет продукты в сети, поэтому вынесено в отдельное приложение.';
+  String get scannerBody2 => 'Оно ищет продукты в сети, поэтому вынесено в отдельное приложение.';
 
   @override
   String get scannerGet => 'Скачать GymMane Scanner';
@@ -10193,8 +9972,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get aiSetting => 'Функции с ИИ';
 
   @override
-  String get importPasteHintNoAi =>
-      'Вставь программу сюда: из GymMane, JSON или CSV.';
+  String get importPasteHintNoAi => 'Вставь программу сюда: из GymMane, JSON или CSV.';
 
   @override
   String get momentAddNote => 'Добавить заметку';
@@ -10213,8 +9991,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stretchStartNow => 'Начать сейчас';
 
   @override
-  String get stretchStartHint =>
-      'Тренировка только с этой растяжкой, чтобы записать её';
+  String get stretchStartHint => 'Тренировка только с этой растяжкой, чтобы записать её';
 
   @override
   String get stretchAddToSession => 'Добавить в тренировку';
@@ -10239,8 +10016,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get routesBeta => 'Маршруты';
 
   @override
-  String get routesBetaHint =>
-      'Пробежки, заезды и походы из файлов GPX или FIT';
+  String get routesBetaHint => 'Пробежки, заезды и походы из файлов GPX или FIT';
 
   @override
   String get routesEmpty =>
@@ -10283,8 +10059,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get widgetGlassIosBody => 'Your wallpaper shows through them';
 
   @override
-  String get widgetGlassIosStep1 =>
-      'Touch and hold the Home Screen, tap Edit and then Customize';
+  String get widgetGlassIosStep1 => 'Touch and hold the Home Screen, tap Edit and then Customize';
 
   @override
   String get widgetGlassIosStep2 => 'Choose Clear';
@@ -10358,12 +10133,10 @@ class AppLocalizationsRu extends AppLocalizations {
       '5 уровней жимовой прогрессии со своим весом: от негативов до отжиманий на одной руке';
 
   @override
-  String get tplCalisPull =>
-      'Разминка и 5 уровней: от тяг и висов до строгих подтягиваний';
+  String get tplCalisPull => 'Разминка и 5 уровней: от тяг и висов до строгих подтягиваний';
 
   @override
-  String get tplCalisSquat =>
-      'Разминка и 5 уровней: от глубоких приседаний до пистолетика без опоры';
+  String get tplCalisSquat => 'Разминка и 5 уровней: от глубоких приседаний до пистолетика без опоры';
 
   @override
   String get holdToFinish => 'Удерживай для завершения';
@@ -10378,8 +10151,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arrangeSpread => 'Чередовать мышцы';
 
   @override
-  String get arrangeSpreadHint =>
-      'Меняет порядок, чтобы одна и та же мышца не шла дважды подряд';
+  String get arrangeSpreadHint => 'Меняет порядок, чтобы одна и та же мышца не шла дважды подряд';
 
   @override
   String get arrangePair => 'Создать суперсеты';
@@ -10453,8 +10225,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bpGuide => 'Категории по рекомендациям AHA: норма — ниже 120/80.';
 
   @override
-  String get bpEmpty =>
-      'Записывай давление, и оно появится здесь: последний замер, динамика и все записи.';
+  String get bpEmpty => 'Записывай давление, и оно появится здесь: последний замер, динамика и все записи.';
 
   @override
   String get bpDeleteTitle => 'Удалить этот замер?';
@@ -10490,14 +10261,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Отмечает $count дня по расписанию, чтобы статистика учитывала твою историю.',
-      many:
-          'Отмечает $count дней по расписанию, чтобы статистика учитывала твою историю.',
-      few:
-          'Отмечает $count дня по расписанию, чтобы статистика учитывала твою историю.',
-      one:
-          'Отмечает $count день по расписанию, чтобы статистика учитывала твою историю.',
+      other: 'Отмечает $count дня по расписанию, чтобы статистика учитывала твою историю.',
+      many: 'Отмечает $count дней по расписанию, чтобы статистика учитывала твою историю.',
+      few: 'Отмечает $count дня по расписанию, чтобы статистика учитывала твою историю.',
+      one: 'Отмечает $count день по расписанию, чтобы статистика учитывала твою историю.',
     );
     return '$_temp0 Позже можно снять отметку с любого дня.';
   }
@@ -10691,16 +10458,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetPectoralisMajor => 'Большая грудная мышца';
 
   @override
-  String get detailTargetPectoralisMajorClavicular =>
-      'Большая грудная мышца (ключичная часть)';
+  String get detailTargetPectoralisMajorClavicular => 'Большая грудная мышца (ключичная часть)';
 
   @override
-  String get detailTargetPectoralisMajorSternocostal =>
-      'Большая грудная мышца (грудино-рёберная часть)';
+  String get detailTargetPectoralisMajorSternocostal => 'Большая грудная мышца (грудино-рёберная часть)';
 
   @override
-  String get detailTargetPectoralisMajorAbdominal =>
-      'Большая грудная мышца (брюшная часть)';
+  String get detailTargetPectoralisMajorAbdominal => 'Большая грудная мышца (брюшная часть)';
 
   @override
   String get detailTargetPectoralisMinor => 'Малая грудная мышца';
@@ -10709,8 +10473,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetDeltoidAnterior => 'Передняя часть дельтовидной мышцы';
 
   @override
-  String get detailTargetDeltoidLateral =>
-      'Латеральная часть дельтовидной мышцы';
+  String get detailTargetDeltoidLateral => 'Латеральная часть дельтовидной мышцы';
 
   @override
   String get detailTargetDeltoidPosterior => 'Задняя часть дельтовидной мышцы';
@@ -10719,8 +10482,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetTrapeziusUpper => 'Верхняя часть трапециевидной мышцы';
 
   @override
-  String get detailTargetTrapeziusMiddle =>
-      'Средняя часть трапециевидной мышцы';
+  String get detailTargetTrapeziusMiddle => 'Средняя часть трапециевидной мышцы';
 
   @override
   String get detailTargetTrapeziusLower => 'Нижняя часть трапециевидной мышцы';
@@ -10762,12 +10524,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetBicepsBrachii => 'Двуглавая мышца плеча';
 
   @override
-  String get detailTargetBicepsBrachiiLong =>
-      'Двуглавая мышца плеча (длинная головка)';
+  String get detailTargetBicepsBrachiiLong => 'Двуглавая мышца плеча (длинная головка)';
 
   @override
-  String get detailTargetBicepsBrachiiShort =>
-      'Двуглавая мышца плеча (короткая головка)';
+  String get detailTargetBicepsBrachiiShort => 'Двуглавая мышца плеча (короткая головка)';
 
   @override
   String get detailTargetBrachialis => 'Плечевая мышца';
@@ -10779,16 +10539,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetTricepsBrachii => 'Трёхглавая мышца плеча';
 
   @override
-  String get detailTargetTricepsBrachiiLong =>
-      'Трёхглавая мышца плеча (длинная головка)';
+  String get detailTargetTricepsBrachiiLong => 'Трёхглавая мышца плеча (длинная головка)';
 
   @override
-  String get detailTargetTricepsBrachiiLateral =>
-      'Трёхглавая мышца плеча (латеральная головка)';
+  String get detailTargetTricepsBrachiiLateral => 'Трёхглавая мышца плеча (латеральная головка)';
 
   @override
-  String get detailTargetTricepsBrachiiMedial =>
-      'Трёхглавая мышца плеча (медиальная головка)';
+  String get detailTargetTricepsBrachiiMedial => 'Трёхглавая мышца плеча (медиальная головка)';
 
   @override
   String get detailTargetAnconeus => 'Локтевая мышца';
@@ -10824,35 +10581,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetWristExtensors => 'Разгибатели запястья';
 
   @override
-  String get detailTargetExtensorCarpiRadialisLongus =>
-      'Длинный лучевой разгибатель запястья';
+  String get detailTargetExtensorCarpiRadialisLongus => 'Длинный лучевой разгибатель запястья';
 
   @override
-  String get detailTargetExtensorCarpiRadialisBrevis =>
-      'Короткий лучевой разгибатель запястья';
+  String get detailTargetExtensorCarpiRadialisBrevis => 'Короткий лучевой разгибатель запястья';
 
   @override
-  String get detailTargetExtensorCarpiUlnaris =>
-      'Локтевой разгибатель запястья';
+  String get detailTargetExtensorCarpiUlnaris => 'Локтевой разгибатель запястья';
 
   @override
   String get detailTargetExtrinsicFingerFlexors => 'Внешние сгибатели пальцев';
 
   @override
-  String get detailTargetFlexorDigitorumSuperficialis =>
-      'Поверхностный сгибатель пальцев';
+  String get detailTargetFlexorDigitorumSuperficialis => 'Поверхностный сгибатель пальцев';
 
   @override
-  String get detailTargetFlexorDigitorumProfundus =>
-      'Глубокий сгибатель пальцев';
+  String get detailTargetFlexorDigitorumProfundus => 'Глубокий сгибатель пальцев';
 
   @override
-  String get detailTargetFlexorPollicisLongus =>
-      'Длинный сгибатель большого пальца кисти';
+  String get detailTargetFlexorPollicisLongus => 'Длинный сгибатель большого пальца кисти';
 
   @override
-  String get detailTargetExtrinsicFingerExtensors =>
-      'Внешние разгибатели пальцев';
+  String get detailTargetExtrinsicFingerExtensors => 'Внешние разгибатели пальцев';
 
   @override
   String get detailTargetExtensorDigitorum => 'Разгибатель пальцев';
@@ -10864,20 +10614,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetExtensorDigitiMinimi => 'Разгибатель мизинца';
 
   @override
-  String get detailTargetExtensorPollicisLongus =>
-      'Длинный разгибатель большого пальца кисти';
+  String get detailTargetExtensorPollicisLongus => 'Длинный разгибатель большого пальца кисти';
 
   @override
-  String get detailTargetExtensorPollicisBrevis =>
-      'Короткий разгибатель большого пальца кисти';
+  String get detailTargetExtensorPollicisBrevis => 'Короткий разгибатель большого пальца кисти';
 
   @override
-  String get detailTargetThenarMuscles =>
-      'Мышцы возвышения большого пальца (тенар)';
+  String get detailTargetThenarMuscles => 'Мышцы возвышения большого пальца (тенар)';
 
   @override
-  String get detailTargetHypothenarMuscles =>
-      'Мышцы возвышения мизинца (гипотенар)';
+  String get detailTargetHypothenarMuscles => 'Мышцы возвышения мизинца (гипотенар)';
 
   @override
   String get detailTargetHandInterossei => 'Межкостные мышцы кисти';
@@ -10886,8 +10632,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetHandLumbricals => 'Червеобразные мышцы кисти';
 
   @override
-  String get detailTargetAdductorPollicis =>
-      'Мышца, приводящая большой палец кисти';
+  String get detailTargetAdductorPollicis => 'Мышца, приводящая большой палец кисти';
 
   @override
   String get detailTargetRectusAbdominis => 'Прямая мышца живота';
@@ -10908,16 +10653,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetErectorSpinae => 'Мышца, выпрямляющая позвоночник';
 
   @override
-  String get detailTargetIliocostalis =>
-      'Подвздошно-рёберная мышца (тракт мышцы, выпрямляющей позвоночник)';
+  String get detailTargetIliocostalis => 'Подвздошно-рёберная мышца (тракт мышцы, выпрямляющей позвоночник)';
 
   @override
-  String get detailTargetLongissimus =>
-      'Длиннейшая мышца (тракт мышцы, выпрямляющей позвоночник)';
+  String get detailTargetLongissimus => 'Длиннейшая мышца (тракт мышцы, выпрямляющей позвоночник)';
 
   @override
-  String get detailTargetSpinalis =>
-      'Остистая мышца (тракт мышцы, выпрямляющей позвоночник)';
+  String get detailTargetSpinalis => 'Остистая мышца (тракт мышцы, выпрямляющей позвоночник)';
 
   @override
   String get detailTargetLumbarMultifidus => 'Многораздельная мышца поясницы';
@@ -10944,24 +10686,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetVastusMedialis => 'Медиальная широкая мышца бедра';
 
   @override
-  String get detailTargetVastusIntermedius =>
-      'Промежуточная широкая мышца бедра';
+  String get detailTargetVastusIntermedius => 'Промежуточная широкая мышца бедра';
 
   @override
-  String get detailTargetHipExtendingHamstrings =>
-      'Мышцы задней поверхности бедра (разгибатели бедра)';
+  String get detailTargetHipExtendingHamstrings => 'Мышцы задней поверхности бедра (разгибатели бедра)';
 
   @override
-  String get detailTargetKneeFlexingHamstrings =>
-      'Мышцы задней поверхности бедра (сгибатели голени)';
+  String get detailTargetKneeFlexingHamstrings => 'Мышцы задней поверхности бедра (сгибатели голени)';
 
   @override
-  String get detailTargetBicepsFemorisLong =>
-      'Двуглавая мышца бедра (длинная головка)';
+  String get detailTargetBicepsFemorisLong => 'Двуглавая мышца бедра (длинная головка)';
 
   @override
-  String get detailTargetBicepsFemorisShort =>
-      'Двуглавая мышца бедра (короткая головка)';
+  String get detailTargetBicepsFemorisShort => 'Двуглавая мышца бедра (короткая головка)';
 
   @override
   String get detailTargetSemitendinosus => 'Полусухожильная мышца';
@@ -10985,12 +10722,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetTricepsSurae => 'Трёхглавая мышца голени';
 
   @override
-  String get detailTargetGastrocnemiusMedial =>
-      'Икроножная мышца (медиальная головка)';
+  String get detailTargetGastrocnemiusMedial => 'Икроножная мышца (медиальная головка)';
 
   @override
-  String get detailTargetGastrocnemiusLateral =>
-      'Икроножная мышца (латеральная головка)';
+  String get detailTargetGastrocnemiusLateral => 'Икроножная мышца (латеральная головка)';
 
   @override
   String get detailTargetSoleus => 'Камбаловидная мышца';
@@ -11057,8 +10792,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailNoSets => 'Нет подходящих рабочих подходов за этот период';
 
   @override
-  String get detailNoAssigned =>
-      'Измени теги упражнений, чтобы классифицировать эти подходы.';
+  String get detailNoAssigned => 'Измени теги упражнений, чтобы классифицировать эти подходы.';
 
   @override
   String get detailShowZero => 'Показать цели без отмеченных подходов';
@@ -11076,8 +10810,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetNeckLateralFlexors => 'Боковые сгибатели шеи';
 
   @override
-  String get detailTargetSternocleidomastoid =>
-      'Грудино-ключично-сосцевидная мышца';
+  String get detailTargetSternocleidomastoid => 'Грудино-ключично-сосцевидная мышца';
 
   @override
   String get detailTargetScaleneAnterior => 'Передняя лестничная мышца';
@@ -11116,8 +10849,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetAdductorMagnus => 'Большая приводящая мышца';
 
   @override
-  String get detailTargetAdductorMagnusAdductor =>
-      'Большая приводящая мышца (приводящая часть)';
+  String get detailTargetAdductorMagnusAdductor => 'Большая приводящая мышца (приводящая часть)';
 
   @override
   String get detailTargetAdductorMagnusIschiocondylar =>
@@ -11151,8 +10883,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetSartorius => 'Портняжная мышца';
 
   @override
-  String get detailTargetTensorFasciaeLatae =>
-      'Напрягатель широкой фасции бедра';
+  String get detailTargetTensorFasciaeLatae => 'Напрягатель широкой фасции бедра';
 
   @override
   String get detailTargetDeepHipRotators => 'Глубокие ротаторы бедра';
@@ -11197,55 +10928,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetFibularisTertius => 'Третья малоберцовая мышца';
 
   @override
-  String get detailTargetExtrinsicToeFlexors =>
-      'Внешние сгибатели пальцев стопы';
+  String get detailTargetExtrinsicToeFlexors => 'Внешние сгибатели пальцев стопы';
 
   @override
-  String get detailTargetExtrinsicToeExtensors =>
-      'Внешние разгибатели пальцев стопы';
+  String get detailTargetExtrinsicToeExtensors => 'Внешние разгибатели пальцев стопы';
 
   @override
-  String get detailTargetFlexorHallucisLongus =>
-      'Длинный сгибатель большого пальца стопы';
+  String get detailTargetFlexorHallucisLongus => 'Длинный сгибатель большого пальца стопы';
 
   @override
-  String get detailTargetFlexorDigitorumLongus =>
-      'Длинный сгибатель пальцев стопы';
+  String get detailTargetFlexorDigitorumLongus => 'Длинный сгибатель пальцев стопы';
 
   @override
-  String get detailTargetExtensorHallucisLongus =>
-      'Длинный разгибатель большого пальца стопы';
+  String get detailTargetExtensorHallucisLongus => 'Длинный разгибатель большого пальца стопы';
 
   @override
-  String get detailTargetExtensorDigitorumLongus =>
-      'Длинный разгибатель пальцев стопы';
+  String get detailTargetExtensorDigitorumLongus => 'Длинный разгибатель пальцев стопы';
 
   @override
   String get detailTargetIntrinsicFootMuscles => 'Собственные мышцы стопы';
 
   @override
-  String get detailTargetAbductorHallucis =>
-      'Мышца, отводящая большой палец стопы';
+  String get detailTargetAbductorHallucis => 'Мышца, отводящая большой палец стопы';
 
   @override
-  String get detailTargetFlexorHallucisBrevis =>
-      'Короткий сгибатель большого пальца стопы';
+  String get detailTargetFlexorHallucisBrevis => 'Короткий сгибатель большого пальца стопы';
 
   @override
-  String get detailTargetAdductorHallucis =>
-      'Мышца, приводящая большой палец стопы';
+  String get detailTargetAdductorHallucis => 'Мышца, приводящая большой палец стопы';
 
   @override
-  String get detailTargetAbductorDigitiMinimiFoot =>
-      'Мышца, отводящая мизинец стопы';
+  String get detailTargetAbductorDigitiMinimiFoot => 'Мышца, отводящая мизинец стопы';
 
   @override
-  String get detailTargetFlexorDigitiMinimiBrevisFoot =>
-      'Короткий сгибатель мизинца стопы';
+  String get detailTargetFlexorDigitiMinimiBrevisFoot => 'Короткий сгибатель мизинца стопы';
 
   @override
-  String get detailTargetFlexorDigitorumBrevis =>
-      'Короткий сгибатель пальцев стопы';
+  String get detailTargetFlexorDigitorumBrevis => 'Короткий сгибатель пальцев стопы';
 
   @override
   String get detailTargetQuadratusPlantae => 'Квадратная мышца подошвы';
@@ -11257,16 +10976,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTargetPlantarInterossei => 'Подошвенные межкостные мышцы';
 
   @override
-  String get detailTargetDorsalFootInterossei =>
-      'Тыльные межкостные мышцы стопы';
+  String get detailTargetDorsalFootInterossei => 'Тыльные межкостные мышцы стопы';
 
   @override
-  String get detailTargetExtensorDigitorumBrevis =>
-      'Короткий разгибатель пальцев стопы';
+  String get detailTargetExtensorDigitorumBrevis => 'Короткий разгибатель пальцев стопы';
 
   @override
-  String get detailTargetExtensorHallucisBrevis =>
-      'Короткий разгибатель большого пальца стопы';
+  String get detailTargetExtensorHallucisBrevis => 'Короткий разгибатель большого пальца стопы';
 
   @override
   String get detailRegionNeck => 'Шея';
@@ -11332,12 +11048,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get periodTracking => 'Отслеживание менструального цикла';
 
   @override
-  String get periodTrackingHint =>
-      'Запись цикла необязательна; без включения функция не будет мешать.';
+  String get periodTrackingHint => 'Запись цикла необязательна; без включения функция не будет мешать.';
 
   @override
-  String get periodSlowDownHint =>
-      'Если нужно, выберите более лёгкую тренировку.';
+  String get periodSettingsOpenCalendar => 'Open period calendar';
+
+  @override
+  String get periodSlowDownHint => 'Если нужно, выберите более лёгкую тренировку.';
 
   @override
   String get periodLogTitle => 'Записи о менструациях';
@@ -11366,8 +11083,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get periodShowPeriodForecast => 'Показывать ожидаемую менструацию';
 
   @override
-  String get periodShowFertilityForecast =>
-      'Показывать предполагаемое фертильное окно';
+  String get periodShowFertilityForecast => 'Показывать предполагаемое фертильное окно';
 
   @override
   String get periodForecastNeedsHistory =>
@@ -11425,16 +11141,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get periodSelectedDay => 'Выбранный день';
 
   @override
-  String get periodEndOnSelectedDay =>
-      'Отметить окончание менструации в этот день';
+  String get periodEndOnSelectedDay => 'Отметить окончание менструации в этот день';
 
   @override
-  String get periodStartOnSelectedDay =>
-      'Отметить начало менструации в этот день';
+  String get periodStartOnSelectedDay => 'Отметить начало менструации в этот день';
 
   @override
-  String get periodAlreadyRecorded =>
-      'Этот день уже входит в записанный период менструации.';
+  String get periodAlreadyRecorded => 'Этот день уже входит в записанный период менструации.';
 
   @override
   String get periodDailyDetailsTitle => 'Ежедневные сведения';
@@ -11959,20 +11672,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthLinkReadPeriods => 'Читать данные о менструации';
 
   @override
-  String get healthLinkReadPeriodsHint =>
-      'Импортировать менструации из других приложений здоровья.';
+  String get healthLinkReadPeriodsHint => 'Импортировать менструации из других приложений здоровья.';
 
   @override
-  String get healthLinkWritePeriods =>
-      'Передавать данные о менструации в Health Connect';
+  String get healthLinkWritePeriods => 'Передавать данные о менструации в Health Connect';
 
   @override
-  String get healthLinkWritePeriodsHint =>
-      'Отправлять записи Jesselicious о менструации в Health Connect.';
+  String get healthLinkWritePeriodsHint => 'Отправлять записи Jesselicious о менструации в Health Connect.';
 
   @override
-  String get periodHealthPermissionDenied =>
-      'Разрешение Health Connect не предоставлено.';
+  String get periodHealthPermissionDenied => 'Разрешение Health Connect не предоставлено.';
+
+  @override
+  String get periodHealthReadOnly =>
+      'Import dates only. GymMane will not write period data to Health Connect.';
+
+  @override
+  String get periodRecentEntries => 'Recent periods';
+
+  @override
+  String get periodNoEntries => 'No period dates logged yet.';
+
+  @override
+  String get periodEntryOngoing => 'No end date recorded';
+
+  @override
+  String periodEntryRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get periodDeleteEntryBody => 'Remove this period date range? You can add it again later.';
 
   @override
   String get healthPeriodSources => 'Записи Jesselicious · Health Connect';
@@ -11993,8 +11723,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get periodAddEntry => 'Добавить запись';
 
   @override
-  String get periodAlreadyStarted =>
-      'Начало менструации в этот день уже записано.';
+  String get periodAlreadyStarted => 'Начало менструации в этот день уже записано.';
 
   @override
   String get healthPickHintIos =>
@@ -12123,8 +11852,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get placeFixSheet => 'Not possible here';
 
   @override
-  String get placeFixHint =>
-      'Swap only the ones you want. Nothing changes on its own.';
+  String get placeFixHint => 'Swap only the ones you want. Nothing changes on its own.';
 
   @override
   String placeFixNeeds(String gear) {
@@ -12157,12 +11885,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planMuscles => 'Muscles in your week';
 
   @override
-  String get planMusclesHint =>
-      'What you train if you do your whole weekly plan';
+  String get planMusclesHint => 'What you train if you do your whole weekly plan';
 
   @override
-  String get planMusclesHintRotation =>
-      'What you train in a normal week of your rotation';
+  String get planMusclesHintRotation => 'What you train in a normal week of your rotation';
 
   @override
   String planMusclesMissing(String names) {
@@ -12236,15 +11962,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get watchUnnamedRow => 'Unnamed workouts are jump rope';
 
   @override
-  String get watchUnnamedRowHint =>
-      'When your watch only says \"other workout\"';
+  String get watchUnnamedRowHint => 'When your watch only says \"other workout\"';
 
   @override
   String get addStepsWidget => 'Add steps widget';
 
   @override
-  String get widgetHintSteps =>
-      'Footprints that light up as you walk. Make it bigger to see your week';
+  String get widgetHintSteps => 'Footprints that light up as you walk. Make it bigger to see your week';
 
   @override
   String get stepsWidgetOff => 'Tap to turn on';
@@ -12281,8 +12005,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pinByHand => 'Add it by hand';
 
   @override
-  String get pinIos =>
-      'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets';
+  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets';
 
   @override
   String get notifSoundTones => 'Tones';
@@ -12302,15 +12025,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nfcIosStep2 => 'Let it run by itself';
 
   @override
-  String get nfcIosStep2Body =>
-      'Choose “Run Immediately” so it does not ask every time.';
+  String get nfcIosStep2Body => 'Choose “Run Immediately” so it does not ask every time.';
 
   @override
   String get nfcIosStep3 => 'Add the GymMane action';
 
   @override
-  String get nfcIosStep3Body =>
-      'Look for GymMane and choose “Today\'s workout” or “Gym pass”.';
+  String get nfcIosStep3Body => 'Look for GymMane and choose “Today\'s workout” or “Gym pass”.';
 
   @override
   String get nfcIosOpen => 'Open Shortcuts';
