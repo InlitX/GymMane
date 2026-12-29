@@ -10647,4 +10647,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetHintTodayMini => 'Only the tick, in a single square.';
+
+  @override
+  String get warmupRest => 'Warm-up rest';
+
+  @override
+  String get warmupRestHint => 'After each warm-up set';
 }

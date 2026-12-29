@@ -142,6 +142,7 @@ class FitState extends FitCore
       restSeconds = (data['rest'] as num?)?.toInt() ?? 90;
       miniRestSeconds = (data['miniRest'] as num?)?.toInt() ?? 20;
       changeRestSeconds = (data['changeRest'] as num?)?.toInt() ?? 0;
+      warmupRestSeconds = (data['warmupRest'] as num?)?.toInt() ?? 0;
       sideRestSeconds = (data['sideRest'] as num?)?.toInt() ?? 0;
       alarmSound = data['alarmSound'] as String?;
       alarmSoundName = data['alarmSoundName'] as String?;
@@ -639,6 +640,7 @@ class FitState extends FitCore
         'rest': restSeconds,
         'miniRest': miniRestSeconds,
         'changeRest': changeRestSeconds,
+        'warmupRest': warmupRestSeconds,
         'sideRest': sideRestSeconds,
         'alarmSound': alarmSound,
         'alarmSoundName': alarmSoundName,
@@ -1069,6 +1071,7 @@ class FitState extends FitCore
     restSeconds = (map['rest'] as num?)?.toInt() ?? restSeconds;
     miniRestSeconds = (map['miniRest'] as num?)?.toInt() ?? miniRestSeconds;
     changeRestSeconds = (map['changeRest'] as num?)?.toInt() ?? changeRestSeconds;
+    warmupRestSeconds = (map['warmupRest'] as num?)?.toInt() ?? warmupRestSeconds;
     sideRestSeconds = (map['sideRest'] as num?)?.toInt() ?? sideRestSeconds;
     bgPattern = map['bg'] as String? ?? bgPattern;
     heatTone = map['heatTone'] as String? ?? heatTone;

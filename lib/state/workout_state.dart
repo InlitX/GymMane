@@ -1131,10 +1131,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final mini = setIdx + 1 < sets.length && const [SetKind.restPause, SetKind.cluster].contains(sets[setIdx + 1].kind);
     final chain = chainAt(exIdx);
     if (chain.length > 1) {
-      _advanceChain(chain, exIdx, mini: mini, rest: st.rest);
+      _advanceChain(chain, exIdx, mini: mini, rest: st.rest, warmup: _warmupRestAfter(exIdx, setIdx));
       return;
     }
-    startRest(mini: mini, seconds: st.rest ?? (mini ? null : _changeRestAfter(exIdx)));
+    startRest(mini: mini, seconds: st.rest ?? (mini ? null : _changeRestAfter(exIdx) ?? _warmupRestAfter(exIdx, setIdx)));
     if (autoAdvance || sessionLocked) _advanceWhenDone(exIdx);
   }
 
@@ -1319,12 +1319,12 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return ex.linkedNext && ex.jumpNext;
   }
 
-  void _advanceChain(List<int> chain, int exIdx, {bool mini = false, int? rest}) {
+  void _advanceChain(List<int> chain, int exIdx, {bool mini = false, int? rest, int? warmup}) {
     final s = session!;
     final after = chain.where((i) => i > exIdx && s.exercises[i].hasUndone).toList();
     if (after.isNotEmpty) {
       final rests = s.exercises[exIdx].jumpNext;
-      if (rests) startRest(mini: mini, seconds: rest, upNext: after.first);
+      if (rests) startRest(mini: mini, seconds: rest ?? (mini ? null : warmup), upNext: after.first);
       s.currentIndex = after.first;
       if (!rests) _sayNext();
       _persist();
@@ -1334,7 +1334,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final left = chain.where((i) => s.exercises[i].hasUndone).toList();
     final next = pendingAfter(chain.last);
     startRest(
-      seconds: left.isEmpty && next != null && changeRestSeconds > 0 ? changeRestSeconds : null,
+      seconds: left.isEmpty && next != null && changeRestSeconds > 0 ? changeRestSeconds : warmup,
       upNext: left.firstOrNull,
     );
     if (left.isNotEmpty) {
@@ -1447,6 +1447,15 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return changeRestSeconds;
   }
 
+  int? _warmupRestAfter(int exIdx, int setIdx) {
+    final s = session;
+    if (s == null || warmupRestSeconds <= 0 || exIdx < 0 || exIdx >= s.exercises.length) return null;
+    final ex = s.exercises[exIdx];
+    if (setIdx < 0 || setIdx >= ex.sets.length || ex.sets[setIdx].kind != SetKind.warmup) return null;
+    final own = routineRest(s.routineId, ex.routineSlot) ?? exerciseRest[ex.id];
+    return own == 0 || modeOf(ex.id) == 'cardio' ? null : warmupRestSeconds;
+  }
+
   int normalRestAfter(int exIdx, int setIdx) {
     final s = session;
     if (s == null || exIdx < 0 || exIdx >= s.exercises.length) return restSeconds;
@@ -1456,6 +1465,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (mini && miniRestSeconds > 0) return miniRestSeconds;
     final change = _changeRestAfter(exIdx, closing: setIdx);
     if (change != null) return change;
+    final warmup = _warmupRestAfter(exIdx, setIdx);
+    if (warmup != null) return warmup;
     return routineRest(s.routineId, ex.routineSlot) ?? restFor(ex.id);
   }
 

@@ -27,6 +27,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   int restSeconds = 90;
   int miniRestSeconds = 20;
   int changeRestSeconds = 0;
+  int warmupRestSeconds = 0;
   int sideRestSeconds = 0;
   String? alarmSound;
   String? alarmSoundName;
@@ -403,6 +404,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   void setMiniRest(int v) {
     miniRestSeconds = v <= 0 ? 0 : v.clamp(5, 180);
+    _persist();
+    notifyListeners();
+  }
+
+  void setWarmupRest(int v) {
+    warmupRestSeconds = v <= 0 ? 0 : v.clamp(5, 300);
     _persist();
     notifyListeners();
   }

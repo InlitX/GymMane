@@ -18883,6 +18883,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the tick, in a single square.'**
   String get widgetHintTodayMini;
+
+  /// No description provided for @warmupRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up rest'**
+  String get warmupRest;
+
+  /// No description provided for @warmupRestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After each warm-up set'**
+  String get warmupRestHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

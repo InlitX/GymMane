@@ -361,6 +361,33 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   _prefRow(
                     gc,
+                    PhosphorIconsRegular.fire,
+                    t.warmupRest,
+                    StepperControl(
+                      value: fit.warmupRestSeconds == 0 ? t.restOff : clockLabel(fit.warmupRestSeconds),
+                      minWidth: 48,
+                      btnSize: 28,
+                      gap: 10,
+                      fontSize: 14,
+                      onDec: () => fit.setWarmupRest(fit.warmupRestSeconds - 5),
+                      onInc: () => fit.setWarmupRest(fit.warmupRestSeconds == 0 ? 45 : fit.warmupRestSeconds + 5),
+                      onEdit: () async {
+                        final v = await askRuler(context,
+                            title: t.warmupRest,
+                            value: fit.warmupRestSeconds.toDouble(),
+                            min: 0,
+                            max: 300,
+                            step: 5,
+                            majorEvery: 6,
+                            format: (v) => clockLabel(v.round()),
+                            tickLabel: (v) => clockLabel(v.round()));
+                        if (v != null) fit.setWarmupRest(v.round());
+                      },
+                    ),
+                    hint: t.warmupRestHint,
+                  ),
+                  _prefRow(
+                    gc,
                     PhosphorIconsRegular.timer,
                     t.miniRest,
                     StepperControl(
@@ -1114,6 +1141,7 @@ class SettingsScreen extends StatelessWidget {
       ]),
       _Category('training', PhosphorIconsRegular.barbell, _sectionTitle('training'), [
         (t.restTimer, PhosphorIconsRegular.timer),
+        (t.warmupRest, PhosphorIconsRegular.fire),
         (t.miniRest, PhosphorIconsRegular.timer),
         (t.changeRest, PhosphorIconsRegular.timer),
         (t.sideRest, PhosphorIconsRegular.arrowsLeftRight),

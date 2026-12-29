@@ -263,4 +263,57 @@ void main() {
       expect(fit.restTotal, 120);
     });
   });
+
+  group('descanso tras el calentamiento #690', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.onboarded = true;
+      final bench = fit.matchExerciseByName('Bench Press')!.id;
+      final id = fit.createRoutine('Core');
+      fit.toggleRoutineExercise(id, bench);
+      fit.startRoutine(fit.routines.firstWhere((r) => r.id == id));
+      fit.endCountdown();
+      fit.setSetKind(0, 0, SetKind.warmup);
+    });
+
+    tearDown(() {
+      fit.setWarmupRest(0);
+      fit.saveAndExit();
+    });
+
+    test('apagado descansa lo de siempre', () {
+      final normal = fit.normalRestAfter(0, 1);
+      fit.toggleSet(0, 0);
+      expect(fit.restTotal, normal);
+    });
+
+    test('puesto, solo cambia tras calentar', () {
+      fit.setWarmupRest(45);
+      final normal = fit.normalRestAfter(0, 1);
+      expect(normal, isNot(45));
+      fit.toggleSet(0, 0);
+      expect(fit.restTotal, 45);
+      fit.skipRest();
+      fit.toggleSet(0, 1);
+      expect(fit.restTotal, normal);
+    });
+
+    test('el descanso propio de la serie manda', () {
+      fit.setWarmupRest(45);
+      fit.setSetRest(0, 0, 100);
+      fit.toggleSet(0, 0);
+      expect(fit.restTotal, 100);
+    });
+
+    test('se guarda', () async {
+      fit.setWarmupRest(45);
+      fit.persistNow();
+      await pumpEventQueue();
+      fit.warmupRestSeconds = 0;
+      fit.loadFromStore();
+      expect(fit.warmupRestSeconds, 45);
+    });
+  });
 }

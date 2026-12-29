@@ -10694,4 +10694,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get widgetHintTodayMini => 'Solo la marca, en un único hueco.';
+
+  @override
+  String get warmupRest => 'Descanso de calentamiento';
+
+  @override
+  String get warmupRestHint => 'Después de cada serie de calentamiento';
 }

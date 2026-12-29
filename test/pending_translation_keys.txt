@@ -471,3 +471,5 @@ ingredientSaveHint
 ingredientEdit
 addTodayMiniWidget
 widgetHintTodayMini
+warmupRest
+warmupRestHint
