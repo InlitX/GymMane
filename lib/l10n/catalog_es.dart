@@ -481,6 +481,7 @@ const Map<String, String> kExerciseNameEs = {
   'kettlebell-one-arm-military-press': 'Press militar a una mano con kettlebell hacia el lado',
   'kettlebell-seated-military-press': 'Press militar sentado con dos kettlebells',
   'kettlebell-two-arm-military-press': 'Press militar con dos kettlebells',
+  'kettlebell-woodchopper': 'Leñador con kettlebell',
   'dumbbell-around-pullover': 'Pullover en círculo con mancuernas',
   'stork-stance-curl': 'Curl de bíceps a una pierna',
   'planche-lean': 'Inclinación de planche',
@@ -3838,6 +3839,13 @@ const Map<String, List<String>> kExerciseStepsEs = {
     'Empuja las dos hacia arriba hasta estirar los brazos.',
     'Para un momento arriba.',
     'Bájalas despacio hasta los hombros.',
+  ],
+  'kettlebell-woodchopper': [
+    'De pie, con los pies más abiertos que los hombros, sujeta una kettlebell con las dos manos junto a una cadera.',
+    'Aprieta el abdomen y mantén los brazos largos, con los codos un poco doblados.',
+    'Sube la kettlebell cruzando el cuerpo hasta por encima del hombro contrario, girando la cadera y el tronco.',
+    'Deja que el pie de atrás gire para no torcer la rodilla ni la zona lumbar.',
+    'Bájala por el mismo camino con control y cambia de lado al acabar la serie.',
   ],
   'dumbbell-around-pullover': [
     'Túmbate en un banco plano con una mancuerna en cada mano, estiradas sobre el pecho.',

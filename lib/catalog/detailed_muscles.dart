@@ -993,6 +993,7 @@ const kDetailedDefaults = <String, List<DetailedTarget>>{
     DetailedTarget.gluteusMaximus,
   ],
   'kettlebell-snatch': [DetailedTarget.gluteusMaximus],
+  'kettlebell-woodchopper': [DetailedTarget.abdominalObliques],
   'kettlebell-arnold-press': [
     DetailedTarget.deltoidAnterior,
     DetailedTarget.deltoidLateral,
