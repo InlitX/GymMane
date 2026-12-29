@@ -515,3 +515,5 @@ watchUnnamedSkip
 watchUnnamedHint
 watchUnnamedRow
 watchUnnamedRowHint
+nutritionCalendarTitle
+nutritionCalendarHint

@@ -39,6 +39,7 @@ import '../services/community_apps.dart';
 import 'plan_import_sheet.dart' show pickTextFile;
 import 'progress_screen.dart' show showBodyweightSheet;
 
+part 'nutrition/calendar.dart';
 part 'nutrition/cards.dart';
 part 'nutrition/prep.dart';
 part 'nutrition/settings.dart';
@@ -206,6 +207,8 @@ class _NutritionScreenState extends State<NutritionScreen> {
     final header = ScreenHeader(
       title: t.nutrition,
       subtitle: _dayLabel,
+      onSubtitle: () => showNutritionCalendar(context),
+      subtitleHint: t.nutritionCalendarTitle,
       onBack: fit.backFromNutrition,
       actions: [
         RoundAction(
@@ -517,7 +520,9 @@ class _WeekRow extends StatelessWidget {
           Expanded(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: d.isAfter(last) ? null : () => fit.setNutritionDay(d),
+              onTap: d.isAfter(last)
+                  ? null
+                  : () => d == fit.nutritionDay ? showNutritionCalendar(context) : fit.setNutritionDay(d),
               child: Column(children: [
                 SizedBox(
                   height: 17,
@@ -539,6 +544,12 @@ class _WeekRow extends StatelessWidget {
   }
 }
 
+Color _ringTone(GymColors gc, double pct) => pct > 1.1
+    ? gc.danger
+    : pct >= 0.9
+        ? gc.sage
+        : gc.accent;
+
 class _DayDot extends StatelessWidget {
   const _DayDot({required this.day, required this.selected, required this.future});
 
@@ -551,11 +562,7 @@ class _DayDot extends StatelessWidget {
     final gc = context.gc;
     const size = 38.0;
     final pct = fit.kcalPctOn(day);
-    final ringColor = pct > 1.1
-        ? gc.danger
-        : pct >= 0.9
-            ? gc.sage
-            : gc.accent;
+    final ringColor = _ringTone(gc, pct);
     final label = Text('${day.day}',
         style: AppTheme.f(13,
             weight: FontWeight.w800, color: selected ? gc.onEmber : (future ? gc.textTertiary : gc.text)));

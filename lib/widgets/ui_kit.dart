@@ -804,6 +804,8 @@ class ScreenHeader extends StatelessWidget {
     required this.title,
     required this.onBack,
     this.subtitle,
+    this.onSubtitle,
+    this.subtitleHint,
     this.titleSize = 22,
     this.titleSpacing = 2,
     this.actions = const [],
@@ -814,6 +816,8 @@ class ScreenHeader extends StatelessWidget {
   final VoidCallback onBack;
   final Widget? badge;
   final String? subtitle;
+  final VoidCallback? onSubtitle;
+  final String? subtitleHint;
   final double titleSize;
   final double titleSpacing;
   final List<Widget> actions;
@@ -839,15 +843,31 @@ class ScreenHeader extends StatelessWidget {
                 ]),
               if (subtitle != null) ...[
                 const SizedBox(height: 2),
-                Text(subtitle!,
-                    style: AppTheme.f(12.5,
-                        weight: FontWeight.w500, color: gc.textSecondary)),
+                _subtitle(gc),
               ],
             ],
           ),
         ),
         ...actions,
       ],
+    );
+  }
+
+  Widget _subtitle(GymColors gc) {
+    final text = Text(subtitle!, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary));
+    if (onSubtitle == null) return text;
+    return Semantics(
+      button: true,
+      hint: subtitleHint,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onSubtitle,
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Flexible(child: text),
+          const SizedBox(width: 4),
+          Icon(PhosphorIconsBold.caretDown, size: 10, color: gc.textSecondary),
+        ]),
+      ),
     );
   }
 }

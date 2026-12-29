@@ -3371,6 +3371,8 @@
   "watchUnnamedSkip": "Otra cosa, no lo metas",
   "watchUnnamedHint": "Lo recordaré para la próxima",
   "watchUnnamedRow": "Los entrenos sin nombre son comba",
-  "watchUnnamedRowHint": "Cuando tu reloj solo dice «otro entreno»"
+  "watchUnnamedRowHint": "Cuando tu reloj solo dice «otro entreno»",
 
+  "nutritionCalendarTitle": "Tu calendario",
+  "nutritionCalendarHint": "Toca un día para ver lo que comiste."
 }

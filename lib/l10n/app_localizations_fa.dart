@@ -10752,4 +10752,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get watchUnnamedRowHint => 'When your watch only says \"other workout\"';
+
+  @override
+  String get nutritionCalendarTitle => 'Your calendar';
+
+  @override
+  String get nutritionCalendarHint => 'Tap a day to see what you ate.';
 }

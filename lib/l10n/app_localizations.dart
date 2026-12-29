@@ -19147,6 +19147,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When your watch only says \"other workout\"'**
   String get watchUnnamedRowHint;
+
+  /// No description provided for @nutritionCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendar'**
+  String get nutritionCalendarTitle;
+
+  /// No description provided for @nutritionCalendarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to see what you ate.'**
+  String get nutritionCalendarHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

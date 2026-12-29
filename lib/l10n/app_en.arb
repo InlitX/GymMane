@@ -3795,6 +3795,8 @@
   "watchUnnamedSkip": "Something else, leave it out",
   "watchUnnamedHint": "I will remember it for next time",
   "watchUnnamedRow": "Unnamed workouts are jump rope",
-  "watchUnnamedRowHint": "When your watch only says \"other workout\""
+  "watchUnnamedRowHint": "When your watch only says \"other workout\"",
 
+  "nutritionCalendarTitle": "Your calendar",
+  "nutritionCalendarHint": "Tap a day to see what you ate."
 }
