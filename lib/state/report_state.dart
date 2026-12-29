@@ -63,7 +63,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
       sets += s.setCount;
       volume += s.volume;
       seconds += s.durationSec;
-      days.add(_dayKey(s.day));
+      days.add(s.dayKey);
       for (final e in s.exercises) {
         if (e.workingSets.isEmpty) continue;
         (perLift[e.id] ??= []).add((s.date, e));

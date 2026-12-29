@@ -271,7 +271,7 @@ abstract class FitCore extends ChangeNotifier {
   Map<DateTime, List<LoggedSession>> get _sessionDays => _remember('sessionDays', () {
         final out = <DateTime, List<LoggedSession>>{};
         for (final s in sessions) {
-          (out[_dayKey(s.day)] ??= []).add(s);
+          (out[s.dayKey] ??= []).add(s);
         }
         return out;
       });

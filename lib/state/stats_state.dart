@@ -1227,7 +1227,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsSta
   Map<String, double> _muscleSetsFrom(DateTime start) {
     final out = <String, double>{};
     for (final s in sessions) {
-      if (_dayKey(s.day).isBefore(start)) continue;
+      if (s.dayKey.isBefore(start)) continue;
       for (final e in s.exercises) {
         final n = e.workingSets.length.toDouble();
         if (n <= 0 || !countsForMuscles(e.id)) continue;
@@ -1258,7 +1258,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsSta
       var count = 0;
       var volume = 0.0;
       for (final s in sessions) {
-        final d = _dayKey(s.day);
+        final d = s.dayKey;
         if (d.isBefore(from) || d.isAfter(to)) continue;
         count++;
         volume += s.volume;
@@ -1285,7 +1285,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsSta
   Map<String, double> _muscleSetsBetween(DateTime a, DateTime b) {
     final out = <String, double>{};
     for (final s in sessions) {
-      final d = _dayKey(s.day);
+      final d = s.dayKey;
       if (d.isBefore(a) || d.isAfter(b)) continue;
       for (final e in s.exercises) {
         final n = e.workingSets.length.toDouble();
@@ -1460,7 +1460,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsSta
   Map<String, int?> _daysSinceTrained(DateTime today) {
     final last = <String, DateTime>{};
     for (final s in sessions) {
-      final day = _dayKey(s.day);
+      final day = s.dayKey;
       for (final e in s.exercises) {
         if (e.workingSets.isEmpty) continue;
         final seen = last[e.primary];
@@ -1757,7 +1757,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsSta
     final recent = <String>{};
     var push = 0, pull = 0;
     for (final s in sessions) {
-      final day = _dayKey(s.day);
+      final day = s.dayKey;
       final age = daysBetween(day, today);
       if (age < 0 || age > 56) continue;
       final seen = <String>{};
@@ -1782,7 +1782,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsSta
     final start = _weekStart;
     final weeks = List<int>.filled(5, 0);
     for (final s in sessions) {
-      final day = _dayKey(s.day);
+      final day = s.dayKey;
       if (day.isAfter(today)) continue;
       final back = daysBetween(day, start);
       final i = back <= 0 ? 0 : 1 + (back - 1) ~/ 7;

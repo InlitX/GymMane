@@ -226,7 +226,7 @@ mixin NotesState on FitCore, LibraryState {
     final mine = notesFor(exerciseId);
     DateTime? lastDone;
     for (final s in sessions) {
-      final day = _dayKey(s.day);
+      final day = s.dayKey;
       if (!day.isBefore(today) || !s.exercises.any((e) => e.id == exerciseId)) continue;
       if (lastDone == null || day.isAfter(lastDone)) lastDone = day;
     }
