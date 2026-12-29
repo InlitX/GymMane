@@ -60,20 +60,31 @@ class ExerciseMedia extends StatelessWidget {
         Positioned(right: 6, bottom: 6, child: _PlayBadge(height: height)),
       ]);
     }
+    final picture = FileThumb(
+      path,
+      key: ValueKey(media),
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) => _fallbackIcon(context, height),
+    );
     return _MediaFrame(
       height: height,
       radius: radius,
       bordered: bordered,
-      child: Center(
-        child: FileThumb(
-          path,
-          key: ValueKey(media),
-          fit: BoxFit.contain,
-          errorBuilder: (_, _, _) => _fallbackIcon(context, height),
-        ),
-      ),
+      child: Center(child: live ? DemoMotion(child: picture) : picture),
     );
   }
+}
+
+class DemoMotion extends StatelessWidget {
+  const DemoMotion({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: false),
+        child: child,
+      );
 }
 
 Widget _fallbackIcon(BuildContext context, double height) => Center(

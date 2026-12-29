@@ -1,3 +1,4 @@
+import 'package:gymmane/widgets/exercise_media.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
@@ -120,5 +121,17 @@ void main() {
     await tester.enterText(find.widgetWithText(TextField, t.exerciseName), 'Calf lifts');
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text(t.exerciseNameMissing), findsNothing);
+  });
+
+  testWidgets('reducir animaciones no congela el GIF del ejercicio #663', (tester) async {
+    late bool still;
+    await tester.pumpWidget(MediaQuery(
+      data: const MediaQueryData(disableAnimations: true),
+      child: DemoMotion(child: Builder(builder: (context) {
+        still = MediaQuery.disableAnimationsOf(context);
+        return const SizedBox();
+      })),
+    ));
+    expect(still, isFalse);
   });
 }

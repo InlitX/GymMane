@@ -1077,7 +1077,7 @@ void showCreateExerciseSheet(BuildContext context,
                                                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
                                               ]),
                                             )
-                                          : Center(child: Image(image: localImage(mediaPath!), fit: BoxFit.contain, alignment: Alignment.center)),
+                                          : Center(child: DemoMotion(child: Image(image: localImage(mediaPath!), fit: BoxFit.contain, alignment: Alignment.center))),
                                     ),
                                     Positioned(
                                       top: 8,
