@@ -590,6 +590,8 @@ class SnowLayerState extends State<SnowLayer> with SingleTickerProviderStateMixi
   }
 
   void _onTick(Duration now) {
+    final passed = now - _last;
+    if (_last > Duration.zero && passed > Duration.zero && passed < const Duration(milliseconds: 14)) return;
     var dt = _last == Duration.zero ? 0.016 : (now - _last).inMicroseconds / 1e6;
     if (dt <= 0 || dt > 0.25) dt = 0.016;
     _last = now;
