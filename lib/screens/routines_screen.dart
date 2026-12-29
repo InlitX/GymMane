@@ -15,6 +15,7 @@ import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/plan_muscles.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/ui_kit.dart';
@@ -130,6 +131,7 @@ class RoutinesScreen extends StatelessWidget {
         ),
       ),
     ];
+    if (fit.planMuscles.isNotEmpty) plan.addAll(const [SizedBox(height: 12), PlanMusclesCard()]);
     final mine = <Widget>[
       Padding(
         padding: const EdgeInsetsDirectional.only(start: 4),

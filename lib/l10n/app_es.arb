@@ -3348,6 +3348,18 @@
   "placeFixNone": "No hay nada parecido con este material",
   "placeFixDone": "Cambiado en {routine}",
   "placeFixClear": "Listo: aquí puedes hacer todas tus rutinas",
-  "placeFixInstead": "En lugar de {name}"
+  "placeFixInstead": "En lugar de {name}",
+
+  "planMuscles": "Músculos de tu semana",
+  "planMusclesHint": "Lo que trabajas si haces todo tu plan de la semana",
+  "planMusclesHintRotation": "Lo que trabajas en una semana normal de tu rotación",
+  "planMusclesMissing": "Te faltan series de {names}",
+  "planMusclesAnd": "{first} y {last}",
+  "planMusclesMore": "{n, plural, one{y {n} músculo más} other{y {n} músculos más}}",
+  "planMusclesGood": "Tu semana llega a todos los músculos",
+  "planMusclesShort": "Se quedan cortos",
+  "planMusclesFine": "Van bien",
+  "planMusclesNobody": "Ninguna rutina de tu plan lo trabaja",
+  "planMusclesGoals": "Cambiar mis metas"
 
 }

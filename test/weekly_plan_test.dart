@@ -401,4 +401,43 @@ void main() {
       expect(fit.restingToday, isFalse);
     });
   });
+
+  group('músculos de la semana #683', () {
+    late String id;
+    final bench = fit.matchExerciseByName('Bench Press')!;
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.onboarded = true;
+      id = fit.createRoutine('Pecho');
+      fit.toggleRoutineExercise(id, bench.id);
+    });
+
+    tearDown(() => fit.resetAllData());
+
+    double sets(String m) => fit.planMuscles.firstWhere((x) => x.id == m).sets;
+
+    test('sin nada en el plan no dice nada', () => expect(fit.planMuscles, isEmpty));
+
+    test('suma cada día del plan y pone primero lo que falta', () {
+      final one = fit.routineMuscleSets(fit.routineById(id)!)[bench.primary]!;
+      fit.togglePlanDay(1, id);
+      fit.togglePlanDay(4, id);
+      expect(sets(bench.primary), one * 2);
+      expect(fit.planMuscles.first.sets, 0);
+      expect(fit.planMuscles.first.short, isTrue);
+      expect(fit.planMuscleSources(bench.primary).single.sets, one * 2);
+    });
+
+    test('la rotación se cuenta por semana, con sus descansos', () {
+      final one = fit.routineMuscleSets(fit.routineById(id)!)[bench.primary]!;
+      fit.setRotation(true);
+      fit.toggleRotationRoutine(id);
+      expect(sets(bench.primary), closeTo(one * fit.profile.weeklyGoal, 0.001));
+      fit.addRotationRest();
+      expect(sets(bench.primary), closeTo(one * 3.5, 0.001));
+    });
+  });
 }

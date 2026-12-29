@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const int kDefaultRoutineSets = 3;
 
-mixin RoutinesState on FitCore, LibraryState {
+mixin RoutinesState on FitCore, LibraryState, StatsState {
   String? activeRoutineId;
   int _routineSeq = 0;
   final List<SavedPlan> savedPlans = [];
@@ -105,6 +105,52 @@ mixin RoutinesState on FitCore, LibraryState {
     }
     return out;
   }
+
+  List<({Routine routine, double times})> get planWeekRoutines {
+    final times = <Routine, double>{};
+    if (rotating) {
+      final steps = rotationSteps;
+      final training = [for (final s in steps) ?rotationStepRoutine(s)];
+      final perWeek = training.length < steps.length
+          ? training.length * 7 / steps.length
+          : profile.weeklyGoal.clamp(1, 7).toDouble();
+      for (final r in training) {
+        times[r] = (times[r] ?? 0) + perWeek / training.length;
+      }
+    } else {
+      for (var d = 1; d <= 7; d++) {
+        for (final id in planIdsOn(d)) {
+          if (routineById(id) case final r?) times[r] = (times[r] ?? 0) + 1;
+        }
+      }
+    }
+    return [for (final e in times.entries) (routine: e.key, times: e.value)];
+  }
+
+  List<PlanMuscle> get planMuscles {
+    final sets = <String, double>{};
+    for (final (:routine, :times) in planWeekRoutines) {
+      routineMuscleSets(routine).forEach((id, n) => sets[id] = (sets[id] ?? 0) + n * times);
+    }
+    if (sets.isEmpty) return const [];
+    double part(PlanMuscle m) => m.target <= 0 ? double.infinity : m.sets / m.target;
+    return [
+      for (final m in kMuscles)
+        if ((sets[m.id] ?? 0) > 0 || muscleGoalWeek(m.id) > 0)
+          (
+            id: m.id,
+            sets: sets[m.id] ?? 0,
+            target: muscleGoalWeek(m.id).toDouble(),
+            short: (sets[m.id] ?? 0) < muscleGoalWeek(m.id) / 2,
+          ),
+    ]..sort((a, b) => part(a).compareTo(part(b)));
+  }
+
+  List<({String name, double sets})> planMuscleSources(String muscle) => [
+        for (final (:routine, :times) in planWeekRoutines)
+          if ((routineMuscleSets(routine)[muscle] ?? 0) * times case final n when n > 0)
+            (name: routineTitle(routine), sets: n),
+      ]..sort((a, b) => b.sets.compareTo(a.sets));
 
   List<Exercise> routineExercises(Routine r) => [for (final s in routineSlots(r)) s.ex];
 

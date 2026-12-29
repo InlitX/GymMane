@@ -22,6 +22,8 @@ const Map<String, List<String>> kPlacePresetGear = {
   'outdoors': ['Bodyweight', 'Band'],
 };
 
+typedef PlanMuscle = ({String id, double sets, double target, bool short});
+
 typedef RoutineMisfit = ({Routine routine, String slot, Exercise ex});
 
 mixin PlacesState on FitCore, LibraryState {

@@ -3768,6 +3768,21 @@
   "@placeFixDone": {"placeholders": {"routine": {"type": "String"}}},
   "placeFixClear": "All set: every routine works here",
   "placeFixInstead": "Instead of {name}",
-  "@placeFixInstead": {"placeholders": {"name": {"type": "String"}}}
+  "@placeFixInstead": {"placeholders": {"name": {"type": "String"}}},
+
+  "planMuscles": "Muscles in your week",
+  "planMusclesHint": "What you train if you do your whole weekly plan",
+  "planMusclesHintRotation": "What you train in a normal week of your rotation",
+  "planMusclesMissing": "Short on {names}",
+  "@planMusclesMissing": {"placeholders": {"names": {"type": "String"}}},
+  "planMusclesAnd": "{first} and {last}",
+  "@planMusclesAnd": {"placeholders": {"first": {"type": "String"}, "last": {"type": "String"}}},
+  "planMusclesMore": "{n, plural, one{and {n} more muscle} other{and {n} more muscles}}",
+  "@planMusclesMore": {"placeholders": {"n": {"type": "int"}}},
+  "planMusclesGood": "Your week covers every muscle",
+  "planMusclesShort": "Falling short",
+  "planMusclesFine": "Going well",
+  "planMusclesNobody": "No routine in your plan trains it",
+  "planMusclesGoals": "Change my goals"
 
 }

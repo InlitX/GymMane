@@ -494,3 +494,14 @@ placeFixNone
 placeFixDone
 placeFixClear
 placeFixInstead
+planMuscles
+planMusclesHint
+planMusclesHintRotation
+planMusclesMissing
+planMusclesAnd
+planMusclesMore
+planMusclesGood
+planMusclesShort
+planMusclesFine
+planMusclesNobody
+planMusclesGoals

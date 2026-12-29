@@ -19021,6 +19021,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Instead of {name}'**
   String placeFixInstead(String name);
+
+  /// No description provided for @planMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles in your week'**
+  String get planMuscles;
+
+  /// No description provided for @planMusclesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What you train if you do your whole weekly plan'**
+  String get planMusclesHint;
+
+  /// No description provided for @planMusclesHintRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'What you train in a normal week of your rotation'**
+  String get planMusclesHintRotation;
+
+  /// No description provided for @planMusclesMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Short on {names}'**
+  String planMusclesMissing(String names);
+
+  /// No description provided for @planMusclesAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String planMusclesAnd(String first, String last);
+
+  /// No description provided for @planMusclesMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{and {n} more muscle} other{and {n} more muscles}}'**
+  String planMusclesMore(int n);
+
+  /// No description provided for @planMusclesGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week covers every muscle'**
+  String get planMusclesGood;
+
+  /// No description provided for @planMusclesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Falling short'**
+  String get planMusclesShort;
+
+  /// No description provided for @planMusclesFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Going well'**
+  String get planMusclesFine;
+
+  /// No description provided for @planMusclesNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No routine in your plan trains it'**
+  String get planMusclesNobody;
+
+  /// No description provided for @planMusclesGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my goals'**
+  String get planMusclesGoals;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

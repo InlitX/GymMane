@@ -10787,4 +10787,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String placeFixInstead(String name) {
     return 'En lugar de $name';
   }
+
+  @override
+  String get planMuscles => 'Músculos de tu semana';
+
+  @override
+  String get planMusclesHint => 'Lo que trabajas si haces todo tu plan de la semana';
+
+  @override
+  String get planMusclesHintRotation => 'Lo que trabajas en una semana normal de tu rotación';
+
+  @override
+  String planMusclesMissing(String names) {
+    return 'Te faltan series de $names';
+  }
+
+  @override
+  String planMusclesAnd(String first, String last) {
+    return '$first y $last';
+  }
+
+  @override
+  String planMusclesMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'y $n músculos más',
+      one: 'y $n músculo más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planMusclesGood => 'Tu semana llega a todos los músculos';
+
+  @override
+  String get planMusclesShort => 'Se quedan cortos';
+
+  @override
+  String get planMusclesFine => 'Van bien';
+
+  @override
+  String get planMusclesNobody => 'Ninguna rutina de tu plan lo trabaja';
+
+  @override
+  String get planMusclesGoals => 'Cambiar mis metas';
 }
