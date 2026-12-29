@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
-mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState {
+mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsState, TimelineState {
   List<Exercise> recommendedExercises(int n) {
     final muscles = suggestedFocus.muscles;
     final pool = kExercises.where((e) => e.kind != 'sport' && !noSuggest.contains(e.id) && !isArchived(e.id) && fitsHere(e));
@@ -930,6 +930,33 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   PersonalRecord? exerciseRecord(String id) {
     final sets = [for (final h in exerciseHistory(id)) ...h.ex.workingSets];
     return sets.isEmpty ? null : _record(id, '', sets);
+  }
+
+  DateTime? recordDate(String id) {
+    final ladder = repRecords(id);
+    if (ladder.isNotEmpty) return ladder.first.date;
+    final top = exerciseRecord(id);
+    if (top == null || top.best <= 0) return null;
+    DateTime? first;
+    for (final h in exerciseHistory(id)) {
+      final sets = h.ex.workingSets;
+      if (sets.isEmpty || (first != null && !h.date.isBefore(first))) continue;
+      final r = _record(id, '', sets);
+      if (r.kind == top.kind && r.best == top.best) first = h.date;
+    }
+    return first;
+  }
+
+  Moment? recordPhoto(String id) {
+    if (moments.isEmpty) return null;
+    final date = recordDate(id);
+    if (date == null) return null;
+    Moment? sameDay;
+    for (final m in moments) {
+      if (m.date.isAtSameMomentAs(date)) return m;
+      if (_dayKey(m.date) == _dayKey(date)) sameDay ??= m;
+    }
+    return sameDay;
   }
 
   ({LoggedSet set, DateTime date})? bestSet(String id) {

@@ -5,12 +5,15 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
+import '../screens/moments_screen.dart';
 import '../screens/trend_screen.dart';
+import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'charts.dart';
 import 'glass.dart';
+import 'local_image.dart';
 import 'ui_kit.dart';
 
 void showExerciseHistorySheet(BuildContext context, String exerciseId) {
@@ -43,6 +46,28 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
   late int _range = _pickRange();
   bool _relative = false;
   int _shown = _page;
+  Moment? _photo;
+  ImageProvider? _photoImage;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadPhoto());
+  }
+
+  Future<void> _loadPhoto() async {
+    final photo = fit.recordPhoto(_id);
+    final path = photo == null ? null : MediaStore.pathFor(photo.file);
+    if (path == null || path.isEmpty || !mounted) return;
+    final image = ResizeImage(localImage(path), width: 480, height: 480, policy: ResizeImagePolicy.fit);
+    var ok = true;
+    await precacheImage(image, context, onError: (_, _) => ok = false);
+    if (!ok || !mounted) return;
+    setState(() {
+      _photo = photo;
+      _photoImage = image;
+    });
+  }
 
   int _pickRange() {
     for (final r in _ranges) {
@@ -174,16 +199,12 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
         if (_ladder.isNotEmpty) ...[
           SectionLabel('${t.repRecordsTitle} · ${fit.unitsFor(_id)}'),
           const SizedBox(height: 10),
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            for (var i = 0; i < _ladder.length; i++) ...[
-              if (i > 0) const SizedBox(width: 8),
-              Expanded(child: _rung(gc, _ladder[i])),
-            ],
-          ]),
+          _withPhoto(gc, _rungs(gc)),
         ] else ...[
           SectionLabel(t.personalRecord),
           const SizedBox(height: 8),
-          FitText(fit.recordLabel(pr), style: AppTheme.d(22, weight: FontWeight.w800, color: gc.text)),
+          _withPhoto(
+              gc, FitText(fit.recordLabel(pr), style: AppTheme.d(22, weight: FontWeight.w800, color: gc.text))),
         ],
         if (work != null) ...[
           const SizedBox(height: 14),
@@ -204,8 +225,88 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
             Text(_when(work.date), style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
           ]),
         ],
+        ..._goal(gc),
       ]),
     );
+  }
+
+  Widget _withPhoto(GymColors gc, Widget child) {
+    final photo = _photo, image = _photoImage;
+    if (photo == null || image == null) return child;
+    final tall = _ladder.length > 3;
+    return Row(
+      crossAxisAlignment: _ladder.isEmpty ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      children: [
+        Pressable(
+          onTap: () => openMoment(context, photo),
+          child: Semantics(
+            button: true,
+            image: true,
+            label: t.sessionPhotos,
+            child: Hero(
+              tag: photo.file,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image(image: image, width: tall ? 84 : 58, height: tall ? 128 : 64, fit: BoxFit.cover),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(child: child),
+      ],
+    );
+  }
+
+  Widget _rungs(GymColors gc) {
+    final perRow = _photo != null && _ladder.length > 3 ? 3 : _ladder.length;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (var from = 0; from < _ladder.length; from += perRow) ...[
+        if (from > 0) const SizedBox(height: 12),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          for (var i = from; i < from + perRow; i++) ...[
+            if (i > from) const SizedBox(width: 8),
+            Expanded(child: i < _ladder.length ? _rung(gc, _ladder[i]) : const SizedBox.shrink()),
+          ],
+        ]),
+      ],
+    ]);
+  }
+
+  List<Widget> _goal(GymColors gc) {
+    final goal = fit.exerciseGoals[_id];
+    if (goal == null || goal.target <= 0 || !fit.goalFits(_id)) return const [];
+    final best = fit.goalBest(_id);
+    final done = best >= goal.target;
+    return [
+      const SizedBox(height: 16),
+      Row(children: [
+        Expanded(
+          child: Text('${titleCase(t.goal)} · ${fit.goalLabel(_id, goal.target)}',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(done ? t.goalReached : t.goalToGo(fit.goalLabel(_id, goal.target - best)),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.end,
+              style: AppTheme.f(12, weight: FontWeight.w600, color: done ? gc.sage : gc.textSecondary)),
+        ),
+      ]),
+      const SizedBox(height: 8),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(3),
+        child: LinearProgressIndicator(
+          value: (best / goal.target).clamp(0.0, 1.0),
+          minHeight: 6,
+          backgroundColor: gc.bgRaised,
+          valueColor: AlwaysStoppedAnimation(done ? gc.sage : gc.accent),
+        ),
+      ),
+    ];
   }
 
   Widget _rung(GymColors gc, ({int reps, double kg, DateTime date}) r) => Column(

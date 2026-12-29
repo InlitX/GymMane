@@ -472,6 +472,47 @@ void main() {
       expect(fit.liftedSpanOf(fit.totalVolumeKg), ('750', 'kg'));
     });
 
+    test('la foto del récord es la del día en que lo hiciste', () {
+      logDays([(9, 60), (6, 100), (3, 80)]);
+      fit.moments.clear();
+      addTearDown(fit.moments.clear);
+      final day = fit.recordDate(bench())!;
+      expect(fit.recordPhoto(bench()), isNull);
+      fit.moments.add(Moment(day.subtract(const Duration(days: 3)), 'otra.jpg'));
+      expect(fit.recordPhoto(bench()), isNull);
+      fit.moments.add(Moment(DateTime(day.year, day.month, day.day, 23, 50), 'dia.jpg'));
+      expect(fit.recordPhoto(bench())!.file, 'dia.jpg');
+      fit.moments.add(Moment(day, 'entreno.jpg'));
+      expect(fit.recordPhoto(bench())!.file, 'entreno.jpg');
+    });
+
+    testWidgets('un récord sin foto ni meta, o con la foto borrada, no enseña ningún hueco', (tester) async {
+      logDays([(6, 100), (3, 80)]);
+      fit.moments.clear();
+      fit.exerciseGoals.clear();
+      addTearDown(fit.moments.clear);
+      addTearDown(fit.exerciseGoals.clear);
+      Future<void> open() async {
+        await tester.pumpWidget(MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(body: ExerciseHistorySheet(key: UniqueKey(), exerciseId: bench())),
+        ));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+
+      await open();
+      expect(find.byType(Image), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      fit.moments.add(Moment(fit.recordDate(bench())!, 'no-existe.jpg'));
+      await open();
+      expect(find.byType(Image), findsNothing);
+      fit.exerciseGoals[bench()] = (target: 120, due: null);
+      await open();
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.text(t.goalToGo(fit.goalLabel(bench(), 20))), findsOneWidget);
+    });
+
     testWidgets('enseña la gráfica y carga más sesiones al pedirlo', (tester) async {
       logDays([for (var i = 0; i < 20; i++) (i * 3, 60.0 + i)]);
       await tester.pumpWidget(MaterialApp(
