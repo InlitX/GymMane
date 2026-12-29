@@ -10,7 +10,7 @@
     &quot;act&quot;: 1.55,
     &quot;goal&quot;: 3,
     &quot;badge&quot;: &quot;blue&quot;,
-    &quot;since&quot;: &quot;2026-10-02T00:00:00.000&quot;
+    &quot;since&quot;: &quot;2026-10-02T01:00:00.000&quot;
   },
   &quot;onboarded&quot;: true,
   &quot;language&quot;: &quot;en&quot;,
@@ -135,8 +135,8 @@
         }
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
-      &quot;sl&quot;: 5,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 3
     },
@@ -215,8 +215,8 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 3,
-      &quot;en&quot;: 3,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3,
       &quot;dl&quot;: true
@@ -239,17 +239,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 13.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 13.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 13.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         },
@@ -267,17 +267,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 28.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 28.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 28.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         },
@@ -295,24 +295,24 @@
             {
               &quot;r&quot;: 12,
               &quot;w&quot;: 15.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 12,
               &quot;w&quot;: 15.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 11,
               &quot;w&quot;: 15.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
-      &quot;sl&quot;: 3,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3
     },
@@ -334,17 +334,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 19.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 19.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 19.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         },
@@ -362,17 +362,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 51.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 51.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 51.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         },
@@ -390,17 +390,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 13.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 13.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 13.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         },
@@ -418,24 +418,24 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 28.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 28.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 28.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         }
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
-      &quot;sl&quot;: 3,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3
     },
@@ -529,7 +529,8 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 5,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 4,
       &quot;stars&quot;: 4.5,
       &quot;strain&quot;: 3
     },
@@ -623,6 +624,7 @@
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
       &quot;en&quot;: 5,
       &quot;stars&quot;: 5,
       &quot;strain&quot;: 4
@@ -746,7 +748,7 @@
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
       &quot;sl&quot;: 5,
-      &quot;en&quot;: 4,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 3
     },
@@ -840,8 +842,8 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 4,
-      &quot;en&quot;: 5,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
       &quot;stars&quot;: 4.5,
       &quot;strain&quot;: 4
     },
@@ -935,8 +937,8 @@
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
-      &quot;sl&quot;: 5,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
       &quot;stars&quot;: 5,
       &quot;strain&quot;: 3
     },
@@ -1059,7 +1061,7 @@
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
       &quot;sl&quot;: 4,
-      &quot;en&quot;: 5,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 4
     },
@@ -1248,7 +1250,7 @@
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
-      &quot;sl&quot;: 4,
+      &quot;sl&quot;: 2,
       &quot;en&quot;: 5,
       &quot;stars&quot;: 5,
       &quot;strain&quot;: 4
@@ -1371,8 +1373,8 @@
         }
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
-      &quot;sl&quot;: 5,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 3
     },
@@ -1451,8 +1453,8 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 3,
-      &quot;en&quot;: 3,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3,
       &quot;dl&quot;: true
@@ -1475,17 +1477,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 13.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 13.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 13.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         },
@@ -1503,17 +1505,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 28.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 28.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 28.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         },
@@ -1531,23 +1533,24 @@
             {
               &quot;r&quot;: 12,
               &quot;w&quot;: 15.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 12,
               &quot;w&quot;: 15.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 11,
               &quot;w&quot;: 15.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3
     },
@@ -1569,17 +1572,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 19.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 19.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 19.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         },
@@ -1597,17 +1600,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 52.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 52.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 52.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         },
@@ -1625,17 +1628,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 13.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 13.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 13.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         },
@@ -1653,23 +1656,24 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 28.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 28.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 28.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         }
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
-      &quot;sl&quot;: 3,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3
     },
@@ -1763,7 +1767,7 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 5,
+      &quot;sl&quot;: 3,
       &quot;en&quot;: 4,
       &quot;stars&quot;: 4.5,
       &quot;strain&quot;: 3
@@ -1982,7 +1986,7 @@
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
       &quot;sl&quot;: 5,
-      &quot;en&quot;: 4,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 3
     },
@@ -2076,8 +2080,8 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 4,
-      &quot;en&quot;: 5,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
       &quot;stars&quot;: 4.5,
       &quot;strain&quot;: 4
     },
@@ -2171,8 +2175,8 @@
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
-      &quot;sl&quot;: 5,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
       &quot;stars&quot;: 5,
       &quot;strain&quot;: 3
     },
@@ -2295,7 +2299,7 @@
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
       &quot;sl&quot;: 4,
-      &quot;en&quot;: 5,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 4
     },
@@ -2484,6 +2488,7 @@
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 2,
       &quot;en&quot;: 5,
       &quot;stars&quot;: 5,
       &quot;strain&quot;: 4
@@ -2606,8 +2611,8 @@
         }
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
-      &quot;sl&quot;: 5,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 3
     },
@@ -2686,8 +2691,8 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 3,
-      &quot;en&quot;: 3,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3,
       &quot;dl&quot;: true
@@ -2710,17 +2715,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 14.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 14.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 14.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         },
@@ -2738,17 +2743,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 29.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 29.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 29.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         },
@@ -2766,23 +2771,24 @@
             {
               &quot;r&quot;: 12,
               &quot;w&quot;: 16.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 12,
               &quot;w&quot;: 16.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 11,
               &quot;w&quot;: 16.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
-      &quot;sl&quot;: 3,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3
     },
@@ -2804,17 +2810,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 20.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 20.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 20.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         },
@@ -2832,17 +2838,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 54.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 54.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 54.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         },
@@ -2860,17 +2866,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 14.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 14.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 14.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         },
@@ -2888,24 +2894,24 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 29.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 29.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 29.5,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 7.0
             }
           ]
         }
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
-      &quot;sl&quot;: 3,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3
     },
@@ -2999,7 +3005,7 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 5,
+      &quot;sl&quot;: 3,
       &quot;en&quot;: 4,
       &quot;stars&quot;: 4.5,
       &quot;strain&quot;: 3
@@ -3218,7 +3224,7 @@
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
       &quot;sl&quot;: 5,
-      &quot;en&quot;: 4,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 3
     },
@@ -3312,8 +3318,8 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 4,
-      &quot;en&quot;: 5,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
       &quot;stars&quot;: 4.5,
       &quot;strain&quot;: 4
     },
@@ -3407,7 +3413,8 @@
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
       &quot;stars&quot;: 5,
       &quot;strain&quot;: 3
     },
@@ -3530,7 +3537,7 @@
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
       &quot;sl&quot;: 4,
-      &quot;en&quot;: 5,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 4
     },
@@ -3719,7 +3726,7 @@
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
-      &quot;sl&quot;: 4,
+      &quot;sl&quot;: 2,
       &quot;en&quot;: 5,
       &quot;stars&quot;: 5,
       &quot;strain&quot;: 4
@@ -3842,8 +3849,8 @@
         }
       ],
       &quot;n&quot;: &quot;Full-body strength&quot;,
-      &quot;sl&quot;: 5,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 3,
       &quot;stars&quot;: 4,
       &quot;strain&quot;: 3
     },
@@ -3922,13 +3929,14 @@
         }
       ],
       &quot;n&quot;: &quot;Lower-body strength&quot;,
-      &quot;sl&quot;: 3,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3,
       &quot;dl&quot;: true
     },
     {
-      &quot;d&quot;: &quot;2026-12-31T14:51:11.932936&quot;,
+      &quot;d&quot;: &quot;2026-12-31T14:55:29.140133&quot;,
       &quot;dur&quot;: 2280,
       &quot;ex&quot;: [
         {
@@ -3945,17 +3953,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 14.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 14.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 14.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         },
@@ -3973,17 +3981,17 @@
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 30.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 10,
               &quot;w&quot;: 30.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 9,
               &quot;w&quot;: 30.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         },
@@ -4001,24 +4009,24 @@
             {
               &quot;r&quot;: 12,
               &quot;w&quot;: 16.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 12,
               &quot;w&quot;: 16.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             },
             {
               &quot;r&quot;: 11,
               &quot;w&quot;: 16.0,
-              &quot;e&quot;: 6.0
+              &quot;e&quot;: 8.0
             }
           ]
         }
       ],
       &quot;n&quot;: &quot;Upper-body strength&quot;,
-      &quot;sl&quot;: 3,
-      &quot;en&quot;: 4,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
       &quot;stars&quot;: 3.5,
       &quot;strain&quot;: 3
     }

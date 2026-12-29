@@ -1,16 +1,17 @@
 # GymMane period-port showcase
 
-This folder contains a synthetic demo backup and screenshots from the isolated `GymMane Period Test` build on the Samsung A35. The data belongs to a fictional demo profile and is for product review only; the phase patterns are illustrative associations, not medical guidance or evidence that a cycle causes a change.
+This folder contains a synthetic demo backup for the reduced, date-only GymMane period feature and archived screenshots from the earlier advanced PeriodPort build on the Samsung A35. The screenshots are historical references, not evidence of the current branch; several show product tracking and daily wellbeing features that are out of scope for GymMane. The data belongs to a fictional demo profile.
 
 ## Demo dataset
 
-- 91 dated period/wellbeing logs across three months, with optional daily energy and sleep.
-- 39 strength workouts, with workout-session ratings kept separate from daily ratings.
-- Five cycle starts for phase estimates, two reusable pad profiles, and timestamped check/change/stop events with fullness readings.
-- Product reminders enabled with a 30-minute lead, a 75% personal check target, and a 12-hour fallback interval.
+- 39 strength workouts across 91 calendar days, with existing workout-session energy and sleep ratings.
+- Five logged period start/end ranges, including one ongoing range; period state contains only the opt-in flag and date ranges.
+- No daily wellbeing ratings, product profiles/events, fullness readings, phase forecasts, or period reminders.
 - `gymmane-periodport-demo.json` is the full-state backup. `scripts/periodport_showcase_seed.dart` regenerates and validates it.
 
-## Screenshot index
+## Archived screenshot index
+
+These captures predate the maintainer-scope reduction. Do not use them to describe or validate the current GymMane period feature or attach them as current-scope PR screenshots.
 
 ### Entry point and daily logging
 

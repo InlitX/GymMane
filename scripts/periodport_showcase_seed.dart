@@ -30,27 +30,29 @@ const _rearDeltRow = _ExerciseSpec('cable-rear-delt-row', 'Cable Rear Delt Row',
 
 void main() {
   final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
-  final firstDay = _addDays(today, -90);
+  final today = _dateOnly(now);
+  final firstDay = today.subtract(const Duration(days: 90));
+  final latestStart = today.subtract(const Duration(days: 2));
   final cycleStarts = [
-    for (var cyclesBack = 4; cyclesBack >= 0; cyclesBack--) _addDays(_addDays(today, -2), -28 * cyclesBack),
+    for (var cyclesBack = 4; cyclesBack >= 0; cyclesBack--)
+      latestStart.subtract(Duration(days: 28 * cyclesBack)),
   ];
   final periods = [
     for (var index = 0; index < cycleStarts.length; index++)
       PeriodEntry(
         id: 'demo-period-${_dateKey(cycleStarts[index])}',
         startDate: cycleStarts[index],
-        endDate: index == cycleStarts.length - 1 ? null : _addDays(cycleStarts[index], 4),
+        endDate: index == cycleStarts.length - 1 ? null : cycleStarts[index].add(const Duration(days: 4)),
       ),
   ];
 
   final sessions = <LoggedSession>[];
   var sessionIndex = 0;
-  for (var date = firstDay; !date.isAfter(today); date = _addDays(date, 1)) {
+  for (var date = firstDay; !date.isAfter(today); date = date.add(const Duration(days: 1))) {
     if (!const {DateTime.tuesday, DateTime.thursday, DateTime.saturday}.contains(date.weekday)) continue;
-    final cycleIndex = _cycleIndexAt(cycleStarts, date);
-    final cycleDay = _daysBetween(cycleStarts[cycleIndex], date) + 1;
-    final periodDay = cycleDay <= 5;
+
+    final cycleDay = _cycleDayAt(cycleStarts, date);
+    final periodDay = _isPeriodDay(date, periods);
     final loadFactor = periodDay ? (cycleDay <= 2 ? 0.86 : 0.94) : 1.0;
     final progress = 1 + (sessionIndex ~/ 8) * 0.018;
     final specs = switch (date.weekday) {
@@ -61,16 +63,12 @@ void main() {
     final workingSets = periodDay && cycleDay <= 2 ? 2 : 3;
     final exercises = [
       for (final spec in specs)
-        _loggedExercise(spec, loadFactor * progress, workingSets, sessionIndex, periodDay),
+        _loggedExercise(spec, loadFactor * progress, workingSets, sessionIndex, periodDay && cycleDay <= 2),
     ];
-    final workoutAt = _sameDay(date, today)
+    final workoutAt = date == today
         ? now.subtract(const Duration(hours: 2))
         : DateTime(date.year, date.month, date.day, 18);
-    final minutes = periodDay ? 38 + (cycleDay % 3) * 3 : 52 + sessionIndex % 3 * 5;
-    final energy = sessionIndex % 11 == 4
-        ? null
-        : (periodDay ? (cycleDay <= 2 ? 3 : 4) : 4 + sessionIndex % 2);
-    final sleep = sessionIndex % 9 == 5 ? null : (periodDay ? 3 : 4 + (sessionIndex + 1) % 2);
+    final minutes = periodDay ? 38 + cycleDay % 3 * 3 : 52 + sessionIndex % 3 * 5;
     sessions.add(
       LoggedSession(
         workoutAt,
@@ -81,9 +79,9 @@ void main() {
           DateTime.thursday => 'Upper-body strength',
           _ => 'Full-body strength',
         },
-        sleep: sleep,
-        energy: energy,
-        stars: periodDay ? 3.5 : 4.0 + (sessionIndex % 3) * 0.5,
+        sleep: 2 + (sessionIndex + 1) % 4,
+        energy: 3 + sessionIndex % 3,
+        stars: periodDay ? 3.5 : 4.0 + sessionIndex % 3 * 0.5,
         strain: periodDay ? 2 + cycleDay % 2 : 3 + sessionIndex % 2,
         deload: periodDay && cycleDay <= 2,
       ),
@@ -115,7 +113,7 @@ void main() {
   };
 
   final encoded = const JsonEncoder.withIndent('  ').convert(backup);
-  _validateRoundTrip(encoded, sessions.length, periods);
+  _validateRoundTrip(encoded, sessions.length, periods.length, periods);
 
   final outputDirectory = Directory(
     '${Directory.current.path}${Platform.pathSeparator}artifacts'
@@ -133,30 +131,43 @@ void main() {
     '</string></map>',
   );
   stdout.writeln('Created ${output.path}');
-  stdout.writeln('Validated ${sessions.length} workouts and ${periods.length} date-only period entries.');
+  stdout.writeln('Validated ${sessions.length} workouts and ${periods.length} period date ranges.');
 }
 
-void _validateRoundTrip(String encoded, int expectedSessions, List<PeriodEntry> expectedPeriods) {
+void _validateRoundTrip(
+  String encoded,
+  int expectedSessions,
+  int expectedPeriods,
+  List<PeriodEntry> periods,
+) {
   final decoded = jsonDecode(encoded) as Map<String, dynamic>;
   final period = decoded['period'] as Map<String, dynamic>;
-  final periods = [
-    for (final raw in period['log'] as List) PeriodEntry.fromJson((raw as Map).cast<String, dynamic>()),
-  ];
   final sessions = [
     for (final raw in decoded['sessions'] as List)
       LoggedSession.fromJson((raw as Map).cast<String, dynamic>()),
   ];
-  if (sessions.length != expectedSessions || periods.length != expectedPeriods.length) {
+  final restoredPeriods = [
+    for (final raw in period['log'] as List) PeriodEntry.fromJson((raw as Map).cast<String, dynamic>()),
+  ];
+  if (sessions.length != expectedSessions || restoredPeriods.length != expectedPeriods) {
     throw StateError('The generated backup did not round-trip its expected counts.');
   }
+  if (period.keys.toSet().difference({'on', 'log'}).isNotEmpty) {
+    throw StateError('The period backup contains out-of-scope fields.');
+  }
+  if (!sessions.any((session) => _isPeriodDay(session.day, restoredPeriods)) ||
+      !sessions.any((session) => !_isPeriodDay(session.day, restoredPeriods))) {
+    throw StateError('The training sample must include both period-date and other-date sessions.');
+  }
+  if (sessions.any(
+    (session) =>
+        (session.energy != null && (session.energy! < 1 || session.energy! > 5)) ||
+        (session.sleep != null && (session.sleep! < 1 || session.sleep! > 5)),
+  )) {
+    throw StateError('A workout check-in fell outside the 1–5 scale.');
+  }
   if (periods.any((entry) => entry.endDate != null && entry.endDate!.isBefore(entry.startDate))) {
-    throw StateError('The generated backup contains an invalid period date range.');
-  }
-  if (periods.where((entry) => entry.endDate == null).length != 1) {
-    throw StateError('The generated backup should contain exactly one ongoing period.');
-  }
-  if (sessions.any((session) => session.energy != null && (session.energy! < 1 || session.energy! > 5))) {
-    throw StateError('A workout rating fell outside the 1–5 scale.');
+    throw StateError('A period end date precedes its start date.');
   }
 }
 
@@ -168,7 +179,7 @@ LoggedExercise _loggedExercise(
   bool lighterSession,
 ) {
   final weight = _nearestHalf(spec.weightKg * loadFactor);
-  final effort = lighterSession ? 6.0 : 7.0 + (sessionIndex % 3) * 0.5;
+  final effort = lighterSession ? 6.0 : 7.0 + sessionIndex % 3 * 0.5;
   return LoggedExercise(spec.id, spec.name, spec.primary, [
     LoggedSet((spec.reps + 2).clamp(1, 20), _nearestHalf(weight * 0.55), kind: SetKind.warmup, rpe: 5),
     for (var set = 0; set < workingSets; set++)
@@ -176,23 +187,29 @@ LoggedExercise _loggedExercise(
   ]);
 }
 
-int _cycleIndexAt(List<DateTime> starts, DateTime date) {
-  for (var index = starts.length - 1; index >= 0; index--) {
-    if (!starts[index].isAfter(date)) return index;
-  }
-  throw StateError('No cycle anchor exists for ${_dateKey(date)}.');
+bool _isPeriodDay(DateTime date, List<PeriodEntry> periods) {
+  final day = _dateOnly(date);
+  return periods.any((entry) {
+    final start = _dateOnly(entry.startDate);
+    final end = _dateOnly(entry.endDate ?? DateTime.now());
+    return !day.isBefore(start) && !day.isAfter(end);
+  });
 }
+
+int _cycleDayAt(List<DateTime> starts, DateTime date) {
+  for (var index = starts.length - 1; index >= 0; index--) {
+    if (!starts[index].isAfter(date)) return _daysBetween(starts[index], date) + 1;
+  }
+  return 1;
+}
+
+DateTime _dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
 
 int _daysBetween(DateTime start, DateTime end) => DateTime.utc(
   end.year,
   end.month,
   end.day,
 ).difference(DateTime.utc(start.year, start.month, start.day)).inDays;
-
-DateTime _addDays(DateTime value, int days) => DateTime(value.year, value.month, value.day + days);
-
-bool _sameDay(DateTime first, DateTime second) =>
-    first.year == second.year && first.month == second.month && first.day == second.day;
 
 double _nearestHalf(double value) => (value * 2).round() / 2;
 
