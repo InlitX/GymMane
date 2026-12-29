@@ -12,5 +12,6 @@
     <string name="widget_protein_label">Protein</string>
     <string name="widget_kcal_label">Calories and macros</string>
     <string name="widget_month_label">Your month</string>
+    <string name="widget_steps_label">Steps</string>
     <string name="widget_session_label">Today\'s workout</string>
 </resources>

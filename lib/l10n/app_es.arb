@@ -3374,6 +3374,10 @@
   "watchUnnamedRow": "Los entrenos sin nombre son comba",
   "watchUnnamedRowHint": "Cuando tu reloj solo dice «otro entreno»",
 
+  "addStepsWidget": "Añadir widget de pasos",
+  "widgetHintSteps": "Huellas que se encienden al andar. Hazlo más grande y verás tu semana",
+  "stepsWidgetOff": "Toca para activar",
+
   "widgetSessionDone": "Hecho por hoy",
   "widgetSessionRest": "Toca recuperar",
   "addSessionWidget": "Tu entreno de hoy",

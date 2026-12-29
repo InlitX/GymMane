@@ -51,6 +51,17 @@ class HealthSteps {
     }
   }
 
+  static Future<bool?> background({bool ask = false}) async {
+    if (!onAndroid) return null;
+    try {
+      return await _channel.invokeMethod<bool>('stepsBackground', {'ask': ask});
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
   static Future<bool> openSettings() async {
     if (!onMobile) return false;
     try {

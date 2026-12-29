@@ -16,7 +16,7 @@ void main() {
   String name(File f) => f.uri.pathSegments.last.replaceAll('_widget_info.xml', '');
 
   test('every home widget ships a preview the launcher can inflate', () {
-    expect(infos.length, 12);
+    expect(infos.length, 13);
     for (final info in infos) {
       final xml = info.readAsStringSync();
       final preview = attr(xml, 'android:previewLayout');

@@ -10825,6 +10825,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get watchUnnamedRowHint => 'When your watch only says \"other workout\"';
 
   @override
+  String get addStepsWidget => 'Add steps widget';
+
+  @override
+  String get widgetHintSteps => 'Footprints that light up as you walk. Make it bigger to see your week';
+
+  @override
+  String get stepsWidgetOff => 'Tap to turn on';
+
+  @override
   String get widgetSessionDone => 'Done for today';
 
   @override

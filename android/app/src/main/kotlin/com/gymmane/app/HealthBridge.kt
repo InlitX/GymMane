@@ -225,6 +225,7 @@ object HealthBridge {
             when (call.method) {
                 "status" -> result.success(status(activity))
                 "request" -> request(activity, result)
+                "stepsBackground" -> stepsBackground(activity, call.argument<Boolean>("ask") ?: false, result)
                 "openSettings" -> result.success(openSettings(activity))
                 "readSteps" -> readSteps(activity, call.argument<List<List<Number>>>("ranges").orEmpty(), result)
                 "metricsGranted" -> result.success(metricsGranted(activity))
@@ -368,6 +369,17 @@ object HealthBridge {
         pending?.success(false)
         pending = result
         activity.requestPermissions(arrayOf(HealthPermissions.READ_STEPS), REQUEST_CODE)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun stepsBackground(activity: Activity, ask: Boolean, result: MethodChannel.Result) {
+        val exists = runCatching { activity.packageManager.getPermissionInfo(STEPS_BACKGROUND, 0) }.isSuccess
+        if (!exists || status(activity) != "granted") return result.success(null)
+        if (stepsInBackground(activity)) return result.success(true)
+        if (!ask) return result.success(false)
+        pending?.success(false)
+        pending = result
+        activity.requestPermissions(arrayOf(STEPS_BACKGROUND), REQUEST_CODE)
     }
 
     private fun metricsGranted(activity: Activity): List<String> =

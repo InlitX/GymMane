@@ -515,6 +515,9 @@ watchUnnamedSkip
 watchUnnamedHint
 watchUnnamedRow
 watchUnnamedRowHint
+addStepsWidget
+widgetHintSteps
+stepsWidgetOff
 widgetSessionDone
 widgetSessionRest
 addSessionWidget

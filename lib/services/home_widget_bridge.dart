@@ -9,6 +9,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../widgets/home_widget_views.dart';
 import 'nutrition_widgets.dart';
+import 'steps_widget.dart';
 import 'widget_facts.dart';
 import 'widget_group.dart';
 
@@ -29,6 +30,7 @@ class HomeWidgetBridge {
     'MonthWidgetProvider',
     'MusclesWidgetProvider',
     WidgetFacts.session,
+    StepsWidget.provider,
     ...NutritionWidgets.providers,
   ];
   static bool get _ios => !kIsWeb && Platform.isIOS;
@@ -97,6 +99,7 @@ class HomeWidgetBridge {
       await HomeWidget.saveWidgetData<String>('widget_card_night', _hex(card(nightBase)));
       await WidgetFacts.save(day: day, night: night, wants: wants);
       await NutritionWidgets.save(wants: wants, day: day, night: night);
+      if (wants(StepsWidget.provider)) await StepsWidget.save(day: day, night: night);
       if (everyone) _allPainted = today;
       await HomeWidget.saveWidgetData<String>('day_cutoff', '$dayCutoffHour');
       if (_ios) {

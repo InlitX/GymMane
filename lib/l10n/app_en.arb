@@ -3798,6 +3798,10 @@
   "watchUnnamedRow": "Unnamed workouts are jump rope",
   "watchUnnamedRowHint": "When your watch only says \"other workout\"",
 
+  "addStepsWidget": "Add steps widget",
+  "widgetHintSteps": "Footprints that light up as you walk. Make it bigger to see your week",
+  "stepsWidgetOff": "Tap to turn on",
+
   "widgetSessionDone": "Done for today",
   "widgetSessionRest": "Time to recover",
   "addSessionWidget": "Today's workout",

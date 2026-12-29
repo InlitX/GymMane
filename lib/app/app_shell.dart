@@ -169,7 +169,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       return;
     }
     if (!mounted || !fit.onboarded || fit.isSessionActive) return;
-    if (route == 'play') {
+    if (route == 'steps') {
+      unawaited(fit.refreshSteps().then((_) => fit.allowLiveSteps()));
+    } else if (route == 'play') {
       playWorkout(context);
     } else if (route == 'nutrition' && fit.route != 'nutrition') {
       fit.goNutrition();

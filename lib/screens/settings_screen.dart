@@ -1001,6 +1001,8 @@ class SettingsScreen extends StatelessWidget {
               if (!kIsWeb && Platform.isAndroid) ...[
                 (PhosphorIconsRegular.play, t.addSessionWidget, () => _addWidget(context, 'SessionWidgetProvider')),
                 (PhosphorIconsRegular.calendarBlank, t.addMonthWidget, () => _addWidget(context, 'MonthWidgetProvider')),
+                if (fit.stepsAvailable)
+                  (PhosphorIconsRegular.footprints, t.addStepsWidget, () => _addStepsWidget(context)),
                 (PhosphorIconsRegular.listBullets, t.addMusclesWidget, () => _addWidget(context, 'MusclesWidgetProvider')),
                 (PhosphorIconsRegular.check, t.addTodayMiniWidget, () => _addWidget(context, 'TodayMiniWidgetProvider')),
               ],
@@ -1010,7 +1012,7 @@ class SettingsScreen extends StatelessWidget {
             t.widgetHintBody,
             t.widgetHintToday,
             t.widgetHintWeek,
-            if (!kIsWeb && Platform.isAndroid) ...[t.widgetHintSession, t.widgetHintMonth, t.widgetHintMuscles, t.widgetHintTodayMini],
+            if (!kIsWeb && Platform.isAndroid) ...[t.widgetHintSession, t.widgetHintMonth, if (fit.stepsAvailable) t.widgetHintSteps, t.widgetHintMuscles, t.widgetHintTodayMini],
           ]),
           if (!kIsWeb && Platform.isAndroid) ...[
             const SizedBox(height: 12),
@@ -1197,6 +1199,7 @@ class SettingsScreen extends StatelessWidget {
           (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
           if (onAndroid) (t.addSessionWidget, PhosphorIconsRegular.play),
+          if (onAndroid && fit.stepsAvailable) (t.addStepsWidget, PhosphorIconsRegular.footprints),
           if (onAndroid) (t.addMusclesWidget, PhosphorIconsRegular.listBullets),
           if (onAndroid) (t.widgetGlassSetting, PhosphorIconsRegular.drop),
           if (onAndroid && fit.widgetGlass) (t.widgetOpacity, PhosphorIconsRegular.circleHalf),
@@ -1983,6 +1986,11 @@ class SettingsScreen extends StatelessWidget {
       ok = false;
     }
     if (!ok && context.mounted) _snack(context, t.cantOpenLink);
+  }
+
+  Future<void> _addStepsWidget(BuildContext context) async {
+    await fit.allowLiveSteps(again: true);
+    if (context.mounted) await _addWidget(context, 'StepsWidgetProvider');
   }
 
   Future<void> _addWidget(BuildContext context, String provider) async {

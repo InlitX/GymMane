@@ -10872,6 +10872,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get watchUnnamedRowHint => 'Cuando tu reloj solo dice «otro entreno»';
 
   @override
+  String get addStepsWidget => 'Añadir widget de pasos';
+
+  @override
+  String get widgetHintSteps => 'Huellas que se encienden al andar. Hazlo más grande y verás tu semana';
+
+  @override
+  String get stepsWidgetOff => 'Toca para activar';
+
+  @override
   String get widgetSessionDone => 'Hecho por hoy';
 
   @override

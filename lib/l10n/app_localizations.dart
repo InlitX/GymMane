@@ -19148,6 +19148,24 @@ abstract class AppLocalizations {
   /// **'When your watch only says \"other workout\"'**
   String get watchUnnamedRowHint;
 
+  /// No description provided for @addStepsWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add steps widget'**
+  String get addStepsWidget;
+
+  /// No description provided for @widgetHintSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Footprints that light up as you walk. Make it bigger to see your week'**
+  String get widgetHintSteps;
+
+  /// No description provided for @stepsWidgetOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to turn on'**
+  String get stepsWidgetOff;
+
   /// No description provided for @widgetSessionDone.
   ///
   /// In en, this message translates to:
