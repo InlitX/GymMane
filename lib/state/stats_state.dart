@@ -396,7 +396,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsSta
     final name = s.name;
     if (name != null) return name;
     final r = routines.where((r) => r.id == s.routineId).firstOrNull;
-    if (r == null) return null;
+    if (r == null) return s.bare ? t.kindStrength : null;
     return r.name.isEmpty ? t.newRoutineName : r.name;
   }
 
@@ -435,6 +435,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, MomentsSta
         if (x.note.isNotEmpty) out.add('     ${x.note.replaceAll('\n', ' ')}');
       }
     }
+    if (s.bare) return out.join('\n');
     out
       ..add('')
       ..add('${t.setCount(s.setCount)} · ${t.repCount(reps)} · ${volumeLabel(s.volume)}');

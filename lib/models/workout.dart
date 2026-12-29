@@ -168,6 +168,7 @@ class LoggedSession {
 
   DateTime get day => date.subtract(Duration(seconds: durationSec));
   DateTime get dayKey => dayOf(day);
+  bool get bare => exercises.isEmpty;
   double get volume => exercises.fold(0.0, (s, e) => s + (e..on ??= date).volume);
   int get setCount => exercises.fold(0, (s, e) => s + e.workingSets.length);
   int get shownSetCount {

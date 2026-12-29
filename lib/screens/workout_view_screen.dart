@@ -49,7 +49,7 @@ class WorkoutViewScreen extends StatelessWidget {
             },
             child: Icon(PhosphorIconsRegular.copy, size: 17, color: gc.text),
           ),
-          RoundAction(
+          if (!s.bare) RoundAction(
             label: t.stickerOpen,
             onTap: () => showStickerEditor(context, s, prs: broke),
             child: Icon(PhosphorIconsRegular.imageSquare, size: 17, color: gc.text),
@@ -105,8 +105,8 @@ class _Totals extends StatelessWidget {
             : '${(s.durationSec / 60).round()} min';
     final meta = [
       if (s.volume > 0 && s.durationSec >= 60) '${(s.durationSec / 60).round()} min',
-      t.exerciseCount(s.exercises.length),
-      if (!setsBig) t.setCount(s.shownSetCount),
+      if (!s.bare) t.exerciseCount(s.exercises.length),
+      if (!setsBig && !s.bare) t.setCount(s.shownSetCount),
       if (s.hrAvg != null) '♥ ${s.hrAvg}',
     ].join(' · ');
     return SoftCard(
@@ -118,11 +118,13 @@ class _Totals extends StatelessWidget {
                 style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
             const SizedBox(height: 6),
             FitText(big, style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, letterSpacing: -1, height: 1)),
-            const SizedBox(height: 8),
-            Text(meta,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+            if (meta.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(meta,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+            ],
           ]),
         ),
         if (records > 0) ...[

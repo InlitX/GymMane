@@ -293,13 +293,15 @@ class WorkoutHistoryCard extends StatelessWidget {
                     style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
                 const SizedBox(height: 2),
                 Text(meta, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
-                const SizedBox(height: 6),
-                Text(
-                    [t.exerciseCount(s.exercises.length), t.setCount(s.shownSetCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
-                        .join(' · '),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                if (!s.bare) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                      [t.exerciseCount(s.exercises.length), t.setCount(s.shownSetCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
+                          .join(' · '),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                ],
               ]),
             ),
             if (records > 0) ...[
@@ -319,7 +321,7 @@ class WorkoutHistoryCard extends StatelessWidget {
             const SizedBox(height: 12),
             RouteThumb(session: s),
           ],
-          if (!fit.routesOn || s.route == null || shown.length > 1) ...[
+          if (shown.isNotEmpty && (!fit.routesOn || s.route == null || shown.length > 1)) ...[
             const SizedBox(height: 12),
             Container(height: 1, color: gc.border),
             const SizedBox(height: 10),

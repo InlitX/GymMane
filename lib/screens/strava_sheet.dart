@@ -200,7 +200,7 @@ class _StravaSheetState extends State<_StravaSheet> {
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
               const SizedBox(height: 3),
-              Text('${t.setCount(s.setCount)}${minutes > 0 ? ' · $minutes min' : ''}',
+              Text([if (!s.bare) t.setCount(s.setCount), if (minutes > 0) '$minutes min'].join(' · '),
                   style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
             ]),
           ),
