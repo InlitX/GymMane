@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:path_provider/path_provider.dart';
 
 class WidgetGroup {
   WidgetGroup._();
@@ -8,6 +11,12 @@ class WidgetGroup {
   static const _channel = MethodChannel('gymmane/widgets');
   static String id = 'group.com.gymmane.app';
   static String? _path;
+
+  static Future<Directory> frames() async {
+    final group = !kIsWeb && Platform.isIOS ? await open() : null;
+    if (group != null) return Directory('$group/home_widget/frames');
+    return Directory('${(await getApplicationSupportDirectory()).path}/widget_frames');
+  }
 
   static Future<String?> open() async {
     if (_path != null) return _path;

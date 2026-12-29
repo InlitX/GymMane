@@ -9,24 +9,19 @@ import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.RectF
-import android.graphics.Typeface
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetPlugin
+import org.json.JSONObject
 import java.util.Locale
 import kotlin.math.abs
-import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -40,15 +35,6 @@ fun nutritionIntent(context: Context, code: Int): PendingIntent = PendingIntent.
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 )
-
-private fun RemoteViews.bindNutritionCard(widgetData: SharedPreferences) {
-    if (widgetData.getString("nutri_bare", null) == "1") {
-        bindCard(widgetData)
-    } else {
-        setViewVisibility(R.id.widget_bg, View.GONE)
-        setViewVisibility(R.id.widget_bg_night, View.GONE)
-    }
-}
 
 abstract class VesselWidgetProvider(private val prefix: String, private val preview: Int) : DayWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -88,25 +74,16 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
         val dec = data.getString("nutri_dec", null) ?: "."
         val frames = data.getString("${prefix}_frames", null)
         val count = data.getString("${prefix}_frames_n", null)?.toIntOrNull() ?: 0
-        val geo = data.getString("nutri_geo", null)?.split(',')?.mapNotNull { it.toFloatOrNull() } ?: emptyList()
-        val ready = on && frames != null && count > 0 && geo.size >= 9
-        val base = decode(data.getString("${prefix}_base", null))
-        val baseNight = decode(data.getString("${prefix}_base_night", null)) ?: base
+        val facts = WidgetCanvas.facts(data)
+        val card = data.getString("art_facts", null)
+            ?.let { runCatching { JSONObject(it).optJSONObject("food")?.optJSONObject("${prefix}Card") }.getOrNull() }
+        val tones = WidgetCanvas.tones(data, false)
+        val tonesNight = WidgetCanvas.tones(data, true)
+        val drawn = facts != null && tones != null && tonesNight != null
+        val ready = on && drawn && card != null && frames != null && count > 0
         private val cache = HashMap<Int, Bitmap?>()
-        private val small = HashMap<Boolean, Bitmap?>()
 
         fun frame(i: Int): Bitmap? = cache.getOrPut(i) { decode("$frames$i.png") }
-
-        fun light(night: Boolean): Bitmap? = small.getOrPut(night) {
-            (if (night) baseNight else base)?.let {
-                Bitmap.createScaledBitmap(it, (it.width * LIGHT).roundToInt(), (it.height * LIGHT).roundToInt(), true)
-            }
-        }
-
-        fun color(key: String, night: Boolean, fallback: Int): Int {
-            val raw = data.getString(if (night) "${key}_night" else key, null) ?: data.getString(key, null)
-            return runCatching { Color.parseColor(raw) }.getOrDefault(fallback)
-        }
     }
 
     private fun decode(path: String?): Bitmap? = path?.let { runCatching { BitmapFactory.decodeFile(it) }.getOrNull() }
@@ -143,85 +120,94 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
         else -> "$value"
     }
 
-    private fun compose(context: Context, state: State, night: Boolean, level: Float, value: Int, quick: Boolean = false): Bitmap? {
-        val base = (if (quick) state.light(night) else if (night) state.baseNight else state.base) ?: return null
-        if (!state.ready) return base
-        val out = base.copy(Bitmap.Config.ARGB_8888, true)
-        val canvas = Canvas(out)
-        val w = out.width.toFloat()
-        val h = out.height.toFloat()
-        val g = state.geo
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-        state.frame((level * state.count).roundToInt().coerceIn(0, state.count))?.let { frame ->
-            val top = g[1] * h
-            val height = g[2] * h
-            val width = height * frame.width / frame.height
-            canvas.drawBitmap(frame, null, RectF(g[0] * w, top, g[0] * w + width, top + height), paint)
-        }
-        val done = state.goal in 1..value
-        val tone = state.color("${prefix}_tone", night, Color.WHITE)
-        val doneTone = state.color("nutri_done", night, tone)
-        val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = font(context)
-            color = if (done) doneTone else state.color("nutri_text", night, Color.WHITE)
-            textSize = g[5] * h
-        }
-        val shown = label(state, value)
-        val room = g[6] * w
-        val wide = text.measureText(shown)
-        if (wide > room) text.textSize *= room / wide
-        canvas.drawText(shown, g[3] * w, g[4] * h, text)
-        val barX = g[3] * w
-        val barY = g[7] * h
-        val barH = g[8] * h
-        val fill = room * level
-        if (fill > 0.5f) {
-            val bar = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = if (done) doneTone else tone }
-            canvas.drawRoundRect(RectF(barX, barY, barX + max(fill, barH), barY + barH), barH / 2, barH / 2, bar)
-        }
-        return out
-    }
-
-    private fun views(context: Context, state: State, day: Bitmap?, night: Bitmap?): RemoteViews {
-        val target = javaClass
-        return RemoteViews(context.packageName, R.layout.widget_vessel).apply {
-            if (day == null && night == null) {
-                setImageViewResource(R.id.widget_image, preview)
-                setImageViewResource(R.id.widget_image_night, preview)
-            } else {
-                setImageViewBitmap(R.id.widget_image, day ?: night)
-                setImageViewBitmap(R.id.widget_image_night, night ?: day)
+    private fun views(context: Context, state: State, options: Bundle?, level: Float, value: Int, quick: Boolean): RemoteViews {
+        val views = RemoteViews(context.packageName, R.layout.widget_art)
+        val open = nutritionIntent(context, prefix.hashCode())
+        if (!state.drawn) {
+            views.bindThemedImage(context, state.data, "${prefix}_base", preview)
+            views.bindHits(context, 0f, 0f, emptyList())
+        } else {
+            val (w, h) = WidgetCanvas.size(context, options)
+            var hits = emptyList<Hit>()
+            fun image(tones: Tones) = WidgetCanvas.paint(context, w, h, if (quick) LIGHT else 1f) { canvas ->
+                val art = art(state, Pen(canvas, w, h, tones, WidgetCanvas.font(context), state.facts!!.rtl), level, value)
+                art.draw()
+                hits = art.hits
             }
-            val open = nutritionIntent(context, prefix.hashCode())
+            if (quick) {
+                val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+                val shown = image(if (night) state.tonesNight!! else state.tones!!)
+                views.bindThemedBitmaps(context, shown, shown, preview)
+            } else {
+                views.bindThemedBitmaps(context, image(state.tones!!), image(state.tonesNight!!), preview)
+            }
             val add = if (state.ready && state.step > 0) {
                 PendingIntent.getBroadcast(
                     context,
                     prefix.hashCode() + 1,
-                    Intent(context, target).setAction(ACTION_ADD),
+                    Intent(context, javaClass).setAction(ACTION_ADD),
                     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
                 )
             } else {
                 open
             }
-            bindNutritionCard(state.data)
-            setOnClickPendingIntent(R.id.zone_open, open)
-            setOnClickPendingIntent(R.id.zone_add, add)
-            setOnClickPendingIntent(R.id.zone_add_low, add)
+            views.bindHits(context, w, h, hits.map { it.area to add })
         }
+        views.setOnClickPendingIntent(R.id.widget_image, open)
+        views.setOnClickPendingIntent(R.id.widget_image_night, open)
+        views.bindCard(state.data)
+        return views
     }
 
-    private fun draw(context: Context, manager: AppWidgetManager, ids: IntArray, state: State, level: Float, value: Int) {
-        val day = compose(context, state, false, level, value)
-        val night = compose(context, state, true, level, value)
-        val views = views(context, state, day, night)
-        ids.forEach { manager.updateAppWidget(it, views) }
+    private fun art(state: State, pen: Pen, level: Float, value: Int): VesselArt {
+        val facts = state.facts!!
+        val card = state.card
+        if (!state.ready || card == null) return VesselArt(pen, facts, null, null)
+        val water = prefix == "water"
+        val done = state.goal in 1..value
+        val share = if (state.goal <= 0) 0f else (value.toFloat() / state.goal).coerceIn(0f, 1f)
+        return VesselArt(
+            pen,
+            facts,
+            state.frame((level * state.count).roundToInt().coerceIn(0, state.count)),
+            VesselState(
+                value = label(state, value),
+                goal = card.optString("goal"),
+                pill = card.optString("pill"),
+                title = card.optString("title"),
+                icon = if (water) "drop" else "bolt",
+                share = share,
+                done = done,
+                step = if (state.goal > 0) state.step.toFloat() / state.goal else 0f,
+                tone = if (water) pen.tones.water else pen.tones.protein,
+                week = facts.trail(prefix).dropLast(1) + if (state.goal <= 0) 0f else value.toFloat() / state.goal,
+                adds = state.step > 0
+            )
+        )
     }
 
-    private fun drawQuick(context: Context, manager: AppWidgetManager, ids: IntArray, state: State, level: Float, value: Int) {
-        val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-        val shown = compose(context, state, night, level, value, quick = true)
-        val views = views(context, state, shown, shown)
-        ids.forEach { manager.updateAppWidget(it, views) }
+    private fun draw(
+        context: Context,
+        manager: AppWidgetManager,
+        ids: IntArray,
+        state: State,
+        level: Float,
+        value: Int,
+        quick: Boolean = false
+    ) {
+        ids.forEach { manager.updateAppWidget(it, views(context, state, manager.getAppWidgetOptions(it), level, value, quick)) }
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle?
+    ) {
+        val data = HomeWidgetPlugin.getData(context)
+        val state = State(data)
+        val now = current(data)
+        draw(context, appWidgetManager, intArrayOf(appWidgetId), state, level(state, now), now)
     }
 
     private fun add(context: Context, finish: () -> Unit) {
@@ -278,7 +264,7 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
     }
 
     private fun paint(context: Context, manager: AppWidgetManager, ids: IntArray, state: State, level: Float, value: Int, last: Boolean) {
-        if (last) draw(context, manager, ids, state, level, value) else drawQuick(context, manager, ids, state, level, value)
+        draw(context, manager, ids, state, level, value, quick = !last)
     }
 
     private class Anim(var fromLevel: Float, var fromValue: Int, var toLevel: Float, var toValue: Int) {
@@ -332,51 +318,9 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
         private const val LIGHT = 0.6f
         private val anims = HashMap<String, Anim>()
         private val main = Handler(Looper.getMainLooper())
-        private var typeface: Typeface? = null
-
-        private fun font(context: Context): Typeface {
-            typeface?.let { return it }
-            val loaded = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                runCatching { context.resources.getFont(R.font.nunito_extrabold) }.getOrNull()
-            } else {
-                null
-            }
-            return (loaded ?: Typeface.create(Typeface.DEFAULT, Typeface.BOLD)).also { typeface = it }
-        }
     }
 }
 
 class WaterWidgetProvider : VesselWidgetProvider("water", R.drawable.preview_water)
 
 class ProteinWidgetProvider : VesselWidgetProvider("protein", R.drawable.preview_protein)
-
-class KcalWidgetProvider : DayWidgetProvider() {
-    override fun onUpdate(
-        context: Context,
-        appWidgetManager: AppWidgetManager,
-        appWidgetIds: IntArray,
-        widgetData: SharedPreferences
-    ) {
-        val today = dayStamp(logicalDay(widgetData))
-        val key = if (widgetData.getString("nutri_day", null) == today) "kcal_img" else "kcal_fresh_img"
-        appWidgetIds.forEach { widgetId ->
-            val views = RemoteViews(context.packageName, R.layout.widget_kcal).apply {
-                val day = widgetData.getString(key, null)?.let { BitmapFactory.decodeFile(it) }
-                val night = widgetData.getString("${key}_night", null)?.let { BitmapFactory.decodeFile(it) } ?: day
-                if (day == null) {
-                    setImageViewResource(R.id.widget_image, R.drawable.preview_kcal)
-                    setImageViewResource(R.id.widget_image_night, R.drawable.preview_kcal)
-                } else {
-                    setImageViewBitmap(R.id.widget_image, day)
-                    setImageViewBitmap(R.id.widget_image_night, night ?: day)
-                }
-                bindNutritionCard(widgetData)
-                val open = nutritionIntent(context, 7301)
-                setOnClickPendingIntent(R.id.widget_image, open)
-                setOnClickPendingIntent(R.id.widget_image_night, open)
-            }
-            appWidgetManager.updateAppWidget(widgetId, views)
-        }
-        scheduleNewDay(context)
-    }
-}

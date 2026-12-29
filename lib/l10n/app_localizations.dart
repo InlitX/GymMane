@@ -19148,6 +19148,18 @@ abstract class AppLocalizations {
   /// **'When your watch only says \"other workout\"'**
   String get watchUnnamedRowHint;
 
+  /// No description provided for @widgetSessionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for today'**
+  String get widgetSessionDone;
+
+  /// No description provided for @widgetSessionRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to recover'**
+  String get widgetSessionRest;
+
   /// No description provided for @nutritionCalendarTitle.
   ///
   /// In en, this message translates to:

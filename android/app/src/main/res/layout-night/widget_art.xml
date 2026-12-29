@@ -14,7 +14,7 @@
         android:layout_height="match_parent"
         android:scaleType="fitXY"
         android:src="@drawable/widget_card"
-        android:visibility="visible"
+        android:visibility="gone"
         android:importantForAccessibility="no" />
 
     <ImageView
@@ -23,7 +23,7 @@
         android:layout_height="match_parent"
         android:scaleType="fitXY"
         android:src="@drawable/widget_card"
-        android:visibility="gone"
+        android:visibility="visible"
         android:importantForAccessibility="no" />
 
     <ImageView
@@ -32,7 +32,7 @@
         android:layout_height="match_parent"
         android:adjustViewBounds="true"
         android:scaleType="fitCenter"
-        android:visibility="visible"
+        android:visibility="gone"
         android:contentDescription="GymMane" />
 
     <ImageView
@@ -41,6 +41,30 @@
         android:layout_height="match_parent"
         android:adjustViewBounds="true"
         android:scaleType="fitCenter"
-        android:visibility="gone"
+        android:visibility="visible"
         android:contentDescription="GymMane" />
+
+    <FrameLayout
+        android:id="@+id/hit_box_a"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/hit_a"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/hit_box_b"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/hit_b"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
 </FrameLayout>

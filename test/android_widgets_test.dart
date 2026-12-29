@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 const _main = 'android/app/src/main';
-const _wide = 'large|extraLarge|extraLargeLong';
+const _sizes = 'small|medium|large|extraLarge|extraLargeLong';
 
 void main() {
   final infos = Directory('$_main/res/xml')
@@ -31,17 +31,14 @@ void main() {
     }
   });
 
-  test('One UI only offers the sizes each widget looks right in', () {
+  test('every widget can shrink to one cell and grow to the whole screen', () {
     for (final info in infos) {
       final xml = info.readAsStringSync();
       final tiny = name(info) == 'today_mini';
       expect(attr(xml, 'app:widgetStyle'), tiny ? isNull : 'colorful', reason: name(info));
-      expect(attr(xml, 'app:widgetSize'), tiny
-          ? isNull
-          : attr(xml, 'android:targetCellWidth') == '4'
-              ? _wide
-              : 'medium|$_wide', reason: name(info));
-      expect(attr(xml, 'android:minResizeWidth'), attr(xml, 'android:minWidth'), reason: name(info));
+      expect(attr(xml, 'app:widgetSize'), tiny ? isNull : _sizes, reason: name(info));
+      expect(attr(xml, 'android:minResizeWidth'), '40dp', reason: name(info));
+      expect(attr(xml, 'android:minResizeHeight'), '40dp', reason: name(info));
     }
   });
 
@@ -51,7 +48,7 @@ void main() {
       for (final folder in ['layout', 'layout-night']) {
         final xml = File('$_main/res/$folder/$layout.xml').readAsStringSync();
         expect('@android:id/background'.allMatches(xml).length, 1, reason: '$folder/$layout');
-        for (final id in ['widget_bg', 'widget_bg_night', 'widget_image', 'widget_image_night']) {
+        for (final id in ['widget_bg', 'widget_bg_night', 'widget_image', 'widget_image_night', 'hit_a', 'hit_b']) {
           expect('"@+id/$id"'.allMatches(xml).length, 1, reason: '$folder/$layout $id');
         }
       }

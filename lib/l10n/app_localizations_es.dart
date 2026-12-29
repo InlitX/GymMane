@@ -10872,6 +10872,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get watchUnnamedRowHint => 'Cuando tu reloj solo dice «otro entreno»';
 
   @override
+  String get widgetSessionDone => 'Hecho por hoy';
+
+  @override
+  String get widgetSessionRest => 'Toca recuperar';
+
+  @override
   String get nutritionCalendarTitle => 'Tu calendario';
 
   @override

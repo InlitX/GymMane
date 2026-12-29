@@ -10895,6 +10895,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get watchUnnamedRowHint => 'When your watch only says \"other workout\"';
 
   @override
+  String get widgetSessionDone => 'Done for today';
+
+  @override
+  String get widgetSessionRest => 'Time to recover';
+
+  @override
   String get nutritionCalendarTitle => 'Your calendar';
 
   @override

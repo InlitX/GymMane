@@ -3322,6 +3322,7 @@
 
   "addMonthWidget": "Añadir widget del mes",
   "widgetHintMonth": "Los días que has entrenado este mes",
+
   "addTodayMiniWidget": "Hoy, pequeño (1×1)",
   "widgetHintTodayMini": "Solo la marca, en un único hueco.",
 
@@ -3373,6 +3374,8 @@
   "watchUnnamedRow": "Los entrenos sin nombre son comba",
   "watchUnnamedRowHint": "Cuando tu reloj solo dice «otro entreno»",
 
+  "widgetSessionDone": "Hecho por hoy",
+  "widgetSessionRest": "Toca recuperar",
   "nutritionCalendarTitle": "Tu calendario",
   "nutritionCalendarHint": "Toca un día para ver lo que comiste.",
   "goalsInGrams": "Gramos",

@@ -515,6 +515,8 @@ watchUnnamedSkip
 watchUnnamedHint
 watchUnnamedRow
 watchUnnamedRowHint
+widgetSessionDone
+widgetSessionRest
 nutritionCalendarTitle
 nutritionCalendarHint
 goalsInGrams

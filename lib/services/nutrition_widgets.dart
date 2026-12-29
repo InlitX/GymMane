@@ -5,8 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:home_widget/home_widget.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
@@ -14,8 +12,6 @@ import '../theme/app_colors.dart';
 import '../widgets/home_widget_views.dart';
 import '../widgets/nutrition_art.dart';
 import 'widget_group.dart';
-
-typedef WidgetRender = Future<void> Function(Widget view, String key, Size size);
 
 class NutritionWidgets {
   NutritionWidgets._();
@@ -52,7 +48,15 @@ class NutritionWidgets {
       fit.shakeFoodId,
       fit.language,
       today.day,
+      for (var i = 0; i < 7; i++) _plan(shiftDays(today, i)),
     ].join('|');
+  }
+
+  static String _plan(DateTime day) {
+    final r = fit.routineOn(day);
+    if (r == null) return '';
+    return '${r.id}:${r.name}:${r.exerciseIds.join('+')}:${r.sets.values.join('+')}:'
+        '${r.plan.values.map((p) => p.map((s) => '${s.kind.index}.${s.reps}').join('+')).join('/')}';
   }
 
   static void watch(VoidCallback update) {
@@ -95,144 +99,49 @@ class NutritionWidgets {
     }
   }
 
-  static Future<void> paint({
-    required WidgetRender render,
+  static Future<void> save({
     required bool Function(String provider) wants,
     required GymColors day,
     required GymColors night,
-    required bool framed,
   }) async {
     final today = todayDate();
-    final g = fit.goalsFor(today);
-    final total = fit.totalOn(today);
-    final off = fit.nutritionBeta ? null : t.widgetNutritionOffHome;
+    await _saveDay(today);
+    if (wants(water)) await _saveWater(today, day, night);
+    if (wants(protein)) await _saveProtein(today, day, night);
+  }
+
+  static Future<void> _saveDay(DateTime today) async {
     await HomeWidget.saveWidgetData<String>('nutri_on', fit.nutritionBeta ? '1' : '0');
     await HomeWidget.saveWidgetData<String>('nutri_day', _stamp(today));
     await HomeWidget.saveWidgetData<String>('nutri_dec', decimalSeparator);
-    await HomeWidget.saveWidgetData<String>(
-        'nutri_geo', VesselWidgetGeometry.fractions(framed: framed).map((v) => v.toStringAsFixed(5)).join(','));
-    await HomeWidget.saveWidgetData<String>('nutri_text', _hex(day.text));
-    await HomeWidget.saveWidgetData<String>('nutri_text_night', _hex(night.text));
-    await HomeWidget.saveWidgetData<String>('nutri_done', _hex(day.sage));
-    await HomeWidget.saveWidgetData<String>('nutri_done_night', _hex(night.sage));
-
-    if (wants(water)) {
-      await _both(
-        render,
-        (gc) => VesselWidgetView(
-          gc: gc,
-          title: t.waterLabel,
-          icon: PhosphorIconsFill.drop,
-          tone: gc.water,
-          goal: '/ ${fit.waterLabel(g.waterMl)}',
-          pill: '+ ${fit.waterLabel(g.glassMl)}',
-          message: off,
-          framed: framed,
-        ),
-        'water_base',
-        VesselWidgetGeometry.size,
-        day,
-        night,
-      );
-      await _frames('water', VesselLook.water);
-      await _numbers('water', {
-        'value': '${fit.waterOn(today)}',
-        'goal': '${g.waterMl}',
-        'step': '${g.glassMl}',
-        'mode': fit.isLb ? 'oz' : 'L',
-        'tone': _hex(day.water),
-        'tone_night': _hex(night.water),
-      });
-    }
-
-    if (wants(protein)) {
-      final shake = fit.shakeFood;
-      final step = shake == null ? 0 : shake.macros.protein.round();
-      await _both(
-        render,
-        (gc) => VesselWidgetView(
-          gc: gc,
-          title: t.macroProtein,
-          icon: PhosphorIconsFill.lightning,
-          tone: gc.protein,
-          goal: '/ ${g.protein} g',
-          pill: shake == null ? t.widgetPickShake : '+ $step g',
-          message: off,
-          framed: framed,
-        ),
-        'protein_base',
-        VesselWidgetGeometry.size,
-        day,
-        night,
-      );
-      await _frames('protein', VesselLook.shake(shakeColor(shake)));
-      await _numbers('protein', {
-        'value': '${total.protein.round()}',
-        'goal': '${g.protein}',
-        'step': '$step',
-        'food': shake?.id ?? '',
-        'mode': 'g',
-        'tone': _hex(day.protein),
-        'tone_night': _hex(night.protein),
-      });
-    }
-
-    if (wants(kcal)) {
-      final kj = fit.useKj;
-      int energy(num kcal) => (kj ? kcal * 4.184 : kcal).round();
-      await _both(
-        render,
-        (gc) => KcalWidgetView(
-          gc: gc,
-          kcal: energy(total.kcal),
-          goal: energy(g.kcal),
-          protein: total.protein,
-          carbs: total.carbs,
-          fat: total.fat,
-          goals: (g.protein, g.carbs, g.fat),
-          unit: kj ? 'kJ' : 'kcal',
-          message: off,
-          size: kcalSize,
-          framed: framed,
-        ),
-        'kcal_img',
-        kcalSize,
-        day,
-        night,
-      );
-      await _both(
-        render,
-        (gc) => KcalWidgetView(
-          gc: gc,
-          kcal: 0,
-          goal: energy(g.kcal),
-          protein: 0,
-          carbs: 0,
-          fat: 0,
-          goals: (g.protein, g.carbs, g.fat),
-          unit: kj ? 'kJ' : 'kcal',
-          message: off,
-          size: kcalSize,
-          framed: framed,
-        ),
-        'kcal_fresh_img',
-        kcalSize,
-        day,
-        night,
-      );
-    }
-    if (providers.any(wants)) await HomeWidget.saveWidgetData<String>('nutri_bare', day.bgRaised.a == 0 ? '1' : '0');
   }
 
-  static Future<void> _both(WidgetRender render, Widget Function(GymColors) build, String key, Size size,
-      GymColors day, GymColors night) async {
-    await render(build(day), key, size);
-    if (!identical(day, night)) {
-      await render(build(night), '${key}_night', size);
-    } else {
-      final path = await HomeWidget.getWidgetData<String>(key);
-      if (path != null) await HomeWidget.saveWidgetData<String>('${key}_night', path);
-    }
+  static Future<void> _saveWater(DateTime today, GymColors day, GymColors night) async {
+    final g = fit.goalsFor(today);
+    await _frames('water', VesselLook.water);
+    await _numbers('water', {
+      'value': '${fit.waterOn(today)}',
+      'goal': '${g.waterMl}',
+      'step': '${g.glassMl}',
+      'mode': fit.isLb ? 'oz' : 'L',
+      'tone': _hex(day.water),
+      'tone_night': _hex(night.water),
+    });
+  }
+
+  static Future<void> _saveProtein(DateTime today, GymColors day, GymColors night) async {
+    final g = fit.goalsFor(today);
+    final shake = fit.shakeFood;
+    await _frames('protein', VesselLook.shake(shakeColor(shake)));
+    await _numbers('protein', {
+      'value': '${fit.totalOn(today).protein.round()}',
+      'goal': '${g.protein}',
+      'step': '${shake?.macros.protein.round() ?? 0}',
+      'food': shake?.id ?? '',
+      'mode': 'g',
+      'tone': _hex(day.protein),
+      'tone_night': _hex(night.protein),
+    });
   }
 
   static Future<void> _numbers(String prefix, Map<String, String> values) async {
@@ -243,7 +152,7 @@ class NutritionWidgets {
 
   static Future<void> _frames(String prefix, VesselLook look) async {
     final key = '${look.asset}|${look.liquid.toARGB32()}|$levels|2';
-    final dir = await _framesDir();
+    final dir = await WidgetGroup.frames();
     final last = File('${dir.path}/${prefix}_$levels.png');
     if (await HomeWidget.getWidgetData<String>('${prefix}_frames_key') == key && last.existsSync()) return;
     dir.createSync(recursive: true);
@@ -277,14 +186,6 @@ class NutritionWidgets {
     await HomeWidget.saveWidgetData<String>('${prefix}_frames', '${dir.path}/${prefix}_');
     await HomeWidget.saveWidgetData<String>('${prefix}_frames_n', '$levels');
     await HomeWidget.saveWidgetData<String>('${prefix}_frames_key', key);
-  }
-
-  static Future<Directory> _framesDir() async {
-    if (!kIsWeb && Platform.isIOS) {
-      final group = await WidgetGroup.open();
-      if (group != null) return Directory('$group/home_widget/frames');
-    }
-    return Directory('${(await getApplicationSupportDirectory()).path}/widget_frames');
   }
 
   static Future<ui.Image> _load(String asset) async {
