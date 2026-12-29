@@ -3321,5 +3321,8 @@
   "ingredientEdit": "Editar ingrediente",
 
   "addMonthWidget": "Añadir widget del mes",
-  "widgetHintMonth": "Los días que has entrenado este mes"
+  "widgetHintMonth": "Los días que has entrenado este mes",
+  "addTodayMiniWidget": "Hoy, pequeño (1×1)",
+  "widgetHintTodayMini": "Solo la marca, en un único hueco."
+
 }

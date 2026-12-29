@@ -18871,6 +18871,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The days you trained this month'**
   String get widgetHintMonth;
+
+  /// No description provided for @addTodayMiniWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, small (1×1)'**
+  String get addTodayMiniWidget;
+
+  /// No description provided for @widgetHintTodayMini.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the tick, in a single square.'**
+  String get widgetHintTodayMini;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

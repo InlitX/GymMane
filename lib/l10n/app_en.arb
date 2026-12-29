@@ -3735,5 +3735,8 @@
   "ingredientEdit": "Edit ingredient",
 
   "addMonthWidget": "Add month widget",
-  "widgetHintMonth": "The days you trained this month"
+  "widgetHintMonth": "The days you trained this month",
+  "addTodayMiniWidget": "Today, small (1×1)",
+  "widgetHintTodayMini": "Only the tick, in a single square."
+
 }

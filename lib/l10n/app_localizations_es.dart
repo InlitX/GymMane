@@ -10688,4 +10688,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get widgetHintMonth => 'Los días que has entrenado este mes';
+
+  @override
+  String get addTodayMiniWidget => 'Hoy, pequeño (1×1)';
+
+  @override
+  String get widgetHintTodayMini => 'Solo la marca, en un único hueco.';
 }

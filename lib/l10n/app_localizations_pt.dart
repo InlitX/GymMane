@@ -10711,4 +10711,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get widgetHintMonth => 'The days you trained this month';
+
+  @override
+  String get addTodayMiniWidget => 'Today, small (1×1)';
+
+  @override
+  String get widgetHintTodayMini => 'Only the tick, in a single square.';
 }
