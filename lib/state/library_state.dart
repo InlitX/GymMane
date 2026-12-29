@@ -11,13 +11,15 @@ mixin LibraryState on FitCore {
   int _customSeq = 0;
   List<Exercise>? _builtInExercises;
 
-  List<Exercise> get allExercises => [
-        ...(_builtInExercises ??= [
-          for (final e in kExercises)
-            if (secondaryOverride[e.id] case final s?) e.copyWith(secondary: _cleanSecondary(e.primary, s)) else e,
-        ]),
-        ...customExercises,
+  List<Exercise>? _byIdFrom;
+  Map<String, Exercise> _byId = const {};
+
+  List<Exercise> get _builtIns => _builtInExercises ??= [
+        for (final e in kExercises)
+          if (secondaryOverride[e.id] case final s?) e.copyWith(secondary: _cleanSecondary(e.primary, s)) else e,
       ];
+
+  List<Exercise> get allExercises => [..._builtIns, ...customExercises];
 
   bool hasSecondaryOverride(String id) => secondaryOverride.containsKey(id);
 
@@ -69,7 +71,13 @@ mixin LibraryState on FitCore {
   }
 
   Exercise? exerciseById(String id) {
-    for (final e in allExercises) {
+    final list = _builtIns;
+    if (!identical(_byIdFrom, list)) {
+      _byId = {for (final e in list.reversed) e.id: e};
+      _byIdFrom = list;
+    }
+    if (_byId[id] case final e?) return e;
+    for (final e in customExercises) {
       if (e.id == id) return e;
     }
     return null;
