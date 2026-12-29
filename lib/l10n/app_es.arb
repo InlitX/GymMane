@@ -3376,6 +3376,8 @@
 
   "widgetSessionDone": "Hecho por hoy",
   "widgetSessionRest": "Toca recuperar",
+  "addSessionWidget": "Tu entreno de hoy",
+  "widgetHintSession": "Lo que toca hoy y un botón para empezar",
   "nutritionCalendarTitle": "Tu calendario",
   "nutritionCalendarHint": "Toca un día para ver lo que comiste.",
   "goalsInGrams": "Gramos",

@@ -10916,6 +10916,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get widgetSessionRest => 'Time to recover';
 
   @override
+  String get addSessionWidget => 'Today\'s workout';
+
+  @override
+  String get widgetHintSession => 'What\'s on today and a button to start';
+
+  @override
   String get nutritionCalendarTitle => 'Your calendar';
 
   @override

@@ -10878,6 +10878,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get widgetSessionRest => 'Toca recuperar';
 
   @override
+  String get addSessionWidget => 'Tu entreno de hoy';
+
+  @override
+  String get widgetHintSession => 'Lo que toca hoy y un botón para empezar';
+
+  @override
   String get nutritionCalendarTitle => 'Tu calendario';
 
   @override

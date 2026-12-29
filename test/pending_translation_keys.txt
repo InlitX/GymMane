@@ -517,6 +517,8 @@ watchUnnamedRow
 watchUnnamedRowHint
 widgetSessionDone
 widgetSessionRest
+addSessionWidget
+widgetHintSession
 nutritionCalendarTitle
 nutritionCalendarHint
 goalsInGrams

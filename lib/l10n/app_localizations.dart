@@ -19160,6 +19160,18 @@ abstract class AppLocalizations {
   /// **'Time to recover'**
   String get widgetSessionRest;
 
+  /// No description provided for @addSessionWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s workout'**
+  String get addSessionWidget;
+
+  /// No description provided for @widgetHintSession.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s on today and a button to start'**
+  String get widgetHintSession;
+
   /// No description provided for @nutritionCalendarTitle.
   ///
   /// In en, this message translates to:

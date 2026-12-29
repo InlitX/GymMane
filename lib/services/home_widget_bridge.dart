@@ -28,6 +28,7 @@ class HomeWidgetBridge {
     'WeekWidgetProvider',
     'MonthWidgetProvider',
     'MusclesWidgetProvider',
+    WidgetFacts.session,
     ...NutritionWidgets.providers,
   ];
   static bool get _ios => !kIsWeb && Platform.isIOS;

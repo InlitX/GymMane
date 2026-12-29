@@ -999,6 +999,7 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.checkCircle, t.addTodayWidget, () => _addWidget(context, 'TodayWidgetProvider')),
               (PhosphorIconsRegular.calendarCheck, t.addWeekWidget, () => _addWidget(context, 'WeekWidgetProvider')),
               if (!kIsWeb && Platform.isAndroid) ...[
+                (PhosphorIconsRegular.play, t.addSessionWidget, () => _addWidget(context, 'SessionWidgetProvider')),
                 (PhosphorIconsRegular.calendarBlank, t.addMonthWidget, () => _addWidget(context, 'MonthWidgetProvider')),
                 (PhosphorIconsRegular.listBullets, t.addMusclesWidget, () => _addWidget(context, 'MusclesWidgetProvider')),
                 (PhosphorIconsRegular.check, t.addTodayMiniWidget, () => _addWidget(context, 'TodayMiniWidgetProvider')),
@@ -1009,7 +1010,7 @@ class SettingsScreen extends StatelessWidget {
             t.widgetHintBody,
             t.widgetHintToday,
             t.widgetHintWeek,
-            if (!kIsWeb && Platform.isAndroid) ...[t.widgetHintMonth, t.widgetHintMuscles, t.widgetHintTodayMini],
+            if (!kIsWeb && Platform.isAndroid) ...[t.widgetHintSession, t.widgetHintMonth, t.widgetHintMuscles, t.widgetHintTodayMini],
           ]),
           if (!kIsWeb && Platform.isAndroid) ...[
             const SizedBox(height: 12),
@@ -1195,6 +1196,7 @@ class SettingsScreen extends StatelessWidget {
           (t.addBodyWidget, PhosphorIconsRegular.person),
           (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
+          if (onAndroid) (t.addSessionWidget, PhosphorIconsRegular.play),
           if (onAndroid) (t.addMusclesWidget, PhosphorIconsRegular.listBullets),
           if (onAndroid) (t.widgetGlassSetting, PhosphorIconsRegular.drop),
           if (onAndroid && fit.widgetGlass) (t.widgetOpacity, PhosphorIconsRegular.circleHalf),

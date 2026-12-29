@@ -199,3 +199,8 @@ open class TodayWidgetProvider : ArtWidgetProvider(R.drawable.preview_today, 155
 class TodayMiniWidgetProvider : TodayWidgetProvider() {
     override val mini = true
 }
+
+class SessionWidgetProvider : ArtWidgetProvider(R.drawable.preview_session, 320f to 155f, null) {
+    override fun art(context: Context, saved: SharedPreferences, pen: Pen, facts: WidgetFacts, night: Boolean) =
+        SessionArt(pen, facts) { WidgetCanvas.picture(it) }
+}

@@ -3800,6 +3800,8 @@
 
   "widgetSessionDone": "Done for today",
   "widgetSessionRest": "Time to recover",
+  "addSessionWidget": "Today's workout",
+  "widgetHintSession": "What's on today and a button to start",
   "nutritionCalendarTitle": "Your calendar",
   "nutritionCalendarHint": "Tap a day to see what you ate.",
   "goalsInGrams": "Grams",
