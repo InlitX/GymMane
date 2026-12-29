@@ -138,9 +138,9 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
         AwardId.winter => _winterBest,
       };
 
-  int get _foodDays => {for (final e in foodLog) _dayKey(e.at)}.length;
+  int get _foodDays => _foodIndex.length;
 
-  int get _waterDays => {for (final w in waterLog) _dayKey(w.at)}.length;
+  int get _waterDays => _waterIndex.length;
 
   double get _totalKm => _remember('awardKm', () {
         var km = 0.0;

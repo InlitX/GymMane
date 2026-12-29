@@ -250,6 +250,8 @@ abstract class FitCore extends ChangeNotifier {
 
   bool countsForMuscles(String id) => true;
 
+  int statsBuilt = 0;
+
   T _remember<T>(Object key, T Function() build, [Object? extra]) {
     final stamp = (
       _dataRev,
@@ -263,6 +265,7 @@ abstract class FitCore extends ChangeNotifier {
     );
     final hit = _memo[key];
     if (hit != null && hit.$1 == stamp) return hit.$2 as T;
+    statsBuilt++;
     final value = build();
     _memo[key] = (stamp, value);
     return value;
@@ -278,15 +281,40 @@ abstract class FitCore extends ChangeNotifier {
 
   List<LoggedSession> _sessionsOnDay(DateTime day) => _sessionDays[_dayKey(day)] ?? const [];
 
+  int _foodRev = 0;
+  bool _statsTouched = false;
+
   void _persist() {
     _dataRev++;
+    _statsTouched = true;
+    _saveSoon();
+  }
+
+  void _persistFood() {
+    _foodRev++;
+    _saveSoon();
+  }
+
+  void _saveSoon() {
     if (_loading) return;
     _saveDebounce?.cancel();
-    _saveDebounce = Timer(const Duration(milliseconds: 400), persistNow);
+    _saveDebounce = Timer(const Duration(milliseconds: 400), () {
+      if (_statsTouched) {
+        persistNow();
+      } else {
+        _foodRev++;
+        _store();
+      }
+    });
   }
 
   void persistNow() {
     _dataRev++;
+    _statsTouched = false;
+    _store();
+  }
+
+  void _store() {
     _saveDebounce?.cancel();
     _saveDebounce = null;
     if (_loading) return;
