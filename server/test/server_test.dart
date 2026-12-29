@@ -305,6 +305,15 @@ void main() {
     expect(((jsonDecode(text) as Map)['notes'] as List).single, {'id': 'n1', 't': 'web'});
   });
 
+  test('lee las copias del móvil que llegan sin nombre de aparato', () async {
+    final zip = ZipEncoder().encodeBytes(
+        Archive()..addFile(ArchiveFile.string('gymmane.json', '{"notes":[{"id":"n1"}]}')));
+    File('${tmp.path}/sync/gymmane-auto--2026-12-13-164719.zip').writeAsBytesSync(zip);
+    await call('POST', '/api/sync/scan');
+    final (_, text, _) = await call('GET', '/api/state');
+    expect(((jsonDecode(text) as Map)['notes'] as List).single, {'id': 'n1'});
+  });
+
   test('una copia a medio llegar se vuelve a leer cuando está entera', () async {
     final zip = ZipEncoder().encodeBytes(
         Archive()..addFile(ArchiveFile.string('gymmane.json', '{"notes":[{"id":"n1"}]}')));

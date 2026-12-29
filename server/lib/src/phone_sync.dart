@@ -26,7 +26,7 @@ class PhoneSync {
     'foodMedia': ['nutrition'],
     'passMedia': ['passes'],
   };
-  static final _legacy = RegExp(r'^gymmane-auto-\d{4}-\d{2}-\d{2}.*\.zip$');
+  static final _legacy = RegExp(r'^gymmane-auto--?\d{4}-\d{2}-\d{2}.*\.zip$');
 
   File get _meta => File('$dataDir/sync.meta.json');
   File get _ledgerFile => File('$dataDir/sync.ledger.json');
