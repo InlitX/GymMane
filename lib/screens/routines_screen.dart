@@ -69,10 +69,11 @@ class RoutinesScreen extends StatelessWidget {
             child: Padding(
               key: ValueKey(fit.rotation),
               padding: const EdgeInsetsDirectional.only(start: 4),
-              child: Text((fit.rotation ? t.rotationTitle : t.weeklyPlan).toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _label(gc)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text((fit.rotation ? t.rotationTitle : t.weeklyPlan).toUpperCase(), maxLines: 1, style: _label(gc)),
+              ),
             ),
           ),
         ),

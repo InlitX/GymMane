@@ -839,7 +839,7 @@ class RouteAddCard extends StatelessWidget {
         radius: 22,
         clip: true,
         child: SizedBox(
-          height: 96,
+          height: MediaQuery.textScalerOf(context).scale(96).clamp(96.0, 148.0),
           child: Stack(fit: StackFit.expand, children: [
             CustomPaint(painter: _DotsPainter(gc.text.withValues(alpha: 0.07), gc.bgRaised)),
             Padding(

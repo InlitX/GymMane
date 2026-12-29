@@ -347,7 +347,7 @@ class RoutesPeek extends StatelessWidget {
               ),
               Text(fit.distanceUnit == 'mi' ? 'mi' : 'km', style: AppTheme.f(9, weight: FontWeight.w700, color: gc.textTertiary, height: 1.1)),
             ]),
-            pad: const EdgeInsets.fromLTRB(5, 8, 5, 6),
+            pad: const EdgeInsets.fromLTRB(5, 6, 5, 4),
           ),
           card(CustomPaint(painter: _ProfilePainter(demo[0].ele!, gc.textSecondary)), pad: const EdgeInsets.fromLTRB(5, 8, 5, 22)),
           card(Stack(fit: StackFit.expand, children: [
@@ -373,7 +373,7 @@ class RoutesPeek extends StatelessWidget {
               ),
               Text(st.unit, style: AppTheme.f(9, weight: FontWeight.w700, color: gc.textTertiary, height: 1.1)),
             ]),
-            pad: const EdgeInsets.fromLTRB(5, 8, 5, 6),
+            pad: const EdgeInsets.fromLTRB(5, 6, 5, 4),
           ),
           card(CustomPaint(painter: _ProfilePainter(shape.ele ?? shape.lift, gc.textSecondary)), pad: const EdgeInsets.fromLTRB(5, 8, 5, 22)),
           card(Stack(fit: StackFit.expand, children: [

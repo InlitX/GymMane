@@ -95,12 +95,18 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
               ),
             ),
             const SizedBox(height: 10),
-            Row(children: [
-              _chip(gc, PhosphorIconsRegular.clipboardText, t.pasteAction, _paste),
-              const SizedBox(width: 8),
-              _chip(gc, PhosphorIconsRegular.fileArrowUp, t.chooseFile, _file),
-              Expanded(
-                child: GestureDetector(
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  _chip(gc, PhosphorIconsRegular.clipboardText, t.pasteAction, _paste),
+                  const SizedBox(width: 8),
+                  Flexible(child: _chip(gc, PhosphorIconsRegular.fileArrowUp, t.chooseFile, _file)),
+                ]),
+                GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => setState(() => _format = !_format),
                   child: Padding(
@@ -110,8 +116,8 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
                         style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.accent)),
                   ),
                 ),
-              ),
-            ]),
+              ],
+            ),
             if (_format) ...[
               const SizedBox(height: 8),
               Container(
@@ -149,7 +155,12 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(icon, size: 15, color: gc.text),
             const SizedBox(width: 7),
-            Text(label, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text)),
+            Flexible(
+              child: Text(label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text)),
+            ),
           ]),
         ),
       );

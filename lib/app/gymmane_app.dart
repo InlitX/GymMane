@@ -14,7 +14,7 @@ import 'desktop.dart';
 class GymManeApp extends StatefulWidget {
   const GymManeApp({super.key});
 
-  static const maxTextScale = 1.15;
+  static double get maxTextScale => fit.textSize == 'large' ? 1.27 : 1.15;
 
   @override
   State<GymManeApp> createState() => _GymManeAppState();

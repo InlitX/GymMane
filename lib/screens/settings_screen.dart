@@ -1257,7 +1257,21 @@ class SettingsScreen extends StatelessWidget {
     fit.setStrap('', '');
   }
 
-  Widget _prefRow(GymColors gc, IconData icon, String label, Widget control, {String? hint, Widget? badge}) {
+  Widget _prefRow(GymColors gc, IconData icon, String label, Widget control, {String? hint, Widget? badge}) =>
+      control is TinySwitch
+          ? _prefLine(gc, icon, label, control, hint: hint, badge: badge)
+          : Builder(builder: (context) {
+              if (MediaQuery.textScalerOf(context).scale(1) < 1.25) {
+                return _prefLine(gc, icon, label, control, hint: hint, badge: badge);
+              }
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                _prefLine(gc, icon, label, const SizedBox.shrink(), hint: hint, badge: badge),
+                Align(alignment: AlignmentDirectional.centerEnd, child: control),
+                const SizedBox(height: 10),
+              ]);
+            });
+
+  Widget _prefLine(GymColors gc, IconData icon, String label, Widget control, {String? hint, Widget? badge}) {
     if (hint == null) {
       return _Flash(label: label, child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 52),

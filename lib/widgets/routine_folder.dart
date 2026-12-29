@@ -23,8 +23,10 @@ const kFolderHues = [
 Color folderHue(Routine r) =>
     kFolderHues[(r.color >= 0 ? r.color : r.id.codeUnits.fold<int>(0, (a, c) => a + c)) % kFolderHues.length];
 
-double routineFolderHeight(BuildContext context) =>
-    math.max(196, 16 + 50 + 46 + 22 + MediaQuery.textScalerOf(context).scale(16) * 1.15 * 2 + 36);
+double routineFolderHeight(BuildContext context) {
+  final scaler = MediaQuery.textScalerOf(context);
+  return math.max(196, 16 + 50 + 46 + 22 + scaler.scale(16) * 1.15 * 2 + math.max(36, scaler.scale(11.5) * 2.4 + 4));
+}
 
 class RoutineFolder extends StatelessWidget {
   const RoutineFolder({super.key, required this.routine, required this.onMenu, this.lastDone = false, this.showGroup = true});
@@ -181,7 +183,7 @@ class RoutineFolder extends StatelessWidget {
                           style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.2),
                         ),
                       ),
-                      if (n > 0 && fit.showMiniBody) ...[
+                      if (n > 0 && fit.showMiniBody && MediaQuery.textScalerOf(context).scale(1) < 1.25) ...[
                         const SizedBox(width: 6),
                         MiniBody(sets: fit.routineMuscleSets(r), height: 32),
                       ],
