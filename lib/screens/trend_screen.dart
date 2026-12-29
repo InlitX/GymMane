@@ -123,6 +123,7 @@ List<TrendSeries> exerciseTrendSeries(String id) {
             points: shown(fit.exerciseSeries(id, kind), (v) => fit.toDisplayKmFor(id, v)),
             format: (v) => fmt((v * 100).round() / 100),
           ),
+        TrendKind.watts => TrendSeries(name: t.wattsTitle, unit: 'W', points: fit.exerciseSeries(id, kind), format: whole),
       },
   ];
 }

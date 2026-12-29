@@ -488,7 +488,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   }
 
   void _replaceLoggedSet(LoggedExercise e, int i,
-      {int? reps, int? left, int? right, double? weight, int? sec, double? km, SetKind? kind}) {
+      {int? reps, int? left, int? right, double? weight, int? sec, double? km, SetKind? kind, int? Function()? watts}) {
     if (i < 0 || i >= e.sets.length) return;
     final old = e.sets[i];
     var l = old.left;
@@ -509,6 +509,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       rpe: old.rpe,
       sec: sec ?? old.sec,
       km: km ?? old.km,
+      watts: watts == null ? old.watts : watts(),
       note: old.note,
       left: l,
       right: r,
@@ -534,6 +535,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
               rpe: e.sets[i].rpe,
               sec: e.sets[i].sec,
               km: e.sets[i].km,
+              watts: e.sets[i].watts,
               note: e.sets[i].note,
               left: e.sets[i].left,
               right: e.sets[i].right);
@@ -544,6 +546,9 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     _refreshWidgets();
     notifyListeners();
   }
+
+  void setLoggedWatts(LoggedExercise e, int i, int? watts) =>
+      _replaceLoggedSet(e, i, watts: () => watts == null || watts <= 0 ? null : watts.clamp(1, 2500));
 
   void setLoggedReps(LoggedExercise e, int i, int reps) => _replaceLoggedSet(e, i, reps: reps.clamp(0, 999));
 
@@ -1326,7 +1331,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final e = s.exercises.where(loggedDistance).firstOrNull;
     if (e != null && km > 0 && e.sets.isNotEmpty && e.sets.every((x) => (x.km ?? 0) <= 0)) {
       final x = e.sets.first;
-      e.sets[0] = LoggedSet(x.reps, x.weight, kind: x.kind, rpe: x.rpe, sec: x.sec, km: km, note: x.note, left: x.left, right: x.right);
+      e.sets[0] = LoggedSet(x.reps, x.weight, kind: x.kind, rpe: x.rpe, sec: x.sec, km: km, watts: x.watts, note: x.note, left: x.left, right: x.right);
     }
     healthSave(s);
     persistNow();
@@ -1530,9 +1535,10 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final sec = s.sec;
     final w = id == null ? weightValue(s.weight) : weightValueFor(id, s.weight);
     final d = id == null ? distanceLabel(km) : distanceLabelFor(id, km);
-    if (km > 0) return sec == null ? d : '$d · ${durationLabel(sec)}';
+    final power = s.watts == null ? '' : ' · ${t.wattsValue(s.watts!)}';
+    if (km > 0) return sec == null ? '$d$power' : '$d · ${durationLabel(sec)}$power';
     if (sec != null && s.reps <= 0) {
-      return s.weight > 0 ? '$w × ${durationLabel(sec)}' : durationLabel(sec);
+      return s.weight > 0 ? '$w × ${durationLabel(sec)}' : '${durationLabel(sec)}$power';
     }
     if (s.weight <= 0) return s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps} ${t.repsCol.toLowerCase()}';
     return s.sided ? '$w×${t.sidesReps(s.left!, s.right!)}' : '$w×${s.reps}';
@@ -2046,9 +2052,26 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     return out;
   }
 
+  double _averageWatts(List<LoggedSet> sets) {
+    var sum = 0.0, weight = 0;
+    for (final s in sets) {
+      if (s.watts == null) continue;
+      final w = math.max(1, s.sec ?? 1);
+      sum += s.watts! * w;
+      weight += w;
+    }
+    return weight == 0 ? 0 : (sum / weight).roundToDouble();
+  }
+
   List<TrendKind> trendKindsFor(String id) {
     final mode = modeOf(id);
-    if (mode == 'cardio') return const [TrendKind.time, TrendKind.distance];
+    if (mode == 'cardio') {
+      return [
+        TrendKind.time,
+        TrendKind.distance,
+        if (takesWatts(id) && exerciseHistory(id).any((h) => h.ex.sets.any((s) => s.watts != null))) TrendKind.watts,
+      ];
+    }
     if (mode == 'time') return const [TrendKind.time, TrendKind.sets];
     if (isRepsOnly(id)) return const [TrendKind.reps, TrendKind.volume, TrendKind.sets];
     return [if (!isAssisted(id)) TrendKind.oneRm, TrendKind.top, TrendKind.reps, TrendKind.volume, TrendKind.sets];
@@ -2073,6 +2096,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
             ? sets.fold(0, (a, s) => a + (s.sec ?? 0)).toDouble()
             : sets.map((s) => s.sec ?? 0).reduce(math.max).toDouble(),
         TrendKind.distance => sets.fold(0.0, (a, s) => a + (s.km ?? 0)),
+        TrendKind.watts => _averageWatts(sets),
       };
       if (value > 0 || (assisted && kind == TrendKind.top)) out.add((date: h.date, value: value));
     }

@@ -1689,6 +1689,16 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     setSessionSeconds(exIdx, setIdx, snapped < 0 ? 0 : snapped);
   }
 
+  void setSessionWatts(int exIdx, int setIdx, int? watts) {
+    final s = session;
+    if (s == null || exIdx < 0 || exIdx >= s.exercises.length) return;
+    final sets = s.exercises[exIdx].sets;
+    if (setIdx < 0 || setIdx >= sets.length) return;
+    sets[setIdx].watts = watts == null || watts <= 0 ? null : watts.clamp(1, 2500);
+    _persist();
+    notifyListeners();
+  }
+
   void setSessionKm(int exIdx, int setIdx, double km) {
     _carry(exIdx, setIdx, (st) => st.km, (st, v) => st.km = v, _round3(km.clamp(0, 1000)));
     _persist();

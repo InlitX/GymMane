@@ -18919,6 +18919,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stationary bike'**
   String get equipBike;
+
+  /// No description provided for @wattsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average watts'**
+  String get wattsTitle;
+
+  /// No description provided for @wattsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The number your bike shows when you finish'**
+  String get wattsHint;
+
+  /// No description provided for @wattsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get wattsClear;
+
+  /// No description provided for @wattsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} W'**
+  String wattsValue(int n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

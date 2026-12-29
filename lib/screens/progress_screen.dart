@@ -35,6 +35,7 @@ import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/watts_chip.dart';
 import 'session_photos.dart';
 import 'share_sheet.dart';
 import 'sticker_screen.dart';
@@ -3116,7 +3117,8 @@ Widget _editSetRow(BuildContext context, GymColors gc, LoggedSession s, LoggedEx
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
-    child: Row(
+    child: Column(mainAxisSize: MainAxisSize.min, children: [
+    Row(
       children: [
         Builder(
           builder: (ctx) => GestureDetector(
@@ -3207,6 +3209,8 @@ Widget _editSetRow(BuildContext context, GymColors gc, LoggedSession s, LoggedEx
         ),
       ],
     ),
+    if (fit.takesWatts(e.id)) WattsChip(watts: set.watts, onSave: (w) => fit.setLoggedWatts(e, i, w)),
+    ]),
   );
 }
 

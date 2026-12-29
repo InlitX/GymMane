@@ -10422,4 +10422,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get equipBike => 'Stationary bike';
+
+  @override
+  String get wattsTitle => 'Average watts';
+
+  @override
+  String get wattsHint => 'The number your bike shows when you finish';
+
+  @override
+  String get wattsClear => 'Remove';
+
+  @override
+  String wattsValue(int n) {
+    return '$n W';
+  }
 }

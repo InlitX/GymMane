@@ -328,6 +328,8 @@ mixin LibraryState on FitCore {
     return kExerciseModes[id] ?? '';
   }
 
+  bool takesWatts(String id) => const {'cycling', 'assault-bike'}.contains(id);
+
   bool isCardio(String id) => modeOf(id) == 'cardio';
 
   bool isTimed(String id) => modeOf(id) == 'time';

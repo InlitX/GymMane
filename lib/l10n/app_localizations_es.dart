@@ -10720,4 +10720,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get equipBike => 'Bici estática';
+
+  @override
+  String get wattsTitle => 'Vatios de media';
+
+  @override
+  String get wattsHint => 'Los que marca la bici al acabar';
+
+  @override
+  String get wattsClear => 'Quitar';
+
+  @override
+  String wattsValue(int n) {
+    return '$n W';
+  }
 }

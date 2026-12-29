@@ -25,7 +25,7 @@ double Function(String id, double weight, DateTime day)? setLoad;
 
 class LoggedSet {
   LoggedSet(this.reps, this.weight,
-      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.note = '', this.left, this.right});
+      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.watts, this.note = '', this.left, this.right});
   final int reps;
   final int? left;
   final int? right;
@@ -35,6 +35,7 @@ class LoggedSet {
   final double? rpe;
   final int? sec;
   final double? km;
+  final int? watts;
 
   bool get counts => kind != SetKind.warmup;
   bool get sided => left != null && right != null;
@@ -56,6 +57,7 @@ class LoggedSet {
         if (rpe != null) 'e': rpe,
         if (sec != null) 't': sec,
         if (km != null) 'km': km,
+        if (watts != null) 'p': watts,
         if (note.isNotEmpty) 'n': note,
       };
   factory LoggedSet.fromJson(Map<String, dynamic> j) => LoggedSet(
@@ -65,6 +67,7 @@ class LoggedSet {
         rpe: (j['e'] as num?)?.toDouble(),
         sec: (j['t'] as num?)?.toInt(),
         km: (j['km'] as num?)?.toDouble(),
+        watts: (j['p'] as num?)?.toInt(),
         note: j['n'] as String? ?? '',
         left: (j['rl'] as num?)?.toInt(),
         right: (j['rr'] as num?)?.toInt(),
@@ -515,4 +518,4 @@ class MonthRecap {
   bool get empty => workouts == 0;
 }
 
-enum TrendKind { oneRm, top, reps, volume, sets, time, distance }
+enum TrendKind { oneRm, top, reps, volume, sets, time, distance, watts }

@@ -3746,5 +3746,10 @@
   "hideSwap": "Don't suggest this exercise again",
   "hideSwapHint": "Get it back in Exercises › Archived",
 
-  "equipBike": "Stationary bike"
+  "equipBike": "Stationary bike",
+  "wattsTitle": "Average watts",
+  "wattsHint": "The number your bike shows when you finish",
+  "wattsClear": "Remove",
+  "wattsValue": "{n} W",
+  "@wattsValue": {"placeholders": {"n": {"type": "int"}}}
 }

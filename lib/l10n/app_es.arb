@@ -3331,5 +3331,9 @@
   "hideSwap": "No proponerme más este ejercicio",
   "hideSwapHint": "Lo recuperas en Ejercicios › Archivados",
 
-  "equipBike": "Bici estática"
+  "equipBike": "Bici estática",
+  "wattsTitle": "Vatios de media",
+  "wattsHint": "Los que marca la bici al acabar",
+  "wattsClear": "Quitar",
+  "wattsValue": "{n} W"
 }

@@ -92,4 +92,14 @@ void main() {
     expect(lines[1], '2026-11-10,Barbell Bench Press,chest,1,8,40,0,0,,,warmup,7,3,');
     expect(lines[2], '2026-11-10,Barbell Bench Press,chest,2,5,80,400,97.09,,,normal,8.5,1.5,');
   });
+
+  test('los vatios solo añaden columna si los hay #630', () {
+    final csv = store.exportCsv([
+      _session(DateTime(2026, 11, 10), 'Bike', [LoggedSet(0, 0, sec: 1800, watts: 145), LoggedSet(0, 0, sec: 600)]),
+    ]);
+    final lines = csv.trim().split('\n');
+    expect(lines[0], endsWith(',note,watts'));
+    expect(lines[1], endsWith(',145'));
+    expect(lines[2], endsWith(','));
+  });
 }

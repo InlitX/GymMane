@@ -82,8 +82,9 @@ class Store {
       const JsonEncoder.withIndent('  ').convert(finite(data));
 
   String exportCsv(List<LoggedSession> sessions) {
+    final power = sessions.any((s) => s.exercises.any((e) => e.sets.any((x) => x.watts != null)));
     final rows = StringBuffer(
-        'date,exercise,muscle,set,reps,weight_kg,volume_kg,est_1rm_kg,distance_km,duration_s,set_type,rpe,rir,note\n');
+        'date,exercise,muscle,set,reps,weight_kg,volume_kg,est_1rm_kg,distance_km,duration_s,set_type,rpe,rir,note${power ? ',watts' : ''}\n');
     final ordered = [...sessions]..sort((a, b) => a.date.compareTo(b.date));
     for (final s in ordered) {
       final day = s.date.toIso8601String().split('T').first;
@@ -105,6 +106,7 @@ class Store {
             st.rpe == null ? '' : _num(st.rpe!),
             st.rir == null ? '' : _num(st.rir!),
             _csv(st.note),
+            if (power) st.watts ?? '',
           ].join(','));
         }
       }

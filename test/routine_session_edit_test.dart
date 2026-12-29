@@ -1,3 +1,4 @@
+import 'package:gymmane/models/live_session.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/profile.dart';
@@ -345,4 +346,34 @@ void main() {
     });
   });
 
+  group('vatios en la bici #630', () {
+    test('se apuntan, se guardan y se copian al historial', () {
+      final id = fit.createRoutine('Bici');
+      fit.toggleRoutineExercise(id, 'cycling');
+      fit.startRoutine(fit.routineById(id)!);
+      fit.setSessionSeconds(0, 0, 1800);
+      fit.setSessionWatts(0, 0, 145);
+      expect(SessionSet.fromJson(fit.session!.exercises[0].sets[0].toJson()).watts, 145);
+      final logged = fit.session!.exercises[0].sets[0].logged;
+      expect(logged.watts, 145);
+      expect(LoggedSet.fromJson(logged.toJson()).watts, 145);
+      expect(fit.loggedSetLabel(logged, id: 'cycling'), contains('145 W'));
+      fit.setSessionWatts(0, 0, null);
+      expect(fit.session!.exercises[0].sets[0].watts, isNull);
+      fit.saveAndExit();
+    });
+
+    test('corregir otra cosa en el historial no los borra y la gráfica solo sale si hay', () {
+      final e = LoggedExercise('cycling', 'Bike', 'quads', [LoggedSet(0, 0, sec: 1800, watts: 150)]);
+      expect(fit.trendKindsFor('cycling'), isNot(contains(TrendKind.watts)));
+      fit.sessions.add(LoggedSession(DateTime.now(), 1800, [e]));
+      fit.bumpLoggedSec(e, 0, 1);
+      expect(e.sets.single.watts, 150);
+      expect(fit.trendKindsFor('cycling'), contains(TrendKind.watts));
+      expect(fit.exerciseSeries('cycling', TrendKind.watts).single.value, 150);
+      fit.setLoggedWatts(e, 0, null);
+      expect(e.sets.single.watts, isNull);
+      fit.sessions.clear();
+    });
+  });
 }

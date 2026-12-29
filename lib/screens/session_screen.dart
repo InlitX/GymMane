@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/race_sheet.dart';
+import '../widgets/watts_chip.dart';
 import '../widgets/body_map.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -1852,6 +1853,13 @@ class SessionScreen extends StatelessWidget {
           ),
         ),
       ]),
+        if (fit.takesWatts(fit.session!.exercises[exIdx].id))
+          WattsChip(
+            watts: st.watts,
+            usual: fit.lastSetsFor(fit.session!.exercises[exIdx].id).map((x) => x.watts).nonNulls.lastOrNull,
+            locked: locked,
+            onSave: (w) => fit.setSessionWatts(exIdx, j, w),
+          ),
         if (goal != null)
           _goalRow(gc, goal,
               list: list, sided: fit.sidedRepsIn(fit.session!.exercises[exIdx]), repsOnly: repsOnly, effort: effort),
