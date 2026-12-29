@@ -3798,5 +3798,8 @@
   "watchUnnamedRowHint": "When your watch only says \"other workout\"",
 
   "nutritionCalendarTitle": "Your calendar",
-  "nutritionCalendarHint": "Tap a day to see what you ate."
+  "nutritionCalendarHint": "Tap a day to see what you ate.",
+  "goalsInGrams": "Grams",
+  "goalsInPercent": "Percent",
+  "goalsPercentHint": "Split your calories: raise one and the other two drop to match. The grams follow."
 }

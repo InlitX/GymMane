@@ -690,6 +690,7 @@ class NutritionGoals {
     this.sodium = 2300,
     this.iron = 0,
     this.potassium = 0,
+    this.split,
   });
 
   final int kcal;
@@ -704,7 +705,45 @@ class NutritionGoals {
   final int iron;
   final int potassium;
 
+  final List<int>? split;
+
   int get satLimit => (kcal * 0.1 / 9).round();
+
+  List<int> get shares => split ?? _sharesOf(protein * 4, carbs * 4, fat * 9);
+
+  static List<int> _sharesOf(int protein, int carbs, int fat) {
+    final sum = protein + carbs + fat;
+    if (sum <= 0) return const [30, 40, 30];
+    final p = (protein * 100 / sum).round().clamp(1, 98);
+    final f = (fat * 100 / sum).round().clamp(1, 99 - p);
+    return [p, 100 - p - f, f];
+  }
+
+  NutritionGoals withShares(List<int> s, {int? kcal}) {
+    final total = kcal ?? this.kcal;
+    int grams(int share, int perGram, int most) => (total * share / 100 / perGram).round().clamp(1, most);
+    return copyWith(
+      kcal: total,
+      protein: grams(s[0], 4, 600),
+      carbs: grams(s[1], 4, 1500),
+      fat: grams(s[2], 9, 500),
+      split: s,
+    );
+  }
+
+  NutritionGoals withShare(int which, int value) {
+    final old = shares;
+    final own = value.clamp(1, 98);
+    final a = (which + 1) % 3;
+    final b = (which + 2) % 3;
+    final rest = 100 - own;
+    final first = (rest * old[a] / (old[a] + old[b])).round().clamp(1, rest - 1);
+    final next = [0, 0, 0];
+    next[which] = own;
+    next[a] = first;
+    next[b] = rest - first;
+    return withShares(next);
+  }
 
   NutritionGoals copyWith({
     int? kcal,
@@ -718,6 +757,7 @@ class NutritionGoals {
     int? sodium,
     int? iron,
     int? potassium,
+    List<int>? split,
   }) =>
       NutritionGoals(
         kcal: kcal ?? this.kcal,
@@ -731,6 +771,7 @@ class NutritionGoals {
         sodium: sodium ?? this.sodium,
         iron: iron ?? this.iron,
         potassium: potassium ?? this.potassium,
+        split: split ?? (kcal == null && protein == null && carbs == null && fat == null ? this.split : null),
       );
 
   Map<String, dynamic> toJson() => {
@@ -745,6 +786,7 @@ class NutritionGoals {
         'na': sodium,
         if (iron > 0) 'fe': iron,
         if (potassium > 0) 'ka': potassium,
+        if (split != null) 'pc': split,
       };
 
   factory NutritionGoals.fromJson(Map<String, dynamic>? j) {
@@ -766,7 +808,14 @@ class NutritionGoals {
       sodium: read('na', d.sodium, 20000),
       iron: read('fe', 0, 200),
       potassium: read('ka', 0, 20000),
+      split: _readSplit(j?['pc']),
     );
+  }
+
+  static List<int>? _readSplit(Object? raw) {
+    if (raw is! List || raw.length != 3 || raw.any((v) => v is! num || v < 1)) return null;
+    final s = [for (final v in raw) (v as num).toInt()];
+    return s[0] + s[1] + s[2] == 100 ? s : null;
   }
 }
 

@@ -27,6 +27,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   bool addBurned = false;
   bool nutritionBeta = true;
   bool useKj = false;
+  bool goalsPercent = false;
   bool vesselMotion = true;
   bool hcFood = false;
   Map<String, int>? _hcFoodSent;
@@ -161,6 +162,12 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   void setVesselMotion(bool on) {
     vesselMotion = on;
+    _persistFood();
+    notifyListeners();
+  }
+
+  void setGoalsPercent(bool on) {
+    goalsPercent = on;
     _persistFood();
     notifyListeners();
   }
@@ -2334,6 +2341,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         if (addBurned) 'burned': true,
         if (!nutritionBeta) 'betaOff': true,
         if (useKj) 'kj': true,
+        if (goalsPercent) 'gPct': true,
         if (!vesselMotion) 'still': true,
         if (hcFood) 'hcFood': true,
         if (weightGoalKg > 0) 'wGoal': weightGoalKg,
@@ -2414,6 +2422,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     addBurned = j?['burned'] as bool? ?? false;
     nutritionBeta = !(j?['betaOff'] as bool? ?? false);
     useKj = j?['kj'] as bool? ?? false;
+    goalsPercent = j?['gPct'] as bool? ?? false;
     vesselMotion = !(j?['still'] as bool? ?? false);
     hcFood = j?['hcFood'] == true;
     final soon = DateTime.now().add(const Duration(minutes: 5));

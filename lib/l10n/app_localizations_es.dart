@@ -10876,4 +10876,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nutritionCalendarHint => 'Toca un día para ver lo que comiste.';
+
+  @override
+  String get goalsInGrams => 'Gramos';
+
+  @override
+  String get goalsInPercent => 'Porcentaje';
+
+  @override
+  String get goalsPercentHint =>
+      'Reparte tus calorías: al subir uno, los otros dos bajan solos. Los gramos salen de ahí.';
 }

@@ -517,3 +517,6 @@ watchUnnamedRow
 watchUnnamedRowHint
 nutritionCalendarTitle
 nutritionCalendarHint
+goalsInGrams
+goalsInPercent
+goalsPercentHint

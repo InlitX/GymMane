@@ -11223,4 +11223,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get nutritionCalendarHint => 'Tap a day to see what you ate.';
+
+  @override
+  String get goalsInGrams => 'Grams';
+
+  @override
+  String get goalsInPercent => 'Percent';
+
+  @override
+  String get goalsPercentHint =>
+      'Split your calories: raise one and the other two drop to match. The grams follow.';
 }

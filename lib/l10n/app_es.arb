@@ -3374,5 +3374,8 @@
   "watchUnnamedRowHint": "Cuando tu reloj solo dice «otro entreno»",
 
   "nutritionCalendarTitle": "Tu calendario",
-  "nutritionCalendarHint": "Toca un día para ver lo que comiste."
+  "nutritionCalendarHint": "Toca un día para ver lo que comiste.",
+  "goalsInGrams": "Gramos",
+  "goalsInPercent": "Porcentaje",
+  "goalsPercentHint": "Reparte tus calorías: al subir uno, los otros dos bajan solos. Los gramos salen de ahí."
 }

@@ -19159,6 +19159,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap a day to see what you ate.'**
   String get nutritionCalendarHint;
+
+  /// No description provided for @goalsInGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'Grams'**
+  String get goalsInGrams;
+
+  /// No description provided for @goalsInPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent'**
+  String get goalsInPercent;
+
+  /// No description provided for @goalsPercentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Split your calories: raise one and the other two drop to match. The grams follow.'**
+  String get goalsPercentHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

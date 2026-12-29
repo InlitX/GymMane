@@ -274,12 +274,34 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
               child: TinySwitch(on: on),
             ),
           );
+      final percent = fit.goalsPercent;
+      NutritionGoals energy(NutritionGoals g, int kcal) {
+        final k = kcal.clamp(800, 9000);
+        return percent ? g.withShares(g.shares, kcal: k) : g.copyWith(kcal: k);
+      }
+
+      ToolRow energyRow(NutritionGoals g, void Function(NutritionGoals) set) => row(
+          sentenceCase(t.kcalLabel),
+          '${fit.energyOf(g.kcal)} $unit',
+          () => set(energy(g, g.kcal - 50)),
+          () => set(energy(g, g.kcal + 50)),
+          () => edit('${sentenceCase(t.kcalLabel)} ($unit)', fit.energyOf(g.kcal),
+              (v) => set(energy(g, fit.kcalFromShown(v.toDouble()).round()))));
+      List<ToolRow> shareRows(NutritionGoals g, void Function(NutritionGoals) set) {
+        final s = g.shares;
+        return [
+          for (final (i, name, grams) in [
+            (0, sentenceCase(t.macroProtein), g.protein),
+            (1, sentenceCase(t.macroCarbs), g.carbs),
+            (2, sentenceCase(t.macroFat), g.fat),
+          ])
+            row('$name · ${ltr('$grams g')}', '${s[i]} %', () => set(g.withShare(i, (s[i] - 1) ~/ 5 * 5)),
+                () => set(g.withShare(i, (s[i] ~/ 5 + 1) * 5)), () => edit('$name (%)', s[i], (v) => set(g.withShare(i, v)))),
+        ];
+      }
+
       List<ToolRow> macroRows(NutritionGoals g, void Function(NutritionGoals) set) => [
-            row(sentenceCase(t.kcalLabel), '${fit.energyOf(g.kcal)} $unit',
-                () => set(g.copyWith(kcal: (g.kcal - 50).clamp(800, 9000))),
-                () => set(g.copyWith(kcal: (g.kcal + 50).clamp(800, 9000))),
-                () => edit('${sentenceCase(t.kcalLabel)} ($unit)', fit.energyOf(g.kcal),
-                    (v) => set(g.copyWith(kcal: fit.kcalFromShown(v.toDouble()).round().clamp(800, 9000))))),
+            energyRow(g, set),
             row(sentenceCase(t.macroProtein), '${g.protein} g',
                 () => set(g.copyWith(protein: (g.protein - 5).clamp(10, 600))),
                 () => set(g.copyWith(protein: (g.protein + 5).clamp(10, 600))),
@@ -292,6 +314,13 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
                 () => set(g.copyWith(fat: (g.fat + 5).clamp(10, 500))),
                 () => edit(sentenceCase(t.macroFat), g.fat, (v) => set(g.copyWith(fat: v.clamp(10, 500))))),
           ];
+      List<Widget> macros(NutritionGoals g, void Function(NutritionGoals) set) => percent
+          ? [
+              ToolGroup([energyRow(g, set)]),
+              Padding(padding: const EdgeInsets.symmetric(vertical: 14), child: _ShareBar(g.shares)),
+              ToolGroup(shareRows(g, set)),
+            ]
+          : [ToolGroup(macroRows(g, set))];
       Widget label(String text) => Padding(
             padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
             child: _kicker(gc, text.toUpperCase()),
@@ -299,15 +328,24 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
       return _sheetFrame(context, [
         SheetTitle(t.nutritionGoals),
         const SizedBox(height: 14),
-        Center(
-          child: SegToggle([
+        Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 10, children: [
+          SegToggle([
             SegOption('kcal', !fit.useKj, () => fit.setUseKj(false)),
             SegOption('kJ', fit.useKj, () => fit.setUseKj(true)),
           ]),
-        ),
+          SegToggle([
+            SegOption(t.goalsInGrams, !percent, () => fit.setGoalsPercent(false)),
+            SegOption(t.goalsInPercent, percent, () => fit.setGoalsPercent(true)),
+          ]),
+        ]),
         const SizedBox(height: 16),
         if (rest != null) label(t.trainingDays),
-        ToolGroup(macroRows(g, fit.setNutritionGoals)),
+        ...macros(g, fit.setNutritionGoals),
+        if (percent) ...[
+          const SizedBox(height: 10),
+          Text(t.goalsPercentHint,
+              textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        ],
         const SizedBox(height: 12),
         ToolGroup([
           toggle(t.restDayGoals, rest != null, fit.splitRestGoals),
@@ -315,7 +353,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
         if (rest != null) ...[
           const SizedBox(height: 16),
           label(t.restDays),
-          ToolGroup(macroRows(rest, fit.setRestGoals)),
+          ...macros(rest, fit.setRestGoals),
         ],
         const SizedBox(height: 12),
         ToolGroup([
@@ -421,3 +459,38 @@ Future<void> showNutritionAbout(BuildContext context) => _sheet<void>(context, (
         ),
       ]);
     });
+
+class _ShareBar extends StatelessWidget {
+  const _ShareBar(this.shares);
+
+  final List<int> shares;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    const gap = 3.0;
+    return LayoutBuilder(builder: (context, box) {
+      final room = box.maxWidth - gap * 2;
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: SizedBox(
+          height: 14,
+          child: Row(children: [
+            for (final (i, color) in [gc.protein, gc.carbs, gc.fat].indexed) ...[
+              if (i > 0) const SizedBox(width: gap),
+              if (i < 2)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 260),
+                  curve: Curves.easeOutCubic,
+                  width: room * shares[i] / 100,
+                  color: color,
+                )
+              else
+                Expanded(child: ColoredBox(color: color, child: const SizedBox.expand())),
+            ],
+          ]),
+        ),
+      );
+    });
+  }
+}
