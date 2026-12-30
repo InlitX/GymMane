@@ -10531,29 +10531,30 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get periodTracking => 'Period tracking';
+  String get periodTracking => 'Theo dõi chu kỳ kinh nguyệt';
 
   @override
-  String get periodTrackingHint => 'Opt in to cycle logging; otherwise it stays out of your way.';
+  String get periodTrackingHint => 'Bật để ghi ngày bắt đầu và kết thúc kỳ kinh.';
 
   @override
-  String get periodSettingsOpenCalendar => 'Open period calendar';
+  String get periodSettingsOpenCalendar => 'Mở lịch kinh nguyệt';
 
   @override
   String get periodSlowDownHint => 'Consider an easier session if you need it.';
 
   @override
-  String get periodLogTitle => 'Period log';
+  String get periodLogTitle => 'Nhật ký kinh nguyệt';
 
   @override
   String get periodEstimateDisclaimer =>
       'Calendar estimates only. They are not contraception or medical advice.';
 
   @override
-  String get periodCalendarIntro => 'Choose a day to log your period and optional daily details.';
+  String get periodCalendarIntro =>
+      'Ghi ngày bắt đầu và kết thúc kỳ kinh. Ngày nhập từ Health Connect chỉ đọc được.';
 
   @override
-  String get periodLegendLogged => 'Logged period';
+  String get periodLegendLogged => 'Kỳ kinh đã ghi';
 
   @override
   String get periodLegendProjected => 'Projected period';
@@ -10619,16 +10620,16 @@ class AppLocalizationsVi extends AppLocalizations {
       'These descriptions are educational, not a diagnosis or a way to determine fertility. Ask a qualified clinician about health concerns.';
 
   @override
-  String get periodSelectedDay => 'Selected day';
+  String get periodSelectedDay => 'Ngày đã chọn';
 
   @override
-  String get periodEndOnSelectedDay => 'Mark period ended on this day';
+  String get periodEndOnSelectedDay => 'Đánh dấu kỳ kinh kết thúc vào ngày này';
 
   @override
-  String get periodStartOnSelectedDay => 'Mark period started on this day';
+  String get periodStartOnSelectedDay => 'Đánh dấu kỳ kinh bắt đầu vào ngày này';
 
   @override
-  String get periodAlreadyRecorded => 'This day is already within a recorded period.';
+  String get periodAlreadyRecorded => 'Ngày này đã nằm trong một kỳ kinh được ghi nhận.';
 
   @override
   String get periodDailyDetailsTitle => 'Daily details';
@@ -10640,7 +10641,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get periodDailyWellbeingHint => 'Optional ratings for this day, separate from workout check-ins.';
 
   @override
-  String get periodFromHealthConnect => 'From Health Connect';
+  String get periodFromHealthConnect => 'Từ Health Connect';
 
   @override
   String get periodFlow => 'Flow';
@@ -10819,35 +10820,35 @@ class AppLocalizationsVi extends AppLocalizations {
   String get periodProductRequiredValue => 'Enter a valid value.';
 
   @override
-  String get periodInsightsTitle => 'Workouts on period dates';
+  String get periodInsightsTitle => 'Mối liên hệ giữa chu kỳ và buổi tập';
 
   @override
   String get periodInsightsIntro =>
-      'Compare average workout volume, working sets, and duration on logged period dates with other workout days.';
+      'So sánh hiệu suất tập luyện vào những ngày có kinh được ghi nhận với các ngày tập khác.';
 
   @override
-  String get periodInsightsOnPeriodDates => 'Logged period dates';
+  String get periodInsightsOnPeriodDates => 'Vào ngày kinh đã ghi';
 
   @override
-  String get periodInsightsOtherDates => 'Other workout dates';
+  String get periodInsightsOtherDates => 'Các ngày tập khác';
 
   @override
   String periodInsightsSessionDays(int sessions, int days) {
-    return '$sessions sessions across $days workout days';
+    return '$sessions buổi tập · $days ngày tập';
   }
 
   @override
-  String get periodInsightsVolume => 'Average workout volume';
+  String get periodInsightsVolume => 'Khối lượng tạ trung bình';
 
   @override
-  String get periodInsightsSetCount => 'Average working sets';
+  String get periodInsightsSetCount => 'Số hiệp làm việc trung bình';
 
   @override
-  String get periodInsightsDuration => 'Average duration';
+  String get periodInsightsDuration => 'Thời lượng buổi tập trung bình';
 
   @override
   String periodInsightsValue(String value, int count) {
-    return '$value · $count observations';
+    return '$value (n=$count)';
   }
 
   @override
@@ -10899,11 +10900,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get periodInsightsByCycleDay => 'By cycle day';
 
   @override
-  String get periodInsightsNoData =>
-      'Log period dates and workouts to compare training on period dates with other workout days.';
+  String get periodInsightsNoData => 'Ghi ngày kinh và buổi tập để so sánh hiệu suất trong lịch sử của bạn.';
 
   @override
-  String get periodInsightsNoMetric => 'There are no comparable workouts for this measure yet.';
+  String get periodInsightsNoMetric => 'Chưa có quan sát nào cho chỉ số này.';
 
   @override
   String get periodInsightsNoPhase =>
@@ -10955,7 +10955,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get periodInsightsAssociationNote =>
-      'These are patterns in your records, not evidence that your period caused a change in training.';
+      'Các mẫu chỉ thể hiện mối liên hệ, không chứng minh chu kỳ gây ra thay đổi. Nhật ký kinh nguyệt bị thiếu và khác biệt trong nội dung buổi tập có thể ảnh hưởng đến kết quả so sánh.';
 
   @override
   String periodInsightsCount(int count) {
@@ -11174,7 +11174,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get periodSymptomDizziness => 'Dizziness';
 
   @override
-  String get healthLinkReadPeriods => 'Read period records';
+  String get healthLinkReadPeriods => 'Đọc dữ liệu kinh nguyệt';
 
   @override
   String get healthLinkReadPeriodsHint => 'Import periods recorded by your other health apps.';
@@ -11186,20 +11186,20 @@ class AppLocalizationsVi extends AppLocalizations {
   String get healthLinkWritePeriodsHint => 'Send completed periods you log here to Health Connect.';
 
   @override
-  String get periodHealthPermissionDenied => 'Health Connect permission was not granted.';
+  String get periodHealthPermissionDenied => 'Chưa được cấp quyền Health Connect.';
 
   @override
   String get periodHealthReadOnly =>
-      'Import dates only. GymMane will not write period data to Health Connect.';
+      'Chỉ nhập ngày. GymMane sẽ không ghi dữ liệu kinh nguyệt vào Health Connect.';
 
   @override
-  String get periodRecentEntries => 'Recent periods';
+  String get periodRecentEntries => 'Các kỳ kinh gần đây';
 
   @override
-  String get periodNoEntries => 'No period dates logged yet.';
+  String get periodNoEntries => 'Chưa ghi ngày kinh nào.';
 
   @override
-  String get periodEntryOngoing => 'No end date recorded';
+  String get periodEntryOngoing => 'Chưa ghi ngày kết thúc';
 
   @override
   String periodEntryRange(String start, String end) {
@@ -11207,7 +11207,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get periodDeleteEntryBody => 'Remove this period date range? You can add it again later.';
+  String get periodDeleteEntryBody => 'Xóa khoảng ngày kinh này? Bạn có thể thêm lại sau.';
 
   @override
   String get healthPeriodSources => 'Jesselicious log · Health Connect';
@@ -11546,47 +11546,46 @@ class AppLocalizationsVi extends AppLocalizations {
       'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.';
 
   @override
-  String get periodForecastTitle => 'Future period estimates';
+  String get periodForecastTitle => 'Dự đoán kỳ kinh sắp tới';
 
   @override
-  String get periodForecastSwitch => 'Show estimated periods';
+  String get periodForecastSwitch => 'Hiện kỳ kinh dự đoán';
 
   @override
   String get periodForecastHint =>
-      'Based on your logged dates. With limited history, GymMane assumes a 28-day cycle and a 5-day period. Estimates aren\'t medical or contraceptive guidance.';
+      'Dựa trên ngày bạn đã ghi. Khi lịch sử còn hạn chế, GymMane giả định chu kỳ 28 ngày và kỳ kinh kéo dài 5 ngày. Dự đoán không phải lời khuyên y tế hoặc biện pháp tránh thai.';
 
   @override
-  String get periodForecastNoHistory => 'Log a period start to see an estimated future window.';
+  String get periodForecastNoHistory => 'Ghi ngày bắt đầu kỳ kinh để xem khoảng thời gian dự đoán tiếp theo.';
 
   @override
   String periodForecastNextWindow(String start, String end) {
-    return 'Next estimated period: $start – $end';
+    return 'Kỳ kinh dự đoán tiếp theo: $start – $end';
   }
 
   @override
-  String get periodTodayLogged => 'Period logged today';
+  String get periodTodayLogged => 'Đã ghi kỳ kinh hôm nay';
 
   @override
-  String get periodTodayEstimated => 'Estimated period window';
+  String get periodTodayEstimated => 'Khoảng thời gian dự đoán kỳ kinh';
 
   @override
-  String get periodForecastCaveat => 'An estimate, not medical or contraceptive guidance.';
+  String get periodForecastCaveat =>
+      'Đây chỉ là dự đoán, không phải lời khuyên y tế hay biện pháp tránh thai.';
 
   @override
-  String get periodAdviceTitle => 'Home training note';
+  String get periodAdviceTitle => 'Lưu ý tập luyện trên Trang chủ';
 
   @override
-  String get periodAdviceSwitch => 'Show period-day training advice';
+  String get periodAdviceSwitch => 'Hiện lời khuyên tập luyện vào ngày kinh';
 
   @override
-  String get periodAdviceHint =>
-      'A gentle reminder to listen to your body and take it easier if you need to.';
+  String get periodAdviceHint => 'Lời nhắc nhẹ nhàng để lắng nghe cơ thể và giảm cường độ nếu cần.';
 
   @override
-  String get periodTodayAdvice =>
-      'You\'re on your period. Listen to your body and take it easier if you need to.';
+  String get periodTodayAdvice => 'Bạn đang trong kỳ kinh. Hãy lắng nghe cơ thể và giảm cường độ nếu cần.';
 
   @override
   String get periodTodayEstimatedAdvice =>
-      'Your period may be starting. Listen to your body and take it easier if you need to.';
+      'Có thể kỳ kinh của bạn sắp bắt đầu. Hãy lắng nghe cơ thể và giảm cường độ nếu cần.';
 }
