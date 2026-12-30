@@ -252,6 +252,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get gymPassShowHint => 'Houd het bij de scanner. De helderheid gaat vanzelf omhoog.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'Pas verwijderd';
 
   @override

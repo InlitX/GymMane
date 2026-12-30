@@ -252,6 +252,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get gymPassShowHint => 'Піднесіть до зчитувача. Яскравість підніметься сама.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'Абонемент видалено';
 
   @override

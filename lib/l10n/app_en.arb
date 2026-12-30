@@ -92,6 +92,7 @@
   "gymPassFormat": "Code type",
   "gymPassInvalid": "That number doesn't fit this code type",
   "gymPassShowHint": "Hold it to the reader. Brightness goes up on its own.",
+  "gymPassMoveHint": "Drag it up or down if you need to.",
   "gymPassDeleted": "Pass deleted",
   "gymPassEdit": "Edit pass",
   "gymPassShow": "Show at the door",

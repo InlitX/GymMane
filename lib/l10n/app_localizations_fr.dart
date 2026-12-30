@@ -253,6 +253,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gymPassShowHint => 'Approche-le du lecteur. La luminosité monte toute seule.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'Pass supprimé';
 
   @override

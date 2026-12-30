@@ -252,6 +252,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get gymPassShowHint => 'Przyłóż go do czytnika. Jasność rośnie sama.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'Karnet usunięty';
 
   @override

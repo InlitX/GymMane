@@ -252,6 +252,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gymPassShowHint => 'リーダーにかざしてください。明るさは自動で上がります。';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'パスを削除しました';
 
   @override

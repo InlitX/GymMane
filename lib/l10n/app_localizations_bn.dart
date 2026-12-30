@@ -262,6 +262,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gymPassShowHint => 'রিডারের কাছে ধরো। উজ্জ্বলতা নিজে থেকেই বাড়বে।';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'পাস মুছে ফেলা হয়েছে';
 
   @override

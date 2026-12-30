@@ -252,6 +252,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gymPassShowHint => 'Đưa vào đầu đọc. Độ sáng sẽ tự tăng lên.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'Đã xóa thẻ';
 
   @override

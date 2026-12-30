@@ -252,6 +252,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gymPassShowHint => '리더기에 대세요. 밝기는 자동으로 올라가요.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => '패스를 삭제했어요';
 
   @override

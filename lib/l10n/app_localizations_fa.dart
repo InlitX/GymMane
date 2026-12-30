@@ -252,6 +252,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get gymPassShowHint => 'آن را نزدیک دستگاه خوان بگیر. روشنایی خودش زیاد می‌شود.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'کارت حذف شد';
 
   @override

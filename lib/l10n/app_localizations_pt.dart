@@ -252,6 +252,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get gymPassShowHint => 'Aproxima-o do leitor. O brilho sobe sozinho.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'Passe apagado';
 
   @override

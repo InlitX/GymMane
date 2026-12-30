@@ -262,6 +262,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gymPassShowHint => 'इसे रीडर के पास रखो। ब्राइटनेस अपने-आप बढ़ जाती है।';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'पास हटाया गया';
 
   @override

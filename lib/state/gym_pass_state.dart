@@ -42,6 +42,13 @@ mixin GymPassState on FitCore {
     notifyListeners();
   }
 
+  void placeGymPass(String id, double spot) {
+    final i = gymPasses.indexWhere((p) => p.id == id);
+    if (i < 0 || gymPasses[i].spot == spot) return;
+    gymPasses[i] = gymPasses[i].copyWith(spot: spot);
+    _persistFood();
+  }
+
   VoidCallback? removeGymPass(String id) {
     final i = gymPasses.indexWhere((p) => p.id == id);
     if (i < 0) return null;

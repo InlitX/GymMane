@@ -252,6 +252,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gymPassShowHint => '对准扫码器即可，亮度会自动调高。';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => '通行证已删除';
 
   @override

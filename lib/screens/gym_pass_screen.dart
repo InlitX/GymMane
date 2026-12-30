@@ -230,76 +230,200 @@ Future<void> showGymPass(BuildContext context, GymPass pass) async {
   if (!fit.screenStaysOn) ScreenAwake.keepOn(false);
 }
 
-class _PassView extends StatelessWidget {
+class _PassSpot extends ChangeNotifier {
+  _PassSpot(this._at);
+
+  static const magnet = 14.0;
+
+  double _at;
+  double up = 0;
+  double down = 0;
+
+  double get at => _at;
+  set at(double v) {
+    if (v == _at) return;
+    _at = v;
+    notifyListeners();
+  }
+
+  double get pixels => _at < 0 ? _at * up : _at * down;
+
+  void drag(double dy) {
+    final to = pixels + dy;
+    final room = to < 0 ? up : down;
+    at = room <= 0 ? 0 : (to / room).clamp(-1.0, 1.0);
+  }
+}
+
+class _PassLayout extends FlowDelegate {
+  _PassLayout(this.spot) : super(repaint: spot);
+
+  final _PassSpot spot;
+
+  static const _gap = 22.0;
+  static const _fade = 24.0;
+
+  @override
+  BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) => constraints.loosen();
+
+  @override
+  void paintChildren(FlowPaintingContext context) {
+    final box = context.size;
+    final card = context.getChildSize(0)!;
+    final name = context.getChildSize(1)!;
+    final hint = context.getChildSize(3)!;
+    final low = math.max(0.0, box.height - card.height);
+    final block = name.height + _gap + card.height + _gap + hint.height;
+    final rest = (math.max(0.0, (box.height - block) / 2) + name.height + _gap).clamp(0.0, low);
+    spot
+      ..up = rest
+      ..down = low - rest;
+    final top = rest + spot.pixels;
+    final bottom = top + card.height;
+
+    void put(int i, double y, double seen) {
+      if (seen <= 0) return;
+      final x = (box.width - context.getChildSize(i)!.width) / 2;
+      context.paintChild(i, transform: Matrix4.translationValues(x, y, 0), opacity: seen);
+    }
+
+    double fits(double room) => (room / _fade + 1).clamp(0.0, 1.0);
+
+    final above = fits(top - name.height - _gap);
+    final under = bottom + _gap + (name.height + 14) * (1 - above);
+    put(1, top - _gap - name.height, above);
+    put(2, bottom + _gap, 1 - above);
+    put(3, under, fits(box.height - under - hint.height));
+    put(0, top, 1);
+  }
+
+  @override
+  bool shouldRepaint(_PassLayout old) => old.spot != spot;
+}
+
+class _PassView extends StatefulWidget {
   const _PassView({required this.pass, required this.animation});
 
   final GymPass pass;
   final Animation<double> animation;
 
   @override
+  State<_PassView> createState() => _PassViewState();
+}
+
+class _PassViewState extends State<_PassView> with SingleTickerProviderStateMixin {
+  late final _spot = _PassSpot(widget.pass.spot);
+  late final AnimationController _settle;
+  late final _movable = widget.pass.spot == 0;
+  double _from = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _settle = AnimationController(vsync: this, duration: const Duration(milliseconds: 220))
+      ..addListener(() => _spot.at = _from * (1 - Curves.easeOutCubic.transform(_settle.value)));
+  }
+
+  @override
+  void dispose() {
+    _settle.dispose();
+    _spot.dispose();
+    super.dispose();
+  }
+
+  void _drop() {
+    final home = _spot.pixels.abs() < _PassSpot.magnet;
+    if (home && _spot.at != 0) {
+      _from = _spot.at;
+      HapticFeedback.selectionClick();
+      _settle.forward(from: 0);
+    }
+    fit.placeGymPass(widget.pass.id, home ? 0 : _spot.at);
+  }
+
+  Widget _name(GymColors gc) => Column(mainAxisSize: MainAxisSize.min, children: [
+        Text(widget.pass.name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.4)),
+        const SizedBox(height: 4),
+        Text(widget.pass.member.isNotEmpty ? widget.pass.member : fit.displayName,
+            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+      ]);
+
+  Widget _hint(GymColors gc, IconData icon, String text) => Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 14, color: gc.textTertiary),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(text,
+              textAlign: TextAlign.center,
+              style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
+        ),
+      ]);
+
+  @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    final pass = widget.pass;
     final size = MediaQuery.sizeOf(context);
     final side = math.min(size.width - 64, size.height * 0.6).clamp(0.0, 360.0);
     return Material(
       type: MaterialType.transparency,
       child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => Navigator.of(context).pop(),
-      child: AnimatedBuilder(
-        animation: animation,
-        builder: (context, child) {
-          final v = Curves.easeOutCubic.transform(animation.value);
-          return ColoredBox(
-            color: Color.lerp(Colors.transparent, gc.bg, v)!,
-            child: Opacity(
-              opacity: v,
-              child: Transform.translate(offset: Offset(0, 30 * (1 - v)), child: child),
-            ),
-          );
-        },
-        child: SafeArea(
-          minimum: const EdgeInsets.symmetric(horizontal: 24),
-          child: Center(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Text(pass.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.4)),
-              const SizedBox(height: 4),
-              Text(pass.member.isNotEmpty ? pass.member : fit.displayName,
-                  style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
-              const SizedBox(height: 22),
-              Container(
-                width: side,
-                padding: EdgeInsets.all(pass.photo ? 14 : pass.square ? 22 : 20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(28),
-                  boxShadow: [
-                    BoxShadow(color: passHue(pass.hue).withValues(alpha: 0.25), blurRadius: 60, spreadRadius: 4),
-                  ],
-                ),
-                child: SizedBox(
-                  height: pass.photo ? side * 0.66 : pass.square ? side - 44 : side * 0.5,
-                  child: PassCode(code: pass.code, format: pass.format),
-                ),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => Navigator.of(context).pop(),
+        onVerticalDragStart: (_) => _settle.stop(),
+        onVerticalDragUpdate: (d) => _spot.drag(d.delta.dy),
+        onVerticalDragEnd: (_) => _drop(),
+        onVerticalDragCancel: _drop,
+        child: AnimatedBuilder(
+          animation: widget.animation,
+          builder: (context, child) {
+            final v = Curves.easeOutCubic.transform(widget.animation.value);
+            return ColoredBox(
+              color: Color.lerp(Colors.transparent, gc.bg, v)!,
+              child: Opacity(
+                opacity: v,
+                child: Transform.translate(offset: Offset(0, 30 * (1 - v)), child: child),
               ),
-              const SizedBox(height: 22),
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(PhosphorIconsRegular.sun, size: 14, color: gc.textTertiary),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(t.gymPassShowHint,
-                      textAlign: TextAlign.center,
-                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
+            );
+          },
+          child: SafeArea(
+            minimum: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            child: Flow(
+              clipBehavior: Clip.none,
+              delegate: _PassLayout(_spot),
+              children: [
+                Container(
+                  key: const ValueKey('pass-code'),
+                  width: side,
+                  padding: EdgeInsets.all(pass.photo ? 14 : pass.square ? 22 : 20),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(28),
+                    boxShadow: [
+                      BoxShadow(color: passHue(pass.hue).withValues(alpha: 0.25), blurRadius: 60, spreadRadius: 4),
+                    ],
+                  ),
+                  child: SizedBox(
+                    height: pass.photo ? side * 0.66 : pass.square ? side - 44 : side * 0.5,
+                    child: PassCode(code: pass.code, format: pass.format),
+                  ),
                 ),
-              ]),
-            ]),
+                _name(gc),
+                ExcludeSemantics(child: _name(gc)),
+                Column(mainAxisSize: MainAxisSize.min, children: [
+                  _hint(gc, PhosphorIconsRegular.sun, t.gymPassShowHint),
+                  if (_movable) ...[
+                    const SizedBox(height: 8),
+                    _hint(gc, PhosphorIconsRegular.arrowsVertical, t.gymPassMoveHint),
+                  ],
+                ]),
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }
@@ -494,6 +618,7 @@ class _PassEditorState extends State<_PassEditor> {
         format: _format,
         hue: _hue,
         member: widget.pass?.member ?? '',
+        spot: widget.pass?.spot ?? 0,
       );
 
   void _save() {

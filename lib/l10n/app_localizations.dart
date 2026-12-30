@@ -596,6 +596,12 @@ abstract class AppLocalizations {
   /// **'Hold it to the reader. Brightness goes up on its own.'**
   String get gymPassShowHint;
 
+  /// No description provided for @gymPassMoveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag it up or down if you need to.'**
+  String get gymPassMoveHint;
+
   /// No description provided for @gymPassDeleted.
   ///
   /// In en, this message translates to:

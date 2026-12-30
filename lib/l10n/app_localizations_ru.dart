@@ -266,6 +266,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gymPassShowHint => 'Поднесите к считывателю. Яркость поднимется сама.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'Абонемент удалён';
 
   @override

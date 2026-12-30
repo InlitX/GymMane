@@ -252,6 +252,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gymPassShowHint => 'Okuyucuya tut. Parlaklık kendiliğinden artar.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'Kart silindi';
 
   @override

@@ -11,6 +11,7 @@ class GymPass {
     this.format = PassFormat.qr,
     this.hue = 0,
     this.member = '',
+    this.spot = 0,
   });
 
   final String id;
@@ -19,18 +20,20 @@ class GymPass {
   final PassFormat format;
   final int hue;
   final String member;
+  final double spot;
 
   bool get photo => format == PassFormat.photo;
 
   bool get square => const {PassFormat.qr, PassFormat.dataMatrix, PassFormat.aztec}.contains(format);
 
-  GymPass copyWith({String? name, String? code, PassFormat? format, int? hue, String? member}) => GymPass(
+  GymPass copyWith({String? name, String? code, PassFormat? format, int? hue, String? member, double? spot}) => GymPass(
         id: id,
         name: name ?? this.name,
         code: code ?? this.code,
         format: format ?? this.format,
         hue: hue ?? this.hue,
         member: member ?? this.member,
+        spot: spot ?? this.spot,
       );
 
   Map<String, dynamic> toJson() => {
@@ -40,6 +43,7 @@ class GymPass {
         if (format != PassFormat.qr) 'f': format.name,
         if (hue != 0) 'h': hue,
         if (member.isNotEmpty) 'm': member,
+        if (spot != 0) 's': spot,
       };
 
   factory GymPass.fromJson(Map<String, dynamic> j) => GymPass(
@@ -49,5 +53,6 @@ class GymPass {
         format: passFormatFrom(j['f']),
         hue: (j['h'] as num?)?.toInt() ?? 0,
         member: (j['m'] ?? '') as String,
+        spot: ((j['s'] as num?)?.toDouble() ?? 0).clamp(-1.0, 1.0),
       );
 }

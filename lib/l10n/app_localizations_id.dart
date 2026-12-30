@@ -252,6 +252,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get gymPassShowHint => 'Dekatkan ke pembaca. Kecerahan naik sendiri.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'Kartu dihapus';
 
   @override

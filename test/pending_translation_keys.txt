@@ -527,3 +527,4 @@ nutritionCalendarHint
 goalsInGrams
 goalsInPercent
 goalsPercentHint
+gymPassMoveHint

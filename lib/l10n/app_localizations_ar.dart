@@ -252,6 +252,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gymPassShowHint => 'قرّبه من القارئ. يرتفع السطوع تلقائيًا.';
 
   @override
+  String get gymPassMoveHint => 'Drag it up or down if you need to.';
+
+  @override
   String get gymPassDeleted => 'حُذفت البطاقة';
 
   @override
