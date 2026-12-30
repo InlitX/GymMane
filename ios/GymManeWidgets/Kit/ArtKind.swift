@@ -9,6 +9,7 @@ enum ArtKind: String, CaseIterable {
   case month = "MonthWidget"
   case muscles = "MusclesWidget"
   case session = "SessionWidget"
+  case steps = "StepsWidget"
   case water = "WaterWidget"
   case protein = "ProteinWidget"
   case kcal = "KcalWidget"
@@ -23,6 +24,7 @@ enum ArtKind: String, CaseIterable {
     case .month: return "widget_month_name"
     case .muscles: return "widget_muscles_name"
     case .session: return "widget_session_name"
+    case .steps: return "widget_steps_name"
     case .water: return "widget_water_name"
     case .protein: return "widget_protein_name"
     case .kcal: return "widget_kcal_name"
@@ -33,6 +35,7 @@ enum ArtKind: String, CaseIterable {
 
   var route: URL? {
     switch self {
+    case .steps: return ArtKind.url("steps")
     case .water, .protein, .kcal: return ArtKind.url("nutrition")
     default: return nil
     }
@@ -49,6 +52,7 @@ enum ArtKind: String, CaseIterable {
     case .month: return MonthArt(pen: pen, facts: facts)
     case .muscles: return MusclesArt(pen: pen, facts: facts)
     case .session: return SessionArt(pen: pen, facts: facts, load: store.exercise)
+    case .steps: return StepsArt(pen: pen, facts: facts, state: store.steps)
     case .water: return vessel(.water, pen, facts, store)
     case .protein: return vessel(.protein, pen, facts, store)
     case .kcal: return KcalArt(pen: pen, facts: facts)

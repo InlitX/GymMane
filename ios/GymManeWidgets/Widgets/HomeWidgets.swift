@@ -55,6 +55,10 @@ struct SessionWidget: Widget {
   var body: some WidgetConfiguration { ArtKind.session.configuration }
 }
 
+struct StepsWidget: Widget {
+  var body: some WidgetConfiguration { ArtKind.steps.configuration }
+}
+
 struct WaterWidget: Widget {
   var body: some WidgetConfiguration { ArtKind.water.configuration }
 }

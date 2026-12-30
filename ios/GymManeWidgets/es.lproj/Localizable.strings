@@ -21,5 +21,7 @@
 "widget_muscles_desc" = "Las series de esta semana de cada músculo y tu objetivo.";
 "widget_session_name" = "Tu entreno de hoy";
 "widget_session_desc" = "Lo que toca hoy. Empieza con un toque.";
+"widget_steps_name" = "Pasos";
+"widget_steps_desc" = "Tus pasos de hoy y los últimos siete días.";
 "intent_start" = "Entreno de hoy";
 "intent_pass" = "Pase del gimnasio";

@@ -400,6 +400,7 @@ enum HealthBridge {
     case .surfingSports: return 27
     case .cardioDance, .socialDance: return 28
     case .golf: return 29
+    case .traditionalStrengthTraining, .functionalStrengthTraining: return 32
     default: return nil
     }
   }

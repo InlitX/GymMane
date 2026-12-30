@@ -20,8 +20,14 @@ struct ArtProvider: TimelineProvider {
   }
 
   func getTimeline(in context: Context, completion: @escaping (Timeline<ArtEntry>) -> Void) {
+    guard kind == .steps else { return completion(timeline(every: nil)) }
+    StepsReader.refresh(WidgetStore(at: Date())) { completion(timeline(every: 30 * 60)) }
+  }
+
+  private func timeline(every seconds: TimeInterval?) -> Timeline<ArtEntry> {
     let now = ArtEntry(at: Date())
     let next = ArtEntry(at: now.store.clock.nextTurn(after: now.date))
-    completion(Timeline(entries: [now, next], policy: .atEnd))
+    let refresh = seconds.map { TimelineReloadPolicy.after(now.date.addingTimeInterval($0)) }
+    return Timeline(entries: [now, next], policy: refresh ?? .atEnd)
   }
 }

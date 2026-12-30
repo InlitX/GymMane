@@ -21,6 +21,7 @@ struct TrainingWidgets: WidgetBundle {
     HeatmapWidget()
     BodyWidget()
     MusclesWidget()
+    StepsWidget()
   }
 }
 

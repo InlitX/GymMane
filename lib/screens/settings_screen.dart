@@ -1002,7 +1002,7 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.calendarCheck, t.addWeekWidget, () => _addWidget(context, 'WeekWidgetProvider')),
               (PhosphorIconsRegular.play, t.addSessionWidget, () => _addWidget(context, 'SessionWidgetProvider')),
               (PhosphorIconsRegular.calendarBlank, t.addMonthWidget, () => _addWidget(context, 'MonthWidgetProvider')),
-              if (onAndroid && fit.stepsAvailable)
+              if (fit.stepsAvailable)
                   (PhosphorIconsRegular.footprints, t.addStepsWidget, () => _addStepsWidget(context)),
               (PhosphorIconsRegular.listBullets, t.addMusclesWidget, () => _addWidget(context, 'MusclesWidgetProvider')),
               if (onAndroid) (PhosphorIconsRegular.check, t.addTodayMiniWidget, () => _addWidget(context, 'TodayMiniWidgetProvider')),
@@ -1014,7 +1014,7 @@ class SettingsScreen extends StatelessWidget {
             t.widgetHintWeek,
             t.widgetHintSession,
             t.widgetHintMonth,
-            if (onAndroid && fit.stepsAvailable) t.widgetHintSteps,
+            if (fit.stepsAvailable) t.widgetHintSteps,
             t.widgetHintMuscles,
             if (onAndroid) t.widgetHintTodayMini,
           ]),
@@ -1203,7 +1203,7 @@ class SettingsScreen extends StatelessWidget {
           (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
           (t.addSessionWidget, PhosphorIconsRegular.play),
-          if (onAndroid && fit.stepsAvailable) (t.addStepsWidget, PhosphorIconsRegular.footprints),
+          if (fit.stepsAvailable) (t.addStepsWidget, PhosphorIconsRegular.footprints),
           (t.addMusclesWidget, PhosphorIconsRegular.listBullets),
           if (onAndroid) (t.widgetGlassSetting, PhosphorIconsRegular.drop),
           if (onAndroid && fit.widgetGlass) (t.widgetOpacity, PhosphorIconsRegular.circleHalf),

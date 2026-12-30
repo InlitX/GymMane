@@ -45,7 +45,7 @@ const Map<String, Map<String, List<String>>> _catalogSteps = {'es': kExerciseSte
 String appLanguage = 'en';
 AppLocalizations t = lookupAppLocalizations(const Locale('en'));
 
-String health(String text) => !kIsWeb && Platform.isIOS ? text.replaceAll('Health Connect', 'Apple Health') : text;
+String health(String text) => !kIsWeb && Platform.isIOS ? text.replaceAll(RegExp('Health[ -]Connect'), 'Apple Health') : text;
 
 String _codeOf(Locale l) => l.scriptCode == null ? l.languageCode : '${l.languageCode}_${l.scriptCode}';
 

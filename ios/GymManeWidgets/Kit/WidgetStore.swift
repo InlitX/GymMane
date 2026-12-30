@@ -60,6 +60,37 @@ struct WidgetStore {
     defaults.set(pending.isEmpty ? entry : "\(pending);\(entry)", forKey: WidgetStore.pendingKey)
   }
 
+  var steps: StepsState? {
+    guard let facts, defaults?.string(forKey: "steps_goal") != nil else { return nil }
+    let on = text("steps_on") == "1"
+    let locale = Locale(identifier: text("steps_locale"))
+    let saved = savedSteps
+    let days = (0..<7).map { saved[clock.stamp(facts.ago(6 - $0))] }
+    let read = Date(timeIntervalSince1970: (Double(text("steps_at")) ?? 0) / 1000)
+    let late = on && days[6] != nil && date.timeIntervalSince(read) > 90 * 60
+    return StepsState(
+      days: days, goal: number("steps_goal"), on: on, locale: locale, under: text(on ? "steps_of" : "steps_off"),
+      clock: late ? time(read, locale) : "")
+  }
+
+  var stepsOn: Bool { text("steps_on") == "1" }
+
+  func save(steps fresh: [String: Int]) {
+    let saved = savedSteps
+    let days = fresh.map { day, count in "\(day)=\(count > 0 ? count : saved[day] ?? 0)" }
+    defaults?.set(days.sorted().joined(separator: ","), forKey: "steps_days")
+    defaults?.set("\(Int(Date().timeIntervalSince1970 * 1000))", forKey: "steps_at")
+  }
+
+  private var savedSteps: [String: Int] {
+    var out: [String: Int] = [:]
+    for part in text("steps_days").split(separator: ",") {
+      let pair = part.split(separator: "=")
+      if pair.count == 2 { out[String(pair[0])] = Int(pair[1]) }
+    }
+    return out
+  }
+
   private func text(_ key: String) -> String { defaults?.string(forKey: key) ?? "" }
 
   private func number(_ key: String) -> Int { Int(text(key)) ?? 0 }
@@ -89,5 +120,13 @@ struct WidgetStore {
     default:
       return "\(value)"
     }
+  }
+
+  private func time(_ date: Date, _ locale: Locale) -> String {
+    let format = DateFormatter()
+    format.locale = locale
+    format.dateStyle = .none
+    format.timeStyle = .short
+    return format.string(from: date)
   }
 }
