@@ -161,6 +161,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   void _openFromWidget(String route) {
+    if (mounted && !fit.isSessionActive) Navigator.of(context).popUntil((r) => r.isFirst);
     if (route == 'nfc/today' || route == 'today') {
       if (mounted) openTodayFromTag(context, tag: route != 'today');
       return;
