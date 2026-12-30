@@ -9676,6 +9676,25 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get widgetGlassIos => 'Widgets de cristal';
+
+  @override
+  String get widgetGlassIosHint => 'Cómo verlos con el cristal del iPhone';
+
+  @override
+  String get widgetGlassIosBody => 'Dejan ver tu fondo de pantalla';
+
+  @override
+  String get widgetGlassIosStep1 => 'Mantén pulsada la pantalla de inicio, toca Editar y luego Personalizar';
+
+  @override
+  String get widgetGlassIosStep2 => 'Elige Transparente';
+
+  @override
+  String get widgetGlassIosNote =>
+      'Lo activa el iPhone, no la app, y también cambia los iconos. Hace falta iOS 26.';
+
+  @override
   String get widgetGlassSetting => 'Fondo translúcido';
 
   @override

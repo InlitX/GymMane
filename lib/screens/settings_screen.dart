@@ -68,6 +68,7 @@ import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
+import '../widgets/widget_glass_sheet.dart';
 import '../widgets/widget_showcase.dart';
 import 'profile_screen.dart';
 import 'strava_sheet.dart';
@@ -1033,6 +1034,18 @@ class SettingsScreen extends StatelessWidget {
               if (fit.widgetGlass) _opacityRow(gc),
             ]),
           ],
+          if (onIOS) ...[
+            const SizedBox(height: 12),
+            _card(gc, [
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showWidgetGlassSheet(context),
+                child: _prefRow(gc, PhosphorIconsRegular.drop, t.widgetGlassIos,
+                    Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                    hint: t.widgetGlassIosHint),
+              ),
+            ]),
+          ],
           const SizedBox(height: 22),
           const WidgetShowcase(),
         ];
@@ -1206,6 +1219,7 @@ class SettingsScreen extends StatelessWidget {
           if (fit.stepsAvailable) (t.addStepsWidget, PhosphorIconsRegular.footprints),
           (t.addMusclesWidget, PhosphorIconsRegular.listBullets),
           if (onAndroid) (t.widgetGlassSetting, PhosphorIconsRegular.drop),
+          if (onIOS) (t.widgetGlassIos, PhosphorIconsRegular.drop),
           if (onAndroid && fit.widgetGlass) (t.widgetOpacity, PhosphorIconsRegular.circleHalf),
         ]),
       _Category('beta', PhosphorIconsRegular.flask, _sectionTitle('beta'), [

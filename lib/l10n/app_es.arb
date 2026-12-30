@@ -2972,6 +2972,12 @@
   "routeYourBest": "Tu mejor: {time}",
   "@routeYourBest": {"placeholders": {"time": {"type": "String"}}},
 
+  "widgetGlassIos": "Widgets de cristal",
+  "widgetGlassIosHint": "Cómo verlos con el cristal del iPhone",
+  "widgetGlassIosBody": "Dejan ver tu fondo de pantalla",
+  "widgetGlassIosStep1": "Mantén pulsada la pantalla de inicio, toca Editar y luego Personalizar",
+  "widgetGlassIosStep2": "Elige Transparente",
+  "widgetGlassIosNote": "Lo activa el iPhone, no la app, y también cambia los iconos. Hace falta iOS 26.",
   "widgetGlassSetting": "Fondo translúcido",
   "widgetGlassHint": "Deja ver el fondo de pantalla detrás de los widgets. En Samsung con One UI 7 o posterior se ve desenfocado.",
 

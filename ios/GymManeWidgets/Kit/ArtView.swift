@@ -32,7 +32,7 @@ private struct ArtCanvas: View {
   @Environment(\.displayScale) private var scale
   @Environment(\.widgetFamily) private var family
 
-  private var tones: Tones? { store.tones(night: night).map { glass ? $0.onGlass : $0 } }
+  private var tones: Tones? { store.tones(night: night || glass).map { glass ? $0.onGlass : $0 } }
 
   var body: some View {
     if let facts = store.facts, let tones, size.width > 0, size.height > 0 {

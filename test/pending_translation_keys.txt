@@ -529,6 +529,12 @@ goalsInPercent
 goalsPercentHint
 gymPassMoveHint
 pinByHand
+widgetGlassIos
+widgetGlassIosHint
+widgetGlassIosBody
+widgetGlassIosStep1
+widgetGlassIosStep2
+widgetGlassIosNote
 pinIos
 notifSoundTones
 notifSoundHintIos

@@ -9507,6 +9507,25 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get widgetGlassIos => 'Glass widgets';
+
+  @override
+  String get widgetGlassIosHint => 'How to see them with the iPhone glass';
+
+  @override
+  String get widgetGlassIosBody => 'Your wallpaper shows through them';
+
+  @override
+  String get widgetGlassIosStep1 => 'Touch and hold the Home Screen, tap Edit and then Customize';
+
+  @override
+  String get widgetGlassIosStep2 => 'Choose Clear';
+
+  @override
+  String get widgetGlassIosNote =>
+      'The iPhone turns it on, not the app, and app icons change too. It needs iOS 26.';
+
+  @override
   String get widgetGlassSetting => 'See-through background';
 
   @override

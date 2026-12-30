@@ -3372,6 +3372,12 @@
   "routeYourBest": "Your best {time}",
   "@routeYourBest": {"placeholders": {"time": {"type": "String"}}},
 
+  "widgetGlassIos": "Glass widgets",
+  "widgetGlassIosHint": "How to see them with the iPhone glass",
+  "widgetGlassIosBody": "Your wallpaper shows through them",
+  "widgetGlassIosStep1": "Touch and hold the Home Screen, tap Edit and then Customize",
+  "widgetGlassIosStep2": "Choose Clear",
+  "widgetGlassIosNote": "The iPhone turns it on, not the app, and app icons change too. It needs iOS 26.",
   "widgetGlassSetting": "See-through background",
   "widgetGlassHint": "Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.",
 

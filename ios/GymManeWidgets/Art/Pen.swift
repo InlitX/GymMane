@@ -24,6 +24,11 @@ struct Tint: Equatable {
     let strength = min(255, max(0, (alpha * 255 * by).rounded()))
     return Tint((argb & 0xFFFFFF) | (UInt32(strength) << 24))
   }
+
+  func lift(_ by: CGFloat) -> Tint {
+    func up(_ part: CGFloat) -> UInt32 { UInt32(((part + (1 - part) * by) * 255).rounded()) }
+    return Tint((argb & 0xFF00_0000) | (up(red) << 16) | (up(green) << 8) | up(blue))
+  }
 }
 
 struct Tones {
@@ -70,6 +75,9 @@ struct Tones {
     glass.faint = Tint(0x80FF_FFFF)
     glass.off = Tint(0x2EFF_FFFF)
     glass.heat[0] = glass.off
+    for color in [\Tones.accent, \.done, \.danger, \.water, \.protein, \.carbs, \.fat, \.warn] {
+      glass[keyPath: color] = self[keyPath: color].lift(0.6)
+    }
     return glass
   }
 

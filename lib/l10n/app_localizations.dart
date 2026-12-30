@@ -16994,6 +16994,42 @@ abstract class AppLocalizations {
   /// **'Your best {time}'**
   String routeYourBest(String time);
 
+  /// No description provided for @widgetGlassIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass widgets'**
+  String get widgetGlassIos;
+
+  /// No description provided for @widgetGlassIosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How to see them with the iPhone glass'**
+  String get widgetGlassIosHint;
+
+  /// No description provided for @widgetGlassIosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wallpaper shows through them'**
+  String get widgetGlassIosBody;
+
+  /// No description provided for @widgetGlassIosStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch and hold the Home Screen, tap Edit and then Customize'**
+  String get widgetGlassIosStep1;
+
+  /// No description provided for @widgetGlassIosStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Clear'**
+  String get widgetGlassIosStep2;
+
+  /// No description provided for @widgetGlassIosNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The iPhone turns it on, not the app, and app icons change too. It needs iOS 26.'**
+  String get widgetGlassIosNote;
+
   /// No description provided for @widgetGlassSetting.
   ///
   /// In en, this message translates to:
