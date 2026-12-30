@@ -31,7 +31,7 @@ dependencies:
     path: packages/sync
   barcode: ^2.2.9
   zxing2: ^0.2.4
-  app_settings: ^8.0.3
+  app_settings: ^9.0.1
   web: ^1.1.1
 
 dev_dependencies:
