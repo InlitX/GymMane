@@ -282,6 +282,38 @@ class EdgeShade extends StatelessWidget {
   }
 }
 
+class HeadVeil extends StatelessWidget {
+  const HeadVeil({super.key, required this.inset, this.shared = false});
+
+  final double inset;
+  final bool shared;
+
+  @override
+  Widget build(BuildContext context) {
+    final height = inset + 88;
+    final bg = context.gc.bg;
+    return IgnorePointer(
+      child: Stack(children: [
+        EdgeBlur(height: height, sigma: 14, shared: shared),
+        SizedBox(
+          height: height,
+          width: double.infinity,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [bg.withValues(alpha: 0.9), bg.withValues(alpha: 0.82), bg.withValues(alpha: 0)],
+                stops: [0, (inset + 50) / height, 1],
+              ),
+            ),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
 class EdgeBlur extends StatefulWidget {
   const EdgeBlur(
       {super.key, required this.height, this.top = true, this.sigma = 16, this.shade = 1, this.shared = false});

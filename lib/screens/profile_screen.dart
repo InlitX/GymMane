@@ -829,7 +829,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
             right: 0,
             top: 0,
             child: IgnorePointer(
-              child: Opacity(opacity: bar, child: EdgeBlur(height: top + 64, sigma: 14)),
+              child: Opacity(opacity: bar, child: HeadVeil(inset: top)),
             ),
           ),
         Positioned(

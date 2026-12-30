@@ -3185,7 +3185,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
   }
 
   Widget _bar(double pad) {
-    final blur = EdgeBlur(height: pad + 64, sigma: 14);
+    final blur = HeadVeil(inset: pad);
     return AnimatedBuilder(
       animation: _scroll,
       builder: (context, _) {
