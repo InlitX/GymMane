@@ -89,7 +89,14 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     'tools-detail',
     'health',
     'nutrition',
+    'recovery',
+    'routes',
+    'routine-edit',
   };
+
+  static const _toTheEdge = {'history', 'awards', 'moments', 'workout', 'passes'};
+
+  static bool _reachesEdge(String route) => _toTheEdge.contains(route) || route.startsWith('preferences');
 
   static const _pillSpace = 68.0;
   static const _firstAwardWait = Duration(milliseconds: 4000);
@@ -271,14 +278,24 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   bool _onScroll(ScrollNotification n) {
-    if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
-    final y = n.metrics.pixels;
+    if (n.depth == 0) _collapseAt(n.metrics);
+    return false;
+  }
+
+  bool _onMetrics(ScrollMetricsNotification n) {
+    final route = n.context.findAncestorWidgetOfExactType<_DesktopPage>()?.route;
+    if (n.depth == 0 && route == fit.route) _collapseAt(n.metrics);
+    return false;
+  }
+
+  void _collapseAt(ScrollMetrics m) {
+    if (m.axis != Axis.vertical) return;
+    final y = m.pixels;
     final next = y > 44 ? true : (y < 16 ? false : _collapsed);
     if (next != _collapsed) {
       _collapsed = next;
       next ? _collapse.forward() : _collapse.reverse();
     }
-    return false;
   }
 
   void _fitChanged() {
@@ -510,7 +527,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                         body: Padding(
                           padding: EdgeInsetsDirectional.only(
                               start: wide ? DesktopScope.sidebarWidth : 0,
-                              bottom: (MediaQuery.viewInsetsOf(context).bottom > 0
+                              bottom: (MediaQuery.viewInsetsOf(context).bottom > 0 || _reachesEdge(fit.route)
                                       ? 0
                                       : MediaQuery.viewPaddingOf(context).bottom) +
                                   (parked ? _pillSpace : 0)),
@@ -518,7 +535,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                             wide: wide,
                             child: NotificationListener<ScrollNotification>(
                               onNotification: _onScroll,
-                              child: RepaintBoundary(child: _animatedScreen()),
+                              child: NotificationListener<ScrollMetricsNotification>(
+                                onNotification: _onMetrics,
+                                child: RepaintBoundary(child: _animatedScreen()),
+                              ),
                             ),
                           ),
                         ),
@@ -719,6 +739,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'nutrition' => t.nutrition,
         'recovery' => t.recoveryTitle,
         'routes' => t.routesBeta,
+        'routine-edit' => fit.activeRoutine?.name,
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),
         _ => null,
       };
