@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
@@ -10,6 +11,7 @@ import 'package:gymmane/widgets/auto_backup_sheet.dart';
 import 'package:gymmane/widgets/liquid_notch.dart';
 import 'package:gymmane/widgets/sheet_page.dart';
 import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:gymmane/widgets/widget_glass_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -62,7 +64,8 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
-  testWidgets('pages with a panel run to the bottom edge', (tester) async {
+  testWidgets('pages with a panel run to the bottom edge of an iPhone', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     phone(tester, const Size(402, 874), top: 62, bottom: 34);
     await tester.pumpWidget(const GymManeApp());
     await tester.pump();
@@ -75,6 +78,22 @@ void main() {
     }
     fit.resetRoute('home');
     await tester.pump(const Duration(seconds: 3));
+    debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('without a notch the notice comes from above the screen', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    phone(tester, const Size(375, 667));
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: SizedBox.expand())));
+    showNotchToast(tester.element(find.byType(SizedBox).first), 'GymMane', sound: false);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    final notch = tester.widget<LiquidNotch>(find.byType(LiquidNotch));
+    expect(notch.sourceRect.bottom, lessThanOrEqualTo(0));
+    expect(tester.getTopLeft(find.text('GymMane')).dy, greaterThan(20));
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(seconds: 1));
+    debugDefaultTargetPlatformOverride = null;
   });
 
   testWidgets('a long notice fits with large text', (tester) async {
@@ -82,12 +101,26 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(const MaterialApp(home: Scaffold(body: SizedBox.expand())));
-    showNotchToast(tester.element(find.byType(SizedBox).first), t.placesGear,
-        subtitle: t.notifSoundHint, icon: Icons.add, sound: false);
+    showNotchToast(tester.element(find.byType(SizedBox).first), t.pinByHand,
+        subtitle: t.pinIos, icon: Icons.add, sound: false);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 700));
     expect(tester.takeException(), isNull);
     await tester.pump(const Duration(seconds: 12));
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('the glass widgets steps open on iPhone', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    phone(tester, const Size(375, 667));
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pump();
+    showWidgetGlassSheet(tester.element(find.byType(Scaffold).first));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(t.widgetGlassIosStep2), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(seconds: 3));
+    debugDefaultTargetPlatformOverride = null;
   });
 }
