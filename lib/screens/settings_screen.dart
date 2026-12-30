@@ -636,9 +636,11 @@ class SettingsScreen extends StatelessWidget {
                         PhosphorIconsRegular.contactlessPayment,
                         t.nfcRow,
                         Row(mainAxisSize: MainAxisSize.min, children: [
-                          Text(fit.nfcTag ? t.nfcOn : t.nfcOff,
-                              style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
-                          const SizedBox(width: 6),
+                          if (!onIOS) ...[
+                            Text(fit.nfcTag ? t.nfcOn : t.nfcOff,
+                                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+                            const SizedBox(width: 6),
+                          ],
                           Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
                         ]),
                         hint: t.nfcRowHint,
@@ -758,7 +760,7 @@ class SettingsScreen extends StatelessWidget {
                       hint: t.trainReminderRowHint,
                     ),
                   ),
-                  if (onAndroid)
+                  if (onMobile)
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => showAppSheet<void>(
@@ -1174,7 +1176,7 @@ class SettingsScreen extends StatelessWidget {
       ]),
       _Category('alerts', PhosphorIconsRegular.bellSimple, _sectionTitle('alerts'), [
         if (!kIsWeb) (t.trainReminder, PhosphorIconsRegular.bellSimple),
-        if (onAndroid) (t.notifSoundSetting, PhosphorIconsRegular.musicNotes),
+        if (onMobile) (t.notifSoundSetting, PhosphorIconsRegular.musicNotes),
         if (!kIsWeb) (t.alarmSound, PhosphorIconsRegular.speakerHigh),
         (t.alarmStyleTitle, PhosphorIconsRegular.vibrate),
         (t.restGlowSetting, PhosphorIconsRegular.sunDim),
@@ -2376,6 +2378,8 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
+String get _phoneLabel => onIOS ? t.notifSoundTones : t.notifSoundPhone;
+
 class _NotifSoundSheet extends StatelessWidget {
   const _NotifSoundSheet();
 
@@ -2418,7 +2422,7 @@ class _NotifSoundSheet extends StatelessWidget {
         const SizedBox(height: 12),
         SegToggle([
           SegOption(t.notifSoundNormal, uri.isEmpty, () => fit.setNotifSound(g, '')),
-          SegOption(t.notifSoundPhone, phone, () => _phone(context, g)),
+          SegOption(_phoneLabel, phone, () => _phone(context, g)),
           SegOption(t.notifSoundSilent, uri == NotifSound.silent, () => fit.setNotifSound(g, NotifSound.silent)),
         ]),
         AnimatedSize(
@@ -2439,7 +2443,7 @@ class _NotifSoundSheet extends StatelessWidget {
                         Icon(PhosphorIconsRegular.musicNote, size: 16, color: gc.accent),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: Text(name.isEmpty ? t.notifSoundPhone : name,
+                          child: Text(name.isEmpty ? _phoneLabel : name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
@@ -2466,7 +2470,7 @@ class _NotifSoundSheet extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             const SheetHandle(),
             const SizedBox(height: 16),
-            SheetTitle(t.notifSoundSetting, subtitle: t.notifSoundHint),
+            SheetTitle(t.notifSoundSetting, subtitle: onIOS ? t.notifSoundHintIos : t.notifSoundHint),
             const SizedBox(height: 16),
             _group(context, gc, SoundGroup.train, PhosphorIconsRegular.barbell, t.notifSoundTrain),
             if (fit.nutritionBeta) ...[
@@ -2521,7 +2525,7 @@ class _PhoneSoundSheetState extends State<_PhoneSoundSheet> {
         children: [
           const SheetHandle(),
           const SizedBox(height: 16),
-          SheetTitle(t.notifSoundPhone, subtitle: t.notifSoundPhoneHint),
+          SheetTitle(_phoneLabel, subtitle: t.notifSoundPhoneHint),
           const SizedBox(height: 14),
           Flexible(
             child: OptionGroup(

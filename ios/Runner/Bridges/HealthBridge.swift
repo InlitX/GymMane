@@ -9,6 +9,21 @@ enum HealthBridge {
   private static let metricsKey = "gymmane.health.metrics"
   private static let stepType = HKQuantityType(.stepCount)
   private static let perMinute = HKUnit.count().unitDivided(by: .minute())
+  private static let nutrients: [(key: String, type: HKQuantityType, unit: HKUnit)] = [
+    ("kcal", HKQuantityType(.dietaryEnergyConsumed), .kilocalorie()),
+    ("protein", HKQuantityType(.dietaryProtein), .gram()),
+    ("carbs", HKQuantityType(.dietaryCarbohydrates), .gram()),
+    ("fat", HKQuantityType(.dietaryFatTotal), .gram()),
+    ("fiber", HKQuantityType(.dietaryFiber), .gram()),
+    ("sugar", HKQuantityType(.dietarySugar), .gram()),
+    ("sat", HKQuantityType(.dietaryFatSaturated), .gram()),
+    ("mono", HKQuantityType(.dietaryFatMonounsaturated), .gram()),
+    ("poly", HKQuantityType(.dietaryFatPolyunsaturated), .gram()),
+    ("sodium", HKQuantityType(.dietarySodium), .gramUnit(with: .milli)),
+    ("chol", HKQuantityType(.dietaryCholesterol), .gramUnit(with: .milli)),
+    ("iron", HKQuantityType(.dietaryIron), .gramUnit(with: .milli)),
+    ("potassium", HKQuantityType(.dietaryPotassium), .gramUnit(with: .milli)),
+  ]
 
   static func register(with messenger: FlutterBinaryMessenger) {
     FlutterMethodChannel(name: "gymmane/health", binaryMessenger: messenger)
@@ -30,7 +45,7 @@ enum HealthBridge {
         case "readSteps":
           readSteps(args["ranges"] as? [[NSNumber]] ?? [], result)
         case "metricsGranted":
-          result(defaults.stringArray(forKey: metricsKey) ?? [])
+          result(grantedKeys())
         case "requestMetrics":
           requestMetrics(args["metrics"] as? [String] ?? [], result)
         case "readMetric":
@@ -44,6 +59,10 @@ enum HealthBridge {
           writeWorkout(args, result)
         case "deleteWorkout":
           deleteWorkouts(id: args["id"] as? String ?? "", result)
+        case "writeFoods":
+          writeFoods(args["foods"] as? [[String: Any]] ?? [], result)
+        case "deleteFoods":
+          deleteFoods(ids: args["ids"] as? [String] ?? []) { reply(result, $0) }
         default:
           result(FlutterMethodNotImplemented)
         }
@@ -69,9 +88,29 @@ enum HealthBridge {
     }
   }
 
+  private static func canShare(_ type: HKSampleType) -> Bool {
+    store.authorizationStatus(for: type) == .sharingAuthorized
+  }
+
+  private static func grantedKeys() -> [String] {
+    (defaults.stringArray(forKey: metricsKey) ?? []).filter { key in
+      switch key {
+      case "writeWorkouts": return canShare(HKObjectType.workoutType())
+      case "writeNutrition": return nutrients.contains { canShare($0.type) }
+      default: return true
+      }
+    }
+  }
+
   private static func requestMetrics(_ keys: [String], _ result: @escaping FlutterResult) {
-    let read = Set(keys.flatMap(readTypes))
-    let share: Set<HKSampleType> = keys.contains("writeWorkouts") ? [HKObjectType.workoutType()] : []
+    let read = Set(keys.flatMap { readTypes(for: $0) })
+    var share = Set<HKSampleType>()
+    if keys.contains("writeWorkouts") { share.insert(HKObjectType.workoutType()) }
+    if keys.contains("writeNutrition") { nutrients.forEach { share.insert($0.type) } }
+    guard !read.isEmpty || !share.isEmpty else {
+      result(false)
+      return
+    }
     store.requestAuthorization(toShare: share, read: read) { ok, _ in
       if ok {
         defaults.set(true, forKey: askedKey)
@@ -113,6 +152,7 @@ enum HealthBridge {
     case "activeKcal": return [HKQuantityType(.activeEnergyBurned)]
     case "weight": return [HKQuantityType(.bodyMass)]
     case "steps": return [stepType]
+    case "workouts": return [HKObjectType.workoutType()]
     default: return []
     }
   }
@@ -187,6 +227,8 @@ enum HealthBridge {
       points(HKQuantityType(.bodyMass), unit: .gramUnit(with: .kilo), scale: 1, from: from, to: to, result)
     case "bloodPressure":
       bloodPressure(from: from, to: to, result)
+    case "workouts":
+      otherWorkouts(from: from, to: to, result)
     case "sleep":
       sleep(from: from, to: to, result)
     default:
@@ -311,6 +353,120 @@ enum HealthBridge {
       close()
       return rows
     }
+  }
+
+  private static func otherWorkouts(from: Date, to: Date, _ result: @escaping FlutterResult) {
+    let own = HKSource.default()
+    sampleQuery(HKObjectType.workoutType(), from: from, to: to, result) { samples in
+      samples.compactMap { sample in
+        guard let workout = sample as? HKWorkout,
+              workout.sourceRevision.source != own,
+              let kind = importKind(workout)
+        else { return nil }
+        return [
+          workout.startDate.timeIntervalSince1970 * 1000,
+          workout.endDate.timeIntervalSince1970 * 1000,
+          Double(kind),
+        ]
+      }
+    }
+  }
+
+  private static func importKind(_ workout: HKWorkout) -> Int? {
+    let indoor = workout.metadata?[HKMetadataKeyIndoorWorkout] as? Bool ?? false
+    switch workout.workoutActivityType {
+    case .running: return indoor ? 1 : 0
+    case .walking: return 2
+    case .hiking: return 3
+    case .cycling: return indoor ? 5 : 4
+    case .rowing: return 6
+    case .elliptical: return 8
+    case .stairClimbing, .stairs: return 9
+    case .swimming: return 11
+    case .climbing: return 13
+    case .soccer: return 14
+    case .basketball: return 15
+    case .volleyball: return 16
+    case .tennis: return 17
+    case .racquetball: return 18
+    case .badminton: return 19
+    case .squash: return 20
+    case .tableTennis: return 21
+    case .handball: return 22
+    case .rugby: return 23
+    case .boxing, .kickboxing: return 24
+    case .martialArts: return 25
+    case .downhillSkiing, .crossCountrySkiing: return 26
+    case .surfingSports: return 27
+    case .cardioDance, .socialDance: return 28
+    case .golf: return 29
+    default: return nil
+    }
+  }
+
+  private static func writeFoods(_ foods: [[String: Any]], _ result: @escaping FlutterResult) {
+    let allowed = nutrients.filter { canShare($0.type) }
+    guard !allowed.isEmpty else {
+      result(false)
+      return
+    }
+    var ids: [String] = []
+    var samples: [HKQuantitySample] = []
+    for food in foods {
+      guard let id = food["id"] as? String, food["at"] is NSNumber else { continue }
+      let at = date(food["at"])
+      var metadata: [String: Any] = [HKMetadataKeyExternalUUID: id, HKMetadataKeyWasUserEntered: true]
+      if let name = food["name"] as? String, !name.isEmpty {
+        metadata[HKMetadataKeyFoodType] = String(name.prefix(100))
+      }
+      ids.append(id)
+      for nutrient in allowed {
+        let amount = (food[nutrient.key] as? NSNumber)?.doubleValue ?? 0
+        guard amount.isFinite, amount > 0, amount <= 100_000 else { continue }
+        samples.append(HKQuantitySample(
+          type: nutrient.type,
+          quantity: HKQuantity(unit: nutrient.unit, doubleValue: amount),
+          start: at,
+          end: at,
+          metadata: metadata
+        ))
+      }
+    }
+    guard !samples.isEmpty else {
+      result(foods.isEmpty)
+      return
+    }
+    deleteFoods(ids: ids) { cleared in
+      guard cleared else {
+        reply(result, false)
+        return
+      }
+      store.save(samples) { saved, _ in reply(result, saved) }
+    }
+  }
+
+  private static func deleteFoods(ids: [String], completion: @escaping (Bool) -> Void) {
+    let allowed = nutrients.filter { canShare($0.type) }
+    guard !ids.isEmpty, !allowed.isEmpty else {
+      completion(ids.isEmpty)
+      return
+    }
+    let predicate = HKQuery.predicateForObjects(withMetadataKey: HKMetadataKeyExternalUUID, allowedValues: ids)
+    let group = DispatchGroup()
+    let lock = NSLock()
+    var failed = false
+    for nutrient in allowed {
+      group.enter()
+      store.deleteObjects(of: nutrient.type, predicate: predicate) { deleted, _, error in
+        if !deleted, (error as? HKError)?.code != .errorNoData {
+          lock.lock()
+          failed = true
+          lock.unlock()
+        }
+        group.leave()
+      }
+    }
+    group.notify(queue: .main) { completion(!failed) }
   }
 
   private static func writeWorkout(_ args: [String: Any], _ result: @escaping FlutterResult) {

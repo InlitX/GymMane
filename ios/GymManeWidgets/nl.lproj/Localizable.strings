@@ -15,3 +15,5 @@
 "widget_protein_desc" = "Je eiwit van vandaag. Tik onderaan om je shake toe te voegen.";
 "widget_kcal_name" = "Calorieën";
 "widget_kcal_desc" = "De calorieën en macro’s van vandaag.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

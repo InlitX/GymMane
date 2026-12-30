@@ -13,6 +13,9 @@
 		6F1A0000C0DE000000000063 /* LiveActivityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000053 /* LiveActivityBridge.swift */; };
 		6F1A0000C0DE000000000064 /* DeviceBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000054 /* DeviceBridge.swift */; };
 		6F1A0000C0DE000000000065 /* VoiceBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000055 /* VoiceBridge.swift */; };
+		6F1A0000C0DE000000000231 /* ShakeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000230 /* ShakeBridge.swift */; };
+		6F1A0000C0DE000000000233 /* StrapBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000232 /* StrapBridge.swift */; };
+		6F1A0000C0DE000000000235 /* VideoBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000234 /* VideoBridge.swift */; };
 		6F1A0000C0DE000000000221 /* AppIconBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000220 /* AppIconBridge.swift */; };
 		6F1A0000C0DE000000000066 /* IncomingBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000056 /* IncomingBridge.swift */; };
 		6F1A0000C0DE000000000067 /* HealthBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000057 /* HealthBridge.swift */; };
@@ -31,11 +34,30 @@
 		6F1A0000C0DE000000000010 /* GymManeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000002 /* GymManeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6F1A0000C0DE000000000022 /* rest_over.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000021 /* rest_over.wav */; };
 		6F1A0000C0DE000000000024 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000023 /* InfoPlist.strings */; };
-		6F1A0000C0DE000000000033 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000032 /* WorkoutActivityAttributes.swift */; };
-		6F1A0000C0DE000000000034 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000032 /* WorkoutActivityAttributes.swift */; };
-		6F1A0000C0DE000000000036 /* WorkoutLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000035 /* WorkoutLiveActivity.swift */; };
 		6F1A0000C0DE000000000040 /* NutritionWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000003F /* NutritionWidgets.swift */; };
 		6F1A0000C0DE000000000038 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000037 /* Assets.xcassets */; };
+		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		6F1A0000C0DE000000000270 /* LiveCardWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000026F /* LiveCardWidget.swift */; };
+		6F1A0000C0DE00000000027F /* LiveActionIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000027E /* LiveActionIntent.swift */; };
+		6F1A0000C0DE000000000280 /* LiveActionIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000027E /* LiveActionIntent.swift */; };
+		6F1A0000C0DE000000000282 /* LiveCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000281 /* LiveCard.swift */; };
+		6F1A0000C0DE000000000283 /* LiveCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000281 /* LiveCard.swift */; };
+		6F1A0000C0DE000000000285 /* RouteIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000284 /* RouteIntents.swift */; };
+		6F1A0000C0DE000000000286 /* RouteIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000284 /* RouteIntents.swift */; };
+		6F1A0000C0DE000000000288 /* BackupBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000287 /* BackupBridge.swift */; };
+		6F1A0000C0DE00000000028A /* FilePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000289 /* FilePicker.swift */; };
+		6F1A0000C0DE00000000028C /* SoundBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000028B /* SoundBridge.swift */; };
+		6F1A0000C0DE000000000290 /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000028F /* AppShortcuts.swift */; };
+		6F1A0000C0DE000000000292 /* Alba.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000291 /* Alba.wav */; };
+		6F1A0000C0DE000000000294 /* Coral.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000293 /* Coral.wav */; };
+		6F1A0000C0DE000000000296 /* Eco.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000295 /* Eco.wav */; };
+		6F1A0000C0DE000000000298 /* Luna.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000297 /* Luna.wav */; };
+		6F1A0000C0DE00000000029A /* Nova.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000299 /* Nova.wav */; };
+		6F1A0000C0DE00000000029C /* Zen.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000029B /* Zen.wav */; };
+		6F1A0000C0DE00000000029F /* Nunito-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000029E /* Nunito-ExtraBold.ttf */; };
+		6F1A0000C0DE0000000002A6 /* Nunito-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE0000000002A5 /* Nunito-SemiBold.ttf */; };
+		6F1A0000C0DE0000000002A0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000018 /* Localizable.strings */; };
+		6F1A0000C0DE0000000002A4 /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE0000000002A1 /* AppShortcuts.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -124,8 +146,6 @@
 		6F1A0000C0DE000000000028 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = "pt.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000029 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = "ru.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000002A /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		6F1A0000C0DE000000000032 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutActivityAttributes.swift; sourceTree = "<group>"; };
-		6F1A0000C0DE000000000035 /* WorkoutLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLiveActivity.swift; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000003F /* NutritionWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionWidgets.swift; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000037 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000200 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -160,7 +180,29 @@
 		6F1A0000C0DE00000000021D /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = "hi.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000021E /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = "bn.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000021F /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = "bn.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000230 /* ShakeBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeBridge.swift; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000232 /* StrapBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrapBridge.swift; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000234 /* VideoBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoBridge.swift; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000220 /* AppIconBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconBridge.swift; sourceTree = "<group>"; };
+		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000026F /* LiveCardWidget.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "LiveCardWidget.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000027E /* LiveActionIntent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "LiveActionIntent.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000281 /* LiveCard.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "LiveCard.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000284 /* RouteIntents.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "RouteIntents.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000287 /* BackupBridge.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "BackupBridge.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000289 /* FilePicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FilePicker.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000028B /* SoundBridge.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "SoundBridge.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000028F /* AppShortcuts.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "AppShortcuts.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000291 /* Alba.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Alba.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000293 /* Coral.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Coral.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000295 /* Eco.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Eco.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000297 /* Luna.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Luna.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000299 /* Nova.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Nova.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000029B /* Zen.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Zen.wav"; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000029E /* Nunito-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Nunito-ExtraBold.ttf"; path = "../assets/fonts/Nunito-ExtraBold.ttf"; sourceTree = SOURCE_ROOT; };
+		6F1A0000C0DE0000000002A5 /* Nunito-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Nunito-SemiBold.ttf"; path = "../assets/fonts/Nunito-SemiBold.ttf"; sourceTree = SOURCE_ROOT; };
+		6F1A0000C0DE0000000002A2 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en"; path = "en.lproj/AppShortcuts.strings"; sourceTree = "<group>"; };
+		6F1A0000C0DE0000000002A3 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es"; path = "es.lproj/AppShortcuts.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -168,6 +210,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -186,6 +229,9 @@
 		6F1A0000C0DE000000000070 /* Bridges */ = {
 			isa = PBXGroup;
 			children = (
+				6F1A0000C0DE000000000287 /* BackupBridge.swift */,
+				6F1A0000C0DE000000000289 /* FilePicker.swift */,
+				6F1A0000C0DE00000000028B /* SoundBridge.swift */,
 				6F1A0000C0DE000000000050 /* Bridges.swift */,
 				6F1A0000C0DE000000000051 /* GalleryBridge.swift */,
 				6F1A0000C0DE000000000052 /* ScreenBridge.swift */,
@@ -193,6 +239,9 @@
 				6F1A0000C0DE000000000054 /* DeviceBridge.swift */,
 				6F1A0000C0DE000000000055 /* VoiceBridge.swift */,
 				6F1A0000C0DE000000000220 /* AppIconBridge.swift */,
+				6F1A0000C0DE000000000234 /* VideoBridge.swift */,
+				6F1A0000C0DE000000000232 /* StrapBridge.swift */,
+				6F1A0000C0DE000000000230 /* ShakeBridge.swift */,
 				6F1A0000C0DE000000000056 /* IncomingBridge.swift */,
 				6F1A0000C0DE000000000057 /* HealthBridge.swift */,
 			);
@@ -210,6 +259,7 @@
 		9740EEB11CF90186004384FC /* Flutter */ = {
 			isa = PBXGroup;
 			children = (
+				78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */,
 				3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */,
 				9740EEB21CF90195004384FC /* Debug.xcconfig */,
 				7AFA3C8E1D35360C0083082E /* Release.xcconfig */,
@@ -244,6 +294,9 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				6F1A0000C0DE00000000028F /* AppShortcuts.swift */,
+				6F1A0000C0DE00000000029D /* Sounds */,
+				6F1A0000C0DE0000000002A1 /* AppShortcuts.strings */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
@@ -265,8 +318,10 @@
 			isa = PBXGroup;
 			children = (
 				6F1A0000C0DE000000000003 /* GymManeWidgets.swift */,
-				6F1A0000C0DE000000000035 /* WorkoutLiveActivity.swift */,
 				6F1A0000C0DE00000000003F /* NutritionWidgets.swift */,
+				6F1A0000C0DE000000000271 /* Live */,
+				6F1A0000C0DE00000000029E /* Nunito-ExtraBold.ttf */,
+				6F1A0000C0DE0000000002A5 /* Nunito-SemiBold.ttf */,
 				6F1A0000C0DE000000000037 /* Assets.xcassets */,
 				6F1A0000C0DE000000000018 /* Localizable.strings */,
 				6F1A0000C0DE000000000005 /* Info.plist */,
@@ -287,9 +342,32 @@
 		6F1A0000C0DE000000000039 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				6F1A0000C0DE000000000032 /* WorkoutActivityAttributes.swift */,
+				6F1A0000C0DE00000000027E /* LiveActionIntent.swift */,
+				6F1A0000C0DE000000000281 /* LiveCard.swift */,
+				6F1A0000C0DE000000000284 /* RouteIntents.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		6F1A0000C0DE000000000271 /* Live */ = {
+			isa = PBXGroup;
+			children = (
+				6F1A0000C0DE00000000026F /* LiveCardWidget.swift */,
+			);
+			path = Live;
+			sourceTree = "<group>";
+		};
+		6F1A0000C0DE00000000029D /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				6F1A0000C0DE000000000291 /* Alba.wav */,
+				6F1A0000C0DE000000000293 /* Coral.wav */,
+				6F1A0000C0DE000000000295 /* Eco.wav */,
+				6F1A0000C0DE000000000297 /* Luna.wav */,
+				6F1A0000C0DE000000000299 /* Nova.wav */,
+				6F1A0000C0DE00000000029B /* Zen.wav */,
+			);
+			path = Sounds;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -330,6 +408,9 @@
 				6F1A0000C0DE000000000013 /* PBXTargetDependency */,
 			);
 			name = Runner;
+			packageProductDependencies = (
+				78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */,
+			);
 			productName = Runner;
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
 			productType = "com.apple.product-type.application";
@@ -404,6 +485,9 @@
 				bn,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
+			packageReferences = (
+				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */,
+			);
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -427,6 +511,14 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6F1A0000C0DE000000000292 /* Alba.wav in Resources */,
+				6F1A0000C0DE000000000294 /* Coral.wav in Resources */,
+				6F1A0000C0DE000000000296 /* Eco.wav in Resources */,
+				6F1A0000C0DE000000000298 /* Luna.wav in Resources */,
+				6F1A0000C0DE00000000029A /* Nova.wav in Resources */,
+				6F1A0000C0DE00000000029C /* Zen.wav in Resources */,
+				6F1A0000C0DE0000000002A0 /* Localizable.strings in Resources */,
+				6F1A0000C0DE0000000002A4 /* AppShortcuts.strings in Resources */,
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
@@ -440,6 +532,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6F1A0000C0DE00000000029F /* Nunito-ExtraBold.ttf in Resources */,
+				6F1A0000C0DE0000000002A6 /* Nunito-SemiBold.ttf in Resources */,
 				6F1A0000C0DE000000000019 /* Localizable.strings in Resources */,
 				6F1A0000C0DE000000000038 /* Assets.xcassets in Resources */,
 			);
@@ -494,8 +588,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6F1A0000C0DE000000000280 /* LiveActionIntent.swift in Sources */,
+				6F1A0000C0DE000000000283 /* LiveCard.swift in Sources */,
+				6F1A0000C0DE000000000286 /* RouteIntents.swift in Sources */,
+				6F1A0000C0DE000000000288 /* BackupBridge.swift in Sources */,
+				6F1A0000C0DE00000000028A /* FilePicker.swift in Sources */,
+				6F1A0000C0DE00000000028C /* SoundBridge.swift in Sources */,
+				6F1A0000C0DE000000000290 /* AppShortcuts.swift in Sources */,
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
-				6F1A0000C0DE000000000033 /* WorkoutActivityAttributes.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 				6F1A0000C0DE000000000060 /* Bridges.swift in Sources */,
@@ -505,6 +605,9 @@
 				6F1A0000C0DE000000000064 /* DeviceBridge.swift in Sources */,
 				6F1A0000C0DE000000000065 /* VoiceBridge.swift in Sources */,
 				6F1A0000C0DE000000000221 /* AppIconBridge.swift in Sources */,
+				6F1A0000C0DE000000000235 /* VideoBridge.swift in Sources */,
+				6F1A0000C0DE000000000233 /* StrapBridge.swift in Sources */,
+				6F1A0000C0DE000000000231 /* ShakeBridge.swift in Sources */,
 				6F1A0000C0DE000000000066 /* IncomingBridge.swift in Sources */,
 				6F1A0000C0DE000000000067 /* HealthBridge.swift in Sources */,
 			);
@@ -515,9 +618,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				6F1A0000C0DE000000000004 /* GymManeWidgets.swift in Sources */,
-				6F1A0000C0DE000000000036 /* WorkoutLiveActivity.swift in Sources */,
 				6F1A0000C0DE000000000040 /* NutritionWidgets.swift in Sources */,
-				6F1A0000C0DE000000000034 /* WorkoutActivityAttributes.swift in Sources */,
+				6F1A0000C0DE000000000270 /* LiveCardWidget.swift in Sources */,
+				6F1A0000C0DE00000000027F /* LiveActionIntent.swift in Sources */,
+				6F1A0000C0DE000000000282 /* LiveCard.swift in Sources */,
+				6F1A0000C0DE000000000285 /* RouteIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -609,6 +714,15 @@
 				6F1A0000C0DE00000000021F /* bn */,
 			);
 			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		6F1A0000C0DE0000000002A1 /* AppShortcuts.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				6F1A0000C0DE0000000002A2 /* en */,
+				6F1A0000C0DE0000000002A3 /* es */,
+			);
+			name = AppShortcuts.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -741,7 +855,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
@@ -798,7 +912,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
@@ -1022,6 +1136,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlutterGeneratedPluginSwiftPackage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 97C146E61CF9000F007C117D /* Project object */;
 }

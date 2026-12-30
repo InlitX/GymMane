@@ -1,8 +1,7 @@
-import 'dart:io' show Platform;
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+import 'host.dart';
 
 enum SoundGroup { train, food, other }
 
@@ -20,7 +19,27 @@ class NotifSound {
 
   static AndroidNotificationSound? soundOf(SoundGroup g) {
     final u = uriOf(g);
-    return u.isEmpty || u == silent ? null : UriAndroidNotificationSound(u);
+    return u.contains('://') ? UriAndroidNotificationSound(u) : null;
+  }
+
+  static DarwinNotificationDetails darwin(SoundGroup g) {
+    final u = uriOf(g);
+    return DarwinNotificationDetails(
+      presentAlert: true,
+      presentBanner: true,
+      presentList: true,
+      presentSound: plays(g),
+      sound: u.isEmpty || u == silent || u.contains('://') ? null : u,
+    );
+  }
+
+  static Future<String?> alarm(String path) async {
+    if (!onIOS) return null;
+    try {
+      return await _sounds.invokeMethod<String>('alarm', {'path': path});
+    } catch (_) {
+      return null;
+    }
   }
 
   static String channelOf(String base, SoundGroup g) {
@@ -35,9 +54,11 @@ class NotifSound {
   }
 
   static Future<({String uri, String name})?> pick(String current) async {
-    if (kIsWeb || !Platform.isAndroid) return null;
+    if (!onMobile) return null;
     try {
-      final r = await _channel.invokeMapMethod<String, String>('pickSound', {'current': current});
+      final r = onIOS
+          ? await _sounds.invokeMapMethod<String, String>('pick')
+          : await _channel.invokeMapMethod<String, String>('pickSound', {'current': current});
       final uri = r?['uri'] ?? '';
       if (uri.isEmpty) return null;
       return (uri: uri, name: r?['name'] ?? '');
@@ -51,7 +72,7 @@ class NotifSound {
 
   static Future<List<({String uri, String name})>> phoneSounds() async {
     if (_list case final cached?) return cached;
-    if (kIsWeb || !Platform.isAndroid) return const [];
+    if (!onMobile) return const [];
     try {
       final raw = await _sounds.invokeListMethod<Map>('list') ?? const [];
       return _list = [
@@ -63,21 +84,27 @@ class NotifSound {
   }
 
   static Future<void> preview(String uri) async {
-    if (kIsWeb || !Platform.isAndroid) return;
+    if (!onMobile) return;
     try {
       await _sounds.invokeMethod('play', {'uri': uri});
     } catch (_) {}
   }
 
   static Future<void> stopPreview() async {
-    if (kIsWeb || !Platform.isAndroid) return;
+    if (!onMobile) return;
     try {
       await _sounds.invokeMethod('stop');
     } catch (_) {}
   }
 
   static Future<void> dropOld(List<String> bases, Set<String> keep) async {
-    if (kIsWeb || !Platform.isAndroid) return;
+    if (onIOS) {
+      try {
+        await _sounds.invokeMethod<void>('keep', {'names': uris.values.toList()});
+      } catch (_) {}
+      return;
+    }
+    if (!onAndroid) return;
     try {
       final android = FlutterLocalNotificationsPlugin()
           .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();

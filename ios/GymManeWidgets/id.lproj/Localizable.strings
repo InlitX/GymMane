@@ -15,3 +15,5 @@
 "widget_protein_desc" = "Proteinmu hari ini. Ketuk bagian bawah untuk menambah shake.";
 "widget_kcal_name" = "Kalori";
 "widget_kcal_desc" = "Kalori dan makro hari ini.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

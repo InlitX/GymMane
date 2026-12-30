@@ -10910,4 +10910,37 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get goalsPercentHint =>
       'Reparte tus calorías: al subir uno, los otros dos bajan solos. Los gramos salen de ahí.';
+
+  @override
+  String get notifSoundTones => 'Tonos';
+
+  @override
+  String get notifSoundHintIos =>
+      'Elige un sonido para cada tipo de aviso: un tono de GymMane o un audio tuyo. De los audios largos suenan los primeros 29 segundos.';
+
+  @override
+  String get nfcIosStep1 => 'Crea una automatización';
+
+  @override
+  String get nfcIosStep1Body =>
+      'En Atajos, abre Automatización, añade una nueva y elige NFC. Escanea tu pegatina y ponle un nombre.';
+
+  @override
+  String get nfcIosStep2 => 'Que se ejecute sola';
+
+  @override
+  String get nfcIosStep2Body => 'Elige «Ejecutar inmediatamente» para que no te pregunte cada vez.';
+
+  @override
+  String get nfcIosStep3 => 'Añade la acción de GymMane';
+
+  @override
+  String get nfcIosStep3Body => 'Busca GymMane y elige «Entreno de hoy» o «Pase del gimnasio».';
+
+  @override
+  String get nfcIosOpen => 'Abrir Atajos';
+
+  @override
+  String get nfcIosTip =>
+      'Sirve cualquier pegatina NFC y no hay que grabarla. Necesitas un iPhone XS, XR o posterior.';
 }

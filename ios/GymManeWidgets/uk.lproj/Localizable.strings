@@ -15,3 +15,5 @@
 "widget_protein_desc" = "Твій білок сьогодні. Торкнися знизу, щоб додати шейк.";
 "widget_kcal_name" = "Калорії";
 "widget_kcal_desc" = "Калорії та макроси за сьогодні.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

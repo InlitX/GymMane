@@ -19225,6 +19225,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Split your calories: raise one and the other two drop to match. The grams follow.'**
   String get goalsPercentHint;
+
+  /// No description provided for @notifSoundTones.
+  ///
+  /// In en, this message translates to:
+  /// **'Tones'**
+  String get notifSoundTones;
+
+  /// No description provided for @notifSoundHintIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.'**
+  String get notifSoundHintIos;
+
+  /// No description provided for @nfcIosStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an automation'**
+  String get nfcIosStep1;
+
+  /// No description provided for @nfcIosStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'In Shortcuts, open Automation, add a new one and choose NFC. Scan your sticker and give it a name.'**
+  String get nfcIosStep1Body;
+
+  /// No description provided for @nfcIosStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Let it run by itself'**
+  String get nfcIosStep2;
+
+  /// No description provided for @nfcIosStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “Run Immediately” so it does not ask every time.'**
+  String get nfcIosStep2Body;
+
+  /// No description provided for @nfcIosStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the GymMane action'**
+  String get nfcIosStep3;
+
+  /// No description provided for @nfcIosStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for GymMane and choose “Today\'s workout” or “Gym pass”.'**
+  String get nfcIosStep3Body;
+
+  /// No description provided for @nfcIosOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Shortcuts'**
+  String get nfcIosOpen;
+
+  /// No description provided for @nfcIosTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.'**
+  String get nfcIosTip;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

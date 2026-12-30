@@ -201,10 +201,9 @@ void main() {
       live.changed('x');
       await live.end();
       expect(calls.where((c) => c.method == 'end').length, 2);
-      var cleared = 0;
+      expect(await live.end(), isFalse);
       live.changed('y');
-      await live.end(() async => cleared++);
-      expect(cleared, 1);
+      expect(await live.end(), isTrue);
     });
   });
 

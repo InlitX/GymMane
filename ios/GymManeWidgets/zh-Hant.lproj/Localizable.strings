@@ -15,3 +15,5 @@
 "widget_protein_desc" = "今天的蛋白質。點底部加入你的奶昔。";
 "widget_kcal_name" = "卡路里";
 "widget_kcal_desc" = "今天的卡路里與三大營養素。";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

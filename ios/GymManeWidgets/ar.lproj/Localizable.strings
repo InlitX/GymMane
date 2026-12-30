@@ -15,3 +15,5 @@
 "widget_protein_desc" = "بروتينك اليوم. اضغط الأسفل لإضافة مشروبك.";
 "widget_kcal_name" = "السعرات الحرارية";
 "widget_kcal_desc" = "سعرات اليوم ومغذياته الكبرى.";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

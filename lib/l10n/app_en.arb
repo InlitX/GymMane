@@ -3811,5 +3811,15 @@
   "nutritionCalendarHint": "Tap a day to see what you ate.",
   "goalsInGrams": "Grams",
   "goalsInPercent": "Percent",
-  "goalsPercentHint": "Split your calories: raise one and the other two drop to match. The grams follow."
+  "goalsPercentHint": "Split your calories: raise one and the other two drop to match. The grams follow.",
+  "notifSoundTones": "Tones",
+  "notifSoundHintIos": "Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.",
+  "nfcIosStep1": "Create an automation",
+  "nfcIosStep1Body": "In Shortcuts, open Automation, add a new one and choose NFC. Scan your sticker and give it a name.",
+  "nfcIosStep2": "Let it run by itself",
+  "nfcIosStep2Body": "Choose “Run Immediately” so it does not ask every time.",
+  "nfcIosStep3": "Add the GymMane action",
+  "nfcIosStep3Body": "Look for GymMane and choose “Today's workout” or “Gym pass”.",
+  "nfcIosOpen": "Open Shortcuts",
+  "nfcIosTip": "Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later."
 }

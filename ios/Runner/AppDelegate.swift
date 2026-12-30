@@ -9,6 +9,8 @@ import UserNotifications
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     UNUserNotificationCenter.current().delegate = self
+    AppRoute.open = IncomingBridge.open
+    LiveActivityBridge.prepare()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

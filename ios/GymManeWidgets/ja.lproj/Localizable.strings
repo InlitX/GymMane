@@ -15,3 +15,5 @@
 "widget_protein_desc" = "今日のたんぱく質。下をタップするとシェイクを追加します。";
 "widget_kcal_name" = "カロリー";
 "widget_kcal_desc" = "今日のカロリーとマクロ。";
+"intent_start" = "Today's workout";
+"intent_pass" = "Gym pass";

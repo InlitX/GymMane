@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../state/fit_state.dart';
 import 'backup_zip.dart';
+import 'host.dart';
 import 'local_store.dart';
 
 enum AutoBackupMode { off, workout, daily, weekly, sync }
@@ -27,7 +28,7 @@ class AutoBackup extends ChangeNotifier {
   static const prefix = syncPrefix;
   static const keepOptions = [1, 3, 5, 10, 20];
 
-  bool get supported => !kIsWeb && Platform.isAndroid;
+  bool get supported => onMobile;
 
   AutoBackupMode mode = AutoBackupMode.off;
   String folderUri = '';

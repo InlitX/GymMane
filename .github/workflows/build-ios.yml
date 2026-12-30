@@ -1,6 +1,13 @@
 name: Build iOS
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/build-ios.yml'
   workflow_dispatch:
     inputs:
       tag:
@@ -13,11 +20,13 @@ permissions:
 
 env:
   FLUTTER_VERSION: '3.41.9'
+  IPA: GymMane-iOS-beta-unsigned.ipa
 
 jobs:
   build:
     name: Build unsigned IPA
-    runs-on: macos-latest
+    runs-on: macos-26
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -34,6 +43,7 @@ jobs:
         run: |
           flutter --version
           xcodebuild -version
+          pod --version
 
       - name: Enable Swift Package Manager
         run: flutter config --enable-swift-package-manager
@@ -41,25 +51,35 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # No signing certificate lives in this repo: the IPA is unsigned and meant
-      # for sideloading (AltStore, Sideloadly, TrollStore…) or for re-signing
-      # with your own Apple account.
       - name: Build (no codesign)
-        run: flutter build ios --release --no-codesign
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign -v 2>&1 | tee build-ios.log | grep -vE "^\[ +[+0-9]+ ms\] +(builtin-|cd |export |/Applications)"
+
+      - name: Show compiler errors
+        if: failure()
+        run: grep -E "error:|Error \(Xcode\)|fatal error|Undefined symbol" build-ios.log | sort -u | head -80 || true
 
       - name: Package IPA
         run: |
+          APP=build/ios/iphoneos/Runner.app
+          WIDGETS=$APP/PlugIns/GymManeWidgets.appex
+          test -d "$WIDGETS"
+          find "$APP/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -print0 | xargs -0 -n1 codesign --force --sign -
+          codesign --force --sign - --entitlements ios/GymManeWidgets/GymManeWidgets.entitlements "$WIDGETS"
+          codesign --force --sign - --entitlements ios/Runner/Runner.entitlements "$APP"
+          codesign --verify --deep --strict "$APP"
           mkdir -p build/ipa/Payload
-          cp -R build/ios/iphoneos/Runner.app build/ipa/Payload/GymMane.app
+          cp -R "$APP" build/ipa/Payload/Runner.app
           cd build/ipa
-          zip -qr GymMane-unsigned.ipa Payload
-          ls -la GymMane-unsigned.ipa
+          zip -qry "$IPA" Payload
+          ls -la "$IPA"
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: gymmane-ios-unsigned
-          path: build/ipa/GymMane-unsigned.ipa
+          name: gymmane-ios-beta
+          path: build/ipa/${{ env.IPA }}
           if-no-files-found: error
 
       - name: Attach to release
@@ -67,4 +87,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
-          files: build/ipa/GymMane-unsigned.ipa
+          files: build/ipa/${{ env.IPA }}

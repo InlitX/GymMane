@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../services/beeper.dart';
@@ -490,6 +491,9 @@ class _ToastHostState extends State<_ToastHost> {
     }
     if (top > 50) {
       return Rect.fromLTWH((width - 126) / 2, math.max(11.0, top - 48), 126, 37);
+    }
+    if (defaultTargetPlatform == TargetPlatform.iOS && top < 30) {
+      return Rect.fromLTWH(width / 2 - 10, -20, 20, 20);
     }
     const side = 20.0;
     return Rect.fromCenter(center: Offset(width / 2, math.max(side / 2, top / 2)), width: side, height: side);
