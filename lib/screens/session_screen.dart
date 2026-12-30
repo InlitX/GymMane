@@ -73,6 +73,7 @@ class SessionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    if (fit.session == null && !fit.isSessionComplete) return const SizedBox.shrink();
     if (fit.listLayout && !fit.isSessionComplete && fit.session != null) return _listScreen(context, gc);
     final dock = !fit.isSessionComplete && fit.session != null;
     final page = SafeArea(
