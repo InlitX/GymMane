@@ -38,11 +38,13 @@
 		6F1A0000C0DE000000000038 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000037 /* Assets.xcassets */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		6F1A0000C0DE000000000242 /* Art.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000241 /* Art.swift */; };
+		6F1A0000C0DE000000000244 /* BodyArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000243 /* BodyArt.swift */; };
 		6F1A0000C0DE000000000246 /* DayClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000245 /* DayClock.swift */; };
 		6F1A0000C0DE000000000248 /* Facts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000247 /* Facts.swift */; };
 		6F1A0000C0DE00000000024A /* HeatArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000249 /* HeatArt.swift */; };
 		6F1A0000C0DE00000000024C /* Icon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000024B /* Icon.swift */; };
 		6F1A0000C0DE000000000250 /* MonthArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000024F /* MonthArt.swift */; };
+		6F1A0000C0DE000000000252 /* MusclesArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000251 /* MusclesArt.swift */; };
 		6F1A0000C0DE000000000254 /* Pen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000253 /* Pen.swift */; };
 		6F1A0000C0DE00000000025A /* StreakArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000259 /* StreakArt.swift */; };
 		6F1A0000C0DE000000000260 /* WeekArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000025F /* WeekArt.swift */; };
@@ -199,11 +201,13 @@
 		6F1A0000C0DE000000000220 /* AppIconBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconBridge.swift; sourceTree = "<group>"; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000241 /* Art.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Art.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000243 /* BodyArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "BodyArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000245 /* DayClock.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "DayClock.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000247 /* Facts.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Facts.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000249 /* HeatArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "HeatArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000024B /* Icon.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Icon.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000024F /* MonthArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MonthArt.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000251 /* MusclesArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MusclesArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000253 /* Pen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Pen.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000259 /* StreakArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "StreakArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000025F /* WeekArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "WeekArt.swift"; sourceTree = "<group>"; };
@@ -382,11 +386,13 @@
 			isa = PBXGroup;
 			children = (
 				6F1A0000C0DE000000000241 /* Art.swift */,
+				6F1A0000C0DE000000000243 /* BodyArt.swift */,
 				6F1A0000C0DE000000000245 /* DayClock.swift */,
 				6F1A0000C0DE000000000247 /* Facts.swift */,
 				6F1A0000C0DE000000000249 /* HeatArt.swift */,
 				6F1A0000C0DE00000000024B /* Icon.swift */,
 				6F1A0000C0DE00000000024F /* MonthArt.swift */,
+				6F1A0000C0DE000000000251 /* MusclesArt.swift */,
 				6F1A0000C0DE000000000253 /* Pen.swift */,
 				6F1A0000C0DE000000000259 /* StreakArt.swift */,
 				6F1A0000C0DE00000000025F /* WeekArt.swift */,
@@ -675,11 +681,13 @@
 				6F1A0000C0DE000000000004 /* GymManeWidgets.swift in Sources */,
 				6F1A0000C0DE000000000040 /* NutritionWidgets.swift in Sources */,
 				6F1A0000C0DE000000000242 /* Art.swift in Sources */,
+				6F1A0000C0DE000000000244 /* BodyArt.swift in Sources */,
 				6F1A0000C0DE000000000246 /* DayClock.swift in Sources */,
 				6F1A0000C0DE000000000248 /* Facts.swift in Sources */,
 				6F1A0000C0DE00000000024A /* HeatArt.swift in Sources */,
 				6F1A0000C0DE00000000024C /* Icon.swift in Sources */,
 				6F1A0000C0DE000000000250 /* MonthArt.swift in Sources */,
+				6F1A0000C0DE000000000252 /* MusclesArt.swift in Sources */,
 				6F1A0000C0DE000000000254 /* Pen.swift in Sources */,
 				6F1A0000C0DE00000000025A /* StreakArt.swift in Sources */,
 				6F1A0000C0DE000000000260 /* WeekArt.swift in Sources */,
