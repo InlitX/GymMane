@@ -1840,7 +1840,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exercisesInsideWhy => 'Her birinde animasyon ve adım adım talimat var.';
 
   @override
-  String get calculatorsInside => '10 hesaplayıcı';
+  String get calculatorsInside => '12 hesaplayıcı';
 
   @override
   String get calculatorsInsideWhy =>

@@ -3401,7 +3401,7 @@ abstract class AppLocalizations {
   /// No description provided for @calculatorsInside.
   ///
   /// In en, this message translates to:
-  /// **'10 calculators'**
+  /// **'12 calculators'**
   String get calculatorsInside;
 
   /// No description provided for @calculatorsInsideWhy.

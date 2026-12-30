@@ -1831,7 +1831,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get exercisesInsideWhy => 'هر کدام با انیمیشن و دستور گام‌به‌گام.';
 
   @override
-  String get calculatorsInside => '۱۰ ماشین‌حساب';
+  String get calculatorsInside => '۱۲ ماشین‌حساب';
 
   @override
   String get calculatorsInsideWhy =>

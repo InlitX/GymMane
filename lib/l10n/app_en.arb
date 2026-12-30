@@ -634,7 +634,7 @@
   "exercisesInside": "{n} exercises",
   "@exercisesInside": { "placeholders": { "n": { "type": "int" } } },
   "exercisesInsideWhy": "Every one with an animation and step-by-step instructions.",
-  "calculatorsInside": "10 calculators",
+  "calculatorsInside": "12 calculators",
   "calculatorsInsideWhy": "1RM, plates, BMI, calories, body fat, FFMI, warm-up, RPE load, and DOTS and Wilks strength scores, all with published formulas.",
   "mathInside": "Honest maths",
   "mathInsideWhy": "Volume, records and streaks come from your own sets. Nothing here is decoration.",

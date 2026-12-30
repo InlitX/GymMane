@@ -1797,7 +1797,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get exercisesInsideWhy => 'Masing-masing dengan animasi dan petunjuk langkah demi langkah.';
 
   @override
-  String get calculatorsInside => '10 kalkulator';
+  String get calculatorsInside => '12 kalkulator';
 
   @override
   String get calculatorsInsideWhy =>

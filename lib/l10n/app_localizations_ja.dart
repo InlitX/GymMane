@@ -1788,7 +1788,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exercisesInsideWhy => 'すべてにアニメーションと手順説明があります。';
 
   @override
-  String get calculatorsInside => '10個の計算ツール';
+  String get calculatorsInside => '12個の計算ツール';
 
   @override
   String get calculatorsInsideWhy =>

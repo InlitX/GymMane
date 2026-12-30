@@ -1830,7 +1830,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get exercisesInsideWhy => 'لكل تمرين رسوم متحركة وتعليمات خطوة بخطوة.';
 
   @override
-  String get calculatorsInside => '10 حاسبات';
+  String get calculatorsInside => '12 حاسبات';
 
   @override
   String get calculatorsInsideWhy =>

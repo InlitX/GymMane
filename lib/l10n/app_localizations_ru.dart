@@ -1888,7 +1888,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get exercisesInsideWhy => 'Каждое с анимацией и пошаговой инструкцией.';
 
   @override
-  String get calculatorsInside => '10 калькуляторов';
+  String get calculatorsInside => '12 калькуляторов';
 
   @override
   String get calculatorsInsideWhy =>

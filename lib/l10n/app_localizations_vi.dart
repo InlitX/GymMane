@@ -1794,7 +1794,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get exercisesInsideWhy => 'Bài nào cũng có hình động và hướng dẫn từng bước.';
 
   @override
-  String get calculatorsInside => '10 công cụ tính';
+  String get calculatorsInside => '12 công cụ tính';
 
   @override
   String get calculatorsInsideWhy =>

@@ -1848,7 +1848,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get exercisesInsideWhy => 'প্রতিটার সাথে অ্যানিমেশন আর ধাপে ধাপে নির্দেশনা।';
 
   @override
-  String get calculatorsInside => '10টি ক্যালকুলেটর';
+  String get calculatorsInside => '12টি ক্যালকুলেটর';
 
   @override
   String get calculatorsInsideWhy =>

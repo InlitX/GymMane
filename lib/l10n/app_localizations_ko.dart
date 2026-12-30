@@ -1801,7 +1801,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get exercisesInsideWhy => '각 운동에 애니메이션과 단계별 설명이 있습니다.';
 
   @override
-  String get calculatorsInside => '계산기 10개';
+  String get calculatorsInside => '계산기 12개';
 
   @override
   String get calculatorsInsideWhy =>

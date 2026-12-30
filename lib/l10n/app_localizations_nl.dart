@@ -1842,7 +1842,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get exercisesInsideWhy => 'Elk met animatie en stapsgewijze instructies.';
 
   @override
-  String get calculatorsInside => '10 rekenhulpen';
+  String get calculatorsInside => '12 rekenhulpen';
 
   @override
   String get calculatorsInsideWhy =>

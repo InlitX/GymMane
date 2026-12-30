@@ -1846,7 +1846,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exercisesInsideWhy => 'Chacun avec une animation et des instructions étape par étape.';
 
   @override
-  String get calculatorsInside => '10 calculateurs';
+  String get calculatorsInside => '12 calculateurs';
 
   @override
   String get calculatorsInsideWhy =>
