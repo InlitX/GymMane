@@ -183,4 +183,29 @@ void main() {
     LiveWorkout.replayPending({'index': 1, 'progress': at, 'ids': ['pause', 'resume']});
     expect(fit.sessionPaused, false, reason: 'a pause and resume queued while killed both count');
   });
+
+  test('a rest skipped from the notification stays skipped if the app dies right after', () {
+    startAndLog();
+    fit.session!.restEndsAt = DateTime.now().add(const Duration(seconds: 60));
+    killAndReopen();
+
+    LiveWorkout.replayPending({'index': 1, 'progress': position(), 'ids': ['skip']});
+    fit.session = null;
+    fit.loadFromStore();
+
+    expect(fit.session!.restEndsAt, isNull);
+  });
+
+  test('skipping the rest in the app is saved on its own', () async {
+    startAndLog();
+    fit.session!.restEndsAt = DateTime.now().add(const Duration(seconds: 60));
+    fit.persistNow();
+
+    fit.skipRest();
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    fit.session = null;
+    fit.loadFromStore();
+
+    expect(fit.session!.restEndsAt, isNull);
+  });
 }

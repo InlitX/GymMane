@@ -161,6 +161,7 @@ class LiveWorkout {
     for (final id in ids) {
       _act(id);
     }
+    fit.persistNow();
   }
 
   static void _act(String id) {

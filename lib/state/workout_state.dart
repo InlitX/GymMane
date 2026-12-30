@@ -1625,6 +1625,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       _persist();
     } else {
       _armRest(next);
+      _saveSoon();
     }
     notifyListeners();
   }
@@ -1645,6 +1646,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       _persist();
     } else {
       _armRest(next);
+      _saveSoon();
     }
     notifyListeners();
   }
@@ -1654,6 +1656,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     RestAlarm.instance.cancel();
     RestAlarm.instance.stopSound();
     session?.clearRest();
+    _saveSoon();
     notifyListeners();
   }
 
