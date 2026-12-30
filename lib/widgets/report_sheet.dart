@@ -284,6 +284,7 @@ class _ReportCsvSheetState extends State<_ReportCsvSheet> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return AppSheet(
+      maxHeight: 0.94,
       children: [
         SheetTitle(t.reportShareCsv, subtitle: reportRangeLabel(widget.report)),
         const SizedBox(height: 10),
