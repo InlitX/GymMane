@@ -1000,23 +1000,25 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.person, t.addBodyWidget, () => _addWidget(context, 'BodyWidgetProvider')),
               (PhosphorIconsRegular.checkCircle, t.addTodayWidget, () => _addWidget(context, 'TodayWidgetProvider')),
               (PhosphorIconsRegular.calendarCheck, t.addWeekWidget, () => _addWidget(context, 'WeekWidgetProvider')),
-              if (!kIsWeb && Platform.isAndroid) ...[
-                (PhosphorIconsRegular.play, t.addSessionWidget, () => _addWidget(context, 'SessionWidgetProvider')),
-                (PhosphorIconsRegular.calendarBlank, t.addMonthWidget, () => _addWidget(context, 'MonthWidgetProvider')),
-                if (fit.stepsAvailable)
+              (PhosphorIconsRegular.play, t.addSessionWidget, () => _addWidget(context, 'SessionWidgetProvider')),
+              (PhosphorIconsRegular.calendarBlank, t.addMonthWidget, () => _addWidget(context, 'MonthWidgetProvider')),
+              if (onAndroid && fit.stepsAvailable)
                   (PhosphorIconsRegular.footprints, t.addStepsWidget, () => _addStepsWidget(context)),
-                (PhosphorIconsRegular.listBullets, t.addMusclesWidget, () => _addWidget(context, 'MusclesWidgetProvider')),
-                (PhosphorIconsRegular.check, t.addTodayMiniWidget, () => _addWidget(context, 'TodayMiniWidgetProvider')),
-              ],
+              (PhosphorIconsRegular.listBullets, t.addMusclesWidget, () => _addWidget(context, 'MusclesWidgetProvider')),
+              if (onAndroid) (PhosphorIconsRegular.check, t.addTodayMiniWidget, () => _addWidget(context, 'TodayMiniWidgetProvider')),
           ], hints: [
             t.widgetHintActivity,
             t.widgetHintStats,
             t.widgetHintBody,
             t.widgetHintToday,
             t.widgetHintWeek,
-            if (!kIsWeb && Platform.isAndroid) ...[t.widgetHintSession, t.widgetHintMonth, if (fit.stepsAvailable) t.widgetHintSteps, t.widgetHintMuscles, t.widgetHintTodayMini],
+            t.widgetHintSession,
+            t.widgetHintMonth,
+            if (onAndroid && fit.stepsAvailable) t.widgetHintSteps,
+            t.widgetHintMuscles,
+            if (onAndroid) t.widgetHintTodayMini,
           ]),
-          if (!kIsWeb && Platform.isAndroid) ...[
+          if (onAndroid) ...[
             const SizedBox(height: 12),
             _card(gc, [
               GestureDetector(
@@ -1200,9 +1202,9 @@ class SettingsScreen extends StatelessWidget {
           (t.addBodyWidget, PhosphorIconsRegular.person),
           (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
-          if (onAndroid) (t.addSessionWidget, PhosphorIconsRegular.play),
+          (t.addSessionWidget, PhosphorIconsRegular.play),
           if (onAndroid && fit.stepsAvailable) (t.addStepsWidget, PhosphorIconsRegular.footprints),
-          if (onAndroid) (t.addMusclesWidget, PhosphorIconsRegular.listBullets),
+          (t.addMusclesWidget, PhosphorIconsRegular.listBullets),
           if (onAndroid) (t.widgetGlassSetting, PhosphorIconsRegular.drop),
           if (onAndroid && fit.widgetGlass) (t.widgetOpacity, PhosphorIconsRegular.circleHalf),
         ]),

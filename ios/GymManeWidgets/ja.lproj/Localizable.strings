@@ -15,5 +15,11 @@
 "widget_protein_desc" = "今日のたんぱく質。下をタップするとシェイクを追加します。";
 "widget_kcal_name" = "カロリー";
 "widget_kcal_desc" = "今日のカロリーとマクロ。";
+"widget_month_name" = "Your month";
+"widget_month_desc" = "The days you trained this month, on a calendar.";
+"widget_muscles_name" = "Sets per muscle";
+"widget_muscles_desc" = "This week's sets for each muscle and your goal.";
+"widget_session_name" = "Today's workout";
+"widget_session_desc" = "What you train today. Start it with one tap.";
 "intent_start" = "Today's workout";
 "intent_pass" = "Gym pass";

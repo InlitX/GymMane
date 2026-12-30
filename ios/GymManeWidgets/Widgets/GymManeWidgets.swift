@@ -1,0 +1,33 @@
+import SwiftUI
+import WidgetKit
+
+@main
+struct GymManeWidgets: WidgetBundle {
+  var body: some Widget {
+    if #available(iOS 16.2, *) {
+      return WidgetBundleBuilder.buildBlock(TrainingWidgets().body, FoodWidgets().body, LiveCardWidget())
+    }
+    return WidgetBundleBuilder.buildBlock(TrainingWidgets().body, FoodWidgets().body)
+  }
+}
+
+struct TrainingWidgets: WidgetBundle {
+  var body: some Widget {
+    SessionWidget()
+    TodayWidget()
+    WeekWidget()
+    MonthWidget()
+    StatsWidget()
+    HeatmapWidget()
+    BodyWidget()
+    MusclesWidget()
+  }
+}
+
+struct FoodWidgets: WidgetBundle {
+  var body: some Widget {
+    WaterWidget()
+    ProteinWidget()
+    KcalWidget()
+  }
+}
