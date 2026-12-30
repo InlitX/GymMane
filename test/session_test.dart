@@ -1,3 +1,4 @@
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -568,6 +569,39 @@ void strengthTests() {
     ]));
     expect(fit.lastSummaryFor(bench.id), fit.setsSummary([LoggedSet(8, 60)]));
     fit.sessions.clear();
+  });
+
+  testWidgets('the set done button stays in reach however many sets there are', (tester) async {
+    setAppLanguage('en');
+    tester.view.physicalSize = const Size(1180, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final layout = fit.sessionLayout;
+    final countdown = fit.startCountdown;
+    fit.startCountdown = false;
+    fit.sessionLayout = 'focus';
+    final id = fit.createRoutine('Dock');
+    fit.toggleRoutineExercise(id, fit.matchExerciseByName('Barbell Bench Press')!.id);
+    fit.startRoutine(fit.routines.firstWhere((r) => r.id == id));
+    while (fit.session!.exercises.first.sets.length < 12) {
+      fit.addSet(0);
+    }
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const Scaffold(body: SessionScreen())));
+    await tester.pump(const Duration(seconds: 1));
+    final button = find.text(titleCase(t.setDone));
+    final at = tester.getCenter(button);
+    expect(at.dy, inInclusiveRange(700, 800));
+    await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -500));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.getCenter(button), at);
+    await tester.tap(button);
+    expect(fit.session!.exercises.first.sets.first.done, isTrue);
+    fit.saveAndExit();
+    fit.sessionLayout = layout;
+    fit.startCountdown = countdown;
+    fit.deleteRoutine(id);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
   });
 
   for (final list in [true, false]) {

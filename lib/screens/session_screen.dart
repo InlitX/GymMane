@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../widgets/race_sheet.dart';
 import '../widgets/watts_chip.dart';
@@ -56,6 +57,16 @@ void _toggleClock(String exId) {
   _clocks.value = open;
 }
 
+class _FloorClip extends CustomClipper<Rect> {
+  const _FloorClip();
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(-size.width, -size.height, size.width * 2, size.height);
+
+  @override
+  bool shouldReclip(_FloorClip old) => false;
+}
+
 class SessionScreen extends StatelessWidget {
   const SessionScreen({super.key});
 
@@ -63,14 +74,70 @@ class SessionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     if (fit.listLayout && !fit.isSessionComplete && fit.session != null) return _listScreen(context, gc);
-    return SafeArea(
+    final dock = !fit.isSessionComplete && fit.session != null;
+    final page = SafeArea(
       bottom: false,
       child: SingleChildScrollView(
         clipBehavior: Clip.none,
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: EdgeInsets.fromLTRB(20, 12, 20, dock ? _dockHeight + 36 : 32),
         child: fit.isSessionComplete ? _complete(context, gc) : _active(context, gc),
       ),
     );
+    if (!dock) return page;
+    return Stack(children: [
+      Positioned.fill(
+        child: ClipRect(
+          clipper: const _FloorClip(),
+          child: ShaderMask(
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (rect) {
+            final h = math.max(rect.height, 1.0);
+            return LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: const [Colors.white, Colors.transparent],
+              stops: [
+                (1 - (_dockHeight + 36) / h).clamp(0.0, 1.0),
+                (1 - _dockHeight / h).clamp(0.0, 1.0),
+              ],
+            ).createShader(rect);
+          },
+          child: page,
+          ),
+        ),
+      ),
+      Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        height: _dockHeight,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {},
+          excludeFromSemantics: true,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+            child: _actionDock(gc),
+          ),
+        ),
+      ),
+    ]);
+  }
+
+  static const _dockHeight = 66.0;
+
+  Widget _actionDock(GymColors gc) {
+    final s = fit.session!;
+    final exIdx = s.currentIndex;
+    final locked = fit.sessionLocked && !s.manual;
+    return Row(children: [
+      _circleBtn(gc, Ic.chevronLeft, fit.prevExercise, enabled: !locked && exIdx > 0),
+      const SizedBox(width: 10),
+      Expanded(child: _mainAction(gc, fit.currentExercise, exIdx, s.exercises.length, locked)),
+      const SizedBox(width: 10),
+      _circleBtn(gc, Ic.chevronRightBold, fit.nextExercise,
+          enabled: !locked && exIdx < s.exercises.length - 1),
+    ]);
   }
 
   Widget _deloadNote(GymColors gc) {
@@ -245,15 +312,6 @@ class SessionScreen extends StatelessWidget {
           ],
           ),
         ),
-        const SizedBox(height: 16),
-        Row(children: [
-          _circleBtn(gc, Ic.chevronLeft, fit.prevExercise, enabled: !locked && exIdx > 0),
-          const SizedBox(width: 10),
-          Expanded(child: _mainAction(gc, ex, exIdx, s.exercises.length, locked)),
-          const SizedBox(width: 10),
-          _circleBtn(gc, Ic.chevronRightBold, fit.nextExercise,
-              enabled: !locked && exIdx < s.exercises.length - 1),
-        ]),
         const SizedBox(height: 10),
         _guard(
           locked,
