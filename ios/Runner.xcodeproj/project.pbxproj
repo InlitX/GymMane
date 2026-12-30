@@ -43,12 +43,14 @@
 		6F1A0000C0DE000000000248 /* Facts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000247 /* Facts.swift */; };
 		6F1A0000C0DE00000000024A /* HeatArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000249 /* HeatArt.swift */; };
 		6F1A0000C0DE00000000024C /* Icon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000024B /* Icon.swift */; };
+		6F1A0000C0DE00000000024E /* KcalArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000024D /* KcalArt.swift */; };
 		6F1A0000C0DE000000000250 /* MonthArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000024F /* MonthArt.swift */; };
 		6F1A0000C0DE000000000252 /* MusclesArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000251 /* MusclesArt.swift */; };
 		6F1A0000C0DE000000000254 /* Pen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000253 /* Pen.swift */; };
 		6F1A0000C0DE000000000256 /* SessionArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000255 /* SessionArt.swift */; };
 		6F1A0000C0DE00000000025A /* StreakArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000259 /* StreakArt.swift */; };
 		6F1A0000C0DE00000000025C /* TodayArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000025B /* TodayArt.swift */; };
+		6F1A0000C0DE00000000025E /* VesselArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000025D /* VesselArt.swift */; };
 		6F1A0000C0DE000000000260 /* WeekArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000025F /* WeekArt.swift */; };
 		6F1A0000C0DE000000000269 /* CanvasInk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000268 /* CanvasInk.swift */; };
 		6F1A0000C0DE000000000270 /* LiveCardWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000026F /* LiveCardWidget.swift */; };
@@ -208,12 +210,14 @@
 		6F1A0000C0DE000000000247 /* Facts.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Facts.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000249 /* HeatArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "HeatArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000024B /* Icon.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Icon.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000024D /* KcalArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "KcalArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000024F /* MonthArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MonthArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000251 /* MusclesArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MusclesArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000253 /* Pen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Pen.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000255 /* SessionArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "SessionArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000259 /* StreakArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "StreakArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000025B /* TodayArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "TodayArt.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE00000000025D /* VesselArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "VesselArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000025F /* WeekArt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "WeekArt.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000268 /* CanvasInk.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "CanvasInk.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000026F /* LiveCardWidget.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "LiveCardWidget.swift"; sourceTree = "<group>"; };
@@ -395,12 +399,14 @@
 				6F1A0000C0DE000000000247 /* Facts.swift */,
 				6F1A0000C0DE000000000249 /* HeatArt.swift */,
 				6F1A0000C0DE00000000024B /* Icon.swift */,
+				6F1A0000C0DE00000000024D /* KcalArt.swift */,
 				6F1A0000C0DE00000000024F /* MonthArt.swift */,
 				6F1A0000C0DE000000000251 /* MusclesArt.swift */,
 				6F1A0000C0DE000000000253 /* Pen.swift */,
 				6F1A0000C0DE000000000255 /* SessionArt.swift */,
 				6F1A0000C0DE000000000259 /* StreakArt.swift */,
 				6F1A0000C0DE00000000025B /* TodayArt.swift */,
+				6F1A0000C0DE00000000025D /* VesselArt.swift */,
 				6F1A0000C0DE00000000025F /* WeekArt.swift */,
 			);
 			path = Art;
@@ -692,12 +698,14 @@
 				6F1A0000C0DE000000000248 /* Facts.swift in Sources */,
 				6F1A0000C0DE00000000024A /* HeatArt.swift in Sources */,
 				6F1A0000C0DE00000000024C /* Icon.swift in Sources */,
+				6F1A0000C0DE00000000024E /* KcalArt.swift in Sources */,
 				6F1A0000C0DE000000000250 /* MonthArt.swift in Sources */,
 				6F1A0000C0DE000000000252 /* MusclesArt.swift in Sources */,
 				6F1A0000C0DE000000000254 /* Pen.swift in Sources */,
 				6F1A0000C0DE000000000256 /* SessionArt.swift in Sources */,
 				6F1A0000C0DE00000000025A /* StreakArt.swift in Sources */,
 				6F1A0000C0DE00000000025C /* TodayArt.swift in Sources */,
+				6F1A0000C0DE00000000025E /* VesselArt.swift in Sources */,
 				6F1A0000C0DE000000000260 /* WeekArt.swift in Sources */,
 				6F1A0000C0DE000000000269 /* CanvasInk.swift in Sources */,
 				6F1A0000C0DE000000000270 /* LiveCardWidget.swift in Sources */,
