@@ -4074,5 +4074,19 @@
   "nfcIosStep3": "Add the GymMane action",
   "nfcIosStep3Body": "Look for GymMane and choose “Today's workout” or “Gym pass”.",
   "nfcIosOpen": "Open Shortcuts",
-  "nfcIosTip": "Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later."
+  "nfcIosTip": "Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.",
+  "periodForecastTitle": "Future period estimates",
+  "periodForecastSwitch": "Show estimated periods",
+  "periodForecastHint": "Based on your logged dates. With limited history, GymMane assumes a 28-day cycle and a 5-day period. Estimates aren't medical or contraceptive guidance.",
+  "periodForecastNoHistory": "Log a period start to see an estimated future window.",
+  "periodForecastNextWindow": "Next estimated period: {start} – {end}",
+  "@periodForecastNextWindow": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "periodTodayLogged": "Period logged today",
+  "periodTodayEstimated": "Estimated period window",
+  "periodForecastCaveat": "An estimate, not medical or contraceptive guidance.",
+  "periodAdviceTitle": "Home training note",
+  "periodAdviceSwitch": "Show period-day training advice",
+  "periodAdviceHint": "A gentle reminder to listen to your body and take it easier if you need to.",
+  "periodTodayAdvice": "You're on your period. Listen to your body and take it easier if you need to.",
+  "periodTodayEstimatedAdvice": "Your period may be starting. Listen to your body and take it easier if you need to."
 }

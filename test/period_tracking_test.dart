@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/screens/period_date_screen.dart';
+import 'package:gymmane/screens/progress_screen.dart';
 import 'package:gymmane/screens/settings_screen.dart';
 import 'package:gymmane/services/health_metrics.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/widgets/period_workout_insights_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -74,31 +76,80 @@ void main() {
     expect(fit.periodJson().containsKey('productProfiles'), isFalse);
   });
 
-  testWidgets('Home settings exposes an independent period opt-in', (tester) async {
+  test('future period estimates default off and persist only after opt-in', () {
+    expect(fit.periodForecastEnabled, isFalse);
+    fit.setPeriodForecastEnabled(true);
+    expect(fit.periodJson()['cycleForecastsOn'], isTrue);
+
+    fit.loadPeriod(fit.periodJson());
+    expect(fit.periodForecastEnabled, isTrue);
+  });
+
+  test('period-day training advice defaults on and persists its opt-out', () {
+    expect(fit.periodAdviceEnabled, isTrue);
+
+    fit.setPeriodAdviceEnabled(false);
+    expect(fit.periodJson()['trainingAdviceOn'], isFalse);
+
+    fit.loadPeriod(fit.periodJson());
+    expect(fit.periodAdviceEnabled, isFalse);
+
+    fit.setPeriodAdviceEnabled(true);
+    expect(fit.periodJson().containsKey('trainingAdviceOn'), isFalse);
+  });
+
+  test('disabling period tracking clears an active Period Log route without deleting dates', () {
+    fit.loadPeriod({
+      'on': true,
+      'log': [
+        {'id': 'saved-period', 's': '2025-03-01', 'e': '2025-03-05'},
+      ],
+    });
+    fit.resetRoute('period');
+
+    fit.setPeriodTrackingEnabled(false);
+
+    expect(fit.route, 'home');
+    expect(fit.periodEntries, hasLength(1));
+    expect(fit.periodTrackingEnabled, isFalse);
+  });
+
+  testWidgets('General settings exposes an independent period opt-in', (tester) async {
     tester.view.physicalSize = const Size(800, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.dark,
-        home: AnimatedBuilder(
-          animation: fit,
-          builder: (context, _) => SettingsScreen(section: 'home'),
-        ),
+    Widget settings(String section) => MaterialApp(
+      theme: AppTheme.dark,
+      home: AnimatedBuilder(
+        animation: fit,
+        builder: (context, _) => SettingsScreen(section: section, showGeneralShowcase: false),
       ),
     );
+
+    await tester.pumpWidget(settings('home'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('period-tracking-setting')), findsNothing);
+    expect(find.byKey(const ValueKey('period-log-setting-link')), findsNothing);
+
+    await tester.pumpWidget(settings('general'));
     await tester.pumpAndSettle();
 
     expect(fit.periodTrackingEnabled, isFalse);
     expect(find.byKey(const ValueKey('period-log-setting-link')), findsNothing);
     final toggle = find.byKey(const ValueKey('period-tracking-setting'));
     await tester.ensureVisible(toggle);
+    expect(tester.getTopLeft(toggle).dy, greaterThan(tester.getTopLeft(find.text(t.aiSetting)).dy));
     await tester.tap(toggle);
     await tester.pumpAndSettle();
 
     expect(fit.periodTrackingEnabled, isTrue);
     expect(find.byKey(const ValueKey('period-log-setting-link')), findsOneWidget);
+
+    await tester.pumpWidget(settings('home'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('period-tracking-setting')), findsNothing);
+    expect(find.byKey(const ValueKey('period-log-setting-link')), findsNothing);
     await tester.pump(const Duration(milliseconds: 500));
   });
 
@@ -131,6 +182,81 @@ void main() {
     expect(entry.endDate, isNotNull);
     expect(entry.endDate, entry.startDate);
     expect(fit.isPeriodDay(entry.startDate), isTrue);
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets('Period Log has an optional future estimate switch', (tester) async {
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    fit.setPeriodTrackingEnabled(true);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: const Scaffold(body: PeriodDateScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final forecastSwitch = find.byKey(const ValueKey('period-forecast-setting'));
+    expect(fit.periodForecastEnabled, isFalse);
+    expect(forecastSwitch, findsOneWidget);
+    await tester.ensureVisible(forecastSwitch);
+    await tester.tap(forecastSwitch);
+    await tester.pumpAndSettle();
+
+    expect(fit.periodForecastEnabled, isTrue);
+    expect(find.text(t.periodForecastNoHistory), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets('Period Log has an independent Home training advice switch', (tester) async {
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    fit.setPeriodTrackingEnabled(true);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: const Scaffold(body: PeriodDateScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final adviceSwitch = find.byKey(const ValueKey('period-advice-setting'));
+    expect(fit.periodAdviceEnabled, isTrue);
+    expect(adviceSwitch, findsOneWidget);
+    await tester.ensureVisible(adviceSwitch);
+    await tester.tap(adviceSwitch);
+    await tester.pumpAndSettle();
+
+    expect(fit.periodAdviceEnabled, isFalse);
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets('Progress period comparisons follow the main tracking opt-in', (tester) async {
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    fit.loadPeriod(null);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: AnimatedBuilder(
+          animation: fit,
+          builder: (context, _) => Scaffold(body: ProgressScreen()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PeriodWorkoutInsightsCard), findsNothing);
+    fit.setPeriodTrackingEnabled(true);
+    await tester.pumpAndSettle();
+    expect(find.byType(PeriodWorkoutInsightsCard), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 500));
   });
 

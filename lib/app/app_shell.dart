@@ -857,7 +857,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       case 'nutrition':
         return NutritionScreen();
       case 'period':
-        return const PeriodDateScreen();
+        return fit.periodTrackingEnabled ? const PeriodDateScreen() : HomeScreen();
       case 'recovery':
         return RecoveryScreen();
       case 'routes':

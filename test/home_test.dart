@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/widgets/day_off_sheet.dart';
+import 'package:gymmane/app/desktop.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/workout.dart';
@@ -49,7 +50,7 @@ void main() {
       fit.persistNow();
     });
 
-    testWidgets('period home card visibility and order are independent of tracking', (tester) async {
+    testWidgets('period home card visibility follows tracking opt-in', (tester) async {
       fit.resetRoute('home');
       await tester.pumpWidget(const GymManeApp());
       await tester.pump();
@@ -78,6 +79,7 @@ void main() {
       expect(fit.showPeriodCard, isTrue);
       expect(fit.route, 'home');
       expect(find.byKey(const ValueKey('home-period-log')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('home-period-log')),
@@ -108,7 +110,142 @@ void main() {
       expect(fit.periodEntries, isNotEmpty);
     });
 
-    testWidgets('Home Cards exposes the Period visibility and reorder controls', (tester) async {
+    testWidgets('Today advisory follows estimated period dates after forecast opt-in', (tester) async {
+      fit.resetRoute('home');
+      final today = DateTime.now();
+      final start = DateTime(today.year, today.month, today.day).subtract(const Duration(days: 28));
+      final end = start.add(const Duration(days: 4));
+      fit.loadPeriod({
+        'on': true,
+        'log': [
+          {
+            'id': 'past-period',
+            's': start.toIso8601String().substring(0, 10),
+            'e': end.toIso8601String().substring(0, 10),
+          },
+        ],
+      });
+
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pump();
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
+      expect(find.byKey(const ValueKey('home-period-training-advisory')), findsNothing);
+
+      fit.setPeriodForecastEnabled(true);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
+      expect(find.byKey(const ValueKey('home-period-training-advisory')), findsOneWidget);
+      expect(find.text(t.periodTodayEstimatedAdvice), findsOneWidget);
+
+      fit.setPeriodTrackingEnabled(false);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
+      expect(find.byKey(const ValueKey('home-period-training-advisory')), findsNothing);
+    });
+
+    testWidgets('Home training advice follows its independent Period Log setting', (tester) async {
+      fit.resetRoute('home');
+      final today = DateTime.now();
+      fit.loadPeriod({
+        'on': true,
+        'log': [
+          {
+            'id': 'active-period',
+            's': DateTime(today.year, today.month, today.day).toIso8601String().substring(0, 10),
+          },
+        ],
+      });
+
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pump();
+      expect(find.byKey(const ValueKey('home-period-training-advisory')), findsOneWidget);
+      expect(find.text(t.periodTodayAdvice), findsOneWidget);
+
+      fit.setPeriodAdviceEnabled(false);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
+      expect(find.byKey(const ValueKey('home-period-training-advisory')), findsNothing);
+
+      fit.setPeriodAdviceEnabled(true);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const ValueKey('home-period-training-advisory')), findsOneWidget);
+
+      fit.setPeriodTrackingEnabled(false);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const ValueKey('home-period-training-advisory')), findsNothing);
+    });
+
+    testWidgets('Home training advice appears below the Today card', (tester) async {
+      fit.resetRoute('home');
+      final today = DateTime.now();
+      fit.loadPeriod({
+        'on': true,
+        'log': [
+          {
+            'id': 'active-period',
+            's': DateTime(today.year, today.month, today.day).toIso8601String().substring(0, 10),
+          },
+        ],
+      });
+
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pump();
+
+      final todayCard = find.byKey(const ValueKey('home-today-card'));
+      final advice = find.byKey(const ValueKey('home-period-training-advisory'));
+      expect(todayCard, findsOneWidget);
+      expect(advice, findsOneWidget);
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
+      expect(tester.getTopLeft(advice).dy, greaterThan(tester.getBottomLeft(todayCard).dy));
+    });
+
+    testWidgets('desktop Home training advice appears below the Today card', (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(() => DesktopScope.forceWide = false);
+      DesktopScope.forceWide = true;
+
+      fit.resetRoute('home');
+      final today = DateTime.now();
+      fit.loadPeriod({
+        'on': true,
+        'log': [
+          {
+            'id': 'active-period',
+            's': DateTime(today.year, today.month, today.day).toIso8601String().substring(0, 10),
+          },
+        ],
+      });
+
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pump();
+
+      final todayCard = find.byKey(const ValueKey('home-today-card'));
+      final advice = find.byKey(const ValueKey('home-period-training-advisory'));
+      expect(todayCard, findsOneWidget);
+      expect(advice, findsOneWidget);
+      expect(find.byKey(const ValueKey('home-period-phase-banner')), findsNothing);
+      expect(tester.getTopLeft(advice).dy, greaterThan(tester.getBottomLeft(todayCard).dy));
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('Home Cards hides period visibility and order while tracking is off', (tester) async {
+      fit.resetRoute('preferences/home');
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pump();
+
+      expect(find.text(t.periodLogTitle), findsNothing);
+      final reorderButton = find.text(t.homeOrderRow);
+      await tester.ensureVisible(reorderButton);
+      await tester.tap(reorderButton);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('period')), findsNothing);
+    });
+
+    testWidgets('Home Cards exposes the Period visibility and reorder controls when enabled', (tester) async {
       if (!fit.showPeriodCard) fit.togglePeriodCard();
       fit.setHomeOrder([...fit.homeOrderShown.where((id) => id != 'period'), 'period']);
       fit.setPeriodTrackingEnabled(true);

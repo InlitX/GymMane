@@ -86,9 +86,10 @@ const _kFeatureUrl = '$_kRepoUrl/issues/new?labels=enhancement';
 const _kKofiUrl = 'https://ko-fi.com/inlitx';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key, this.section});
+  const SettingsScreen({super.key, this.section, this.showGeneralShowcase = true});
 
   final String? section;
+  final bool showGeneralShowcase;
 
   @override
   Widget build(BuildContext context) {
@@ -377,7 +378,7 @@ class SettingsScreen extends StatelessWidget {
               child: _prefRow(gc, PhosphorIconsRegular.sparkle, t.aiSetting, TinySwitch(on: fit.aiOn)),
             ),
             GestureDetector(
-              key: const ValueKey('settings-period-tracking'),
+              key: const ValueKey('period-tracking-setting'),
               behavior: HitTestBehavior.opaque,
               onTap: () => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled),
               child: _prefRow(
@@ -390,19 +391,19 @@ class SettingsScreen extends StatelessWidget {
             ),
             if (fit.periodTrackingEnabled)
               GestureDetector(
+                key: const ValueKey('period-log-setting-link'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => fit.pushRoute('period'),
                 child: _prefRow(
                   gc,
                   PhosphorIconsRegular.calendarBlank,
-                  t.periodLogTitle,
+                  t.periodSettingsOpenCalendar,
                   Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
-                  hint: t.periodCalendarIntro,
                 ),
               ),
           ]),
           const SizedBox(height: 22),
-          const LookShowcase(),
+          if (showGeneralShowcase) const LookShowcase(),
         ];
       case 'training':
         return [
@@ -1028,33 +1029,6 @@ class SettingsScreen extends StatelessWidget {
               showStepsSheet(context);
             },
           ),
-          const SizedBox(height: 22),
-          _card(gc, [
-            GestureDetector(
-              key: const ValueKey('period-tracking-setting'),
-              behavior: HitTestBehavior.opaque,
-              onTap: () => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled),
-              child: _prefRow(
-                gc,
-                PhosphorIconsRegular.drop,
-                t.periodTracking,
-                TinySwitch(on: fit.periodTrackingEnabled),
-                hint: t.periodTrackingHint,
-              ),
-            ),
-            if (fit.periodTrackingEnabled)
-              GestureDetector(
-                key: const ValueKey('period-log-setting-link'),
-                behavior: HitTestBehavior.opaque,
-                onTap: () => fit.pushRoute('period'),
-                child: _prefRow(
-                  gc,
-                  PhosphorIconsRegular.calendarBlank,
-                  t.periodSettingsOpenCalendar,
-                  Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
-                ),
-              ),
-          ]),
           const SizedBox(height: 22),
           _card(gc, [
             if (fit.stepsAvailable)

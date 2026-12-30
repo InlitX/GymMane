@@ -20608,6 +20608,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.'**
   String get nfcIosTip;
+
+  /// No description provided for @periodForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Future period estimates'**
+  String get periodForecastTitle;
+
+  /// No description provided for @periodForecastSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show estimated periods'**
+  String get periodForecastSwitch;
+
+  /// No description provided for @periodForecastHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your logged dates. With limited history, GymMane assumes a 28-day cycle and a 5-day period. Estimates aren\'t medical or contraceptive guidance.'**
+  String get periodForecastHint;
+
+  /// No description provided for @periodForecastNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a period start to see an estimated future window.'**
+  String get periodForecastNoHistory;
+
+  /// No description provided for @periodForecastNextWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Next estimated period: {start} – {end}'**
+  String periodForecastNextWindow(String start, String end);
+
+  /// No description provided for @periodTodayLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Period logged today'**
+  String get periodTodayLogged;
+
+  /// No description provided for @periodTodayEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated period window'**
+  String get periodTodayEstimated;
+
+  /// No description provided for @periodForecastCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate, not medical or contraceptive guidance.'**
+  String get periodForecastCaveat;
+
+  /// No description provided for @periodAdviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home training note'**
+  String get periodAdviceTitle;
+
+  /// No description provided for @periodAdviceSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show period-day training advice'**
+  String get periodAdviceSwitch;
+
+  /// No description provided for @periodAdviceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle reminder to listen to your body and take it easier if you need to.'**
+  String get periodAdviceHint;
+
+  /// No description provided for @periodTodayAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on your period. Listen to your body and take it easier if you need to.'**
+  String get periodTodayAdvice;
+
+  /// No description provided for @periodTodayEstimatedAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your period may be starting. Listen to your body and take it easier if you need to.'**
+  String get periodTodayEstimatedAdvice;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

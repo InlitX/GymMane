@@ -4,6 +4,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../models/period.dart';
 import '../services/health_metrics.dart';
+import '../services/period_date_forecast.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -44,12 +45,20 @@ class _PeriodDateScreenState extends State<PeriodDateScreen> {
             runSpacing: 6,
             children: [
               _legend(gc.accent, t.periodLegendLogged),
+              if (fit.periodTrackingEnabled && fit.periodForecastEnabled)
+                _legend(gc.info, t.periodForecastSwitch, outlined: true),
               if (fit.hcPeriodsRead) _legend(gc.textSecondary, t.periodFromHealthConnect),
             ],
           ),
           const SizedBox(height: 12),
           _selectedDateCard(gc, today),
           if (HealthMetrics.supportsPeriodSync) ...[const SizedBox(height: 12), _healthConnectCard(gc)],
+          if (fit.periodTrackingEnabled) ...[
+            const SizedBox(height: 12),
+            _forecastCard(gc, today),
+            const SizedBox(height: 12),
+            _adviceCard(gc),
+          ],
           const SizedBox(height: 18),
           _recentEntries(gc),
         ],
@@ -58,6 +67,13 @@ class _PeriodDateScreenState extends State<PeriodDateScreen> {
   }
 
   Widget _calendar(BuildContext context, GymColors gc) {
+    final forecastWindows = <PeriodForecastWindow>[];
+    if (fit.periodTrackingEnabled && fit.periodForecastEnabled) {
+      final ongoing = PeriodDateForecast.ongoingWindow(entries: fit.periodEntries);
+      final next = PeriodDateForecast.nextWindow(entries: fit.periodEntries);
+      if (ongoing != null) forecastWindows.add(ongoing);
+      if (next != null) forecastWindows.add(next);
+    }
     final firstOfMonth = DateTime(_visibleMonth.year, _visibleMonth.month);
     final firstDayIndex = MaterialLocalizations.of(context).firstDayOfWeekIndex;
     final leadingDays = (firstOfMonth.weekday % 7 - firstDayIndex + 7) % 7;
@@ -118,9 +134,14 @@ class _PeriodDateScreenState extends State<PeriodDateScreen> {
               final date = firstCell.add(Duration(days: index));
               final inMonth = date.month == _visibleMonth.month;
               final logged = fit.periodTrackingEnabled && fit.isPeriodDay(date);
+              final projected = !logged && forecastWindows.any((window) => window.includes(date));
               final selected = _sameDay(date, _selectedDate);
               final dateLabel = MaterialLocalizations.of(context).formatFullDate(date);
-              final semanticLabel = logged ? '$dateLabel, ${t.periodLegendLogged}' : dateLabel;
+              final semanticLabel = logged
+                  ? '$dateLabel, ${t.periodLegendLogged}'
+                  : projected
+                  ? '$dateLabel, ${t.periodForecastSwitch}'
+                  : dateLabel;
               return Semantics(
                 button: true,
                 selected: selected,
@@ -134,13 +155,19 @@ class _PeriodDateScreenState extends State<PeriodDateScreen> {
                     child: Container(
                       margin: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
-                        color: logged ? gc.accent.withValues(alpha: .12) : null,
+                        color: logged
+                            ? gc.accent.withValues(alpha: .12)
+                            : projected
+                            ? gc.info.withValues(alpha: .06)
+                            : null,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
                           color: selected
                               ? gc.info
                               : logged
                               ? gc.accent
+                              : projected
+                              ? gc.info
                               : gc.border,
                         ),
                       ),
@@ -162,6 +189,16 @@ class _PeriodDateScreenState extends State<PeriodDateScreen> {
                               width: 5,
                               height: 5,
                               decoration: BoxDecoration(color: gc.accent, shape: BoxShape.circle),
+                            ),
+                          if (projected)
+                            Container(
+                              key: ValueKey('period-date-forecast-${_dayKey(date)}'),
+                              width: 7,
+                              height: 7,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(color: gc.info, width: 1.2),
+                              ),
                             ),
                         ],
                       ),
@@ -193,22 +230,20 @@ class _PeriodDateScreenState extends State<PeriodDateScreen> {
             style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
           ),
           const SizedBox(height: 12),
-          if (ongoing != null && _selectedDate.isBefore(_dateOnly(ongoing.startDate)))
-            Text(t.periodAlreadyRecorded, style: AppTheme.f(12, color: gc.textSecondary))
-          else if (ongoing != null)
+          if (ongoing != null && !_selectedDate.isBefore(_dateOnly(ongoing.startDate)))
             PrimaryButton(
               key: const ValueKey('period-end'),
               label: t.periodEndOnSelectedDay,
               onTap: canLogSelectedDate ? _markPeriodEnd : null,
             )
-          else if (!hasPeriod)
+          else if (hasPeriod)
+            Text(t.periodAlreadyRecorded, style: AppTheme.f(12, color: gc.textSecondary))
+          else if (ongoing == null)
             PrimaryButton(
               key: const ValueKey('period-start'),
               label: t.periodStartOnSelectedDay,
               onTap: canLogSelectedDate ? _markPeriodStart : null,
-            )
-          else
-            Text(t.periodAlreadyRecorded, style: AppTheme.f(12, color: gc.textSecondary)),
+            ),
         ],
       ),
     );
@@ -224,12 +259,87 @@ class _PeriodDateScreenState extends State<PeriodDateScreen> {
           t.periodFromHealthConnect,
           style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
         ),
-        SwitchListTile.adaptive(
-          contentPadding: EdgeInsets.zero,
-          title: Text(t.healthLinkReadPeriods),
-          subtitle: Text(t.periodHealthReadOnly),
-          value: fit.hcPeriodsRead,
-          onChanged: _setHealthConnectRead,
+        Material(
+          color: Colors.transparent,
+          child: SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            title: Text(t.healthLinkReadPeriods),
+            subtitle: Text(t.periodHealthReadOnly),
+            value: fit.hcPeriodsRead,
+            onChanged: _setHealthConnectRead,
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _forecastCard(GymColors gc, DateTime today) {
+    final window = PeriodDateForecast.nextWindow(entries: fit.periodEntries, fromDate: today);
+    return SoftCard(
+      key: const ValueKey('period-forecast-settings'),
+      radius: 18,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            t.periodForecastTitle,
+            style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
+          ),
+          Material(
+            color: Colors.transparent,
+            child: SwitchListTile.adaptive(
+              key: const ValueKey('period-forecast-setting'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(t.periodForecastSwitch),
+              subtitle: Text(t.periodForecastHint),
+              value: fit.periodForecastEnabled,
+              onChanged: (enabled) {
+                fit.setPeriodForecastEnabled(enabled);
+                setState(() {});
+              },
+            ),
+          ),
+          if (fit.periodForecastEnabled)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                window == null
+                    ? t.periodForecastNoHistory
+                    : t.periodForecastNextWindow(
+                        MaterialLocalizations.of(context).formatMediumDate(window.startDate),
+                        MaterialLocalizations.of(context).formatMediumDate(window.endDate),
+                      ),
+                style: AppTheme.f(12, color: gc.textSecondary, height: 1.4),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _adviceCard(GymColors gc) => SoftCard(
+    key: const ValueKey('period-advice-settings'),
+    radius: 18,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          t.periodAdviceTitle,
+          style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
+        ),
+        Material(
+          color: Colors.transparent,
+          child: SwitchListTile.adaptive(
+            key: const ValueKey('period-advice-setting'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(t.periodAdviceSwitch),
+            subtitle: Text(t.periodAdviceHint),
+            value: fit.periodAdviceEnabled,
+            onChanged: (enabled) {
+              fit.setPeriodAdviceEnabled(enabled);
+              setState(() {});
+            },
+          ),
         ),
       ],
     ),
@@ -298,13 +408,17 @@ class _PeriodDateScreenState extends State<PeriodDateScreen> {
     );
   }
 
-  Widget _legend(Color color, String label) => Row(
+  Widget _legend(Color color, String label, {bool outlined = false}) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
       Container(
         width: 6,
         height: 6,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+          color: outlined ? null : color,
+          shape: BoxShape.circle,
+          border: outlined ? Border.all(color: color, width: 1.2) : null,
+        ),
       ),
       const SizedBox(width: 5),
       Text(label, style: AppTheme.f(10.5, color: context.gc.textSecondary)),

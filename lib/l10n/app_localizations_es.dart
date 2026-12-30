@@ -11716,4 +11716,49 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get nfcIosTip =>
       'Sirve cualquier pegatina NFC y no hay que grabarla. Necesitas un iPhone XS, XR o posterior.';
+
+  @override
+  String get periodForecastTitle => 'Future period estimates';
+
+  @override
+  String get periodForecastSwitch => 'Show estimated periods';
+
+  @override
+  String get periodForecastHint =>
+      'Based on your logged dates. With limited history, GymMane assumes a 28-day cycle and a 5-day period. Estimates aren\'t medical or contraceptive guidance.';
+
+  @override
+  String get periodForecastNoHistory => 'Log a period start to see an estimated future window.';
+
+  @override
+  String periodForecastNextWindow(String start, String end) {
+    return 'Next estimated period: $start – $end';
+  }
+
+  @override
+  String get periodTodayLogged => 'Period logged today';
+
+  @override
+  String get periodTodayEstimated => 'Estimated period window';
+
+  @override
+  String get periodForecastCaveat => 'An estimate, not medical or contraceptive guidance.';
+
+  @override
+  String get periodAdviceTitle => 'Home training note';
+
+  @override
+  String get periodAdviceSwitch => 'Show period-day training advice';
+
+  @override
+  String get periodAdviceHint =>
+      'A gentle reminder to listen to your body and take it easier if you need to.';
+
+  @override
+  String get periodTodayAdvice =>
+      'You\'re on your period. Listen to your body and take it easier if you need to.';
+
+  @override
+  String get periodTodayEstimatedAdvice =>
+      'Your period may be starting. Listen to your body and take it easier if you need to.';
 }

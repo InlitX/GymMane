@@ -2,12 +2,16 @@ part of 'fit_state.dart';
 
 mixin PeriodState on FitCore {
   bool periodTrackingEnabled = false;
+  bool periodForecastEnabled = false;
+  bool periodAdviceEnabled = true;
   bool hcPeriodsRead = false;
   final List<PeriodEntry> periodEntries = [];
   int _periodSeq = 0;
 
   void loadPeriod(Map<String, dynamic>? json) {
     periodTrackingEnabled = json?['on'] as bool? ?? false;
+    periodForecastEnabled = json?['cycleForecastsOn'] as bool? ?? false;
+    periodAdviceEnabled = json?['trainingAdviceOn'] as bool? ?? true;
     hcPeriodsRead = json?['hcRead'] as bool? ?? false;
     periodEntries.clear();
     final storedEntries = json?['log'];
@@ -29,6 +33,8 @@ mixin PeriodState on FitCore {
 
   Map<String, dynamic> periodJson() => {
     if (periodTrackingEnabled) 'on': true,
+    if (periodForecastEnabled) 'cycleForecastsOn': true,
+    if (!periodAdviceEnabled) 'trainingAdviceOn': false,
     if (hcPeriodsRead) 'hcRead': true,
     if (periodEntries.isNotEmpty) 'log': periodEntries.map((entry) => entry.toJson()).toList(),
   };
@@ -36,9 +42,27 @@ mixin PeriodState on FitCore {
   void setPeriodTrackingEnabled(bool enabled) {
     if (periodTrackingEnabled == enabled) return;
     periodTrackingEnabled = enabled;
+    if (!enabled) {
+      _routeStack.removeWhere((entry) => entry == 'period');
+      if (route == 'period') route = 'home';
+    }
     _persist();
     notifyListeners();
     if (enabled && hcPeriodsRead) unawaited(syncHealthConnectPeriods());
+  }
+
+  void setPeriodForecastEnabled(bool enabled) {
+    if (periodForecastEnabled == enabled) return;
+    periodForecastEnabled = enabled;
+    _persist();
+    notifyListeners();
+  }
+
+  void setPeriodAdviceEnabled(bool enabled) {
+    if (periodAdviceEnabled == enabled) return;
+    periodAdviceEnabled = enabled;
+    _persist();
+    notifyListeners();
   }
 
   PeriodEntry addPeriodEntry({required DateTime startDate, DateTime? endDate}) {

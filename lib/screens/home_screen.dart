@@ -10,6 +10,7 @@ import '../widgets/medal.dart' show Medal;
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
+import '../services/period_date_forecast.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -41,6 +42,8 @@ class HomeScreen extends StatelessWidget {
     final recommended = fit.recommendedExercises(8);
     final routines = fit.routinesByLastDone;
     if (DesktopScope.of(context)) return _desktop(context, gc, routines, recommended);
+    final periodAdvice = _periodTrainingAdviceBanner(gc);
+    final hasTodayCard = fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true;
 
     return RiseScope(
       id: 'home',
@@ -53,8 +56,13 @@ class HomeScreen extends StatelessWidget {
           children: riseAll([
             _topBar(gc),
             const SizedBox(height: 20),
-            if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
+            if (periodAdvice != null && !hasTodayCard) ...[
+              periodAdvice,
+              const SizedBox(height: 14),
+            ],
+            if (hasTodayCard) ...[
               ScrollAway(radius: 26, child: _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9)),
+              if (periodAdvice != null) ...[const SizedBox(height: 8), periodAdvice],
               const SizedBox(height: 14),
             ],
             if (fit.photoDue) ...[const SizedBox(height: 14), _away(_photoNudge(gc))],
@@ -72,6 +80,7 @@ class HomeScreen extends StatelessWidget {
         ? b.single
         : Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: b);
     final year = fit.heatmapYear;
+    final periodAdvice = _periodTrainingAdviceBanner(gc);
     const slots = {
       'weekdays': 1,
       'routines': 1,
@@ -99,9 +108,16 @@ class HomeScreen extends StatelessWidget {
 
     if (hero)
       add(
-        _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9),
+            if (periodAdvice != null) ...[const SizedBox(height: 8), periodAdvice],
+          ],
+        ),
         (c) => FlowSlot(column: fixed ? 0 : null, child: c),
       );
+    if (!hero && periodAdvice != null) add(periodAdvice, (c) => FlowWide(child: c));
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final ids = fixed
         ? [
@@ -523,6 +539,35 @@ class HomeScreen extends StatelessWidget {
     return t.nutritionHomeDetail('${fit.energyOf(total.kcal)} ${fit.energyUnit}', total.protein.round());
   }
 
+  Widget? _periodTrainingAdviceBanner(GymColors gc) {
+    if (!fit.periodTrackingEnabled || !fit.periodAdviceEnabled) return null;
+    final today = todayDate();
+    final logged = fit.isPeriodDay(today);
+    final estimated =
+        !logged &&
+        fit.periodForecastEnabled &&
+        PeriodDateForecast.forDate(entries: fit.periodEntries, date: today) != null;
+    if (!logged && !estimated) return null;
+
+    return SoftCard(
+      key: const ValueKey('home-period-training-advisory'),
+      radius: 18,
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+      child: Row(
+        children: [
+          Icon(PhosphorIconsRegular.heart, size: 18, color: gc.sage),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Text(
+              estimated ? t.periodTodayEstimatedAdvice : t.periodTodayAdvice,
+              style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text, height: 1.4),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _heading(GymColors gc, String title, {VoidCallback? onMore}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -603,6 +648,7 @@ class HomeScreen extends StatelessWidget {
               : t.firstSessionHint);
 
     final card = ClipRRect(
+      key: const ValueKey('home-today-card'),
       borderRadius: BorderRadius.circular(26),
       child: Container(
         decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
