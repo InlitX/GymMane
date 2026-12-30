@@ -4,6 +4,10 @@ import WidgetKit
 @main
 struct GymManeWidgets: WidgetBundle {
   var body: some Widget {
+    if #available(iOS 18.0, *) {
+      return WidgetBundleBuilder.buildBlock(
+        TrainingWidgets().body, FoodWidgets().body, LiveCardWidget(), ControlWidgets().body)
+    }
     if #available(iOS 16.2, *) {
       return WidgetBundleBuilder.buildBlock(TrainingWidgets().body, FoodWidgets().body, LiveCardWidget())
     }
@@ -30,5 +34,13 @@ struct FoodWidgets: WidgetBundle {
     WaterWidget()
     ProteinWidget()
     KcalWidget()
+  }
+}
+
+@available(iOS 18.0, *)
+struct ControlWidgets: WidgetBundle {
+  var body: some Widget {
+    StartControl()
+    PassControl()
   }
 }

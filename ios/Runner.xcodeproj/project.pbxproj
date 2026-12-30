@@ -59,6 +59,7 @@
 		6F1A0000C0DE00000000026D /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000026C /* WidgetStore.swift */; };
 		6F1A0000C0DE000000000270 /* LiveCardWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000026F /* LiveCardWidget.swift */; };
 		6F1A0000C0DE000000000273 /* AddNutritionIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000272 /* AddNutritionIntent.swift */; };
+		6F1A0000C0DE000000000275 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000274 /* Controls.swift */; };
 		6F1A0000C0DE000000000277 /* GymManeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000276 /* GymManeWidgets.swift */; };
 		6F1A0000C0DE000000000279 /* HomeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE000000000278 /* HomeWidgets.swift */; };
 		6F1A0000C0DE00000000027C /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0000C0DE00000000027B /* AppGroup.swift */; };
@@ -233,6 +234,7 @@
 		6F1A0000C0DE00000000026C /* WidgetStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "WidgetStore.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000026F /* LiveCardWidget.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "LiveCardWidget.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000272 /* AddNutritionIntent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "AddNutritionIntent.swift"; sourceTree = "<group>"; };
+		6F1A0000C0DE000000000274 /* Controls.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Controls.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000276 /* GymManeWidgets.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GymManeWidgets.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE000000000278 /* HomeWidgets.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "HomeWidgets.swift"; sourceTree = "<group>"; };
 		6F1A0000C0DE00000000027B /* AppGroup.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "AppGroup.swift"; sourceTree = "<group>"; };
@@ -451,6 +453,7 @@
 			isa = PBXGroup;
 			children = (
 				6F1A0000C0DE000000000272 /* AddNutritionIntent.swift */,
+				6F1A0000C0DE000000000274 /* Controls.swift */,
 				6F1A0000C0DE000000000276 /* GymManeWidgets.swift */,
 				6F1A0000C0DE000000000278 /* HomeWidgets.swift */,
 			);
@@ -743,6 +746,7 @@
 				6F1A0000C0DE00000000026D /* WidgetStore.swift in Sources */,
 				6F1A0000C0DE000000000270 /* LiveCardWidget.swift in Sources */,
 				6F1A0000C0DE000000000273 /* AddNutritionIntent.swift in Sources */,
+				6F1A0000C0DE000000000275 /* Controls.swift in Sources */,
 				6F1A0000C0DE000000000277 /* GymManeWidgets.swift in Sources */,
 				6F1A0000C0DE000000000279 /* HomeWidgets.swift in Sources */,
 				6F1A0000C0DE00000000027C /* AppGroup.swift in Sources */,
