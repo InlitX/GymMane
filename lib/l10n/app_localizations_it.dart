@@ -10925,6 +10925,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Split your calories: raise one and the other two drop to match. The grams follow.';
 
   @override
+  String get pinByHand => 'Add it by hand';
+
+  @override
+  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets';
+
+  @override
   String get notifSoundTones => 'Tones';
 
   @override

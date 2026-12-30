@@ -3812,6 +3812,8 @@
   "goalsInGrams": "Grams",
   "goalsInPercent": "Percent",
   "goalsPercentHint": "Split your calories: raise one and the other two drop to match. The grams follow.",
+  "pinByHand": "Add it by hand",
+  "pinIos": "Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets",
   "notifSoundTones": "Tones",
   "notifSoundHintIos": "Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.",
   "nfcIosStep1": "Create an automation",

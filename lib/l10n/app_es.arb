@@ -3388,6 +3388,8 @@
   "goalsInGrams": "Gramos",
   "goalsInPercent": "Porcentaje",
   "goalsPercentHint": "Reparte tus calorías: al subir uno, los otros dos bajan solos. Los gramos salen de ahí.",
+  "pinByHand": "Añádelo a mano",
+  "pinIos": "Mantén pulsada la pantalla de inicio, toca Editar y busca GymMane en los widgets",
   "notifSoundTones": "Tonos",
   "notifSoundHintIos": "Elige un sonido para cada tipo de aviso: un tono de GymMane o un audio tuyo. De los audios largos suenan los primeros 29 segundos.",
   "nfcIosStep1": "Crea una automatización",

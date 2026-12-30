@@ -528,6 +528,8 @@ goalsInGrams
 goalsInPercent
 goalsPercentHint
 gymPassMoveHint
+pinByHand
+pinIos
 notifSoundTones
 notifSoundHintIos
 nfcIosStep1

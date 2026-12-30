@@ -2002,13 +2002,13 @@ class SettingsScreen extends StatelessWidget {
     try {
       final supported = await HomeWidget.isRequestPinWidgetSupported() ?? false;
       if (!supported) {
-        if (context.mounted) _snack(context, t.pinUnsupported);
+        if (context.mounted) _pinByHand(context);
         return;
       }
       await HomeWidget.requestPinWidget(
           qualifiedAndroidName: 'com.gymmane.app.$provider');
     } catch (_) {
-      if (context.mounted) _snack(context, t.pinUnsupported);
+      if (context.mounted) _pinByHand(context);
     }
   }
 
@@ -2374,6 +2374,9 @@ class SettingsScreen extends StatelessWidget {
     return noExt.length > 28 ? '${noExt.substring(0, 27)}…' : noExt;
   }
 
+
+  void _pinByHand(BuildContext context) => showNotchToast(context, t.pinByHand,
+      subtitle: onIOS ? t.pinIos : t.pinUnsupported, icon: PhosphorIconsFill.squaresFour, accent: context.gc.sage);
 
   void _snack(BuildContext context, String msg) {
     showNotchToast(context, msg, icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);

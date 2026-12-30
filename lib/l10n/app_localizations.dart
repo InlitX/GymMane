@@ -19226,6 +19226,18 @@ abstract class AppLocalizations {
   /// **'Split your calories: raise one and the other two drop to match. The grams follow.'**
   String get goalsPercentHint;
 
+  /// No description provided for @pinByHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it by hand'**
+  String get pinByHand;
+
+  /// No description provided for @pinIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets'**
+  String get pinIos;
+
   /// No description provided for @notifSoundTones.
   ///
   /// In en, this message translates to:

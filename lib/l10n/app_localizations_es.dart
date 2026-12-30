@@ -10912,6 +10912,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Reparte tus calorías: al subir uno, los otros dos bajan solos. Los gramos salen de ahí.';
 
   @override
+  String get pinByHand => 'Añádelo a mano';
+
+  @override
+  String get pinIos => 'Mantén pulsada la pantalla de inicio, toca Editar y busca GymMane en los widgets';
+
+  @override
   String get notifSoundTones => 'Tonos';
 
   @override
