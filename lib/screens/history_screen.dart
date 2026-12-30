@@ -164,25 +164,28 @@ class _MonthCard extends StatelessWidget {
       );
 
   Widget _stat(GymColors gc, String value, String label, int? delta) => Expanded(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: RollIn(value, style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-          ),
-          const SizedBox(height: 3),
-          FitText(label, style: AppTheme.f(9, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
-          if (delta != null && delta != 0) ...[
+        child: Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: RollIn(value, style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+            ),
             const SizedBox(height: 3),
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(delta > 0 ? PhosphorIconsBold.arrowUp : PhosphorIconsBold.arrowDown,
-                  size: 10, color: delta > 0 ? gc.sage : gc.textTertiary),
-              const SizedBox(width: 2),
-              Text('${delta.abs()}',
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: delta > 0 ? gc.sage : gc.textTertiary)),
-            ]),
-          ],
-        ]),
+            FitText(label, style: AppTheme.f(9, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
+            if (delta != null && delta != 0) ...[
+              const SizedBox(height: 3),
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(delta > 0 ? PhosphorIconsBold.arrowUp : PhosphorIconsBold.arrowDown,
+                    size: 10, color: delta > 0 ? gc.sage : gc.textTertiary),
+                const SizedBox(width: 2),
+                Text('${delta.abs()}',
+                    style: AppTheme.f(10.5, weight: FontWeight.w700, color: delta > 0 ? gc.sage : gc.textTertiary)),
+              ]),
+            ],
+          ]),
+        ),
       );
 
   Widget _calendar(BuildContext context, GymColors gc, Set<int> trained) {
