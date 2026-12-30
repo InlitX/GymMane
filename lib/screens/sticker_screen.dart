@@ -1087,7 +1087,11 @@ class _Sticker extends StatelessWidget {
         children: [
           Text(label.toUpperCase(), style: _s(9.5, FontWeight.w700, alpha: 0.7, spacing: 1.5)),
           const SizedBox(height: 2),
-          Text(value, maxLines: 1, style: _s(size, FontWeight.w900)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(value, maxLines: 1, style: _s(size, FontWeight.w900)),
+          ),
         ],
       );
 
@@ -1328,9 +1332,11 @@ class _Sticker extends StatelessWidget {
           const SizedBox(height: 16),
           if (_hasBody)
             Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-              Expanded(child: stats),
+              Expanded(
+                child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: stats),
+              ),
               const SizedBox(width: 12),
-              _body(196),
+              _body(160),
             ])
           else
             stats,
