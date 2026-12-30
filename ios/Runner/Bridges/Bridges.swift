@@ -5,6 +5,7 @@ enum Bridges {
   static func register(with messenger: FlutterBinaryMessenger) {
     GalleryBridge.register(with: messenger)
     ScreenBridge.register(with: messenger)
+    WidgetBridge.register(with: messenger)
     LiveActivityBridge.register(with: messenger)
     BackupBridge.register(with: messenger)
     SoundBridge.register(with: messenger)

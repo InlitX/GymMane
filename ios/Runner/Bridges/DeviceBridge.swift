@@ -17,9 +17,6 @@ enum DeviceBridge {
           result(ProcessInfo.processInfo.physicalMemory < 3_500_000_000)
         case "maxRefresh":
           result(Double(UIScreen.main.maximumFramesPerSecond))
-        case "groupDir":
-          result(FileManager.default
-            .containerURL(forSecurityApplicationGroupIdentifier: "group.com.gymmane.app")?.path)
         case "setHighRefresh":
           result(nil)
         default:
