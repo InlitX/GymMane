@@ -95,6 +95,24 @@ class MainActivity : FlutterActivity() {
             }
         }
 
+        MethodChannel(messenger, "gymmane/splash").setMethodCallHandler { call, result ->
+            if (call.method != "theme") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                splashScreen.setSplashScreenTheme(
+                    when (call.argument<String>("name")) {
+                        "light" -> R.style.SplashLight
+                        "dark" -> R.style.SplashDark
+                        "amoled" -> R.style.SplashBlack
+                        else -> android.content.res.Resources.ID_NULL
+                    },
+                )
+            }
+            result.success(null)
+        }
+
         MethodChannel(messenger, "gymmane/haptics").setMethodCallHandler { call, result ->
             if (call.method != "buzz") {
                 result.notImplemented()
