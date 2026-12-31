@@ -1,4 +1,3 @@
-
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -28,52 +27,60 @@ class RestAlarm {
       _alarmDetails('rest_timer', t.notifRestChannel, t.notifRestChannelWhy);
 
   AndroidNotificationDetails _recoveryAndroid(int? timeoutAfter) => _alarmDetails(
-      'recovery_timer', t.notifRecoveryChannel, t.notifRecoveryChannelWhy,
-      timeoutAfter: timeoutAfter);
+    'recovery_timer',
+    t.notifRecoveryChannel,
+    t.notifRecoveryChannelWhy,
+    timeoutAfter: timeoutAfter,
+  );
+
+  static const _androidSound = RawResourceAndroidNotificationSound('rest_over');
+  static const _legacyChannels = ['rest_timer', 'rest_timer_quiet', 'recovery_timer', 'recovery_timer_quiet'];
 
   AndroidNotificationDetails _alarmDetails(String channel, String name, String why, {int? timeoutAfter}) =>
       switch (style) {
         'quiet' => AndroidNotificationDetails(
-            '${channel}_quiet',
-            name,
-            channelDescription: why,
-            importance: Importance.max,
-            priority: Priority.high,
-            category: AndroidNotificationCategory.reminder,
-            playSound: true,
-            enableVibration: true,
-            vibrationPattern: _pattern,
-            audioAttributesUsage: AudioAttributesUsage.notification,
-            visibility: NotificationVisibility.public,
-            timeoutAfter: timeoutAfter,
-          ),
+          '${channel}_quiet_v2',
+          name,
+          channelDescription: why,
+          importance: Importance.max,
+          priority: Priority.high,
+          category: AndroidNotificationCategory.reminder,
+          playSound: true,
+          sound: _androidSound,
+          enableVibration: true,
+          vibrationPattern: _pattern,
+          audioAttributesUsage: AudioAttributesUsage.notification,
+          visibility: NotificationVisibility.public,
+          timeoutAfter: timeoutAfter,
+        ),
         'vibrate' => AndroidNotificationDetails(
-            '${channel}_vibrate',
-            name,
-            channelDescription: why,
-            importance: Importance.max,
-            priority: Priority.high,
-            category: AndroidNotificationCategory.reminder,
-            playSound: false,
-            enableVibration: true,
-            vibrationPattern: _pattern,
-            visibility: NotificationVisibility.public,
-            timeoutAfter: timeoutAfter,
-          ),
+          '${channel}_vibrate',
+          name,
+          channelDescription: why,
+          importance: Importance.max,
+          priority: Priority.high,
+          category: AndroidNotificationCategory.reminder,
+          playSound: false,
+          enableVibration: true,
+          vibrationPattern: _pattern,
+          visibility: NotificationVisibility.public,
+          timeoutAfter: timeoutAfter,
+        ),
         _ => AndroidNotificationDetails(
-            channel,
-            name,
-            channelDescription: why,
-            importance: Importance.max,
-            priority: Priority.high,
-            category: AndroidNotificationCategory.alarm,
-            playSound: true,
-            enableVibration: true,
-            audioAttributesUsage: AudioAttributesUsage.alarm,
-            fullScreenIntent: true,
-            visibility: NotificationVisibility.public,
-            timeoutAfter: timeoutAfter,
-          ),
+          '${channel}_v2',
+          name,
+          channelDescription: why,
+          importance: Importance.max,
+          priority: Priority.high,
+          category: AndroidNotificationCategory.alarm,
+          playSound: true,
+          sound: _androidSound,
+          enableVibration: true,
+          audioAttributesUsage: AudioAttributesUsage.alarm,
+          fullScreenIntent: true,
+          visibility: NotificationVisibility.public,
+          timeoutAfter: timeoutAfter,
+        ),
       };
 
   AndroidNotificationDetails get _androidAlert => AndroidNotificationDetails(
@@ -128,6 +135,7 @@ class RestAlarm {
     if (p != null && p.isNotEmpty) return DeviceFileSource(p);
     return AssetSource('audio/rest_over.wav');
   }
+
   bool _ready = false;
   bool _permissionAsked = false;
   int _generation = 0;
@@ -150,6 +158,13 @@ class RestAlarm {
         onDidReceiveBackgroundNotificationResponse: supplementActionInBackground,
       );
       _ready = true;
+      if (onAndroid) {
+        for (final id in _legacyChannels) {
+          try {
+            await _androidPlugin?.deleteNotificationChannel(channelId: id);
+          } catch (_) {}
+        }
+      }
     } catch (e) {
       debugPrint('RestAlarm (notificaciones) no disponible: $e');
     }
@@ -180,22 +195,22 @@ class RestAlarm {
     final loud = style == 'loud';
     try {
       final context = AudioContext(
-          android: AudioContextAndroid(
-            isSpeakerphoneOn: false,
-            stayAwake: true,
-            contentType: AndroidContentType.sonification,
-            usageType: phones
-                ? AndroidUsageType.media
-                : loud
-                    ? AndroidUsageType.alarm
-                    : AndroidUsageType.notification,
-            audioFocus: AndroidAudioFocus.gainTransientMayDuck,
-          ),
-          iOS: AudioContextIOS(
-            category: loud ? AVAudioSessionCategory.playback : AVAudioSessionCategory.ambient,
-            options: const {},
-          ),
-        );
+        android: AudioContextAndroid(
+          isSpeakerphoneOn: false,
+          stayAwake: true,
+          contentType: AndroidContentType.sonification,
+          usageType: phones
+              ? AndroidUsageType.media
+              : loud
+              ? AndroidUsageType.alarm
+              : AndroidUsageType.notification,
+          audioFocus: AndroidAudioFocus.gainTransientMayDuck,
+        ),
+        iOS: AudioContextIOS(
+          category: loud ? AVAudioSessionCategory.playback : AVAudioSessionCategory.ambient,
+          options: const {},
+        ),
+      );
       await player.setAudioContext(context);
       await _warm?.setAudioContext(context);
       _contextFor = key;
@@ -402,10 +417,12 @@ class RestAlarm {
           title: recoveryKindName(session.kind),
           body: !last
               ? t.notifRecoveryPhaseNow(
-                  recoveryPhaseName(plan[end.index].$1), recoveryPhaseName(plan[end.index + 1].$1))
+                  recoveryPhaseName(plan[end.index].$1),
+                  recoveryPhaseName(plan[end.index + 1].$1),
+                )
               : session.kind == 'cold'
-                  ? t.notifRecoveryGoal
-                  : t.breathDone,
+              ? t.notifRecoveryGoal
+              : t.breathDone,
           scheduledDate: tz.TZDateTime.from(end.at, tz.local),
           notificationDetails: NotificationDetails(
             android: _recoveryAndroid(last ? null : plan[end.index + 1].$2 * 1000),

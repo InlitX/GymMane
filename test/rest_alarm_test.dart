@@ -23,8 +23,9 @@ void main() {
     pending = [];
     active = [];
     AndroidFlutterLocalNotificationsPlugin.registerWith();
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, (call) async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
       calls.add(call);
       switch (call.method) {
         case 'areNotificationsEnabled':
@@ -44,8 +45,7 @@ void main() {
   });
 
   tearDown(() {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, null);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
   });
 
   List<String> methods() => calls.map((c) => c.method).toList();
@@ -66,16 +66,14 @@ void main() {
   test('scheduling actually reaches the platform', () async {
     await ready();
     await RestAlarm.instance.schedule(const Duration(seconds: 90));
-    expect(methods(), contains('zonedSchedule'),
-        reason: 'si esto falta, para Android el aviso no existe');
+    expect(methods(), contains('zonedSchedule'), reason: 'si esto falta, para Android el aviso no existe');
   });
 
   test('it schedules even when the platform claims notifications are off', () async {
     await ready();
     platformSaysEnabled = false;
     await RestAlarm.instance.schedule(const Duration(seconds: 90));
-    expect(methods(), contains('zonedSchedule'),
-        reason: 'no nos negamos la alarma a nosotros mismos');
+    expect(methods(), contains('zonedSchedule'), reason: 'no nos negamos la alarma a nosotros mismos');
   });
 
   test('the permission is asked once, not on every set', () async {
@@ -109,8 +107,33 @@ void main() {
     final specifics = (scheduleArgs()['platformSpecifics'] as Map).cast<String, dynamic>();
     expect(specifics['importance'], Importance.max.value);
     expect(specifics['playSound'], true);
+    expect(specifics['sound'], 'rest_over');
+    expect(specifics['soundSource'], 0, reason: 'AndroidNotificationSoundSource.rawResource');
     expect(specifics['fullScreenIntent'], true);
-    expect(specifics['channelId'], 'rest_timer');
+    expect(specifics['channelId'], 'rest_timer_v2');
+  });
+
+  test('quiet uses the bundled sound on its own channel and vibrate has no sound', () async {
+    await ready();
+    RestAlarm.instance.style = 'quiet';
+    try {
+      await RestAlarm.instance.schedule(const Duration(seconds: 90));
+      final quiet = (scheduleArgs()['platformSpecifics'] as Map).cast<String, dynamic>();
+      expect(quiet['channelId'], 'rest_timer_quiet_v2');
+      expect(quiet['playSound'], true);
+      expect(quiet['sound'], 'rest_over');
+      expect(quiet['soundSource'], 0, reason: 'AndroidNotificationSoundSource.rawResource');
+
+      calls.clear();
+      RestAlarm.instance.style = 'vibrate';
+      await RestAlarm.instance.schedule(const Duration(seconds: 90));
+      final vibrate = (scheduleArgs()['platformSpecifics'] as Map).cast<String, dynamic>();
+      expect(vibrate['channelId'], 'rest_timer_vibrate');
+      expect(vibrate['playSound'], false);
+      expect(vibrate['sound'], isNull);
+    } finally {
+      RestAlarm.instance.style = 'loud';
+    }
   });
 
   test('cancel reaches the platform', () async {
@@ -133,20 +156,19 @@ void main() {
 
   group('#565 avisos de sauna y baño de hielo', () {
     List<Map<String, dynamic>> args(String method) => [
-          for (final c in calls.where((c) => c.method == method))
-            (c.arguments as Map).cast<String, dynamic>(),
-        ];
+      for (final c in calls.where((c) => c.method == method)) (c.arguments as Map).cast<String, dynamic>(),
+    ];
 
     Map<String, dynamic> android(Map<String, dynamic> a) =>
         (a['platformSpecifics'] as Map).cast<String, dynamic>();
 
     RecoverySession saunaAgo(int sec) => RecoverySession(
-          kind: 'sauna',
-          clock: PhaseClock(
-            plan: recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2),
-            startedAt: DateTime.now().subtract(Duration(seconds: sec)),
-          ),
-        );
+      kind: 'sauna',
+      clock: PhaseClock(
+        plan: recoveryPlan('sauna', heat: 600, rest: 120, rounds: 2),
+        startedAt: DateTime.now().subtract(Duration(seconds: sec)),
+      ),
+    );
 
     setUp(() => setAppLanguage('es'));
 
@@ -156,7 +178,8 @@ void main() {
       await RestAlarm.instance.scheduleRecovery(saunaAgo(650));
       final alerts = args('zonedSchedule');
       expect(alerts.map((a) => a['id']), [1202, 1203]);
-      expect(alerts.map((a) => android(a)['channelId']).toSet(), {'recovery_timer'});
+      expect(alerts.map((a) => android(a)['channelId']).toSet(), {'recovery_timer_v2'});
+      expect(alerts.map((a) => android(a)['sound']).toSet(), {'rest_over'});
       expect(alerts.map((a) => android(a)['scheduleMode']).toSet(), {'alarmClock'});
       final first = DateTime.parse(alerts.first['scheduledDateTimeISO8601'] as String);
       expect(first.difference(before).inSeconds, closeTo(70, 3));
@@ -179,7 +202,10 @@ void main() {
       expect(args('zonedSchedule').single['body'], t.notifRecoveryGoal);
       calls.clear();
       final past = RecoverySession.start(
-          'cold', recoveryPlan('cold', heat: 120), DateTime.now().subtract(const Duration(minutes: 3)));
+        'cold',
+        recoveryPlan('cold', heat: 120),
+        DateTime.now().subtract(const Duration(minutes: 3)),
+      );
       await RestAlarm.instance.scheduleRecovery(past);
       expect(args('zonedSchedule'), isEmpty);
     });
@@ -213,8 +239,9 @@ void main() {
     test('cancelar a mitad de programar no deja más avisos', () async {
       await ready();
       var first = true;
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, (call) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+        call,
+      ) async {
         calls.add(call);
         if (call.method == 'zonedSchedule' && first) {
           first = false;
@@ -244,8 +271,10 @@ void main() {
         {'id': 1004},
       ];
       await RestAlarm.instance.cancelRecovery();
-      final cancelled =
-          calls.where((c) => c.method == 'cancel').map((c) => (c.arguments as Map)['id']).toSet();
+      final cancelled = calls
+          .where((c) => c.method == 'cancel')
+          .map((c) => (c.arguments as Map)['id'])
+          .toSet();
       expect(cancelled, {1201, 1203});
     });
 
