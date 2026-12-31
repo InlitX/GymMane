@@ -61,6 +61,7 @@ flutter:
     - assets/badges3d/
     - assets/seasonal/
     - assets/data/
+    - assets/apps/
     - assets/food/
     - assets/icon/variants/
 
