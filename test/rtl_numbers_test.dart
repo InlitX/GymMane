@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/theme/app_colors.dart';
 import 'package:gymmane/widgets/rolling_text.dart';
@@ -16,18 +20,38 @@ void main() {
   double x(WidgetTester tester, String text) => tester.getTopLeft(find.text(text).first).dx;
 
   testWidgets('el reloj sigue de izquierda a derecha en árabe', (tester) async {
-    await rtl(tester, const RollingText('12:34', style: TextStyle(fontSize: 20)));
-    expect(x(tester, '1'), lessThan(x(tester, '2')));
-    expect(x(tester, '2'), lessThan(x(tester, ':')));
-    expect(x(tester, ':'), lessThan(x(tester, '3')));
-    expect(x(tester, '3'), lessThan(x(tester, '4')));
+    Future<List<int>> pixels(TextDirection direction) async {
+      final key = GlobalKey();
+      await tester.pumpWidget(Directionality(
+        textDirection: direction,
+        child: Center(
+          child: RepaintBoundary(
+            key: key,
+            child: const RollingText('1234 5', style: TextStyle(fontSize: 20, fontFamily: 'Nunito')),
+          ),
+        ),
+      ));
+      return (await tester.runAsync(() async {
+        final image = await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
+        return (await image.toByteData())!.buffer.asUint8List().toList();
+      }))!;
+    }
+
+    await tester.runAsync(() async {
+      final font = FontLoader('Nunito')
+        ..addFont(File('assets/fonts/Nunito-Bold.ttf').readAsBytes().then((b) => ByteData.view(b.buffer)));
+      await font.load();
+    });
+    final normal = await pixels(TextDirection.ltr);
+    expect(normal.any((b) => b != 0), isTrue);
+    expect(await pixels(TextDirection.rtl), normal);
   });
 
   testWidgets('el contador con signos mas y menos no se invierte en árabe', (tester) async {
     await rtl(tester, StepperControl(value: '60', onDec: () {}, onInc: () {}));
-    expect(x(tester, '–'), lessThan(x(tester, '6')));
-    expect(x(tester, '6'), lessThan(x(tester, '0')));
-    expect(x(tester, '0'), lessThan(x(tester, '+')));
+    final number = tester.getCenter(find.byType(RollingText)).dx;
+    expect(x(tester, '–'), lessThan(number));
+    expect(number, lessThan(x(tester, '+')));
   });
 
   testWidgets('Ltr deja la cifra antes que la unidad', (tester) async {
