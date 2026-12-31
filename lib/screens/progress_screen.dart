@@ -526,7 +526,7 @@ class ProgressScreen extends StatelessWidget {
         (label: t.setupWorkout, done: fit.sessions.isNotEmpty, route: 'train'),
         (label: t.setupWeight, done: fit.bodyweight.isNotEmpty, route: 'weight'),
         (label: t.setupMeasures, done: fit.measures.isNotEmpty, route: 'measures'),
-        (label: t.setupPhoto, done: fit.shotCount > 0, route: 'timeline'),
+        if (!fit.bodyTimeline) (label: t.setupPhoto, done: fit.shotCount > 0, route: 'timeline'),
       ];
 
   List<String> get _missing =>
@@ -603,7 +603,7 @@ class ProgressScreen extends StatelessWidget {
       if (fit.structuralBalance != null) const _BalanceCard(),
       if (fit.readinessRecent.rated > 0) _ReadinessCard(),
       if (prs.isNotEmpty) _PrCard(prs),
-      if (fit.shotCount > 0) _timelineCard(gc),
+      if (fit.shotCount > 0 || fit.bodyTimeline) _timelineCard(gc),
       if (fit.measures.isNotEmpty) _measuresCard(gc),
       if (fit.hcWorkouts && fit.hcUnnamed.isNotEmpty) const WatchUnnamedCard(),
       if (fit.healthShown.isNotEmpty) const HealthCard(),
@@ -615,9 +615,40 @@ class ProgressScreen extends StatelessWidget {
     return fit.festive ? SnowCap(seed: 13, from: 0.55, depth: 0.85, child: card) : card;
   }
 
+  Widget _bodyEvolution(GymColors gc) {
+    final windows = fit.bodyWindows.where((w) => w.sessions > 0).take(2).toList();
+    if (windows.isEmpty) {
+      return Text(t.timelineBodyEmpty, style: AppTheme.s(13, color: gc.textSecondary, height: 1.5));
+    }
+    return LayoutBuilder(
+      builder: (context, box) {
+        final wide = windows.length == 1 ? math.min(box.maxWidth, 210.0) : (box.maxWidth - 16) / 2;
+        return Row(
+          mainAxisAlignment: windows.length == 1 ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween,
+          children: [
+            for (final w in windows.reversed)
+              SizedBox(
+                width: wide,
+                child: Column(children: [
+                  BodyHeatArt(gc: gc, intensity: w.heat, width: wide),
+                  const SizedBox(height: 10),
+                  FitText(t.timelineWindow(t.shortDate(w.from), t.shortDate(w.to)),
+                      style: AppTheme.s(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                  const SizedBox(height: 2),
+                  FitText(t.sessionCount(w.sessions),
+                      style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+                ]),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
   Widget _timelineBody(GymColors gc) {
+    final body = fit.bodyTimeline;
     final pair = fit.comparePair;
-    final last = fit.lastEntry;
+    final last = body ? null : fit.lastEntry;
     final left = fit.daysUntilPhoto;
 
     return GestureDetector(
@@ -662,7 +693,9 @@ class ProgressScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            if (last == null)
+            if (body)
+              _bodyEvolution(gc)
+            else if (last == null)
               Text(t.timelineHint, style: AppTheme.s(13, color: gc.textSecondary, height: 1.5))
             else if (pair == null)
               Row(
