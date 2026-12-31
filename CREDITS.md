@@ -42,3 +42,9 @@ are unchanged.
 
 Nunito, by the Nunito Project Authors, under the SIL Open Font License
 (`assets/fonts/Nunito-OFL.txt`).
+
+## App icons on the import screen
+
+The icons in `assets/apps/` belong to their owners (Hevy, Strong, Lyfta, Fitbod, Liftosaur, JEFIT, StrongLifts,
+FitNotes, Flex, GymKeeper, openGym, Garmin and openScale). They only show which apps GymMane can import from. They are
+not covered by the licenses of this project, and none of those apps is affiliated with GymMane.
