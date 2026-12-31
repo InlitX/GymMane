@@ -423,7 +423,7 @@ class _WeekStrip extends StatefulWidget {
 class _WeekStripState extends State<_WeekStrip> {
   static const _back = 1040;
 
-  late final PageController _pages = PageController(initialPage: _pageOf(fit.nutritionDay));
+  late final PageController _pages = PageController(initialPage: _pageOf(fit.nutritionDay), keepPage: false);
   bool _moving = false;
 
   DateTime get _today => todayDate();

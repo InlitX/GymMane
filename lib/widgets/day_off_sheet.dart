@@ -5,6 +5,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../screens/start_sheet.dart';
 import '../state/fit_state.dart';
+import '../theme/app_colors.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
 
@@ -13,6 +14,20 @@ IconData dayOffIcon(String reason) => switch (reason) {
       'travel' => PhosphorIconsRegular.airplaneTilt,
       'injury' => PhosphorIconsRegular.bandaids,
       _ => PhosphorIconsRegular.bed,
+    };
+
+IconData dayOffFill(String reason) => switch (reason) {
+      'sick' => PhosphorIconsFill.thermometerSimple,
+      'travel' => PhosphorIconsFill.airplaneTilt,
+      'injury' => PhosphorIconsFill.bandaids,
+      _ => PhosphorIconsFill.bed,
+    };
+
+Color dayOffTint(GymColors gc, String reason) => switch (reason) {
+      'sick' => gc.warn,
+      'travel' => gc.info,
+      'injury' => Color.lerp(gc.danger, gc.accent, 0.6)!,
+      _ => gc.sage,
     };
 
 String dayOffLabel(String reason) => switch (reason) {
@@ -37,6 +52,7 @@ void showDayOffSheet(BuildContext context, DateTime day) {
         Navigator.of(sheet).pop();
       }
 
+      final gc = sheet.gc;
       return AppSheet(children: [
         SheetTitle(t.longDate(day), subtitle: t.dayOffHint),
         const SizedBox(height: 16),
@@ -56,11 +72,15 @@ void showDayOffSheet(BuildContext context, DateTime day) {
               t.dayOffTrained,
               icon: PhosphorIconsRegular.checkCircle,
               selected: checked,
-              onTap: () => pick(() => fit.setCheckedIn(day, !checked)),
+              onTap: () {
+                pick(() => fit.setCheckedIn(day, !checked));
+                if (!checked && !fit.isSessionActive) showStartSheet(context, day: day, marked: true);
+              },
             ),
           for (final r in StatsState.dayOffReasons)
             OptionItem(
               dayOffLabel(r),
+              leading: now == r ? Icon(dayOffFill(r), size: 19, color: dayOffTint(gc, r)) : null,
               icon: dayOffIcon(r),
               selected: now == r,
               onTap: () => pick(() => fit.setDayOff(day, now == r ? null : r)),
