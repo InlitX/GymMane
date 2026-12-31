@@ -601,7 +601,6 @@
   "aiRoutine": "Trainingsplan mit KI",
   "aiIntro": "GymMane spricht nie mit einer KI. Du exportierst deine Übungsliste, fügst sie in einen Assistenten deiner Wahl ein und importierst dessen Antwort wieder. Dein Handy sendet von selbst nichts nach außen.",
   "aiMissing": "{n, plural, =1{1 Name war nicht in deiner Bibliothek} other{{n} Namen waren nicht in deiner Bibliothek}}",
-  "importApps": "Welche Apps gelesen werden",
   "importOtherCsv": "Jede andere CSV mit Datum, Übung, Wiederholungen und Gewicht",
   "importAskApp": "Du brauchst eine andere App? Frag danach",
   "awardFirstStepName": "Erster Schritt",
@@ -1744,7 +1743,6 @@
   "reportRecordsLine": "{n, plural, one{1 neuer Rekord} other{{n} neue Rekorde}}",
   "reportLiftsLine": "{n, plural, one{1 Übung} other{{n} Übungen}}",
   "reportFoodLine": "{kcal} und {protein} g Protein pro Tag · {days} Tage eingetragen",
-  "reportSharePdf": "PDF teilen",
   "reportShareCsv": "CSV exportieren",
   "reportShareCsvBoth": "CSV exportieren (Trainings und Ernährung)",
 

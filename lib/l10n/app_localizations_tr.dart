@@ -2314,9 +2314,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Desteklenen uygulamalar';
-
-  @override
   String get importOtherCsv => 'Tarih, egzersiz, tekrar ve ağırlık içeren başka herhangi bir CSV';
 
   @override
@@ -6880,9 +6877,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get reportSharePdf => 'PDF paylaş';
-
-  @override
   String get reportShareCsv => 'CSV dışa aktar';
 
   @override
@@ -7123,6 +7117,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dayOffTrained => 'Antrenman yaptım, sadece kaydetmedim';
+
+  @override
+  String startMoreRoutines(int n) {
+    return '$n more routines';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get pdfView => 'View PDF';
+
+  @override
+  String get pdfSaved => 'PDF saved';
+
+  @override
+  String get pdfFailed => 'The PDF could not be created';
+
+  @override
+  String get resetPicks => 'Clear or restore the selection';
+
+  @override
+  String get trainedWhat => 'What did you do?';
+
+  @override
+  String get trainedWhatHint => 'The day already counts. Log the workout too, if you like.';
+
+  @override
+  String get trainedJustMark => 'Just keep the day marked';
+
+  @override
+  String get templateHave => 'Already in your routines';
 
   @override
   String get dayOffSick => 'Hastalık';
@@ -9000,6 +9026,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String recoveryBestHold(String time) {
     return 'En uzun tutma: $time';
   }
+
+  @override
+  String get recoveryReadyAll => 'Ready for anything';
+
+  @override
+  String get recoveryReadyMost => 'Ready for almost anything';
+
+  @override
+  String get recoveryReadyEasy => 'Take it easy today';
+
+  @override
+  String recoveryGoalDone(int done, int goal) {
+    return '$done of $goal min';
+  }
+
+  @override
+  String get recoveryCalm => 'Slow down';
 
   @override
   String get recoveryMobility => 'Mobilite ve esneme';

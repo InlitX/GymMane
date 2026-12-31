@@ -604,7 +604,6 @@
   "aiRoutine": "Scheda con l'IA",
   "aiIntro": "GymMane non parla con nessuna IA. Sei tu che esporti la tua lista di esercizi, la incolli nell'assistente che già usi e riporti dentro la sua risposta. Dal telefono non esce niente da solo.",
   "aiMissing": "{n, plural, =1{1 nome non era nella tua libreria} other{{n} nomi non erano nella tua libreria}}",
-  "importApps": "Quali app legge",
   "importOtherCsv": "Qualsiasi altro CSV con data, esercizio, ripetizioni e peso",
   "importAskApp": "Ti serve un'altra app? Chiedila",
   "awardFirstStepName": "Primo passo",
@@ -1746,7 +1745,6 @@
   "reportRecordsLine": "{n, plural, one{1 nuovo record} other{{n} nuovi record}}",
   "reportLiftsLine": "{n, plural, one{1 esercizio} other{{n} esercizi}}",
   "reportFoodLine": "{kcal} e {protein} g di proteine al giorno · {days} giorni registrati",
-  "reportSharePdf": "Condividi PDF",
   "reportShareCsv": "Esporta CSV",
   "reportShareCsvBoth": "Esporta CSV (allenamenti e nutrizione)",
 

@@ -4226,12 +4226,6 @@ abstract class AppLocalizations {
   /// **'{n, plural, one{1 name was not in your library} other{{n} names were not in your library}}'**
   String aiMissing(int n);
 
-  /// No description provided for @importApps.
-  ///
-  /// In en, this message translates to:
-  /// **'Which apps it reads'**
-  String get importApps;
-
   /// No description provided for @importOtherCsv.
   ///
   /// In en, this message translates to:
@@ -12266,12 +12260,6 @@ abstract class AppLocalizations {
   /// **'{kcal} and {protein} g protein a day · {days} days logged'**
   String reportFoodLine(String kcal, int protein, int days);
 
-  /// No description provided for @reportSharePdf.
-  ///
-  /// In en, this message translates to:
-  /// **'Share PDF'**
-  String get reportSharePdf;
-
   /// No description provided for @reportShareCsv.
   ///
   /// In en, this message translates to:
@@ -12685,6 +12673,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I trained, just didn\'t log it'**
   String get dayOffTrained;
+
+  /// No description provided for @startMoreRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more routines'**
+  String startMoreRoutines(int n);
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @pdfView.
+  ///
+  /// In en, this message translates to:
+  /// **'View PDF'**
+  String get pdfView;
+
+  /// No description provided for @pdfSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved'**
+  String get pdfSaved;
+
+  /// No description provided for @pdfFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF could not be created'**
+  String get pdfFailed;
+
+  /// No description provided for @resetPicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear or restore the selection'**
+  String get resetPicks;
+
+  /// No description provided for @trainedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you do?'**
+  String get trainedWhat;
+
+  /// No description provided for @trainedWhatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The day already counts. Log the workout too, if you like.'**
+  String get trainedWhatHint;
+
+  /// No description provided for @trainedJustMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Just keep the day marked'**
+  String get trainedJustMark;
+
+  /// No description provided for @templateHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your routines'**
+  String get templateHave;
 
   /// No description provided for @dayOffSick.
   ///
@@ -15835,6 +15883,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Longest hold: {time}'**
   String recoveryBestHold(String time);
+
+  /// No description provided for @recoveryReadyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for anything'**
+  String get recoveryReadyAll;
+
+  /// No description provided for @recoveryReadyMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for almost anything'**
+  String get recoveryReadyMost;
+
+  /// No description provided for @recoveryReadyEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it easy today'**
+  String get recoveryReadyEasy;
+
+  /// No description provided for @recoveryGoalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {goal} min'**
+  String recoveryGoalDone(int done, int goal);
+
+  /// No description provided for @recoveryCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow down'**
+  String get recoveryCalm;
 
   /// No description provided for @recoveryMobility.
   ///

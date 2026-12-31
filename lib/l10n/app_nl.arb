@@ -601,7 +601,6 @@
   "aiRoutine": "Routine met AI",
   "aiIntro": "GymMane communiceert nooit rechtstreeks met AI. Je exporteert je oefeningenlijst, plakt die in de assistent die je al gebruikt en importeert daarna het antwoord. Niets verlaat je telefoon vanzelf.",
   "aiMissing": "{n, plural, =1{1 naam stond niet in je bibliotheek} other{{n} namen stonden niet in je bibliotheek}}",
-  "importApps": "Ondersteunde apps",
   "importOtherCsv": "Elke andere CSV met datum, oefening, herhalingen en gewicht",
   "importAskApp": "Heb je een andere app nodig? Vraag om ondersteuning",
   "awardFirstStepName": "Eerste stap",
@@ -1743,7 +1742,6 @@
   "reportRecordsLine": "{n, plural, one{1 nieuw record} other{{n} nieuwe records}}",
   "reportLiftsLine": "{n, plural, one{1 oefening} other{{n} oefeningen}}",
   "reportFoodLine": "{kcal} en {protein} g eiwit per dag · {days} dagen gelogd",
-  "reportSharePdf": "PDF delen",
   "reportShareCsv": "CSV exporteren",
   "reportShareCsvBoth": "CSV exporteren (trainingen en voeding)",
 

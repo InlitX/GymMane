@@ -601,7 +601,6 @@
   "aiRoutine": "AIでルーティン作成",
   "aiIntro": "GymManeがAIと直接通信することはありません。種目リストを書き出し、普段使っているAIアシスタントに貼り付け、その回答を読み込みます。端末から自動で送信されるものはありません。",
   "aiMissing": "{n, plural, =1{ライブラリにない名前が1件} other{ライブラリにない名前が{n}件}}",
-  "importApps": "対応アプリ",
   "importOtherCsv": "日付、種目、回数、重量を含むその他のCSV",
   "importAskApp": "別のアプリが必要ですか？追加をリクエスト",
   "awardFirstStepName": "最初の一歩",
@@ -1743,7 +1742,6 @@
   "reportRecordsLine": "{n, plural, other{新記録{n}件}}",
   "reportLiftsLine": "{n, plural, other{{n}種目}}",
   "reportFoodLine": "1日{kcal}・たんぱく質{protein} g · 記録{days}日",
-  "reportSharePdf": "PDFを共有",
   "reportShareCsv": "CSVを書き出す",
   "reportShareCsvBoth": "CSVを書き出す（トレーニングと栄養）",
 

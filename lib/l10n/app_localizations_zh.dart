@@ -2213,9 +2213,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get importApps => '支持哪些 app';
-
-  @override
   String get importOtherCsv => '任何含日期、动作、次数和重量的 CSV';
 
   @override
@@ -6619,9 +6616,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get reportSharePdf => '分享 PDF';
-
-  @override
   String get reportShareCsv => '导出 CSV';
 
   @override
@@ -6860,6 +6854,38 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dayOffTrained => '我练了，只是没记录';
+
+  @override
+  String startMoreRoutines(int n) {
+    return '$n more routines';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get pdfView => 'View PDF';
+
+  @override
+  String get pdfSaved => 'PDF saved';
+
+  @override
+  String get pdfFailed => 'The PDF could not be created';
+
+  @override
+  String get resetPicks => 'Clear or restore the selection';
+
+  @override
+  String get trainedWhat => 'What did you do?';
+
+  @override
+  String get trainedWhatHint => 'The day already counts. Log the workout too, if you like.';
+
+  @override
+  String get trainedJustMark => 'Just keep the day marked';
+
+  @override
+  String get templateHave => 'Already in your routines';
 
   @override
   String get dayOffSick => '生病';
@@ -8663,6 +8689,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String recoveryBestHold(String time) {
     return '最长屏息：$time';
   }
+
+  @override
+  String get recoveryReadyAll => 'Ready for anything';
+
+  @override
+  String get recoveryReadyMost => 'Ready for almost anything';
+
+  @override
+  String get recoveryReadyEasy => 'Take it easy today';
+
+  @override
+  String recoveryGoalDone(int done, int goal) {
+    return '$done of $goal min';
+  }
+
+  @override
+  String get recoveryCalm => 'Slow down';
 
   @override
   String get recoveryMobility => '灵活性与拉伸';
@@ -12762,9 +12805,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
-
-  @override
-  String get importApps => '支援的應用程式';
 
   @override
   String get importOtherCsv => '任何包含日期、動作、次數與重量的 CSV';
@@ -16951,9 +16991,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String reportFoodLine(String kcal, int protein, int days) {
     return '每天 $kcal，蛋白質 $protein g · 已記錄 $days 天';
   }
-
-  @override
-  String get reportSharePdf => '分享 PDF';
 
   @override
   String get reportShareCsv => '匯出 CSV';

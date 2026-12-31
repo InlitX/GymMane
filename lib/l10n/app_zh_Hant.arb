@@ -601,7 +601,6 @@
   "aiRoutine": "AI 課表",
   "aiIntro": "GymMane 絕不直接與 AI 通訊。你先匯出動作清單，貼到你已在使用的 AI 助手，再把回覆匯入。任何資料都不會自行離開手機。",
   "aiMissing": "{n, plural, =1{有 1 個名稱不在你的資料庫} other{有 {n} 個名稱不在你的資料庫}}",
-  "importApps": "支援的應用程式",
   "importOtherCsv": "任何包含日期、動作、次數與重量的 CSV",
   "importAskApp": "需要其他應用程式？請求加入支援",
   "awardFirstStepName": "第一步",
@@ -1743,7 +1742,6 @@
   "reportRecordsLine": "{n, plural, other{{n} 項新紀錄}}",
   "reportLiftsLine": "{n, plural, other{{n} 個動作}}",
   "reportFoodLine": "每天 {kcal}，蛋白質 {protein} g · 已記錄 {days} 天",
-  "reportSharePdf": "分享 PDF",
   "reportShareCsv": "匯出 CSV",
   "reportShareCsvBoth": "匯出 CSV（訓練與營養）",
 

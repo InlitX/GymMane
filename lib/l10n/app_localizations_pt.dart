@@ -2307,9 +2307,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Quais apps lemos';
-
-  @override
   String get importOtherCsv => 'Qualquer outro CSV com data, exercício, repetições e peso';
 
   @override
@@ -6896,9 +6893,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get reportSharePdf => 'Compartilhar PDF';
-
-  @override
   String get reportShareCsv => 'Exportar CSV';
 
   @override
@@ -7140,6 +7134,38 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get dayOffTrained => 'Treinei, só esqueci de registrar';
+
+  @override
+  String startMoreRoutines(int n) {
+    return '$n more routines';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get pdfView => 'View PDF';
+
+  @override
+  String get pdfSaved => 'PDF saved';
+
+  @override
+  String get pdfFailed => 'The PDF could not be created';
+
+  @override
+  String get resetPicks => 'Clear or restore the selection';
+
+  @override
+  String get trainedWhat => 'What did you do?';
+
+  @override
+  String get trainedWhatHint => 'The day already counts. Log the workout too, if you like.';
+
+  @override
+  String get trainedJustMark => 'Just keep the day marked';
+
+  @override
+  String get templateHave => 'Already in your routines';
 
   @override
   String get dayOffSick => 'Doença';
@@ -9040,6 +9066,23 @@ class AppLocalizationsPt extends AppLocalizations {
   String recoveryBestHold(String time) {
     return 'Apneia mais longa: $time';
   }
+
+  @override
+  String get recoveryReadyAll => 'Ready for anything';
+
+  @override
+  String get recoveryReadyMost => 'Ready for almost anything';
+
+  @override
+  String get recoveryReadyEasy => 'Take it easy today';
+
+  @override
+  String recoveryGoalDone(int done, int goal) {
+    return '$done of $goal min';
+  }
+
+  @override
+  String get recoveryCalm => 'Slow down';
 
   @override
   String get recoveryMobility => 'Mobilidade e alongamentos';

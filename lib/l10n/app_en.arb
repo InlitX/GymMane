@@ -803,7 +803,6 @@
   "aiIntro": "GymMane never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in. Nothing leaves the phone on its own.",
   "aiMissing": "{n, plural, one{1 name was not in your library} other{{n} names were not in your library}}",
   "@aiMissing": { "placeholders": { "n": { "type": "int" } } },
-  "importApps": "Which apps it reads",
   "importOtherCsv": "Any other CSV with date, exercise, reps and weight",
   "importAppsHint": "Your workouts are added to what you already have. Nothing is replaced, and workouts you already imported are skipped.",
   "importAskApp": "Need another app? Ask for it",
@@ -2349,7 +2348,6 @@
   "@reportLiftsLine": {"placeholders": {"n": {"type": "int"}}},
   "reportFoodLine": "{kcal} and {protein} g protein a day · {days} days logged",
   "@reportFoodLine": {"placeholders": {"kcal": {"type": "String"}, "protein": {"type": "int"}, "days": {"type": "int"}}},
-  "reportSharePdf": "Share PDF",
   "reportShareCsv": "Export CSV",
   "reportChooseCsv": "Choose which CSV files to share.",
   "reportWeighIns": "Weigh-ins",
@@ -2439,6 +2437,23 @@
 
   "dayOffHint": "Your streak and the reminder leave this day alone",
   "dayOffTrained": "I trained, just didn't log it",
+  "startMoreRoutines": "{n} more routines",
+  "@startMoreRoutines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "showLess": "Show less",
+  "pdfView": "View PDF",
+  "pdfSaved": "PDF saved",
+  "pdfFailed": "The PDF could not be created",
+  "resetPicks": "Clear or restore the selection",
+  "trainedWhat": "What did you do?",
+  "trainedWhatHint": "The day already counts. Log the workout too, if you like.",
+  "trainedJustMark": "Just keep the day marked",
+  "templateHave": "Already in your routines",
   "dayOffSick": "Illness",
   "dayOffTravel": "Travel",
   "dayOffInjury": "Injury",
@@ -3123,6 +3138,12 @@
   "@recoveryBestCold": {"placeholders": {"time": {"type": "String"}}},
   "recoveryBestHold": "Longest hold: {time}",
   "@recoveryBestHold": {"placeholders": {"time": {"type": "String"}}},
+  "recoveryReadyAll": "Ready for anything",
+  "recoveryReadyMost": "Ready for almost anything",
+  "recoveryReadyEasy": "Take it easy today",
+  "recoveryGoalDone": "{done} of {goal} min",
+  "@recoveryGoalDone": {"placeholders": {"done": {"type": "int"}, "goal": {"type": "int"}}},
+  "recoveryCalm": "Slow down",
   "recoveryMobility": "Mobility and stretching",
   "recoveryMobilityHint": "Open the stretches in the library",
   "recoveryTipTitle": "Before you start",
