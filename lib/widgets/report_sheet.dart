@@ -11,6 +11,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
+import 'pdf_preview.dart';
 import 'ui_kit.dart';
 
 void showReportSheet(BuildContext context) {
@@ -93,12 +94,12 @@ class _ReportSheetState extends State<ReportSheet> {
     });
   }
 
-  Future<void> _share(RangeReport report, {bool pdf = false, Set<ReportSection> csv = const {}}) async {
+  Future<void> _share(RangeReport report, {required Set<ReportSection> csv}) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
       HapticFeedback.mediumImpact();
-      final selected = !pdf && csv.length > 1
+      final selected = csv.length > 1
           ? await showAppSheet<Set<ReportSection>>(
               context: context,
               isScrollControlled: true,
@@ -107,7 +108,7 @@ class _ReportSheetState extends State<ReportSheet> {
             )
           : csv;
       if (!mounted || selected == null) return;
-      await shareReport(report, kind: _kind, pdf: pdf, csv: selected);
+      await shareReport(report, kind: _kind, csv: selected);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -236,10 +237,13 @@ class _ReportSheetState extends State<ReportSheet> {
                 if (r.energy != null) '${t.checkInEnergy} ${decimalText(r.energy!.toStringAsFixed(1))}',
               ].join(' · ')),
             const SizedBox(height: 20),
-            AnimatedOpacity(
-              duration: const Duration(milliseconds: 160),
-              opacity: _busy ? 0.5 : 1,
-              child: PrimaryButton(label: t.reportSharePdf, height: 52, onTap: () => _share(r, pdf: true)),
+            PrimaryButton(
+              label: t.pdfView,
+              height: 52,
+              onTap: () {
+                final kind = _kind;
+                showPdfPreview(context, () => draftReportPdf(r, kind: kind));
+              },
             ),
             const SizedBox(height: 10),
             GhostButton(label: t.reportCopyMarkdown, icon: PhosphorIconsRegular.markdownLogo, onTap: () => _copy(r)),
