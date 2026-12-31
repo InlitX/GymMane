@@ -163,7 +163,29 @@ which APK? Take `arm64-v8a`.
 | Android 7.0+ | Supported |
 | Web, self-hosted | Supported, see [SELFHOST.md](SELFHOST.md) |
 | Wear OS 3+ | Beta, see [WEAR.md](WEAR.md) |
-| iOS 15+ | In progress |
+| iOS 15+ | Beta, see [iPhone](#iphone-beta) |
+
+### iPhone (beta)
+
+This is a beta. If something breaks, tell me in an
+[issue](https://github.com/InlitX/GymMane/issues): once it's stable, I'd like to
+publish it on the App Store.
+
+1. Install AltStore Classic with a computer, following their guide:
+   [Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows)
+   or [Mac](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos).
+2. On the iPhone, download `GymMane-iOS-beta-unsigned.ipa` from the
+   [latest release](https://github.com/InlitX/GymMane/releases/latest).
+3. With the computer on and on the same Wi-Fi, open AltStore, go to **My Apps**,
+   tap **+** in the top left and pick the file.
+
+With a free Apple account the app expires after 7 days. AltStore tries to renew
+it on its own when the computer is nearby; if it doesn't, tap **Refresh All**.
+Don't delete GymMane to renew or update it, or you'll lose your data.
+
+Don't want to need the computer every week?
+[SideStore](https://docs.sidestore.io/docs/installation/prerequisites) only needs
+it the first time.
 
 ### Self-hosted
 
