@@ -1206,11 +1206,22 @@ class FitState extends FitCore
 
   Exercise? matchExerciseByName(String name) => matchExercise(name, allExercises);
 
+  bool hasTemplate(ProgramTemplate template) {
+    final mine = {for (final r in routinesInGroup(template.name)) r.name};
+    return template.days.every((d) => mine.contains(d.name));
+  }
+
   int applyTemplate(ProgramTemplate template) {
     final planWasEmpty = weeklyPlan.isEmpty;
+    final mine = {for (final r in routinesInGroup(template.name)) r.name: r.id};
     var made = 0;
     final sameDay = <String, String>{};
     for (final day in template.days) {
+      final own = mine[day.name];
+      if (own != null) {
+        if (planWasEmpty && day.weekday != null) weeklyPlan[day.weekday!] = own;
+        continue;
+      }
       final resolved = <(Exercise, ProgramExercise)>[];
       final seen = <String>{};
       for (final entry in day.entries) {
