@@ -43,7 +43,7 @@ void main() {
     expect(week.cold, 5 * 60);
     expect(week.breath, 5 * 60);
     expect(week.sessions, 4);
-    expect(fit.recoveryWeekDays.fold(0, (a, b) => a + b), 35 * 60);
+    expect(fit.recoveryWeekKinds.nonNulls, ['sauna']);
   });
 
   test('lo de semanas anteriores no entra en esta semana', () {
@@ -149,7 +149,7 @@ void main() {
     test('una sesión pasada cuenta en su día y su semana', () {
       fit.addRecovery(kind: 'sauna', sec: 600, date: on(0, 0));
       fit.addRecovery(kind: 'cold', sec: 120, date: on(-1, 3, 19));
-      expect(fit.recoveryWeekDays[0], 600);
+      expect(fit.recoveryWeekKinds, ['sauna', null, null, null, null, null, null]);
       expect(fit.recoveryWeek.sessions, 1);
       expect(fit.recoveryWeek.cold, 0);
       expect(fit.recoveryStreakWeeks, 2);
@@ -700,4 +700,114 @@ void main() {
       await close(tester);
     });
   });
+
+  Future<void> still(WidgetTester tester) async {
+    for (var i = 0; i < 16; i++) {
+      await tester.pump(const Duration(milliseconds: 60));
+    }
+  }
+
+  Future<void> openScreen(WidgetTester tester, {Size size = const Size(392, 850), double text = 1, bool dark = true}) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      theme: dark ? AppTheme.dark : AppTheme.light,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(text)),
+        child: child!,
+      ),
+      home: Scaffold(body: ListenableBuilder(listenable: fit, builder: (_, _) => RecoveryScreen())),
+    ));
+    await still(tester);
+  }
+
+  testWidgets('la pantalla enseña el cuerpo, las metas y la semana', (tester) async {
+    fit.addRecovery(kind: 'sauna', sec: 14 * 60);
+    await openScreen(tester);
+    expect(find.text(t.recoveryReadyAll), findsOneWidget);
+    expect(find.text(t.recoveryStateReady), findsNWidgets(3));
+    expect(find.text(t.recoveryGoalDone(14, fit.heatGoalMin)), findsOneWidget);
+    expect(find.text(t.recoveryGoalDone(0, fit.coldGoalMin)), findsOneWidget);
+    await tester.ensureVisible(find.text(t.healthSeeAll));
+    await still(tester);
+    await tester.tap(find.text(t.healthSeeAll));
+    await still(tester);
+    expect(find.text('14 min'), findsWidgets);
+    expect(find.text(t.recoveryOfGoal(fit.heatGoalMin)), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(t.delete).last);
+    await still(tester);
+    await tester.tap(find.text(t.delete).last);
+    await still(tester);
+    expect(fit.recovery, isEmpty);
+    expect(find.text(t.recoveryEmpty), findsOneWidget);
+  });
+
+  testWidgets('el aro cambia la meta y sin meta desaparece', (tester) async {
+    await openScreen(tester);
+    await tester.tap(find.bySemanticsLabel(t.recoveryGoalHeat));
+    await still(tester);
+    expect(find.byType(TextField), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '90');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await still(tester);
+    expect(fit.heatGoalMin, 90);
+    fit.setRecoveryGoals(heat: 0);
+    await still(tester);
+    expect(find.bySemanticsLabel(t.recoveryGoalHeat), findsNothing);
+    expect(find.text('0 min'), findsOneWidget);
+  });
+
+  for (final size in const [Size(320, 568), Size(568, 320), Size(1280, 800)]) {
+    testWidgets('la pantalla cabe en ${size.width.round()} x ${size.height.round()} con letra grande', (tester) async {
+      for (var i = 0; i < 40; i++) {
+        fit.addRecovery(kind: kRecoveryKinds[i % 4], sec: 300, coldSec: i % 4 == 2 ? 60 : 0);
+      }
+      await openScreen(tester, size: size, text: 1.6, dark: false);
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text(t.healthSeeAll));
+      await still(tester);
+      await tester.tap(find.text(t.healthSeeAll));
+      await still(tester);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final still in [false, true]) {
+    testWidgets('la respiración sigue el ritmo en cualquier pantalla${still ? ', con movimiento reducido' : ''}', (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: still, textScaler: const TextScaler.linear(1.5)),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: Builder(builder: (context) => TextButton(onPressed: () => showBreathSheet(context), child: const Text('go'))),
+        ),
+      ));
+      await tester.tap(find.text('go'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(t.breathStart));
+      await tester.tap(find.text(t.breathStart));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text(t.breathIn), findsOneWidget);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text(t.breathHold), findsOneWidget);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text(t.breathOut), findsOneWidget);
+      await tester.pump(const Duration(seconds: 30));
+      await tester.ensureVisible(find.text(t.recoveryFinish));
+      await tester.tap(find.text(t.recoveryFinish));
+      await tester.pumpAndSettle();
+      expect(find.text(t.breathDone), findsOneWidget);
+      expect(fit.lastRecovery('breath')?.sec, greaterThanOrEqualTo(30));
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

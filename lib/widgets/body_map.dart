@@ -351,6 +351,32 @@ Rect bodyViewFor(List<String> muscles) => _zoneViews.putIfAbsent('${currentBody.
       return Rect.fromLTWH(front ? 0 : half, 0, half, bodyViewH);
     });
 
+class BodyRecoverySide extends StatelessWidget {
+  const BodyRecoverySide({super.key, required this.recovery, this.muscle});
+
+  final Map<String, double> recovery;
+  final String? muscle;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    const half = bodyViewW / 2;
+    final id = muscle;
+    final back = id != null && bodyViewFor([id]).left > 0;
+    return AspectRatio(
+      aspectRatio: half / bodyViewH,
+      child: CustomPaint(
+        painter: BodyPainter(
+          gc: gc,
+          token: 's${heatToken(recovery)}',
+          crop: Rect.fromLTWH(back ? half : 0, 0, half, bodyViewH),
+          color: (id) => recoveryColor(gc, recovery[id] ?? 1),
+        ),
+      ),
+    );
+  }
+}
+
 class BodyZoneArt extends StatelessWidget {
   const BodyZoneArt({super.key, required this.muscles, required this.height, this.color});
 
