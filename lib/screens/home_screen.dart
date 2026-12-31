@@ -655,6 +655,9 @@ class HomeScreen extends StatelessWidget {
     final past = date.isBefore(fit.weekStartDate);
     final off = fit.dayOffOn(date);
     final session = fit.isSessionDate(date);
+    final reason = off ?? (fit.restOn(date) ? 'rest' : null);
+    final tint = off == null || done ? null : dayOffTint(gc, off);
+    final ring = reason == null ? gc.ember : dayOffTint(gc, reason);
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -667,7 +670,7 @@ class HomeScreen extends StatelessWidget {
                   : () => showDayOffSheet(context, date),
       onLongPress: session ? null : () => showDayOffSheet(context, date),
       child: Opacity(
-        opacity: isFuture ? 0.5 : 1,
+        opacity: isFuture && tint == null ? 0.5 : 1,
         child: Column(
           children: [
             Text(t.weekdayInitial(date.weekday),
@@ -682,14 +685,14 @@ class HomeScreen extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: done ? gc.ember : gc.bgRaised2,
+                color: done ? gc.ember : tint?.withValues(alpha: 0.2) ?? gc.bgRaised2,
                 shape: BoxShape.circle,
-                border: isToday && !done ? Border.all(color: gc.ember, width: 2) : null,
+                border: isToday && !done ? Border.all(color: ring, width: 2) : null,
               ),
               child: done
                   ? Center(child: SvgPathIcon(Ic.checkBold, size: 13, color: gc.onEmber))
                   : off != null
-                      ? Icon(dayOffIcon(off), size: 15, color: gc.textSecondary)
+                      ? Icon(dayOffFill(off), size: 15, color: tint)
                       : fit.restOn(date)
                           ? Icon(PhosphorIconsFill.bed, size: 14, color: gc.sage)
                           : past
@@ -889,7 +892,7 @@ class _WeekPager extends StatefulWidget {
 }
 
 class _WeekPagerState extends State<_WeekPager> {
-  final _pages = PageController();
+  final _pages = PageController(keepPage: false);
   final _back = ValueNotifier(0);
   final _past = ValueNotifier(false);
 
