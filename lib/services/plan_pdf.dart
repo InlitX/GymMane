@@ -39,20 +39,61 @@ const _zebra = Color(0x80F6F3EF);
 
 typedef _Op = void Function(Canvas c);
 
-Future<void> sharePlanPdf(List<Routine> routines, {bool week = false}) async {
-  if (routines.isEmpty) return;
-  try {
-    final bytes = await buildPlanPdf(routines, week: week);
-    final name = week ? 'plan' : _slug(fit.routineTitle(routines.first));
-    final title = week ? sentenceCase(t.weeklyPlan) : fit.routineTitle(routines.first);
-    await shareFile('gymmane-${name.isEmpty ? 'plan' : name}.pdf', bytes, mime: 'application/pdf', subject: title);
-  } catch (_) {}
+class PdfDraft {
+  PdfDraft._(this._doc, this.name, this.title, this._now, {this.kicker});
+
+  final _PlanDoc _doc;
+  final String name;
+  final String title;
+  final DateTime _now;
+  final String? kicker;
+  Uint8List? _bytes;
+  bool _gone = false;
+  int _working = 0;
+
+  static const pageSize = Size(_pageW, _pageH);
+
+  int get pages => _doc.pages.length;
+
+  void paint(Canvas c, int page) {
+    if (!_gone) _doc.paintPage(c, page);
+  }
+
+  Future<Uint8List> bytes() async {
+    final done = _bytes;
+    if (done != null) return done;
+    _working++;
+    try {
+      return _bytes = _writePdf(await _rasterize(_doc), title, _now, kicker: kicker);
+    } finally {
+      _working--;
+      if (_gone) _free();
+    }
+  }
+
+  void dispose() {
+    _gone = true;
+    _free();
+  }
+
+  void _free() {
+    if (_working > 0) return;
+    _doc.dispose();
+    _doc.runner.dispose();
+  }
 }
 
 String _slug(String s) =>
     s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
 
 Future<Uint8List> buildPlanPdf(List<Routine> routines, {bool week = false, DateTime? now}) async {
+  final draft = await draftPlanPdf(routines, week: week, now: now);
+  final bytes = await draft.bytes();
+  draft.dispose();
+  return bytes;
+}
+
+Future<PdfDraft> draftPlanPdf(List<Routine> routines, {bool week = false, DateTime? now}) async {
   final runner = await _loadImage('assets/img/runner.png');
   final arts = <String, ExerciseArtData>{};
   for (final r in routines) {
@@ -66,10 +107,9 @@ Future<Uint8List> buildPlanPdf(List<Routine> routines, {bool week = false, DateT
   }
   final doc = _PlanDoc(runner, arts, rtl: kRtlLanguages.contains(appLanguage));
   doc.lay(routines, week: week, now: now ?? DateTime.now());
-  final pages = await _rasterize(doc);
-  runner.dispose();
   final title = week ? sentenceCase(t.weeklyPlan) : fit.routineTitle(routines.first);
-  return _writePdf(pages, title, now ?? DateTime.now());
+  final name = week ? 'plan' : _slug(title);
+  return PdfDraft._(doc, 'gymmane-${name.isEmpty ? 'plan' : name}.pdf', title, now ?? DateTime.now());
 }
 
 Future<List<(int, int, Uint8List)>> _rasterize(_PlanDoc doc) async {
@@ -88,7 +128,6 @@ Future<List<(int, int, Uint8List)>> _rasterize(_PlanDoc doc) async {
     final rgba = raw.buffer.asUint8List();
     pages.add((w, h, await Isolate.run(() => _deflateRgb(rgba))));
   }
-  doc.dispose();
   return pages;
 }
 

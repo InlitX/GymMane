@@ -1,14 +1,20 @@
 part of 'plan_pdf.dart';
 
 Future<Uint8List> buildReportPdf(RangeReport r, {ReportKind kind = ReportKind.summary, DateTime? now}) async {
+  final draft = await draftReportPdf(r, kind: kind, now: now);
+  final bytes = await draft.bytes();
+  draft.dispose();
+  return bytes;
+}
+
+Future<PdfDraft> draftReportPdf(RangeReport r, {ReportKind kind = ReportKind.summary, DateTime? now}) async {
   final at = now ?? DateTime.now();
   final runner = await _loadImage('assets/img/runner.png');
   final doc = _ReportDoc(runner, rtl: kRtlLanguages.contains(appLanguage));
   doc.layBlocks(reportBlocks(r, kind, now: at));
-  final pages = await _rasterize(doc);
-  runner.dispose();
   final kicker = reportKicker(kind);
-  return _writePdf(pages, '${sentenceCase(kicker)} · ${reportRangeLabel(r)}', at, kicker: kicker);
+  return PdfDraft._(doc, '${reportFileStem(r, kind)}.pdf', '${sentenceCase(kicker)} · ${reportRangeLabel(r)}', at,
+      kicker: kicker);
 }
 
 String reportFileStem(RangeReport r, ReportKind kind) {
@@ -22,11 +28,10 @@ String reportFileStem(RangeReport r, ReportKind kind) {
 }
 
 Future<void> shareReport(RangeReport r,
-    {ReportKind kind = ReportKind.summary, bool pdf = false, Set<ReportSection> csv = const {}}) async {
+    {ReportKind kind = ReportKind.summary, Set<ReportSection> csv = const {}}) async {
   try {
     final stamp = '${_isoDay(r.from)}_${_isoDay(r.to)}';
     final files = <ShareItem>[
-      if (pdf) ShareItem('${reportFileStem(r, kind)}.pdf', await buildReportPdf(r, kind: kind), mime: 'application/pdf'),
       for (final section in csv)
         ShareItem(
           'gymmane-${section == ReportSection.weighIns ? 'weigh-ins' : section.name}-$stamp.csv',
