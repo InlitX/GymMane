@@ -228,12 +228,15 @@ mixin RecoveryState on FitCore, StatsState {
     return (heat: heat, cold: cold, breath: breath, sessions: sessions);
   }
 
-  List<int> get recoveryWeekDays {
+  List<String?> get recoveryWeekKinds {
     final start = weekStartDate;
-    final out = List.filled(7, 0);
+    final most = List.filled(7, 0);
+    final out = List<String?>.filled(7, null);
     for (final e in _recoveryFrom(start)) {
       final i = daysBetween(start, _dayKey(e.date));
-      if (i >= 0 && i < 7) out[i] += e.totalSec;
+      if (i < 0 || i > 6 || out[i] != null && e.totalSec <= most[i]) continue;
+      most[i] = e.totalSec;
+      out[i] = e.kind;
     }
     return out;
   }
