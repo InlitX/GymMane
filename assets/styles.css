@@ -318,3 +318,23 @@ footer { border-top: 1px solid var(--border); padding: 28px 0; }
 
 .demo-loading p { max-width: 220px; text-align: center; font-size: 13px; color: var(--dim); }
 .demo-loading p a { color: var(--clay); text-decoration: underline; }
+
+.hero-sup { display: flex; width: fit-content; align-items: center; flex-wrap: wrap; gap: 4px 9px; margin-top: 20px; color: var(--dim); font-size: 14.5px; transition: color .2s; }
+.hero-sup svg { width: 18px; height: 18px; fill: var(--clay); stroke: var(--clay); stroke-width: 1.8; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.hero-sup b { color: var(--text); font-weight: 600; }
+.hero-sup:hover { color: var(--text); }
+.hero-sup:hover svg { transform: scale(1.15); }
+.nav-sup { color: var(--clay); }
+.nav-sup svg { width: 18px; height: 18px; }
+#devices .row-links { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; align-items: start; }
+@media (max-width: 520px) {
+  #devices .row-links { gap: 20px 12px; }
+  #devices .row-link { gap: 10px; min-width: 0; }
+}
+@media (max-width: 720px) {
+  .cmp { min-width: 0; font-size: 14px; line-height: 1.45; }
+  .cmp th, .cmp td { padding: 13px 10px; }
+  .cmp thead th { font-size: 12.5px; }
+  .cmp th:first-child { padding-left: 14px; width: 23%; }
+  .cmp td:nth-child(2) { width: 42%; }
+}
