@@ -13,6 +13,7 @@ export default function (config) {
 
   config.addPassthroughCopy("index.html");
   config.addPassthroughCopy("llms.txt");
+  config.addPassthroughCopy("favicon.ico");
   config.addPassthroughCopy("assets");
   config.addPassthroughCopy("app");
 
