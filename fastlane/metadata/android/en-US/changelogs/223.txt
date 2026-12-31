@@ -1,0 +1,12 @@
+GymMane 2.11.0
+
+• New Recovery screen, with your body and your goals
+• Breathing guide that opens and closes with the rhythm
+• New widgets: steps and today's workout
+• Its own rest after warm-up sets
+• Muscles in your week, in Routines
+• See the PDF before you share or save it
+• Circuits are easier to edit
+• Calendar and goals in percent in Nutrition
+• The week on Home no longer jumps when you scroll
+• Lots of fixes
