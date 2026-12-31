@@ -133,21 +133,59 @@ class _PlanPeek extends StatelessWidget {
   Widget build(BuildContext context) => _StickerPeek(photos: _plateOf(plan.items).take(3).toList());
 }
 
+typedef _Prop = (String asset, double dx, double height, double turn, double aspect, double lift);
+
+const _planProps = <_Prop>[
+  ('assets/img/peek-shake.webp', -44.0, 72.0, -0.12, 0.54, 4.0),
+  ('assets/img/peek-water.webp', 42.0, 74.0, 0.13, 0.42, 6.0),
+  ('assets/img/peek-yogurt.webp', 0.0, 60.0, 0.0, 1.03, 2.0),
+];
+const _favoriteProps = <_Prop>[
+  ('assets/img/peek-can.webp', -42.0, 68.0, -0.2, 0.71, 2.0),
+  ('assets/img/peek-choco.webp', 40.0, 68.0, 0.2, 0.84, 2.0),
+  ('assets/img/peek-shake.webp', 0.0, 80.0, 0.02, 0.54, 8.0),
+];
+const _mealProps = <_Prop>[
+  ('assets/img/peek-yogurt.webp', -34.0, 62.0, -0.12, 1.03, 2.0),
+  ('assets/img/peek-pan.webp', 32.0, 62.0, 0.04, 1.17, 6.0),
+];
+
+class _PropPeek extends StatelessWidget {
+  const _PropPeek(this.props);
+
+  final List<_Prop> props;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) => Stack(clipBehavior: Clip.none, children: [
+          for (final (asset, dx, h, turn, aspect, lift) in props)
+            Positioned(
+              left: box.maxWidth / 2 + dx - h * aspect / 2,
+              width: h * aspect,
+              top: 38 - h * 0.55 - lift,
+              height: h,
+              child: Transform.rotate(
+                angle: turn,
+                child: Image.asset(asset, fit: BoxFit.contain, cacheHeight: (h * 3).round()),
+              ),
+            ),
+        ]),
+      );
+}
+
 class _StickerPeek extends StatelessWidget {
-  const _StickerPeek({required this.photos, this.empty = PhosphorIconsFill.forkKnife});
+  const _StickerPeek({required this.photos});
 
   final List<(String, String)> photos;
-  final IconData empty;
 
   static const _spots = [(-0.24, 12.0, -0.14, 42.0), (0.24, 10.0, 0.12, 42.0), (0.0, 4.0, 0.0, 48.0)];
 
   @override
   Widget build(BuildContext context) {
+    if (photos.isEmpty) return const _PropPeek(_planProps);
     return LayoutBuilder(
-      builder: (context, box) => Stack(clipBehavior: Clip.none, children: [
-        if (photos.isEmpty)
-          Center(child: Icon(empty, size: 26, color: context.gc.textTertiary.withValues(alpha: 0.6)))
-        else
+      builder: (context, box) {
+        return Stack(clipBehavior: Clip.none, children: [
           for (var i = 0; i < photos.length; i++)
             Positioned(
               left: box.maxWidth / 2 + _spots[i].$1 * box.maxWidth - _spots[i].$4 / 2,
@@ -157,7 +195,8 @@ class _StickerPeek extends StatelessWidget {
                 child: FoodSticker(photo: photos[i].$1, name: photos[i].$2, size: _spots[i].$4, tilt: false),
               ),
             ),
-      ]),
+        ]);
+      },
     );
   }
 }
