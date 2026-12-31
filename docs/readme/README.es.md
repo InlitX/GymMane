@@ -92,7 +92,7 @@ Toca los músculos que quieres entrenar, apunta tus series y mira cómo suben tu
 - **Mapa del cuerpo**, de frente y de espalda: toca lo que quieres entrenar
 - Reps, peso y un **temporizador de descanso** con tu propio sonido de alarma
 - **Tipos de serie** (calentamiento, efectiva, drop set, al fallo) y RPE o RIR
-- **Superseries**: enlaza un ejercicio con el siguiente y sáltate el descanso
+- **Superseries**, enlazando un ejercicio con el siguiente, y **circuitos** con tiempos
 - **Discos por lado**, calculados con el material que tienes
 - **Rutinas** que puedes agrupar, duplicar y programar, varias al día si
   quieres, y planes ya hechos
@@ -111,6 +111,7 @@ Toca los músculos que quieres entrenar, apunta tus series y mira cómo suben tu
 - **Fotos de progreso** en una línea de tiempo, o la misma línea dibujada
   sobre el mapa muscular
 - Peso corporal y **diez medidas**, cada una con su curva
+- **Recuperación** por músculo, con sauna, frío y respiración guiada
 - Un **perfil** con niveles y **20 medallas**
 - Pon tu entreno sobre una foto como **pegatina** y compártelo
 
@@ -126,9 +127,8 @@ Toca los músculos que quieres entrenar, apunta tus series y mira cómo suben tu
 - Cambia el dibujo de cualquier ejercicio por **tu foto, GIF o vídeo**
 - **Sitios**: dile qué material tienes y solo te ofrece lo que encaja
 - Un **diario de entreno** en un calendario, con fotos y vídeo
-- **Seis calculadoras**: 1RM, discos, IMC, calorías y macros, grasa corporal
-  y calentamiento
-- **Cinco widgets**: hoy, esta semana, actividad, estadísticas y mapa muscular
+- Doce **calculadoras**, trece **widgets** y una **pegatina NFC** que abre el
+  entreno de hoy
 
 </td>
 <td width="50%" valign="top">
@@ -137,14 +137,15 @@ Toca los músculos que quieres entrenar, apunta tus series y mira cómo suben tu
 
 - Exporta a **CSV** o a una **copia ZIP** completa, con fotos y vídeos, y
   vuelve a importarla
-- Trae tu historial de **Hevy**, **Strong**, **Lyfta**, **FitNotes**,
-  **openGym** o cualquier CSV
+- Trae tu historial de **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**,
+  **StrongLifts**, **FitNotes**, **openGym**, **Flex**, **Garmin** o cualquier
+  CSV
 - Manda un entreno a **Strava** como archivo `.fit`
 - **Rutina con IA**: exporta tu lista, pégala donde quieras e importa la
   respuesta
 - Sin cuenta, sin anuncios, sin analítica y sin **permiso de internet**
 - Fotos, vídeos y notas se quedan en el almacenamiento de la app
-- **17 idiomas**, tema claro y oscuro, kg o lb
+- **22 idiomas**, tema claro y oscuro, kg o lb
 - Bórralo todo de un toque
 
 </td>
@@ -171,7 +172,7 @@ sabes qué APK elegir, coge el `arm64-v8a`.
 | Android 7.0+ | Disponible |
 | Web, en tu propio servidor | Disponible, ver [SELFHOST.md](../../SELFHOST.md) |
 | Wear OS 3+ | Beta, ver [WEAR.md](../../WEAR.md) |
-| iOS 15+ | En desarrollo |
+| iOS 15+ | Beta, ver [cómo instalarla](../../README.md#iphone-beta) |
 
 ### En tu propio servidor
 

@@ -92,7 +92,7 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 - Tap the muscles on a **body map** and get a session
 - Reps, weight and a **rest timer** with your own sound
 - Warm-up, drop, failure, rest-pause and cluster sets, with RPE or RIR
-- **Supersets** and **plates per side**
+- **Supersets**, timed **circuits** and **plates per side**
 - **Routines**, weekly plans and rotations, with days off that keep your streak
 - **Progression** per exercise, **deload weeks** and light sessions
 - A **voice** that guides your rest (beta)
@@ -108,6 +108,7 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 - **Your month, recapped**, as a story and a card to share
 - **Progress photos** on a timeline
 - Bodyweight, **ten body measurements**, steps, sleep and heart rate
+- **Recovery** per muscle, with sauna, cold and guided breathing
 - Levels, **medals** and a sticker to share your workout
 
 </td>
@@ -122,7 +123,7 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 - Use **your own photo, GIF or video** for any exercise
 - **Places**: tell it your kit and it only suggests what fits
 - A **training journal** with photos and video
-- Twelve **calculators**, five **widgets** and an **NFC sticker** that opens today's workout
+- Twelve **calculators**, thirteen **widgets** and an **NFC sticker** that opens today's workout
 
 </td>
 <td width="50%" valign="top">
@@ -130,7 +131,7 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 ### Your data
 
 - **CSV** export and a full **ZIP backup**
-- Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes** or **openGym**
+- Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes**, **openGym**, **Flex**, **Garmin** or any CSV
 - **Health Connect** in and out, and workouts to **Strava** as a `.fit` file
 - No account, no ads, no analytics, no **internet permission**
 - **22 languages**, light and dark, kg or lb
