@@ -92,7 +92,7 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 - Tap the muscles on a **body map** and get a session
 - Reps, weight and a **rest timer** with your own sound
 - Warm-up, drop, failure, rest-pause and cluster sets, with RPE or RIR
-- **Supersets** and **plates per side**
+- **Supersets**, timed **circuits** and **plates per side**
 - **Routines**, weekly plans and rotations, with days off that keep your streak
 - **Progression** per exercise, **deload weeks** and light sessions
 - A **voice** that guides your rest (beta)
@@ -108,6 +108,7 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 - **Your month, recapped**, as a story and a card to share
 - **Progress photos** on a timeline
 - Bodyweight, **ten body measurements**, steps, sleep and heart rate
+- **Recovery** per muscle, with sauna, cold and guided breathing
 - Levels, **medals** and a sticker to share your workout
 
 </td>
@@ -122,7 +123,7 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 - Use **your own photo, GIF or video** for any exercise
 - **Places**: tell it your kit and it only suggests what fits
 - A **training journal** with photos and video
-- Twelve **calculators**, five **widgets** and an **NFC sticker** that opens today's workout
+- Twelve **calculators**, thirteen **widgets** and an **NFC sticker** that opens today's workout
 
 </td>
 <td width="50%" valign="top">
@@ -130,7 +131,7 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 ### Your data
 
 - **CSV** export and a full **ZIP backup**
-- Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes** or **openGym**
+- Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes**, **openGym**, **Flex**, **Garmin** or any CSV
 - **Health Connect** in and out, and workouts to **Strava** as a `.fit` file
 - No account, no ads, no analytics, no **internet permission**
 - **22 languages**, light and dark, kg or lb
@@ -163,7 +164,29 @@ which APK? Take `arm64-v8a`.
 | Android 7.0+ | Supported |
 | Web, self-hosted | Supported, see [SELFHOST.md](SELFHOST.md) |
 | Wear OS 3+ | Beta, see [WEAR.md](WEAR.md) |
-| iOS 15+ | In progress |
+| iOS 15+ | Beta, see [iPhone](#iphone-beta) |
+
+### iPhone (beta)
+
+This is a beta. If something breaks, tell me in an
+[issue](https://github.com/InlitX/GymMane/issues): once it's stable, I'd like to
+publish it on the App Store.
+
+1. Install AltStore Classic with a computer, following their guide:
+   [Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows)
+   or [Mac](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos).
+2. On the iPhone, download `GymMane-iOS-beta-unsigned.ipa` from the
+   [latest release](https://github.com/InlitX/GymMane/releases/latest).
+3. With the computer on and on the same Wi-Fi, open AltStore, go to **My Apps**,
+   tap **+** in the top left and pick the file.
+
+With a free Apple account the app expires after 7 days. AltStore tries to renew
+it on its own when the computer is nearby; if it doesn't, tap **Refresh All**.
+Don't delete GymMane to renew or update it, or you'll lose your data.
+
+Don't want to need the computer every week?
+[SideStore](https://docs.sidestore.io/docs/installation/prerequisites) only needs
+it the first time.
 
 ### Self-hosted
 
