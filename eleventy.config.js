@@ -12,7 +12,6 @@ export default function (config) {
   config.ignores.add("app/**");
 
   config.addPassthroughCopy("index.html");
-  config.addPassthroughCopy("llms.txt");
   config.addPassthroughCopy("favicon.ico");
   config.addPassthroughCopy("assets");
   config.addPassthroughCopy("app");
