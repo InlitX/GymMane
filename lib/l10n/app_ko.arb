@@ -601,7 +601,6 @@
   "aiRoutine": "AI 루틴",
   "aiIntro": "GymMane은 AI와 직접 통신하지 않습니다. 운동 목록을 내보내고 이미 사용하는 AI 도우미에 붙여넣은 뒤 응답을 다시 가져옵니다. 어떤 데이터도 자동으로 휴대전화 밖으로 나가지 않습니다.",
   "aiMissing": "{n, plural, =1{라이브러리에 없는 이름 1개} other{라이브러리에 없는 이름 {n}개}}",
-  "importApps": "지원 앱",
   "importOtherCsv": "날짜, 운동, 반복, 중량이 포함된 다른 CSV",
   "importAskApp": "다른 앱이 필요한가요? 추가를 요청하세요",
   "awardFirstStepName": "첫걸음",
@@ -1743,7 +1742,6 @@
   "reportRecordsLine": "{n, plural, other{새 기록 {n}개}}",
   "reportLiftsLine": "{n, plural, other{운동 {n}개}}",
   "reportFoodLine": "하루 {kcal}, 단백질 {protein} g · {days}일 기록",
-  "reportSharePdf": "PDF 공유",
   "reportShareCsv": "CSV 내보내기",
   "reportShareCsvBoth": "CSV 내보내기 (운동과 영양)",
 

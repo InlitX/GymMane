@@ -2307,9 +2307,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get importApps => 'Obsługiwane aplikacje';
-
-  @override
   String get importOtherCsv => 'Każdy inny CSV z datą, ćwiczeniem, powtórzeniami i ciężarem';
 
   @override
@@ -6993,9 +6990,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get reportSharePdf => 'Udostępnij PDF';
-
-  @override
   String get reportShareCsv => 'Eksportuj CSV';
 
   @override
@@ -7235,6 +7229,38 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get dayOffTrained => 'Trenowałem, tylko nie zapisałem';
+
+  @override
+  String startMoreRoutines(int n) {
+    return '$n more routines';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get pdfView => 'View PDF';
+
+  @override
+  String get pdfSaved => 'PDF saved';
+
+  @override
+  String get pdfFailed => 'The PDF could not be created';
+
+  @override
+  String get resetPicks => 'Clear or restore the selection';
+
+  @override
+  String get trainedWhat => 'What did you do?';
+
+  @override
+  String get trainedWhatHint => 'The day already counts. Log the workout too, if you like.';
+
+  @override
+  String get trainedJustMark => 'Just keep the day marked';
+
+  @override
+  String get templateHave => 'Already in your routines';
 
   @override
   String get dayOffSick => 'Choroba';
@@ -9208,6 +9234,23 @@ class AppLocalizationsPl extends AppLocalizations {
   String recoveryBestHold(String time) {
     return 'Najdłuższe zatrzymanie: $time';
   }
+
+  @override
+  String get recoveryReadyAll => 'Ready for anything';
+
+  @override
+  String get recoveryReadyMost => 'Ready for almost anything';
+
+  @override
+  String get recoveryReadyEasy => 'Take it easy today';
+
+  @override
+  String recoveryGoalDone(int done, int goal) {
+    return '$done of $goal min';
+  }
+
+  @override
+  String get recoveryCalm => 'Slow down';
 
   @override
   String get recoveryMobility => 'Mobilność i rozciąganie';

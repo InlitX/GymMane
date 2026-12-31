@@ -601,7 +601,6 @@
   "aiRoutine": "Yapay zekâ ile program",
   "aiIntro": "GymMane hiçbir zaman doğrudan bir yapay zekâyla iletişim kurmaz. Egzersiz listesini dışa aktarır, kullandığın asistana yapıştırır ve yanıtını yeniden içe aktarırsın. Hiçbir şey kendiliğinden telefondan çıkmaz.",
   "aiMissing": "{n, plural, =1{1 ad kütüphanende yoktu} other{{n} ad kütüphanende yoktu}}",
-  "importApps": "Desteklenen uygulamalar",
   "importOtherCsv": "Tarih, egzersiz, tekrar ve ağırlık içeren başka herhangi bir CSV",
   "importAskApp": "Başka bir uygulamaya mı ihtiyacın var? Eklenmesini iste",
   "awardFirstStepName": "İlk adım",
@@ -1743,7 +1742,6 @@
   "reportRecordsLine": "{n, plural, one{1 yeni rekor} other{{n} yeni rekor}}",
   "reportLiftsLine": "{n, plural, one{1 egzersiz} other{{n} egzersiz}}",
   "reportFoodLine": "Günde {kcal} ve {protein} g protein · {days} gün kayıtlı",
-  "reportSharePdf": "PDF paylaş",
   "reportShareCsv": "CSV dışa aktar",
   "reportShareCsvBoth": "CSV dışa aktar (antrenmanlar ve beslenme)",
 

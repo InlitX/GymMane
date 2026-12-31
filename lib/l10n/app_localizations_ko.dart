@@ -2252,9 +2252,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get importApps => '지원 앱';
-
-  @override
   String get importOtherCsv => '날짜, 운동, 반복, 중량이 포함된 다른 CSV';
 
   @override
@@ -6686,9 +6683,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get reportSharePdf => 'PDF 공유';
-
-  @override
   String get reportShareCsv => 'CSV 내보내기';
 
   @override
@@ -6927,6 +6921,38 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dayOffTrained => '운동했는데 기록만 안 했어요';
+
+  @override
+  String startMoreRoutines(int n) {
+    return '$n more routines';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get pdfView => 'View PDF';
+
+  @override
+  String get pdfSaved => 'PDF saved';
+
+  @override
+  String get pdfFailed => 'The PDF could not be created';
+
+  @override
+  String get resetPicks => 'Clear or restore the selection';
+
+  @override
+  String get trainedWhat => 'What did you do?';
+
+  @override
+  String get trainedWhatHint => 'The day already counts. Log the workout too, if you like.';
+
+  @override
+  String get trainedJustMark => 'Just keep the day marked';
+
+  @override
+  String get templateHave => 'Already in your routines';
 
   @override
   String get dayOffSick => '아픔';
@@ -8742,6 +8768,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String recoveryBestHold(String time) {
     return '가장 긴 참기: $time';
   }
+
+  @override
+  String get recoveryReadyAll => 'Ready for anything';
+
+  @override
+  String get recoveryReadyMost => 'Ready for almost anything';
+
+  @override
+  String get recoveryReadyEasy => 'Take it easy today';
+
+  @override
+  String recoveryGoalDone(int done, int goal) {
+    return '$done of $goal min';
+  }
+
+  @override
+  String get recoveryCalm => 'Slow down';
 
   @override
   String get recoveryMobility => '가동성과 스트레칭';
