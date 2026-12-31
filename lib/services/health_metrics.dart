@@ -1,8 +1,16 @@
-
 import 'package:flutter/services.dart';
+
 import 'host.dart';
 
 enum HealthGroup { heart, vitals, sleep, activity }
+
+class HealthPeriodRecord {
+  const HealthPeriodRecord({required this.id, required this.start, required this.end});
+
+  final String id;
+  final DateTime start;
+  final DateTime end;
+}
 
 enum HealthMetric {
   restingHr(HealthGroup.heart),
@@ -18,27 +26,28 @@ enum HealthMetric {
   elevation(HealthGroup.activity),
   activeKcal(HealthGroup.activity);
 
+  static List<HealthMetric> get offered => values;
+
   const HealthMetric(this.group);
 
   final HealthGroup group;
 
-  static List<HealthMetric> get offered => [for (final m in values) if (m != elevation || !onIOS) m];
-
   bool get daily => switch (this) {
-        restingHr || heartRate || distance || floors || elevation || activeKcal => true,
-        _ => false,
-      };
+    restingHr || heartRate || distance || floors || elevation || activeKcal => true,
+    _ => false,
+  };
 
   bool get summed => switch (this) {
-        sleep || distance || floors || elevation || activeKcal => true,
-        _ => false,
-      };
+    sleep || distance || floors || elevation || activeKcal => true,
+    _ => false,
+  };
 }
 
 class HealthMetrics {
   const HealthMetrics._();
 
   static const _channel = MethodChannel('gymmane/health');
+  static bool get supportsPeriodSync => onAndroid;
 
   static Future<Set<HealthMetric>> granted() async {
     if (!onMobile) return {};
@@ -101,6 +110,30 @@ class HealthMetrics {
       return [
         for (final r in rows)
           if (r is List && r.length >= 4) [for (final v in r) (v as num).toDouble()],
+      ];
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  static Future<List<HealthPeriodRecord>?> readPeriods(DateTime from, DateTime to) async {
+    if (!supportsPeriodSync) return null;
+    try {
+      final rows = await _channel.invokeListMethod<Object?>('readPeriods', {
+        'from': from.millisecondsSinceEpoch,
+        'to': to.millisecondsSinceEpoch,
+      });
+      if (rows == null) return null;
+      return [
+        for (final row in rows)
+          if (row is Map && row['id'] is String && row['start'] is num && row['end'] is num)
+            HealthPeriodRecord(
+              id: row['id'] as String,
+              start: DateTime.fromMillisecondsSinceEpoch((row['start'] as num).toInt()),
+              end: DateTime.fromMillisecondsSinceEpoch((row['end'] as num).toInt()),
+            ),
       ];
     } on PlatformException {
       return null;
@@ -209,7 +242,9 @@ class HealthMetrics {
         merged.add([...s]);
       }
     }
-    return [for (final m in merged) [m[1], (m[1] - m[0]) / 60000]];
+    return [
+      for (final m in merged) [m[1], (m[1] - m[0]) / 60000],
+    ];
   }
 
   static Map<String, List<double>> byDay(HealthMetric metric, List<List<double>> rows) {

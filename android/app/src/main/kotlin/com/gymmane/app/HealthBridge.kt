@@ -31,6 +31,7 @@ import android.health.connect.datatypes.HeartRateRecord
 import android.health.connect.datatypes.HeartRateVariabilityRmssdRecord
 import android.health.connect.datatypes.MealType
 import android.health.connect.datatypes.Metadata
+import android.health.connect.datatypes.MenstruationPeriodRecord
 import android.health.connect.datatypes.NutritionRecord
 import android.health.connect.datatypes.OxygenSaturationRecord
 import android.health.connect.datatypes.Record
@@ -83,6 +84,7 @@ object HealthBridge {
         "weight" to "android.permission.health.READ_WEIGHT",
         "writeWorkouts" to "android.permission.health.WRITE_EXERCISE",
         "writeNutrition" to "android.permission.health.WRITE_NUTRITION",
+        "menstruation" to "android.permission.health.READ_MENSTRUATION",
         "steps" to "android.permission.health.READ_STEPS",
     )
 
@@ -233,6 +235,12 @@ object HealthBridge {
                 "readMetric" -> readMetric(
                     activity,
                     call.argument<String>("metric").orEmpty(),
+                    call.argument<Number>("from")?.toLong() ?: 0L,
+                    call.argument<Number>("to")?.toLong() ?: 0L,
+                    result,
+                )
+                "readPeriods" -> readPeriods(
+                    activity,
                     call.argument<Number>("from")?.toLong() ?: 0L,
                     call.argument<Number>("to")?.toLong() ?: 0L,
                     result,
@@ -401,6 +409,55 @@ object HealthBridge {
         val manager = activity.getSystemService(HealthConnectManager::class.java) ?: return null
         val granted = activity.checkSelfPermission(metrics.getValue(key)) == PackageManager.PERMISSION_GRANTED
         return if (granted) manager else null
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun readPeriods(activity: Activity, from: Long, to: Long, result: MethodChannel.Result) {
+        val manager = activity.getSystemService(HealthConnectManager::class.java)
+        if (manager == null || to <= from ||
+            activity.checkSelfPermission(metrics.getValue("menstruation")) != PackageManager.PERMISSION_GRANTED
+        ) return result.success(null)
+        val filter = TimeInstantRangeFilter.Builder()
+            .setStartTime(Instant.ofEpochMilli(from))
+            .setEndTime(Instant.ofEpochMilli(to))
+            .build()
+        val rows = mutableListOf<Map<String, Any>>()
+        fun page(token: Long?) {
+            val builder = ReadRecordsRequestUsingFilters.Builder(MenstruationPeriodRecord::class.java)
+                .setTimeRangeFilter(filter)
+                .setPageSize(1000)
+            if (token != null) builder.setPageToken(token)
+            try {
+                manager.readRecords(
+                    builder.build(),
+                    activity.mainExecutor,
+                    object : OutcomeReceiver<ReadRecordsResponse<MenstruationPeriodRecord>, HealthConnectException> {
+                        override fun onResult(response: ReadRecordsResponse<MenstruationPeriodRecord>) {
+                            response.records
+                                .filter { it.metadata.dataOrigin.packageName != activity.packageName }
+                                .forEach { record ->
+                                    rows.add(
+                                        mapOf(
+                                            "id" to record.metadata.id,
+                                            "start" to record.startTime.toEpochMilli(),
+                                            "end" to record.endTime.toEpochMilli(),
+                                        ),
+                                    )
+                                }
+                            val next = response.nextPageToken
+                            if (next != -1L && rows.size < MAX_ROWS) page(next) else result.success(rows)
+                        }
+
+                        override fun onError(error: HealthConnectException) {
+                            result.success(if (rows.isEmpty()) null else rows)
+                        }
+                    },
+                )
+            } catch (e: Exception) {
+                result.success(if (rows.isEmpty()) null else rows)
+            }
+        }
+        page(null)
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)

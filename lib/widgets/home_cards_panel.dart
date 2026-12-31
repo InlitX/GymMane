@@ -23,6 +23,7 @@ class HomeCardsPanel extends StatelessWidget {
       (t.homeCardWeek, fit.showWeekStats, fit.toggleWeekStats),
       (t.homeCardRoutines, fit.showRoutineRow, fit.toggleRoutineRow),
       (t.homeCardRecommended, fit.showRecommended, fit.toggleRecommended),
+      if (fit.periodTrackingEnabled) (t.periodLogTitle, fit.showPeriodCard, fit.togglePeriodCard),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Container(
@@ -112,6 +113,7 @@ String _blockLabel(String id) => switch (id) {
       'folders' => t.homeOrderFolders,
       'recovery' => titleCase(t.recoveryTitle),
       'routes' => titleCase(t.routesBeta),
+      'period' => t.periodLogTitle,
       _ => titleCase(t.nutrition),
     };
 
@@ -119,7 +121,12 @@ void _showOrderSheet(BuildContext context) {
   final gc = context.gc;
   var order = [
     for (final id in fit.homeOrderShown)
-      if ((id != 'nutrition' || fit.nutritionBeta) && (id != 'recovery' || fit.recoveryOn) && (id != 'routes' || fit.routesOn) && (id != 'steps' || (fit.stepsOn && fit.stepsAvailable))) id,
+      if ((id != 'period' || fit.periodTrackingEnabled) &&
+          (id != 'nutrition' || fit.nutritionBeta) &&
+          (id != 'recovery' || fit.recoveryOn) &&
+          (id != 'routes' || fit.routesOn) &&
+          (id != 'steps' || (fit.stepsOn && fit.stepsAvailable)))
+        id,
   ];
   showAppSheet<void>(
     context: context,
@@ -139,7 +146,17 @@ void _showOrderSheet(BuildContext context) {
             final next = [...order];
             next.insert(to > from ? to - 1 : to, next.removeAt(from));
             setSheet(() => order = next);
-            fit.setHomeOrder([...next, for (final id in fit.homeOrderShown) if (!next.contains(id)) id]);
+            final current = fit.homeOrderShown;
+            final updated = [
+              ...next,
+              for (final id in current)
+                if (!next.contains(id) && (fit.periodTrackingEnabled || id != 'period')) id,
+            ];
+            if (!fit.periodTrackingEnabled) {
+              final periodIndex = current.indexOf('period');
+              if (periodIndex >= 0) updated.insert(periodIndex.clamp(0, updated.length).toInt(), 'period');
+            }
+            fit.setHomeOrder(updated);
           },
           children: [
             for (final (i, id) in order.indexed)

@@ -1,0 +1,4063 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<map><string name="flutter.gymmane_v1">{
+  &quot;profile&quot;: {
+    &quot;name&quot;: &quot;Maya (Demo)&quot;,
+    &quot;sex&quot;: &quot;female&quot;,
+    &quot;age&quot;: 32,
+    &quot;born&quot;: 1994,
+    &quot;h&quot;: 166.0,
+    &quot;w&quot;: 63.0,
+    &quot;act&quot;: 1.55,
+    &quot;goal&quot;: 3,
+    &quot;badge&quot;: &quot;blue&quot;,
+    &quot;since&quot;: &quot;2026-10-02T01:00:00.000&quot;
+  },
+  &quot;onboarded&quot;: true,
+  &quot;language&quot;: &quot;en&quot;,
+  &quot;theme&quot;: &quot;dark&quot;,
+  &quot;units&quot;: &quot;kg&quot;,
+  &quot;sessions&quot;: [
+    {
+      &quot;d&quot;: &quot;2026-10-03T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-06T18:00:00.000&quot;,
+      &quot;dur&quot;: 2460,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 9.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 26.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 47.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 47.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3,
+      &quot;dl&quot;: true
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-08T18:00:00.000&quot;,
+      &quot;dur&quot;: 2280,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 28.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-10T18:00:00.000&quot;,
+      &quot;dur&quot;: 2640,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 28.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 51.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 51.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 51.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 28.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-13T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-15T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-17T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-20T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 22.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 55.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-22T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-24T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-27T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 22.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 22.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-29T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-10-31T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 56.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-03T18:00:00.000&quot;,
+      &quot;dur&quot;: 2460,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 9.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 17.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 17.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 26.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 48.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 48.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3,
+      &quot;dl&quot;: true
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-05T18:00:00.000&quot;,
+      &quot;dur&quot;: 2280,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 15.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-07T18:00:00.000&quot;,
+      &quot;dur&quot;: 2640,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 19.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 29.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 52.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 52.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 52.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 13.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 15.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 28.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-10T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-12T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-14T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-17T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-19T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-21T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-24T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 31.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 57.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-26T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-11-28T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-01T18:00:00.000&quot;,
+      &quot;dur&quot;: 2460,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 18.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 18.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 27.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 50.0,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 50.0,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3,
+      &quot;dl&quot;: true
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-03T18:00:00.000&quot;,
+      &quot;dur&quot;: 2280,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 29.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-05T18:00:00.000&quot;,
+      &quot;dur&quot;: 2640,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 30.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 54.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 54.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 54.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 29.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 29.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-08T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-10T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-12T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 31.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-15T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 58.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-17T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-19T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-22T18:00:00.000&quot;,
+      &quot;dur&quot;: 3420,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 13.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 23.5,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 23.5,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.5
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.5
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 4.5,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-24T18:00:00.000&quot;,
+      &quot;dur&quot;: 3720,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 17.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 2,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 5,
+      &quot;strain&quot;: 4
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-26T18:00:00.000&quot;,
+      &quot;dur&quot;: 3120,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 12.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 21.5,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 32.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 59.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 8.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 15.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 17.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 32.0,
+              &quot;e&quot;: 7.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Full-body strength&quot;,
+      &quot;sl&quot;: 3,
+      &quot;en&quot;: 3,
+      &quot;stars&quot;: 4,
+      &quot;strain&quot;: 3
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-29T18:00:00.000&quot;,
+      &quot;dur&quot;: 2460,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;yn8yg1r&quot;,
+          &quot;n&quot;: &quot;Dumbbell Goblet Squat&quot;,
+          &quot;p&quot;: &quot;quads&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 10.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 18.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 18.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;nUwVh7b&quot;,
+          &quot;n&quot;: &quot;Dumbbell Romanian Deadlift&quot;,
+          &quot;p&quot;: &quot;hamstrings&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 11.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 20.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;hip-thrust&quot;,
+          &quot;n&quot;: &quot;Hip Thrust&quot;,
+          &quot;p&quot;: &quot;glutes&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 28.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 50.5,
+              &quot;e&quot;: 6.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 50.5,
+              &quot;e&quot;: 6.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Lower-body strength&quot;,
+      &quot;sl&quot;: 4,
+      &quot;en&quot;: 4,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3,
+      &quot;dl&quot;: true
+    },
+    {
+      &quot;d&quot;: &quot;2026-12-31T14:55:29.140133&quot;,
+      &quot;dur&quot;: 2280,
+      &quot;ex&quot;: [
+        {
+          &quot;id&quot;: &quot;single-arm-dumbbell-bench-press&quot;,
+          &quot;n&quot;: &quot;Single-Arm Dumbbell Bench Press&quot;,
+          &quot;p&quot;: &quot;chest&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 7.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 14.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;reverse-grip-lat-pulldown&quot;,
+          &quot;n&quot;: &quot;Reverse-Grip Lat Pulldown&quot;,
+          &quot;p&quot;: &quot;back&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.5,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 10,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 9,
+              &quot;w&quot;: 30.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;cable-rear-delt-row&quot;,
+          &quot;n&quot;: &quot;Cable Rear Delt Row&quot;,
+          &quot;p&quot;: &quot;shoulders&quot;,
+          &quot;s&quot;: [
+            {
+              &quot;r&quot;: 14,
+              &quot;w&quot;: 9.0,
+              &quot;k&quot;: 1,
+              &quot;e&quot;: 5.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 12,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 8.0
+            },
+            {
+              &quot;r&quot;: 11,
+              &quot;w&quot;: 16.0,
+              &quot;e&quot;: 8.0
+            }
+          ]
+        }
+      ],
+      &quot;n&quot;: &quot;Upper-body strength&quot;,
+      &quot;sl&quot;: 5,
+      &quot;en&quot;: 5,
+      &quot;stars&quot;: 3.5,
+      &quot;strain&quot;: 3
+    }
+  ],
+  &quot;period&quot;: {
+    &quot;on&quot;: true,
+    &quot;log&quot;: [
+      {
+        &quot;id&quot;: &quot;demo-period-2026-09-08&quot;,
+        &quot;s&quot;: &quot;2026-09-08&quot;,
+        &quot;e&quot;: &quot;2026-09-12&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-period-2026-10-06&quot;,
+        &quot;s&quot;: &quot;2026-10-06&quot;,
+        &quot;e&quot;: &quot;2026-10-10&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-period-2026-11-03&quot;,
+        &quot;s&quot;: &quot;2026-11-03&quot;,
+        &quot;e&quot;: &quot;2026-11-07&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-period-2026-12-01&quot;,
+        &quot;s&quot;: &quot;2026-12-01&quot;,
+        &quot;e&quot;: &quot;2026-12-05&quot;
+      },
+      {
+        &quot;id&quot;: &quot;demo-period-2026-12-29&quot;,
+        &quot;s&quot;: &quot;2026-12-29&quot;
+      }
+    ]
+  }
+}</string></map>

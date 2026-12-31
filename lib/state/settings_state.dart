@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery', 'routes'];
+const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery', 'routes', 'period'];
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {
   String themePref = 'dark';
@@ -40,6 +40,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool showRecommended = true;
   bool showWeekStats = true;
   bool showRoutineRow = true;
+  bool showPeriodCard = true;
   List<String> homeOrder = List.of(kHomeBlocks);
   List<String> customGear = [];
   bool levelHints = true;
@@ -813,6 +814,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   void toggleRoutineRow() {
     showRoutineRow = !showRoutineRow;
+    _persist();
+    notifyListeners();
+  }
+
+  void togglePeriodCard() {
+    showPeriodCard = !showPeriodCard;
     _persist();
     notifyListeners();
   }
