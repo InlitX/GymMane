@@ -15,8 +15,21 @@
                     <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="LaunchRunner" translatesAutoresizingMaskIntoConstraints="NO" id="Rn1-aB-7cD">
+                                <rect key="frame" x="154.66666666666666" y="360" width="84" height="132"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="84" id="Rn2-aB-7cD"/>
+                                    <constraint firstAttribute="height" constant="132" id="Rn3-aB-7cD"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" name="LaunchBackground"/>
+                        <constraints>
+                            <constraint firstItem="Rn1-aB-7cD" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="Rn4-aB-7cD"/>
+                            <constraint firstItem="Rn1-aB-7cD" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="Rn5-aB-7cD"/>
+                        </constraints>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -25,8 +38,9 @@
         </scene>
     </scenes>
     <resources>
+        <image name="LaunchRunner" width="84" height="132"/>
         <namedColor name="LaunchBackground">
-            <color red="0.039" green="0.035" blue="0.031" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.95294117647058818" green="0.93333333333333335" blue="0.90588235294117647" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>
