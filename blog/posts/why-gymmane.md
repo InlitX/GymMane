@@ -52,7 +52,7 @@ Y eso no la hace pobre en funciones. Dentro tiene:
 - **Nutrición (beta)**: calorías, macros, agua, suplementos, planes y ayuno.
 - **Widgets, calculadoras, diario con notas** y 22 idiomas.
 
-Y si vienes de otra app, GymMane importa tu historial de Hevy, Strong, Lyfta, FitNotes, openGym o cualquier CSV. Si algún día te quieres ir, te llevas todo en CSV o en una copia completa. Tus datos no son el precio de nada.
+Y si vienes de otra app, GymMane importa tu historial de Hevy, Strong, Lyfta, FitNotes o cualquier CSV. Si algún día te quieres ir, te llevas todo en CSV o en una copia completa. Tus datos no son el precio de nada.
 
 ## Lo que le falta (y por qué)
 
@@ -119,7 +119,7 @@ And that doesn't make it short on features. Inside you'll find:
 - **Nutrition (beta)**: calories, macros, water, supplements, meal plans and fasting.
 - **Widgets, calculators, a journal with notes** and 22 languages.
 
-If you're coming from another app, GymMane imports your history from Hevy, Strong, Lyfta, FitNotes, openGym or any CSV. If you ever want to leave, you take everything with you as CSV or a full backup. Your data isn't the price of anything.
+If you're coming from another app, GymMane imports your history from Hevy, Strong, Lyfta, FitNotes or any CSV. If you ever want to leave, you take everything with you as CSV or a full backup. Your data isn't the price of anything.
 
 ## What it doesn't have (and why)
 
