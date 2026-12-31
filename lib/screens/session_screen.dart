@@ -57,6 +57,133 @@ void _toggleClock(String exId) {
   _clocks.value = open;
 }
 
+const _setMotion = Duration(milliseconds: 320);
+final _leaving = ValueNotifier<Set<SessionSet>>(const {});
+
+void _dropWarmup(BuildContext context, int exIdx) {
+  if (_leaving.value.isNotEmpty) return;
+  final ex = fit.session?.exercises.elementAtOrNull(exIdx);
+  if (ex == null) return;
+  if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+    fit.removeWarmupSets(exIdx);
+    return;
+  }
+  _leaving.value = Set.identity()..addAll(ex.sets.where((st) => st.kind == SetKind.warmup && !st.done));
+  Future.delayed(const Duration(milliseconds: 220), () {
+    final at = fit.session?.exercises.indexWhere((e) => identical(e, ex)) ?? -1;
+    if (at >= 0) fit.removeWarmupSets(at);
+    _leaving.value = const {};
+  });
+}
+
+class _SetRows extends StatefulWidget {
+  const _SetRows({required this.ex, required this.list});
+
+  final SessionExercise ex;
+  final Widget Function(Widget Function(SessionSet set, Widget row) wrap) list;
+
+  @override
+  State<_SetRows> createState() => _SetRowsState();
+}
+
+class _SetRowsState extends State<_SetRows> {
+  final _known = Set<SessionSet>.identity();
+  final _fresh = Set<SessionSet>.identity();
+  SessionExercise? _of;
+
+  @override
+  Widget build(BuildContext context) {
+    final sets = widget.ex.sets;
+    if (identical(_of, widget.ex)) {
+      _fresh.addAll(sets.where((st) => !_known.contains(st)));
+    } else {
+      _of = widget.ex;
+      _fresh.clear();
+    }
+    _known
+      ..clear()
+      ..addAll(sets);
+    return widget.list((set, row) => _SetIn(set: set, enter: _fresh.contains(set), onShown: () => _fresh.remove(set), child: row));
+  }
+}
+
+class _SetIn extends StatefulWidget {
+  const _SetIn({required this.set, required this.enter, required this.onShown, required this.child});
+
+  final SessionSet set;
+  final bool enter;
+  final VoidCallback onShown;
+  final Widget child;
+
+  @override
+  State<_SetIn> createState() => _SetInState();
+}
+
+class _SetInState extends State<_SetIn> with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(
+    vsync: this,
+    duration: _setMotion,
+    reverseDuration: const Duration(milliseconds: 200),
+    value: widget.enter ? 0 : 1,
+  );
+  late final _size = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
+  late final _fade = CurvedAnimation(parent: _c, curve: const Interval(0.3, 1, curve: Curves.easeOut));
+  bool _begun = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _leaving.addListener(_leave);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_begun) return;
+    _begun = true;
+    if (!widget.enter) return;
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _c.value = 1;
+      widget.onShown();
+    } else {
+      _c.forward().whenComplete(() {
+        if (mounted) widget.onShown();
+      });
+    }
+  }
+
+  void _leave() {
+    if (_leaving.value.contains(widget.set)) {
+      _c.reverse();
+    } else if (_c.status == AnimationStatus.reverse || _c.isDismissed) {
+      _c.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _leaving.removeListener(_leave);
+    _size.dispose();
+    _fade.dispose();
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        child: widget.child,
+        builder: (context, child) => ClipRect(
+          clipBehavior: _c.isCompleted ? Clip.none : Clip.hardEdge,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: _size.value,
+            child: Opacity(opacity: _fade.value, child: child),
+          ),
+        ),
+      );
+}
+
 class _FloorClip extends CustomClipper<Rect> {
   const _FloorClip();
 
@@ -178,7 +305,7 @@ class SessionScreen extends StatelessWidget {
     final demo = ex == null ? 'off' : fit.demoSize;
     final loops = fit.demoLoop == 'short' ? 6 : null;
     final mode = ex == null ? '' : fit.modeOf(ex.id);
-    final second = _secondAction(gc, ex, exIdx, mode, repsOnly);
+    final second = _secondAction(context, gc, ex, exIdx, mode, repsOnly);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -616,7 +743,7 @@ class SessionScreen extends StatelessWidget {
                 else if (mode.isEmpty && fit.hasWarmup(i))
                   OptionItem(t.removeWarmup, icon: PhosphorIconsRegular.fire, onTap: () {
                     Navigator.pop(sheet);
-                    fit.removeWarmupSets(i);
+                    _dropWarmup(context, i);
                   })
                 else if (mode.isEmpty)
                   OptionItem(sentenceCase(t.addWarmup), icon: PhosphorIconsRegular.fire, onTap: () {
@@ -950,14 +1077,14 @@ class SessionScreen extends StatelessWidget {
     );
   }
 
-  Widget? _secondAction(GymColors gc, SessionExercise? ex, int exIdx, String mode, bool repsOnly) {
+  Widget? _secondAction(BuildContext context, GymColors gc, SessionExercise? ex, int exIdx, String mode, bool repsOnly) {
     if (mode == 'cardio') return null;
     if (ex != null && repsOnly) {
       return _dashedAction(gc, addLabel(t.addWeightAction), () => fit.toggleRepsOnly(ex.id));
     }
     if (mode.isNotEmpty) return null;
     if (fit.hasWarmup(exIdx)) {
-      return _dashedAction(gc, addLabel(t.removeWarmup), () => fit.removeWarmupSets(exIdx));
+      return _dashedAction(gc, addLabel(t.removeWarmup), () => _dropWarmup(context, exIdx));
     }
     return _dashedAction(gc, addLabel(t.addWarmup), () => fit.addWarmupSets(exIdx), icon: PhosphorIconsRegular.fire);
   }
@@ -1225,7 +1352,9 @@ class SessionScreen extends StatelessWidget {
     );
   }
 
-  Widget _setList(GymColors gc, SessionExercise ex, int exIdx, Widget Function(int j) row) => ReorderableListView.builder(
+  Widget _setList(GymColors gc, SessionExercise ex, int exIdx, Widget Function(int j) row) => _SetRows(
+        ex: ex,
+        list: (wrap) => ReorderableListView.builder(
         shrinkWrap: true,
         primary: false,
         padding: EdgeInsets.zero,
@@ -1243,7 +1372,8 @@ class SessionScreen extends StatelessWidget {
           j,
           animation,
         ),
-        itemBuilder: (_, j) => KeyedSubtree(key: ObjectKey(ex.sets[j]), child: row(j)),
+        itemBuilder: (_, j) => KeyedSubtree(key: ObjectKey(ex.sets[j]), child: wrap(ex.sets[j], row(j))),
+        ),
       );
 
   Widget _swipeSet(BuildContext context, GymColors gc, int exIdx, int j, SessionSet st,
