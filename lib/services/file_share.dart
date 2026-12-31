@@ -45,8 +45,19 @@ Future<bool> saveFileAs(String name, Uint8List bytes, {String? mime}) async {
     return true;
   }
   final phone = Platform.isAndroid || Platform.isIOS;
-  final path = await FilePicker.platform.saveFile(fileName: name, bytes: phone ? bytes : null);
+  final String? path;
+  try {
+    path = await FilePicker.platform.saveFile(fileName: name, bytes: phone ? bytes : null);
+  } finally {
+    if (Platform.isIOS) await _dropCopy(name);
+  }
   if (path == null) return false;
   if (!phone) await File(path).writeAsBytes(bytes, flush: true);
   return true;
+}
+
+Future<void> _dropCopy(String name) async {
+  try {
+    await File('${(await getApplicationDocumentsDirectory()).path}/$name').delete();
+  } on FileSystemException catch (_) {}
 }
