@@ -1,8 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/circuit.dart';
+import 'package:gymmane/screens/circuit_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/widgets/exercise_media.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -89,5 +94,99 @@ void main() {
     final c = navySeal();
     expect(fit.logCircuit(c, const [], DateTime.now(), DateTime.now()), isNull);
     expect(fit.sessions, isEmpty);
+  });
+
+  Future<void> openEditor(WidgetTester tester, Circuit c, {Size size = const Size(392, 850), double text = 1}) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(text)),
+        child: child!,
+      ),
+      home: Scaffold(
+        body: Builder(builder: (context) => TextButton(onPressed: () => showCircuitEditor(context, circuit: c), child: const Text('go'))),
+      ),
+    ));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+  }
+
+  Finder row(int i) => find.byType(ExerciseMedia).at(i);
+
+  testWidgets('una fila del circuito se abre ahí mismo, cambia sus tiempos y cierra la otra', (tester) async {
+    final c = navySeal();
+    fit.saveCircuit(c);
+    await openEditor(tester, c);
+    expect(find.text(t.circuitWork), findsNothing);
+    expect(find.byType(PrimaryButton), findsOneWidget);
+    expect(find.text(t.delete), findsOneWidget);
+
+    await tester.tap(row(0));
+    await tester.pumpAndSettle();
+    expect(find.text(t.circuitWork), findsOneWidget);
+    expect(find.text(t.circuitRest), findsOneWidget);
+    await tester.tap(find.text('+').at(2));
+    await tester.tap(find.text('–').at(3));
+    await tester.pumpAndSettle();
+
+    await tester.tap(row(1));
+    await tester.pumpAndSettle();
+    expect(find.text(t.circuitWork), findsOneWidget);
+    await tester.tap(find.byType(PrimaryButton));
+    await tester.pumpAndSettle();
+    final saved = fit.circuitById(c.id)!;
+    expect((saved.steps[0].work, saved.steps[0].rest), (65, 10));
+    expect((saved.steps[1].work, saved.steps[1].rest), (45, 15));
+    expect(saved.steps, hasLength(4));
+  });
+
+  testWidgets('duplicar y quitar siguen en su sitio y la última fila no tiene pausa', (tester) async {
+    final c = navySeal()..steps.removeRange(2, 4);
+    fit.saveCircuit(c);
+    await openEditor(tester, c);
+    await tester.tap(row(1));
+    await tester.pumpAndSettle();
+    expect(find.text(t.circuitRest), findsNothing);
+    await tester.tap(find.text(t.planDuplicate));
+    await tester.pumpAndSettle();
+    expect(find.byType(ExerciseMedia), findsNWidgets(3));
+    expect(find.text(t.circuitRest), findsOneWidget);
+    await tester.tap(find.text(t.drop));
+    await tester.pumpAndSettle();
+    expect(find.byType(ExerciseMedia), findsNWidgets(2));
+    expect(find.text(t.circuitWork), findsNothing);
+  });
+
+  testWidgets('se puede ordenar arrastrando del asa', (tester) async {
+    final c = navySeal()..steps.removeRange(2, 4);
+    fit.saveCircuit(c);
+    await openEditor(tester, c);
+    final grip = find.byType(ReorderableDragStartListener).first;
+    final g = await tester.startGesture(tester.getCenter(grip));
+    await tester.pump(const Duration(milliseconds: 100));
+    for (var i = 0; i < 8; i++) {
+      await g.moveBy(const Offset(0, 12));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await g.up();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(PrimaryButton));
+    await tester.pumpAndSettle();
+    expect(fit.circuitById(c.id)!.steps.map((s) => s.exerciseId), ['kettlebell-russian-twist', 'plank-hold']);
+  });
+
+  testWidgets('el editor cabe en un móvil pequeño y con letra grande', (tester) async {
+    final c = navySeal();
+    fit.saveCircuit(c);
+    await openEditor(tester, c, size: const Size(320, 568), text: 1.6);
+    await tester.drag(find.byType(ReorderableListView), const Offset(0, -260));
+    await tester.pumpAndSettle();
+    expect(find.byType(ExerciseMedia), findsWidgets);
+    await tester.tap(row(0));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

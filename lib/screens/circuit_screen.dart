@@ -164,6 +164,7 @@ class _CircuitEditorState extends State<_CircuitEditor> {
   late final TextEditingController _name = TextEditingController(text: _c.name);
   final List<int> _keys = [];
   int _nextKey = 0;
+  int? _open;
 
   bool get _isNew => widget.circuit == null;
 
@@ -229,100 +230,206 @@ class _CircuitEditorState extends State<_CircuitEditor> {
     setState(() => set(v.isNaN ? 0 : v.round()));
   }
 
-  Widget _chip(GymColors gc, String label, String value, Color tone, VoidCallback onTap) => Pressable(
-        scale: 0.95,
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(color: tone.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(100)),
-          child: Text('$label $value', style: AppTheme.f(12, weight: FontWeight.w700, color: tone)),
+  int _nudged(int value, int by, int min) => (value + by).clamp(min, math.max(600, value));
+
+  Widget _line(GymColors gc, String label, Widget control) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
+        child: Row(children: [
+          Expanded(child: Text(label, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text))),
+          const SizedBox(width: 8),
+          control,
+        ]),
+      );
+
+  Widget _timeLine(GymColors gc, String label, int value, ValueChanged<int> set, {bool allowZero = false}) {
+    final min = allowZero ? 0 : 5;
+    return _line(
+      gc,
+      label,
+      StepperControl(
+        value: _secs(value),
+        minWidth: 56,
+        onDec: () => setState(() => set(_nudged(value, -5, min))),
+        onInc: () => setState(() => set(_nudged(value, 5, min))),
+        onEdit: () => _seconds(label, value, 5, set, allowZero: allowZero),
+      ),
+    );
+  }
+
+  Widget _stepAction(GymColors gc, IconData icon, String label, Color tone, VoidCallback onTap) => Expanded(
+        child: Semantics(
+          button: true,
+          child: Pressable(
+            scale: 0.96,
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Icon(icon, size: 16, color: tone),
+                const SizedBox(width: 7),
+                Flexible(
+                  child: Text(label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(13, weight: FontWeight.w700, color: tone)),
+                ),
+              ]),
+            ),
+          ),
         ),
       );
+
+  void _toggle(int key) {
+    HapticFeedback.selectionClick();
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() => _open = _open == key ? null : key);
+  }
+
+  void _duplicate(int i) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _c.steps.insert(i + 1, _c.steps[i].copy());
+      _keys.insert(i + 1, _nextKey++);
+    });
+  }
+
+  void _remove(int i) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _c.steps.removeAt(i);
+      _keys.removeAt(i);
+      _open = null;
+    });
+  }
 
   Widget _stepRow(GymColors gc, int i) {
     final step = _c.steps[i];
     final ex = fit.exerciseById(step.exerciseId);
     final last = i == _c.steps.length - 1;
-    return Container(
-      key: ValueKey(_keys[i]),
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-      child: Row(children: [
-        ReorderableDragStartListener(
-          index: i,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-            child: Icon(PhosphorIconsRegular.dotsSixVertical, size: 18, color: gc.textTertiary),
-          ),
+    final key = _keys[i];
+    final open = _open == key;
+    final splitTop = i == 0 || open || _open == _keys[i - 1];
+    final splitBottom = last || open || _open == _keys[i + 1];
+    final motion =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false ? Duration.zero : const Duration(milliseconds: 320);
+    final summary = [
+      _secs(step.work),
+      if (!last && step.rest > 0) '${t.circuitRest} ${_secs(step.rest)}',
+    ].join(' · ');
+    return AnimatedContainer(
+      key: ValueKey(key),
+      duration: motion,
+      curve: Curves.easeInOutCubic,
+      margin: EdgeInsets.only(top: i == 0 ? 0 : (splitTop ? 9 : 1.5)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised2,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(splitTop ? 20 : 0),
+          bottom: Radius.circular(splitBottom ? 20 : 0),
         ),
-        const SizedBox(width: 4),
-        if (ex != null) SizedBox(width: 44, height: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 12, bordered: false)),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(ex == null ? step.exerciseId : exerciseName(ex),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.25)),
-            const SizedBox(height: 7),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              _chip(gc, t.circuitWork, _secs(step.work), gc.accent,
-                  () => _seconds(t.circuitWork, step.work, 5, (v) => step.work = v)),
-              if (!last)
-                _chip(gc, t.circuitRest, step.rest == 0 ? '0 s' : _secs(step.rest), gc.sage,
-                    () => _seconds(t.circuitRest, step.rest, 5, (v) => step.rest = v, allowZero: true)),
-            ]),
+      ),
+      child: Builder(
+        builder: (rowContext) => TweenAnimationBuilder<double>(
+          tween: Tween(end: open ? 1 : 0),
+          duration: motion,
+          curve: Curves.easeInOutCubic,
+          onEnd: () {
+            if (!open || !rowContext.mounted) return;
+            Scrollable.ensureVisible(rowContext,
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd);
+          },
+          builder: (context, v, _) => Column(children: [
+            Semantics(
+              button: true,
+              expanded: open,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _toggle(key),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(6, 7, 14, 7),
+                  child: Row(children: [
+                    ReorderableDragStartListener(
+                      index: i,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 14),
+                        child: Icon(PhosphorIconsRegular.dotsSixVertical, size: 18, color: gc.textTertiary),
+                      ),
+                    ),
+                    if (ex != null)
+                      SizedBox(
+                        width: 50,
+                        height: 50,
+                        child: ExerciseMedia(ex: ex, height: 50, radius: 12, bordered: false),
+                      ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(ex == null ? step.exerciseId : exerciseName(ex),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text, height: 1.25)),
+                        if (v < 1)
+                          ClipRect(
+                            child: Align(
+                              alignment: AlignmentDirectional.topStart,
+                              heightFactor: 1 - v,
+                              child: Opacity(
+                                opacity: (1 - v * 1.6).clamp(0.0, 1.0),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(top: 3),
+                                  child: Text(summary,
+                                      style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ]),
+                    ),
+                    const SizedBox(width: 8),
+                    Transform.rotate(
+                      angle: math.pi * v,
+                      child: Icon(PhosphorIconsRegular.caretDown, size: 16, color: gc.textTertiary),
+                    ),
+                  ]),
+                ),
+              ),
+            ),
+            if (v > 0)
+              ClipRect(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  heightFactor: v,
+                  child: Opacity(
+                    opacity: ((v - 0.35) / 0.65).clamp(0.0, 1.0),
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 8, 10),
+                      child: Column(children: [
+                        _timeLine(gc, t.circuitWork, step.work, (v) => step.work = v),
+                        if (!last)
+                          _timeLine(gc, t.circuitRest, step.rest, (v) => step.rest = v, allowZero: true),
+                        const SizedBox(height: 6),
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 8),
+                          child: Row(children: [
+                            _stepAction(gc, PhosphorIconsRegular.copy, t.planDuplicate, gc.text, () => _duplicate(i)),
+                            const SizedBox(width: 8),
+                            _stepAction(gc, PhosphorIconsRegular.trash, t.drop, gc.danger, () => _remove(i)),
+                          ]),
+                        ),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
           ]),
         ),
-        Semantics(
-          button: true,
-          label: t.planDuplicate,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              HapticFeedback.selectionClick();
-              setState(() {
-                _c.steps.insert(i + 1, step.copy());
-                _keys.insert(i + 1, _nextKey++);
-              });
-            },
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Icon(PhosphorIconsRegular.copy, size: 17, color: gc.textSecondary),
-            ),
-          ),
-        ),
-        Semantics(
-          button: true,
-          label: t.delete,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              HapticFeedback.selectionClick();
-              setState(() {
-                _c.steps.removeAt(i);
-                _keys.removeAt(i);
-              });
-            },
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textTertiary),
-            ),
-          ),
-        ),
-      ]),
+      ),
     );
   }
-
-  Widget _setting(GymColors gc, String label, Widget control) => Container(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-        child: Row(children: [
-          Expanded(child: Text(label, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text))),
-          control,
-        ]),
-      );
 
   @override
   Widget build(BuildContext context) {
@@ -344,50 +451,43 @@ class _CircuitEditorState extends State<_CircuitEditor> {
                 SheetTitle(_isNew ? t.newCircuit : t.editCircuit),
                 const SizedBox(height: 16),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-                  child: TextField(
-                    controller: _name,
-                    maxLength: 60,
-                    textCapitalization: TextCapitalization.sentences,
-                    cursorColor: gc.accent,
-                    style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: t.circuitNameHint,
-                      hintStyle: AppTheme.f(16, weight: FontWeight.w600, color: gc.textTertiary),
-                      counterText: '',
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                _setting(
-                  gc,
-                  t.circuitRounds,
-                  StepperControl(
-                    value: '${_c.rounds}',
-                    onDec: () => setState(() => _c.rounds = math.max(1, _c.rounds - 1)),
-                    onInc: () => setState(() => _c.rounds = math.min(50, _c.rounds + 1)),
-                    minWidth: 34,
-                  ),
-                ),
-                if (_c.rounds > 1) ...[
-                  const SizedBox(height: 8),
-                  Pressable(
-                    scale: 0.98,
-                    onTap: () =>
-                        _seconds(t.circuitRoundRest, _c.roundRest, 5, (v) => _c.roundRest = v, allowZero: true),
-                    child: _setting(
-                      gc,
-                      t.circuitRoundRest,
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                        child: Text(_c.roundRest == 0 ? t.noRestTimer : _secs(_c.roundRest),
-                            style: AppTheme.f(14, weight: FontWeight.w700, color: gc.sage)),
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 8, 0),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+                  child: Column(children: [
+                    TextField(
+                      controller: _name,
+                      maxLength: 60,
+                      textAlignVertical: TextAlignVertical.center,
+                      textCapitalization: TextCapitalization.sentences,
+                      cursorColor: gc.accent,
+                      style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
+                      decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: t.circuitNameHint,
+                        hintStyle: AppTheme.f(16, weight: FontWeight.w600, color: gc.textTertiary),
+                        counterText: '',
+                        suffixIcon: ExcludeSemantics(
+                          child: Icon(PhosphorIconsRegular.pencilSimple, size: 17, color: gc.textTertiary),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                    Divider(height: 1, thickness: 1, color: gc.border),
+                    _line(
+                      gc,
+                      t.circuitRounds,
+                      StepperControl(
+                        value: '${_c.rounds}',
+                        minWidth: 56,
+                        onDec: () => setState(() => _c.rounds = math.max(1, _c.rounds - 1)),
+                        onInc: () => setState(() => _c.rounds = math.min(50, _c.rounds + 1)),
+                      ),
+                    ),
+                    if (_c.rounds > 1) ...[
+                      Divider(height: 1, thickness: 1, color: gc.border),
+                      _timeLine(gc, t.circuitRoundRest, _c.roundRest, (v) => _c.roundRest = v, allowZero: true),
+                    ],
+                  ]),
+                ),
                 const SizedBox(height: 18),
                 if (_c.steps.isEmpty)
                   Padding(
@@ -397,17 +497,10 @@ class _CircuitEditorState extends State<_CircuitEditor> {
                         style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
                   ),
               ]),
-              footer: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                const SizedBox(height: 2),
-                GhostButton(label: t.circuitAdd, icon: PhosphorIconsBold.plus, onTap: _add),
-                if (_c.steps.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Center(
-                    child: Text(t.circuitSummary(_c.steps.length, _c.rounds, clockLabel(_c.totalSeconds)),
-                        style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
-                  ),
-                ],
-              ]),
+              footer: Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: GhostButton(label: t.circuitAdd, icon: PhosphorIconsBold.plus, onTap: _add),
+              ),
               itemCount: _c.steps.length,
               onReorder: (from, to) => setState(() {
                 if (to > from) to--;
@@ -422,6 +515,12 @@ class _CircuitEditorState extends State<_CircuitEditor> {
           Padding(
             padding: EdgeInsets.fromLTRB(20, 4, 20, 12 + MediaQuery.paddingOf(context).bottom),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (_c.steps.isNotEmpty) ...[
+                Text(t.circuitSummary(_c.steps.length, _c.rounds, clockLabel(_c.totalSeconds)),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                const SizedBox(height: 10),
+              ],
               PrimaryButton(label: t.save, onTap: _save, height: 52),
               if (!_isNew)
                 GestureDetector(
