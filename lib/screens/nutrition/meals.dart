@@ -106,10 +106,7 @@ class _Folders extends StatelessWidget {
         child: HomeFolder(
           title: t.favouritesOnly,
           detail: favs.isEmpty ? t.favFoodsHint : t.recipeItems(favs.length),
-          peek: _StickerPeek(
-            photos: [for (final f in favs.take(3)) (f.photo, f.name)],
-            empty: PhosphorIconsFill.star,
-          ),
+          peek: const _PropPeek(_favoriteProps),
           onTap: () => showFavoritesSheet(context),
         ),
       ),
@@ -118,13 +115,7 @@ class _Folders extends StatelessWidget {
         child: HomeFolder(
           title: t.savedMeals,
           detail: meals.isEmpty ? t.dishNew : t.savedMealsCount(meals.length),
-          peek: _StickerPeek(
-            photos: [
-              for (final r in meals.take(3))
-                for (final p in _plateOf(r.items).take(meals.length == 1 ? 3 : meals.length == 2 ? 2 : 1)) p,
-            ].take(3).toList(),
-            empty: PhosphorIconsFill.cookingPot,
-          ),
+          peek: const _PropPeek(_mealProps),
           onTap: () => showSavedMealsSheet(context),
         ),
       ),
@@ -145,8 +136,8 @@ Future<void> showFavoritesSheet(BuildContext context) => _sheet<void>(context, (
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 18),
                 child: Column(children: [
-                  Icon(PhosphorIconsRegular.star, size: 30, color: gc.textTertiary),
-                  const SizedBox(height: 10),
+                  const SizedBox(width: 180, height: 60, child: _PropPeek(_favoriteProps)),
+                  const SizedBox(height: 14),
                   Text(t.favFoodsEmpty,
                       textAlign: TextAlign.center, style: AppTheme.s(13, color: gc.textSecondary, height: 1.45)),
                 ]),
@@ -223,7 +214,9 @@ Future<void> showSavedMealsSheet(BuildContext context) => _sheet<void>(context, 
               child: Column(children: [for (final r in fit.archivedRecipeList) recipeRow(r)]),
             ),
           if (fit.recipes.isEmpty) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: 18),
+            const Center(child: SizedBox(width: 180, height: 60, child: _PropPeek(_mealProps))),
+            const SizedBox(height: 14),
             Text(t.savedMealsEmpty,
                 textAlign: TextAlign.center, style: AppTheme.s(12.5, color: gc.textTertiary, height: 1.45)),
           ],
