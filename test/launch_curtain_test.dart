@@ -1,7 +1,12 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/launch_curtain.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_colors.dart';
 
 void main() {
   Future<(int, int)> run(WidgetTester tester, {bool quick = false}) async {
@@ -41,5 +46,28 @@ void main() {
     fit.calmMotion = true;
     addTearDown(() => fit.calmMotion = false);
     expect((await run(tester)).$2, lessThan(500));
+  });
+
+  test('the iPhone launch screen hands over to the curtain without a jump', () {
+    const assets = 'ios/Runner/Assets.xcassets';
+    final board = File('ios/Runner/Base.lproj/LaunchScreen.storyboard').readAsStringSync();
+    expect(board, contains('image="LaunchRunner"'));
+    expect(board, contains('firstAttribute="height" constant="${LaunchCurtain.runnerHeight.round()}"'));
+    for (final axis in ['centerX', 'centerY']) {
+      expect(board, contains('firstAttribute="$axis" secondItem="Ze5-6b-2t3" secondAttribute="$axis"'));
+    }
+
+    final set = jsonDecode(File('$assets/LaunchBackground.colorset/Contents.json').readAsStringSync()) as Map;
+    final shades = [
+      for (final c in (set['colors'] as List).cast<Map>())
+        if ((c['color'] as Map)['components'] case final Map rgb)
+          Color.fromARGB(255, int.parse(rgb['red'] as String), int.parse(rgb['green'] as String), int.parse(rgb['blue'] as String)),
+    ];
+    expect(shades, [GymColors.light.bg, GymColors.dark.bg]);
+
+    for (final (name, scale) in [('LaunchRunner', 1), ('LaunchRunner@2x', 2), ('LaunchRunner@3x', 3)]) {
+      final png = ByteData.sublistView(File('$assets/LaunchRunner.imageset/$name.png').readAsBytesSync());
+      expect((png.getUint32(16), png.getUint32(20)), (84 * scale, 132 * scale));
+    }
   });
 }
