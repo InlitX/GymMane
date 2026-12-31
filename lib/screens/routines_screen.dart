@@ -15,6 +15,7 @@ import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/pdf_preview.dart';
 import '../widgets/plan_muscles.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/svg_icon.dart';
@@ -277,10 +278,11 @@ class RoutinesScreen extends StatelessWidget {
               }),
               _shareOption(gc, PhosphorIconsRegular.filePdf, t.pdfPlan, t.pdfPlanHint, () {
                 Navigator.pop(sheet);
-                sharePlanPdf(planned.isEmpty ? fit.activeRoutines : [
+                final list = planned.isEmpty ? fit.activeRoutines : [
                   ...planned,
                   ...fit.activeRoutines.where((r) => !planned.contains(r)),
-                ], week: true);
+                ];
+                if (list.isNotEmpty) showPdfPreview(context, () => draftPlanPdf(list, week: true));
               }),
               const SizedBox(height: 14),
               Text(t.shareRoutine.toUpperCase(),
@@ -475,8 +477,13 @@ class RoutinesScreen extends StatelessWidget {
               const SizedBox(height: 16),
               SheetTitle(t.templates, subtitle: t.templatesHint),
               const SizedBox(height: 16),
-              for (final template in kProgramTemplates)
-                _templateCard(context, gc, sheet, template),
+              ListenableBuilder(
+                listenable: fit,
+                builder: (_, _) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [for (final template in kProgramTemplates) _templateCard(context, gc, template)],
+                ),
+              ),
             ],
           ),
         ),
@@ -485,12 +492,13 @@ class RoutinesScreen extends StatelessWidget {
   }
 
   Widget _templateCard(
-      BuildContext context, GymColors gc, BuildContext sheet, ProgramTemplate template) {
+      BuildContext context, GymColors gc, ProgramTemplate template) {
+    final have = fit.hasTemplate(template);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () {
+      onTap: have ? null : () {
+        HapticFeedback.lightImpact();
         final made = fit.applyTemplate(template);
-        Navigator.pop(sheet);
         if (made == 0 || !context.mounted) return;
         showNotchToast(context, t.templateAdded(made),
             subtitle: template.name, icon: PhosphorIconsFill.stack, accent: context.gc.sage);
@@ -521,13 +529,13 @@ class RoutinesScreen extends StatelessWidget {
                   Text(t.templateBlurb(template.id),
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
                   const SizedBox(height: 4),
-                  Text(t.dayCount(template.days.length),
-                      style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
+                  Text(have ? t.templateHave : t.dayCount(template.days.length),
+                      style: AppTheme.f(11, weight: FontWeight.w500, color: have ? gc.sage : gc.textTertiary)),
                 ],
               ),
             ),
             const SizedBox(width: 8),
-            const AddMark(),
+            AddMark(on: have),
           ],
         ),
       ),
@@ -1378,7 +1386,7 @@ void showRoutineMenu(BuildContext context, Routine r) {
             if (r.exerciseIds.isNotEmpty)
               OptionItem(t.pdfExport, icon: PhosphorIconsRegular.filePdf, onTap: () {
                 Navigator.pop(sheet);
-                sharePlanPdf([r]);
+                showPdfPreview(context, () => draftPlanPdf([r]));
               }),
             OptionItem(t.duplicateRoutine, icon: PhosphorIconsRegular.copy, onTap: () {
               Navigator.pop(sheet);
