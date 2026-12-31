@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart';
@@ -24,6 +27,15 @@ class TrainScreen extends StatefulWidget {
 
 class _TrainScreenState extends State<TrainScreen> {
   final TextEditingController _searchCtrl = TextEditingController();
+  final _searchFocus = FocusNode();
+  final _bodyScroll = ScrollController(keepScrollOffset: false);
+  final _pickScroll = ScrollController(keepScrollOffset: false);
+
+  static const _btn = 40.0;
+  static const _field = 48.0;
+  static const _headTop = 12 + _btn + 14;
+  static const _searchTop = _headTop + 46 + 14;
+  static const _pinTop = 12.0;
   String _q = '';
   String? _gear;
   String? _muscle;
@@ -36,6 +48,9 @@ class _TrainScreenState extends State<TrainScreen> {
   @override
   void dispose() {
     _searchCtrl.dispose();
+    _searchFocus.dispose();
+    _bodyScroll.dispose();
+    _pickScroll.dispose();
     super.dispose();
   }
 
@@ -43,38 +58,257 @@ class _TrainScreenState extends State<TrainScreen> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final review = fit.trainStep == 'review';
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                RoundBtn(icon: Ic.closeThin, onTap: fit.closeTrain),
-                Text(titleCase(t.train), style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text)),
-                const SizedBox(width: 36),
-              ],
-            ),
+    final pad = MediaQuery.paddingOf(context);
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: SingleChildScrollView(
+            key: ValueKey(review),
+            controller: review ? _pickScroll : _bodyScroll,
+            padding: review
+                ? EdgeInsets.fromLTRB(20, pad.top + _searchTop + _field + 12, 20, 112 + pad.bottom)
+                : EdgeInsets.fromLTRB(20, pad.top + 12 + _btn + 18, 20, 12),
+            child: review ? _review(context, gc) : _select(context, gc),
           ),
-          Expanded(
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(20, 20, 20, review ? 112 : 12),
-                    child: review ? _review(context, gc) : _select(context, gc),
+        ),
+        Positioned.fill(child: review ? _pickHeader(context, gc, pad.top) : _bodyHeader(gc, pad.top)),
+        if (review) ...[
+          const Positioned(left: 0, right: 0, bottom: 0, child: EdgeBlur(top: false, height: 112, sigma: 11, shade: 0.35)),
+          Positioned(left: 0, right: 0, bottom: 0, child: _startBar(context, gc)),
+          PositionedDirectional(end: 20, bottom: 86 + pad.bottom, child: BackToTop(controller: _pickScroll)),
+        ],
+      ],
+    );
+  }
+
+  double _offsetOf(ScrollController c) => c.hasClients ? c.offset.clamp(0.0, double.infinity) : 0;
+
+  Widget _close(GymColors gc) => RoundAction(
+        size: _btn,
+        label: MaterialLocalizations.of(context).closeButtonTooltip,
+        onTap: fit.closeTrain,
+        child: SvgPathIcon(Ic.closeThin, size: 16, color: gc.text),
+      );
+
+  Widget _trainTitle(GymColors gc) =>
+      Text(titleCase(t.train), style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text));
+
+  Widget _bodyHeader(GymColors gc, double top) => Stack(children: [
+        AnimatedBuilder(
+          animation: _bodyScroll,
+          child: EdgeBlur(height: top + 70, sigma: 14),
+          builder: (context, blur) =>
+              IgnorePointer(child: Opacity(opacity: (_offsetOf(_bodyScroll) / 40).clamp(0.0, 1.0), child: blur)),
+        ),
+        PositionedDirectional(start: 20, top: top + _pinTop, child: _close(gc)),
+        Positioned(
+          left: 70,
+          right: 70,
+          top: top + _pinTop,
+          height: _btn,
+          child: IgnorePointer(child: Center(child: _trainTitle(gc))),
+        ),
+      ]);
+
+  Future<void> _openSearch() async {
+    HapticFeedback.selectionClick();
+    if (_offsetOf(_pickScroll) > 0) {
+      await _pickScroll.animateTo(0, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic);
+    }
+    if (mounted) _searchFocus.requestFocus();
+  }
+
+  Widget _pickHeader(BuildContext context, GymColors gc, double top) {
+    final picked = fit.sessionPicks.isNotEmpty;
+    final blur = EdgeBlur(height: top + 70, sigma: 14);
+    return LayoutBuilder(builder: (context, box) {
+      final w = box.maxWidth;
+      return AnimatedBuilder(
+        animation: _pickScroll,
+        builder: (context, _) {
+          final y = _offsetOf(_pickScroll);
+          final p = Curves.easeInOut.transform((y / (_searchTop - _pinTop)).clamp(0.0, 1.0));
+          final early = (y / 28).clamp(0.0, 1.0);
+          final rowY = top + math.max(_pinTop, _searchTop - y);
+          final size = _field + (_btn - _field) * p;
+          final gap = 10 - 2 * p;
+          final wide = w - 40 - 2 * (_field + 10);
+          final field = wide + (_btn - wide) * p;
+          final head = math.max(_pinTop, _headTop - y);
+          return Stack(clipBehavior: Clip.none, children: [
+            if (y > 0) IgnorePointer(child: Opacity(opacity: (y / 40).clamp(0.0, 1.0), child: blur)),
+            if (early < 1)
+              Positioned(
+                left: 70,
+                right: 70,
+                top: top + _pinTop,
+                height: _btn,
+                child: IgnorePointer(child: Opacity(opacity: 1 - early, child: Center(child: _trainTitle(gc)))),
+              ),
+            if (early < 1)
+              PositionedDirectional(
+                start: 20,
+                top: top + head,
+                child: Opacity(
+                  opacity: 1 - early,
+                  child: Semantics(
+                    button: true,
+                    label: t.back,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: fit.trainBack,
+                      child: SizedBox(
+                        width: 34,
+                        height: 44,
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: SvgPathIcon(Ic.chevronLeft, size: 20, color: gc.textSecondary),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-                if (review) ...[
-                  const Positioned(left: 0, right: 0, bottom: 0, child: EdgeBlur(top: false, height: 112, sigma: 11, shade: 0.35)),
-                  Positioned(left: 0, right: 0, bottom: 0, child: _startBar(context, gc)),
-                ],
-              ],
+              ),
+            if (early < 1)
+              PositionedDirectional(
+                start: 54,
+                top: top + head,
+                child: IgnorePointer(
+                  child: Opacity(
+                    opacity: 1 - early,
+                    child: Text(t.step2.toUpperCase(),
+                        style: AppTheme.f(10.5,
+                            weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
+                  ),
+                ),
+              ),
+            PositionedDirectional(
+              start: 54 + 18 * early,
+              end: 20 + (3 * _btn + 16 + 12) * p,
+              top: top + head + 14 * (1 - p),
+              height: 32 + 8 * p,
+              child: IgnorePointer(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(titleCase(t.buildSession),
+                      style: AppTheme.f(22 - 4 * p, weight: FontWeight.w800, color: gc.text)),
+                ),
+              ),
+            ),
+            PositionedDirectional(start: 20, top: top + _pinTop, child: _close(gc)),
+            PositionedDirectional(
+              end: 20 + 2 * (size + gap),
+              top: rowY,
+              width: field,
+              height: size,
+              child: _searchField(gc, p, wide),
+            ),
+            PositionedDirectional(
+              end: 20 + size + gap,
+              top: rowY,
+              child: _roundTool(
+                gc,
+                size,
+                label: t.resetPicks,
+                icon: PhosphorIconsRegular.arrowCounterClockwise,
+                bg: picked ? Color.alphaBlend(gc.emberSoft, gc.bgRaised) : gc.bgRaised,
+                fg: picked ? gc.ember : gc.textTertiary,
+                border: picked ? gc.ember.withValues(alpha: 0.3) : gc.border,
+                onTap: () => setState(fit.toggleResetPicks),
+              ),
+            ),
+            PositionedDirectional(
+              end: 20,
+              top: rowY,
+              child: _roundTool(
+                gc,
+                size,
+                label: t.newExercise,
+                icon: PhosphorIconsRegular.plus,
+                bg: Color.alphaBlend(gc.emberSoft, gc.bgRaised),
+                fg: gc.ember,
+                border: gc.border.withValues(alpha: gc.border.a * p),
+                onTap: () => _create(context),
+              ),
+            ),
+          ]);
+        },
+      );
+    });
+  }
+
+  void _create(BuildContext context) => showCreateExerciseSheet(context, initialName: _q, onCreated: (id) {
+        fit.togglePick(id);
+        _clearSearch();
+      });
+
+  Widget _roundTool(GymColors gc, double size,
+          {required String label,
+          required IconData icon,
+          required Color bg,
+          required Color fg,
+          required Color border,
+          required VoidCallback onTap}) =>
+      Semantics(
+        button: true,
+        label: label,
+        child: Pressable(
+          scale: 0.92,
+          onTap: onTap,
+          child: Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(color: bg, shape: BoxShape.circle, border: Border.all(color: border)),
+            child: Icon(icon, size: 20 - 3 * (_field - size) / (_field - _btn), color: fg),
+          ),
+        ),
+      );
+
+  Widget _searchField(GymColors gc, double p, double wide) {
+    final radius = BorderRadius.circular(_field / 2);
+    return ClipRRect(
+      borderRadius: radius,
+      child: Container(
+        color: gc.bgRaised,
+        foregroundDecoration: BoxDecoration(
+          borderRadius: radius,
+          border: Border.all(color: gc.border.withValues(alpha: gc.border.a * p)),
+        ),
+        child: Stack(children: [
+          IgnorePointer(
+            ignoring: p > 0.5,
+            child: Opacity(
+              opacity: (1 - p / 0.6).clamp(0.0, 1.0),
+              child: OverflowBox(
+                alignment: AlignmentDirectional.centerStart,
+                minWidth: wide,
+                maxWidth: wide,
+                child: SearchField(
+                  controller: _searchCtrl,
+                  focusNode: _searchFocus,
+                  hint: t.searchAllExercises,
+                  onChanged: (v) => setState(() => _q = v),
+                ),
+              ),
             ),
           ),
-        ],
+          if (p > 0.45)
+            Positioned.fill(
+              child: Semantics(
+                button: true,
+                label: t.searchAllExercises,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _openSearch,
+                  child: Opacity(
+                    opacity: ((p - 0.45) / 0.55).clamp(0.0, 1.0),
+                    child: Center(child: SvgPathIcon(Ic.search, size: 16, color: gc.text)),
+                  ),
+                ),
+              ),
+            ),
+        ]),
       ),
     );
   }
@@ -214,36 +448,6 @@ class _TrainScreenState extends State<TrainScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: fit.trainBack,
-              child: SizedBox(
-                width: 34,
-                height: 44,
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: SvgPathIcon(Ic.chevronLeft, size: 20, color: gc.textSecondary),
-                ),
-              ),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(t.step2.toUpperCase(),
-                      style: AppTheme.f(10.5,
-                          weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
-                  Text(titleCase(t.buildSession), style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text)),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        _searchRow(context, gc),
-        const SizedBox(height: 12),
         if (musclesHere.length > 1) ...[
           SingleChildScrollView(
             key: const PageStorageKey('h-train_screen-muscles'),
@@ -324,89 +528,6 @@ class _TrainScreenState extends State<TrainScreen> {
         ),
       );
 
-  Widget _searchRow(BuildContext context, GymColors gc) {
-    final hasQuery = _q.isNotEmpty;
-    return Row(
-      children: [
-        Expanded(
-          child: Container(
-            height: 48,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: gc.bgRaised,
-              borderRadius: BorderRadius.circular(100),
-            ),
-            child: Row(children: [
-              SvgPathIcon(Ic.search, size: 16, color: gc.textSecondary),
-              const SizedBox(width: 10),
-              Expanded(
-                child: TextField(
-                  controller: _searchCtrl,
-                  onChanged: (v) => setState(() => _q = v),
-                  style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text),
-                  cursorColor: gc.accent,
-                  decoration: InputDecoration(
-                    isCollapsed: true,
-                    border: InputBorder.none,
-                    hintText: t.searchAllExercises,
-                    hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary),
-                  ),
-                ),
-              ),
-              if (hasQuery)
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: _clearSearch,
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 6),
-                    child: SvgPathIcon(Ic.closeThin, size: 14, color: gc.textSecondary),
-                  ),
-                ),
-            ]),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Pressable(
-          scale: 0.92,
-          onTap: () => setState(() => fit.toggleResetPicks()),
-          child: Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: fit.sessionPicks.isNotEmpty ? gc.emberSoft : gc.bgRaised,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: fit.sessionPicks.isNotEmpty ? gc.ember.withValues(alpha: 0.3) : gc.border,
-              ),
-            ),
-            child: Icon(
-              PhosphorIconsRegular.arrowCounterClockwise,
-              size: 20,
-              color: fit.sessionPicks.isNotEmpty ? gc.ember : gc.textTertiary,
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Pressable(
-          scale: 0.92,
-          onTap: () => showCreateExerciseSheet(context, initialName: _q, onCreated: (id) {
-            fit.togglePick(id);
-            _clearSearch();
-          }),
-          child: Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: gc.emberSoft,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(PhosphorIconsRegular.plus, size: 20, color: gc.ember),
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _emptyReview(BuildContext context, GymColors gc, bool searching) {
     if (searching) {
       return Padding(
@@ -418,10 +539,7 @@ class _TrainScreenState extends State<TrainScreen> {
             const SizedBox(height: 10),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showCreateExerciseSheet(context, initialName: _q, onCreated: (id) {
-                fit.togglePick(id);
-                _clearSearch();
-              }),
+              onTap: () => _create(context),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Text(t.createItInstead,
