@@ -894,9 +894,12 @@ class _ParkedPill extends StatelessWidget {
   const _ParkedPill();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _pill(context));
+
+  Widget _pill(BuildContext context) {
     final gc = context.gc;
     final ex = fit.currentExercise;
+    final paused = fit.sessionPaused;
     return Pressable(
       onTap: fit.stepBackIntoSession,
       scale: 0.97,
@@ -949,12 +952,36 @@ class _ParkedPill extends StatelessWidget {
                       style: AppTheme.f(14, weight: FontWeight.w700, color: left == null ? gc.textSecondary : gc.text));
                 },
               ),
-              const SizedBox(width: 12),
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
-                child: Icon(PhosphorIconsFill.play, size: 16, color: gc.onEmber),
+              const SizedBox(width: 6),
+              Semantics(
+                button: true,
+                label: paused ? t.resumeWorkout : t.pauseWorkout,
+                child: Pressable(
+                  scale: 0.9,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    fit.toggleSessionPause();
+                  },
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 6),
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 160),
+                        transitionBuilder: (child, a) =>
+                            FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: 0.8, end: 1.0).animate(a), child: child)),
+                        child: Icon(
+                          paused ? PhosphorIconsFill.play : PhosphorIconsFill.pause,
+                          key: ValueKey(paused),
+                          size: 16,
+                          color: gc.onEmber,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ),
               ]),
             ),
