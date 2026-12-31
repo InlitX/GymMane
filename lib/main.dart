@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'app/gymmane_app.dart';
+import 'app/launch_curtain.dart';
 import 'services/alarm_store.dart';
 import 'services/auto_backup.dart';
 import 'services/device_kind.dart';
@@ -76,7 +78,7 @@ Future<void> main() async {
   unawaited(QuickTiles.init());
   unawaited(HeartStrap.init());
   LibrePodsHrm.init();
-  runApp(const GymManeApp());
+  runApp(kIsWeb ? const GymManeApp() : LaunchCurtain(quick: fit.session != null, child: const GymManeApp()));
 
   GraphicsMode.watchFirstFrame();
   WidgetsBinding.instance.addPostFrameCallback((_) => Timer(const Duration(seconds: 4), HomeWidgetBridge.update));
