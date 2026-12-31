@@ -34,29 +34,16 @@ class ExercisesScreen extends StatefulWidget {
 class _ExercisesScreenState extends State<ExercisesScreen> {
   late final TextEditingController _c = TextEditingController(text: fit.exSearch);
   final ScrollController _scroll = ScrollController();
-  final ValueNotifier<bool> _deep = ValueNotifier(false);
   final _searchFocus = FocusNode();
 
   static const _span = 110.0;
   static const _btn = 40.0;
 
   @override
-  void initState() {
-    super.initState();
-    _scroll.addListener(_track);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _track());
-  }
-
-  void _track() {
-    if (_scroll.hasClients) _deep.value = _scroll.offset > 900;
-  }
-
-  @override
   void dispose() {
     _c.dispose();
     _searchFocus.dispose();
     _scroll.dispose();
-    _deep.dispose();
     super.dispose();
   }
 
@@ -117,29 +104,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               Positioned(
                 right: 20,
                 bottom: 112,
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: _deep,
-                  builder: (context, deep, _) => IgnorePointer(
-                    ignoring: !deep,
-                    child: AnimatedScale(
-                      scale: deep ? 1 : 0.6,
-                      duration: const Duration(milliseconds: 220),
-                      curve: Curves.easeOutCubic,
-                      child: AnimatedOpacity(
-                        opacity: deep ? 1 : 0,
-                        duration: const Duration(milliseconds: 220),
-                        child: RoundAction(
-                          size: 44,
-                          filled: true,
-                          label: t.backToTop,
-                          onTap: () => _scroll.animateTo(0,
-                              duration: const Duration(milliseconds: 520), curve: Curves.easeOutCubic),
-                          child: Icon(PhosphorIconsBold.arrowUp, size: 18, color: gc.onEmber),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                child: BackToTop(controller: _scroll),
               ),
             ]);
   }

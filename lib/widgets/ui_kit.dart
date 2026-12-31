@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'rolling_text.dart';
@@ -163,17 +164,22 @@ class _ScrollFadeState extends State<ScrollFade> {
     return ShaderMask(
       blendMode: BlendMode.dstIn,
       shaderCallback: (rect) {
-        final edge = (widget.fade / math.max(across ? rect.width : rect.height, 1)).clamp(0.0, 0.5);
+        final long = math.max(across ? rect.width : rect.height, 1.0);
+        double reach(double hidden) =>
+            (widget.fade * Curves.easeOutCubic.transform(hidden) / long).clamp(0.0, 0.5);
+        final from = reach(_top), to = reach(_bottom), hair = 1 / long;
         return LinearGradient(
           begin: !across ? Alignment.topCenter : rtl ? Alignment.centerRight : Alignment.centerLeft,
           end: !across ? Alignment.bottomCenter : rtl ? Alignment.centerLeft : Alignment.centerRight,
           colors: [
-            Colors.white.withValues(alpha: 1 - _top),
+            Colors.white.withValues(alpha: from > 0 ? 0 : 1),
+            Colors.white.withValues(alpha: from > 0 ? 0 : 1),
             Colors.white,
             Colors.white,
-            Colors.white.withValues(alpha: 1 - _bottom),
+            Colors.white.withValues(alpha: to > 0 ? 0 : 1),
+            Colors.white.withValues(alpha: to > 0 ? 0 : 1),
           ],
-          stops: [0, edge, 1 - edge, 1],
+          stops: [0, math.min(hair, from), from, 1 - to, 1 - math.min(hair, to), 1],
         ).createShader(rect);
       },
       child: body,
@@ -783,6 +789,71 @@ class RoundAction extends StatelessWidget {
     );
     return label == null ? button : Semantics(button: true, label: label, child: button);
   }
+}
+
+class BackToTop extends StatefulWidget {
+  const BackToTop({super.key, required this.controller, this.after = 900});
+
+  final ScrollController controller;
+  final double after;
+
+  @override
+  State<BackToTop> createState() => _BackToTopState();
+}
+
+class _BackToTopState extends State<BackToTop> {
+  final _deep = ValueNotifier(false);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_track);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _track());
+  }
+
+  @override
+  void didUpdateWidget(BackToTop old) {
+    super.didUpdateWidget(old);
+    if (old.controller == widget.controller) return;
+    old.controller.removeListener(_track);
+    widget.controller.addListener(_track);
+  }
+
+  void _track() {
+    if (mounted && widget.controller.hasClients) _deep.value = widget.controller.offset > widget.after;
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_track);
+    _deep.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+        valueListenable: _deep,
+        builder: (context, deep, _) => IgnorePointer(
+          ignoring: !deep,
+          child: AnimatedScale(
+            scale: deep ? 1 : 0.6,
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            child: AnimatedOpacity(
+              opacity: deep ? 1 : 0,
+              duration: const Duration(milliseconds: 220),
+              child: RoundAction(
+                size: 44,
+                filled: true,
+                label: t.backToTop,
+                onTap: () => widget.controller
+                    .animateTo(0, duration: const Duration(milliseconds: 520), curve: Curves.easeOutCubic),
+                child: Icon(PhosphorIconsBold.arrowUp, size: 18, color: context.gc.onEmber),
+              ),
+            ),
+          ),
+        ),
+      );
 }
 
 class RoundBtn extends StatelessWidget {
