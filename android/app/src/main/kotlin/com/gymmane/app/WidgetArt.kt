@@ -19,6 +19,8 @@ abstract class WidgetArt(protected val pen: Pen, protected val facts: WidgetFact
 
     abstract fun draw()
 
+    protected val slim = w < 105f && h >= 105f
+
     protected fun hit(name: String, l: Float, t: Float, r: Float, b: Float) {
         hits += Hit(name, if (pen.rtl) RectF(w - r, t, w - l, b) else RectF(l, t, r, b))
     }
@@ -106,7 +108,17 @@ class StreakArt(pen: Pen, facts: WidgetFacts) : WidgetArt(pen, facts) {
     private val unit = facts.word("days")
     private val flame = if (facts.streak > 0) c.accent else c.faint
 
+    private fun tower() {
+        val size = w * 0.4f
+        pen.icon("flame", w / 2, 13f + size / 2, size, flame)
+        pen.mid(count, w / 2, size + 27f, w * 0.34f, w - 14f, c.text, Side.MIDDLE)
+        val top = size + 27f + w * 0.17f + 9f
+        val row = (w - 18f) / 7 * 1.5f
+        chain(9f, top, w - 9f, h - 12f, ((h - 12f - top) / row).toInt().coerceIn(1, 14), false)
+    }
+
     override fun draw() {
+        if (slim) return tower()
         when (pen.shape) {
             Shape.TINY -> {
                 pen.icon("flame", w / 2, h * 0.34f, min(w, h) * 0.42f, flame)
@@ -170,6 +182,7 @@ class WeekArt(pen: Pen, facts: WidgetFacts) : WidgetArt(pen, facts) {
     private val tint = if (met) c.done else c.accent
 
     override fun draw() {
+        if (slim) return tower()
         when (pen.shape) {
             Shape.TINY -> badge(w / 2, h / 2, min(w, h) / 2 - 12f, 5.5f)
             Shape.STRIP -> {
@@ -206,6 +219,25 @@ class WeekArt(pen: Pen, facts: WidgetFacts) : WidgetArt(pen, facts) {
                 pen.parts(w - 34f, 30f, 12f, 4.5f, count, facts.goal, c.off, tint)
                 agenda(54f, h - 12f, 22f)
             }
+        }
+    }
+
+    private fun tower() {
+        val r = min(w / 2 - 12f, h * 0.17f)
+        badge(w / 2, 13f + r, r, 5.5f)
+        val top = 13f + r * 2 + 12f
+        val row = (h - 14f - top) / 7
+        if (row < 10f) {
+            val slot = (w - 16f) / 7
+            for (i in 0 until 7) mark(8f + slot * (i + 0.5f), (top + h - 8f) / 2, slot * 0.36f, i)
+            return
+        }
+        val size = min(row * 0.36f, 9f)
+        val side = min(11f, w * 0.17f)
+        for (i in 0 until 7) {
+            val y = top + row * (i + 0.5f)
+            pen.mid(facts.initial(i), w / 2 - side, y, min(11.5f, row * 0.8f), 18f, if (i == facts.index) c.text else c.faint, Side.MIDDLE)
+            mark(w / 2 + side, y, size, i)
         }
     }
 
@@ -265,6 +297,7 @@ class MonthArt(pen: Pen, facts: WidgetFacts) : WidgetArt(pen, facts) {
     private val name = facts.month(month)
 
     override fun draw() {
+        if (slim) return tower()
         when (pen.shape) {
             Shape.TINY -> grid(11f, 12f, w - 11f, h - 12f, false)
             Shape.STRIP -> {
@@ -299,6 +332,31 @@ class MonthArt(pen: Pen, facts: WidgetFacts) : WidgetArt(pen, facts) {
                 val year = h > 330f
                 grid(15f, 48f, w - 15f, if (year) h - 104f else h - 12f, true)
                 if (year) history(20f, h - 88f, w - 20f, h - 15f)
+            }
+        }
+    }
+
+    private fun tower() {
+        val size = min(17f, w * 0.26f)
+        pen.mid("$count", w / 2, 25f, size, w - 20f, c.accent, Side.MIDDLE)
+        val l = 11f
+        val t = 42f
+        val wide = w - l * 2
+        val tall = h - 13f - t
+        val cols = (3..7).maxByOrNull { min(wide / it, tall / ceil(length / it.toFloat())) } ?: 4
+        val lines = ceil(length / cols.toFloat()).toInt()
+        val step = min(wide / cols, tall / lines)
+        val half = step * 0.41f
+        val left = (w - step * cols) / 2
+        val row = min(tall / lines, step * 1.25f)
+        val top = t + (tall - row * lines) / 2
+        for (d in 1..length) {
+            val x = left + step * ((d - 1) % cols + 0.5f)
+            val y = top + row * ((d - 1) / cols + 0.5f)
+            when {
+                d <= date && facts.done(date - d) -> pen.box(x - half, y - half, x + half, y + half, half * 0.64f, c.ember)
+                d == date -> pen.frame(x - half, y - half, x + half, y + half, half * 0.64f, 1.4f, c.ember)
+                else -> pen.box(x - half, y - half, x + half, y + half, half * 0.64f, if (d > date) pen.fade(c.off, 0.5f) else c.off)
             }
         }
     }
@@ -388,6 +446,7 @@ class MonthArt(pen: Pen, facts: WidgetFacts) : WidgetArt(pen, facts) {
 
 class HeatArt(pen: Pen, facts: WidgetFacts) : WidgetArt(pen, facts) {
     override fun draw() {
+        if (slim) return tower()
         when (pen.shape) {
             Shape.TINY -> weave(11f, 11f, w - 11f, h - 11f, 1, false)
             Shape.STRIP -> weave(13f, 12f, w - 13f, h - 12f, 1, false)
@@ -417,6 +476,28 @@ class HeatArt(pen: Pen, facts: WidgetFacts) : WidgetArt(pen, facts) {
         val used = pen.text("${facts.streak}", w - x, y, size * 0.95f, w * 0.25f, c.accent, Side.END)
         pen.icon("flame", w - x - used - size * 0.65f, y - size * 0.34f, size * 1.15f, c.accent)
         pen.text(facts.word(if (w < 210f) "activity" else "yearDays"), x, y, size, w - x * 2 - used - size * 1.6f - 8f, c.text)
+    }
+
+    private fun tower() {
+        val count = "${facts.streak}"
+        val size = min(15f, w * 0.23f)
+        val flame = size * 1.15f
+        val x = (w - flame - 3f - min(pen.wide(count, size), w - flame - 20f)) / 2
+        pen.icon("flame", x + flame / 2, 25f, flame, c.accent)
+        pen.mid(count, x + flame + 3f, 25f, size, w - flame - 20f, c.accent)
+        val l = 11f
+        val t = 42f
+        val step = (w - l * 2) / 6.8f
+        val cell = step * 0.8f
+        val rows = max(1, ((h - 13f - t - cell) / step).toInt() + 1)
+        val pace = if (rows > 1) (h - 13f - t - cell) / (rows - 1) else step
+        for (k in 0 until rows) {
+            val weeks = rows - 1 - k
+            for (i in 0 until 7) {
+                val far = facts.index - i + weeks * 7
+                if (far >= 0) pen.box(l + step * i, t + pace * k, l + step * i + cell, t + pace * k + cell, cell * 0.28f, tone(facts.level(far)))
+            }
+        }
     }
 
     private fun tone(level: Int) = if (level <= 0) c.heat[0] else c.heat[level.coerceAtMost(4)]
@@ -735,6 +816,7 @@ class TodayArt(pen: Pen, facts: WidgetFacts, private val mini: Boolean) : Widget
     private val name = plan?.title ?: facts.word(if (done) "ready" else "rest")
 
     override fun draw() {
+        if (slim) return tower()
         val alone = coming(1).isEmpty()
         when (if (alone && pen.shape in setOf(Shape.TOWER, Shape.WIDE, Shape.BIG)) Shape.BOX else pen.shape) {
             Shape.TINY -> {
@@ -788,6 +870,16 @@ class TodayArt(pen: Pen, facts: WidgetFacts, private val mini: Boolean) : Widget
                 next(24f, 88f, w - 24f, h - 14f, 14.5f)
             }
         }
+    }
+
+    private fun tower() {
+        val r = w * 0.31f
+        val room = w - 12f
+        val fits = name.split(' ').all { pen.wide(it, 12f) * Pen.TIGHT <= room }
+        val rows = if (mini || !fits) emptyList() else pen.split(name, 12f, room, 4)
+        val top = h / 2 - (r * 2 + if (rows.isEmpty()) 0f else 10f + rows.size * 14f) / 2
+        mark(w / 2, top + r, r)
+        rows.forEachIndexed { i, row -> pen.text(row, w / 2, top + r * 2 + 20f + i * 14f, 12f, room, c.text, Side.MIDDLE) }
     }
 
     private fun mark(x: Float, y: Float, r: Float) {
