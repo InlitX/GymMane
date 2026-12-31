@@ -157,39 +157,38 @@ class Beeper {
       await _route();
       if (_soft == null) {
         final dir = await getTemporaryDirectory();
-        _chime = await _write(dir, 'gm_chime1.wav', chimeWav());
+        _chime = await _write(dir, 'gm_chime2.wav', chimeWav());
         final p = AudioPlayer();
         await p.setReleaseMode(ReleaseMode.stop);
         await p.setAudioContext(_chimeContext());
         _soft = p;
       }
       await _soft!.stop();
-      await _soft!.play(DeviceFileSource(_chime!), volume: 0.55);
+      await _soft!.play(DeviceFileSource(_chime!), volume: _phones ? 0.3 : 0.5);
     } catch (_) {}
   }
 
   static Uint8List chimeWav() {
     const rate = 44100;
-    const secs = 0.95;
+    const secs = 1.1;
     final n = (rate * secs).round();
     final samples = List<double>.filled(n, 0);
     void note(double hz, double at, double gain, double decay) {
       final start = (at * rate).round();
       for (var i = start; i < n; i++) {
         final t = (i - start) / rate;
-        final a = math.min(1.0, t / 0.012);
+        final a = math.min(1.0, t / 0.03);
         final attack = a * a * (3 - 2 * a);
         final body = math.exp(-t * decay);
         final shine = math.exp(-t * decay * 2.6);
         final wave = math.sin(2 * math.pi * hz * t) +
-            math.sin(2 * math.pi * hz * 2 * t) * 0.18 * shine +
-            math.sin(2 * math.pi * hz * 3 * t) * 0.05 * shine;
+            math.sin(2 * math.pi * hz * 2 * t) * 0.1 * shine;
         samples[i] += wave * gain * attack * body;
       }
     }
 
-    note(1046.5, 0, 0.42, 5.2);
-    note(1568.0, 0.085, 0.34, 4.4);
+    note(523.25, 0, 0.36, 5.0);
+    note(784.0, 0.1, 0.24, 4.4);
     final data = ByteData(44 + n * 2);
     void text(int at, String s) {
       for (var i = 0; i < s.length; i++) {
