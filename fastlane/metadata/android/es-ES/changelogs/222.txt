@@ -1,0 +1,12 @@
+GymMane 2.11.0
+
+• Recuperación nueva, con tu cuerpo y tus metas
+• Respiración guiada que se abre y se cierra con el ritmo
+• Widgets nuevos: pasos y entreno de hoy
+• Descanso propio tras las series de calentamiento
+• Los músculos de tu semana, en Rutinas
+• Mira el PDF antes de compartirlo o guardarlo
+• Circuitos más fáciles de editar
+• Calendario y metas en porcentaje en Nutrición
+• La semana de Inicio ya no salta al deslizar
+• Muchos arreglos
