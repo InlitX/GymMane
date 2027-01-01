@@ -141,4 +141,26 @@ void main() {
     fit.loadFromStore();
     expect(fit.navShortcuts, ['routines', 'nutrition', 'settings']);
   });
+
+  test('goNavShortcut clears stale notes, history, and moments filters', () {
+    fit.setNavShortcuts(['notes', 'history', 'moments']);
+
+    fit.noteScope = 'ex1';
+    fit.noteFolderScope = 'f1';
+    fit.notesAllView = false;
+    fit.goNavShortcut('notes');
+    expect(fit.route, 'notes');
+    expect(fit.noteScope, isEmpty);
+    expect(fit.noteFolderScope, isEmpty);
+    expect(fit.noteFilter, isNull);
+    expect(fit.notesAllView, isTrue);
+
+    fit.historyMonth = DateTime(2024, 1);
+    fit.goNavShortcut('history');
+    expect(fit.historyMonth, DateTime(todayDate().year, todayDate().month));
+
+    fit.momentPicks.add('shot.jpg');
+    fit.goNavShortcut('moments');
+    expect(fit.momentPicks, isEmpty);
+  });
 }

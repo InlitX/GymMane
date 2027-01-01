@@ -202,16 +202,18 @@ class _MoreTile extends StatelessWidget {
             children: [
               Icon(selected ? iconFill : icon, size: 22, color: selected ? gc.text : gc.textSecondary),
               const SizedBox(height: 8),
-              Text(
-                label,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(
-                  12,
-                  weight: selected ? FontWeight.w800 : FontWeight.w600,
-                  color: selected ? gc.text : gc.textSecondary,
-                  height: 1.15,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(
+                    12,
+                    weight: selected ? FontWeight.w800 : FontWeight.w600,
+                    color: selected ? gc.text : gc.textSecondary,
+                    height: 1.15,
+                  ),
                 ),
               ),
             ],

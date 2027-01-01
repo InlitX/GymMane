@@ -73,26 +73,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with
-        ToolsState,
-        LibraryState,
-        SettingsState,
-        NotesState,
-        PlacesState,
-        GymPassState,
-        MeasuresState,
-        MomentsState,
-        TimelineState,
-        StatsState,
-        StepsState,
-        RecoveryState,
-        HealthState,
-        CircuitState,
-        NutritionState,
-        ReportState,
-        AwardsState,
-        RoutinesState,
-        WorkoutState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
   FitState() {
     setLoad = loadOf;
   }
@@ -111,13 +92,7 @@ class FitState extends FitCore
     }
   }
 
-  static const _soundChannels = [
-    'train_reminder',
-    'supplement_reminder',
-    'fasting',
-    'progress_photo',
-    'measures',
-  ];
+  static const _soundChannels = ['train_reminder', 'supplement_reminder', 'fasting', 'progress_photo', 'measures'];
 
   Future<void> setNotifSound(SoundGroup g, String uri, {String name = ''}) async {
     if (uri.isEmpty) {
@@ -199,59 +174,42 @@ class FitState extends FitCore
         ..addAll(((data['daysOff'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, v as String)));
       routines
         ..clear()
-        ..addAll(
-          ((data['routines'] as List?) ?? []).map(
-            (e) => Routine.fromJson((e as Map).cast<String, dynamic>()),
-          ),
-        );
+        ..addAll(((data['routines'] as List?) ?? [])
+            .map((e) => Routine.fromJson((e as Map).cast<String, dynamic>())));
       weeklyPlan
         ..clear()
-        ..addAll(
-          ((data['weeklyPlan'] as Map?) ?? {}).map((k, v) => MapEntry(int.parse(k as String), v as String)),
-        );
+        ..addAll(((data['weeklyPlan'] as Map?) ?? {})
+            .map((k, v) => MapEntry(int.parse(k as String), v as String)));
       _loadPlanExtras(data);
       customExercises
         ..clear()
-        ..addAll(
-          ((data['custom'] as List?) ?? []).map((e) => Exercise.fromJson((e as Map).cast<String, dynamic>())),
-        );
+        ..addAll(((data['custom'] as List?) ?? [])
+            .map((e) => Exercise.fromJson((e as Map).cast<String, dynamic>())));
       _loadMedia(data);
       _loadRepsOnly(data);
       _loadExerciseRest(data);
       _loadExerciseUnits(data);
       sessions
         ..clear()
-        ..addAll(
-          ((data['sessions'] as List?) ?? []).map(
-            (e) => LoggedSession.fromJson((e as Map).cast<String, dynamic>()),
-          ),
-        );
+        ..addAll(((data['sessions'] as List?) ?? [])
+            .map((e) => LoggedSession.fromJson((e as Map).cast<String, dynamic>())));
       bodyweight
         ..clear()
-        ..addAll(
-          ((data['bodyweight'] as List?) ?? []).map(
-            (e) => BodyweightEntry.fromJson((e as Map).cast<String, dynamic>()),
-          ),
-        );
+        ..addAll(((data['bodyweight'] as List?) ?? [])
+            .map((e) => BodyweightEntry.fromJson((e as Map).cast<String, dynamic>())));
       _loadMeasures(data);
       _loadShots(data);
       awards
         ..clear()
-        ..addAll(
-          ((data['awards'] as Map?) ?? const {}).map(
-            (k, v) => MapEntry(k as String, DateTime.tryParse(v as String? ?? '') ?? DateTime.now()),
-          ),
-        );
+        ..addAll(((data['awards'] as Map?) ?? const {}).map((k, v) =>
+            MapEntry(k as String, DateTime.tryParse(v as String? ?? '') ?? DateTime.now())));
       awardsSeen
         ..clear()
         ..addAll(((data['awardsSeen'] as List?) ?? const []).cast<String>());
       moments
         ..clear()
-        ..addAll(
-          ((data['moments'] as List?) ?? const []).map(
-            (e) => Moment.fromJson((e as Map).cast<String, dynamic>()),
-          ),
-        );
+        ..addAll(((data['moments'] as List?) ?? const [])
+            .map((e) => Moment.fromJson((e as Map).cast<String, dynamic>())));
       photoIntervalDays = (data['photoEvery'] as num?)?.toInt() ?? 30;
       bodyTimeline = data['bodyTl'] as bool? ?? false;
       loadNutrition((data['nutrition'] as Map?)?.cast<String, dynamic>());
@@ -313,21 +271,15 @@ class FitState extends FitCore
       ..addAll(((data['levelStay'] as List?) ?? const []).cast<String>());
     levelSeen
       ..clear()
-      ..addAll(
-        ((data['levelSeen'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
-      );
+      ..addAll(((data['levelSeen'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())));
     exerciseGoals
       ..clear()
-      ..addAll(
-        ((data['goals'] as Map?) ?? const {}).map((k, v) {
-          final g = (v as Map).cast<String, dynamic>();
-          final due = (g['d'] as num?)?.toInt();
-          return MapEntry(k as String, (
-            target: (g['t'] as num).toDouble(),
-            due: due == null ? null : DateTime.fromMillisecondsSinceEpoch(due),
-          ));
-        }),
-      );
+      ..addAll(((data['goals'] as Map?) ?? const {}).map((k, v) {
+        final g = (v as Map).cast<String, dynamic>();
+        final due = (g['d'] as num?)?.toInt();
+        return MapEntry(k as String,
+            (target: (g['t'] as num).toDouble(), due: due == null ? null : DateTime.fromMillisecondsSinceEpoch(due)));
+      }));
     muscleGoalAll = ((data['muscleGoal'] as num?)?.toInt() ?? 12).clamp(1, StatsState.muscleGoalMax);
     recoverySpeed = ((data['recoverySpeed'] as num?)?.toInt() ?? 1).clamp(0, 2);
     routeStyle = ((data['routeStyle'] as num?)?.toInt() ?? 0).clamp(0, 2);
@@ -340,52 +292,31 @@ class FitState extends FitCore
       });
     levelShown
       ..clear()
-      ..addAll(
-        ((data['levelShown'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(k as String, (v as List).map((x) => (x as num).toInt()).toList()),
-        ),
-      );
+      ..addAll(((data['levelShown'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as List).map((x) => (x as num).toInt()).toList())));
     exerciseBar
       ..clear()
-      ..addAll(
-        ((data['barKg'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toDouble())),
-      );
+      ..addAll(((data['barKg'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as num).toDouble())));
     weightStacks
       ..clear()
-      ..addAll(
-        ((data['stacks'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(
-            k as String,
-            ([
-              for (final x in (v as List))
-                if (x is num && x.isFinite && x > 0) x.toDouble(),
-            ]..sort()).take(60).toList(),
-          ),
-        ),
-      );
+      ..addAll(((data['stacks'] as Map?) ?? const {}).map((k, v) => MapEntry(
+          k as String,
+          ([for (final x in (v as List)) if (x is num && x.isFinite && x > 0) x.toDouble()]..sort()).take(60).toList())));
     videoMarks
       ..clear()
-      ..addAll(
-        ((data['marks'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(
+      ..addAll(((data['marks'] as Map?) ?? const {}).map((k, v) => MapEntry(
             k as String,
             (v as Map).map((i, ms) => MapEntry(int.parse(i as String), (ms as num).toInt())),
-          ),
-        ),
-      );
+          )));
     modeOverride
       ..clear()
-      ..addAll(
-        ((data['exMode'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, v as String))
-          ..removeWhere((_, v) => !const ['weight', 'cardio', 'time'].contains(v)),
-      );
+      ..addAll(((data['exMode'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, v as String))
+        ..removeWhere((_, v) => !const ['weight', 'cardio', 'time'].contains(v)));
     secondaryOverride
       ..clear()
-      ..addAll(
-        ((data['exSecondary'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(k as String, (v as List).whereType<String>().toList()),
-        ),
-      );
+      ..addAll(((data['exSecondary'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as List).whereType<String>().toList())));
     plateBar = (data['plateBar'] as num?)?.toDouble();
     _builtInExercises = null;
     bgDim = (data['bgDim'] as num?)?.toDouble() ?? 0.55;
@@ -415,11 +346,8 @@ class FitState extends FitCore
     multiPlan = data['multiPlan'] as bool? ?? false;
     savedPlans
       ..clear()
-      ..addAll(
-        ((data['savedPlans'] as List?) ?? const []).map(
-          (e) => SavedPlan.fromJson((e as Map).cast<String, dynamic>()),
-        ),
-      );
+      ..addAll(((data['savedPlans'] as List?) ?? const [])
+          .map((e) => SavedPlan.fromJson((e as Map).cast<String, dynamic>())));
     currentPlanId = data['planId'] as String? ?? '';
     if (!savedPlans.any((p) => p.id == currentPlanId)) currentPlanId = '';
     final weekStart = data['weekStart'];
@@ -454,9 +382,7 @@ class FitState extends FitCore
     nfcTag = data['nfc'] as bool? ?? false;
     final every = (data['deload'] as num?)?.toInt() ?? 0;
     deloadEvery = SettingsState.deloadChoices.contains(every) ? every : 0;
-    deloadFrom = deloadEvery > 0
-        ? DateTime.tryParse((data['deloadFrom'] as String?) ?? '') ?? DateTime.now()
-        : null;
+    deloadFrom = deloadEvery > 0 ? DateTime.tryParse((data['deloadFrom'] as String?) ?? '') ?? DateTime.now() : null;
     blurEffects = blurOn;
     lowEndAsked = data['lowEndAsked'] as bool? ?? false;
     startCountdown = data['countdown'] as bool? ?? true;
@@ -472,36 +398,26 @@ class FitState extends FitCore
     trainAgainMin = SettingsState.trainAgainOptions.contains(again) ? again : 0;
     progressStep
       ..clear()
-      ..addAll(
-        ((data['progress'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toDouble())),
-      );
+      ..addAll(((data['progress'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as num).toDouble())));
     holdStep
       ..clear()
-      ..addAll(
-        ((data['holdStep'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(k as String, (v as num).toInt().clamp(0, 60)),
-        ),
-      );
+      ..addAll(((data['holdStep'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as num).toInt().clamp(0, 60))));
     warmupRamp = [
       for (final r in (data['warmupRamp'] as List?) ?? const [])
         if (r is List && r.length == 2 && r[0] is num && r[1] is num)
-          ((r[0] as num).toInt().clamp(20, 95), (r[1] as num).toInt().clamp(1, 20)),
+          ((r[0] as num).toInt().clamp(20, 95), (r[1] as num).toInt().clamp(1, 20))
     ];
     if (warmupRamp.isEmpty) warmupRamp = kWarmupRamp;
     repHold
       ..clear()
-      ..addAll(
-        ((data['repHold'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(k as String, (v as num).toInt().clamp(0, 60)),
-        ),
-      );
+      ..addAll(((data['repHold'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as num).toInt().clamp(0, 60))));
     progressRules
       ..clear()
-      ..addAll(
-        ((data['progressRules'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(k as String, ProgressRule.fromJson(Map<String, dynamic>.from(v as Map))),
-        ),
-      );
+      ..addAll(((data['progressRules'] as Map?) ?? const {}).map(
+          (k, v) => MapEntry(k as String, ProgressRule.fromJson(Map<String, dynamic>.from(v as Map)))));
     autoWarmup
       ..clear()
       ..addAll(((data['warmup'] as List?) ?? const []).cast<String>());
@@ -510,14 +426,10 @@ class FitState extends FitCore
   void _loadPlanExtras(Map<String, dynamic> data) {
     planExtras
       ..clear()
-      ..addAll(
-        ((data['planExtras'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(
+      ..addAll(((data['planExtras'] as Map?) ?? const {}).map((k, v) => MapEntry(
             int.parse(k as String),
             (v as List).cast<String>().where((id) => id != weeklyPlan[int.parse(k)]).toList(),
-          ),
-        ),
-      )
+          )))
       ..removeWhere((_, v) => v.isEmpty);
     rotation = data['rotation'] as bool? ?? false;
     rotationIds
@@ -527,11 +439,8 @@ class FitState extends FitCore
     rotationRestDay = DateTime.tryParse(data['rotationRest'] as String? ?? '');
     planMoves
       ..clear()
-      ..addAll(
-        ((data['planMoves'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(k as String, (v as List).cast<String>().toList()),
-        ),
-      );
+      ..addAll(((data['planMoves'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, (v as List).cast<String>().toList())));
   }
 
   bool get trackingWorkout => isSessionActive && session?.manual == false;
@@ -595,9 +504,7 @@ class FitState extends FitCore
       ..addAll(((data['collapsedGroups'] as List?) ?? const []).whereType<String>());
     groupNames
       ..clear()
-      ..addAll(
-        ((data['groupNames'] as List?) ?? const []).whereType<String>().where((g) => g.trim().isNotEmpty),
-      );
+      ..addAll(((data['groupNames'] as List?) ?? const []).whereType<String>().where((g) => g.trim().isNotEmpty));
     exerciseUnits.clear();
     ((data['exUnits'] as Map?) ?? const {}).forEach((k, v) {
       if (k is String && (v == 'kg' || v == 'lb')) exerciseUnits[k] = v as String;
@@ -652,11 +559,9 @@ class FitState extends FitCore
   void _loadShots(Map<String, dynamic> data, {Map<String, String>? restored}) {
     shots
       ..clear()
-      ..addAll(
-        ((data['shots'] as List?) ?? const [])
-            .map((e) => ProgressEntry.fromJson((e as Map).cast<String, dynamic>()))
-            .where((e) => !e.isEmpty),
-      );
+      ..addAll(((data['shots'] as List?) ?? const [])
+          .map((e) => ProgressEntry.fromJson((e as Map).cast<String, dynamic>()))
+          .where((e) => !e.isEmpty));
     if (restored == null) return;
     for (var i = 0; i < shots.length; i++) {
       final e = shots[i];
@@ -675,11 +580,9 @@ class FitState extends FitCore
     final keys = allMeasureKeys.toSet();
     measures
       ..clear()
-      ..addAll(
-        ((data['measures'] as List?) ?? const [])
-            .map((e) => BodyMeasure.fromJson((e as Map).cast<String, dynamic>()))
-            .where((m) => keys.contains(m.key)),
-      );
+      ..addAll(((data['measures'] as List?) ?? const [])
+          .map((e) => BodyMeasure.fromJson((e as Map).cast<String, dynamic>()))
+          .where((m) => keys.contains(m.key)));
   }
 
   void _loadPlaces(Map<String, dynamic> data) {
@@ -708,20 +611,21 @@ class FitState extends FitCore
 
     var seq = 0;
     GymNote legacy(String exId, DateTime when, String text) => GymNote(
-      id: 'n${when.microsecondsSinceEpoch}${seq++}',
-      exerciseId: exId,
-      date: _dayKey(when),
-      kind: NoteKind.note,
-      text: text,
-      createdAt: when,
-    );
+          id: 'n${when.microsecondsSinceEpoch}${seq++}',
+          exerciseId: exId,
+          date: _dayKey(when),
+          kind: NoteKind.note,
+          text: text,
+          createdAt: when,
+        );
 
     (data['exNotes'] as Map?)?.forEach((k, v) {
       for (final e in (v as List)) {
         final m = (e as Map).cast<String, dynamic>();
         final text = ((m['t'] ?? '') as String).trim();
         if (text.isEmpty) continue;
-        notes.add(legacy(k as String, DateTime.tryParse((m['d'] ?? '') as String) ?? DateTime.now(), text));
+        notes.add(legacy(
+            k as String, DateTime.tryParse((m['d'] ?? '') as String) ?? DateTime.now(), text));
       }
     });
     if (raw is Map) {
@@ -734,191 +638,187 @@ class FitState extends FitCore
 
   @override
   Map<String, dynamic> toJson() => {
-    'profile': profile.toJson(),
-    'dark': dark,
-    'theme': themePref,
-    'units': units,
-    if (lengthUnits.isNotEmpty) 'lengthUnits': lengthUnits,
-    'language': language,
-    'rest': restSeconds,
-    'miniRest': miniRestSeconds,
-    'changeRest': changeRestSeconds,
-    'warmupRest': warmupRestSeconds,
-    'sideRest': sideRestSeconds,
-    'alarmSound': alarmSound,
-    'alarmSoundName': alarmSoundName,
-    if (NotifSound.uris.isNotEmpty)
-      'notifSounds': {
-        for (final g in NotifSound.uris.keys) g.name: [NotifSound.uris[g], notifSoundNames[g] ?? ''],
-      },
-    'bg': bgPattern,
-    'heatTone': heatTone,
-    'exPins': exPins,
-    'bgDim': bgDim,
-    'showFocus': showFocus,
-    'showRecs': showRecommended,
-    'showWeek': showWeekStats,
-    'showRoutineRow': showRoutineRow,
-    if (homeOrder.isNotEmpty) 'homeOrder': homeOrder,
-    if (navShortcutsCustom) 'navShortcuts': navShortcuts,
-    if (customGear.isNotEmpty) 'customGear': customGear,
-    'levelHints': levelHints,
-    'toastSound': toastSound,
-    if (restGlow) 'restGlow': true,
-    if (!festiveOn) 'festiveOff': true,
-    if (librePodsHrm) 'librePodsHrm': true,
-    if (streakByGoal) 'streakGoal': true,
-    if (autoProgress != 'off') 'autoProgress': autoProgress,
-    'heatLabels': heatmapLabels,
-    if (hideShots) 'hideShots': true,
-    'weekStart': weekStartDay,
-    if (dayCutoffHour > 0) 'dayCutoff': dayCutoffHour,
-    'autoAdvance': autoAdvance,
-    if (autoHold) 'autoHold': true,
-    'keepAwake': keepScreenOn,
-    if (!wearHeart) 'wearHeart': false,
-    if (strapId.isNotEmpty) 'strapId': strapId,
-    if (strapName.isNotEmpty) 'strapName': strapName,
-    if (!blurOn) 'blur': false,
-    if (textSize != 'normal') 'textSize': textSize,
-    if (calmMotion) 'calm': true,
-    if (fineOn) 'fine': true,
-    'hz': highRefresh,
-    if (!showMiniBody) 'miniBody': false,
-    if (!askCheckIn) 'checkIn': false,
-    if (typeNumbers) 'typeNum': true,
-    if (!aiOn) 'ai': false,
-    if (!routesOn) 'routes': false,
-    if (widgetGlass) 'wGlass': true,
-    if (widgetOpacity != 35) 'wOpacity': widgetOpacity,
-    if (!muscleTune) 'mTune': false,
-    if (voiceCoach) 'voice': true,
-    if (voiceLang != null) 'voiceLang': voiceLang,
-    if (nfcTag) 'nfc': true,
-    if (deloadEvery > 0) 'deload': deloadEvery,
-    if (deloadFrom != null) 'deloadFrom': deloadFrom!.toIso8601String(),
-    if (lowEndAsked) 'lowEndAsked': true,
-    'countdown': startCountdown,
-    'gamify': gamification,
-    'pass': passOn,
-    'rpe': logRpe,
-    'effort': effortScale,
-    'stepKg': stepKg,
-    'stepLb': stepLb,
-    'demo': demoSize,
-    'demoLoop': demoLoop,
-    'layout': sessionLayout,
-    'heatRange': heatmapRange,
-    'alarmStyle': alarmStyle,
-    'noSuggest': noSuggest.toList(),
-    'archived': archived.toList(),
-    'levelStay': levelStay.toList(),
-    'levelSeen': Map.of(levelSeen),
-    'levelShown': Map.of(levelShown),
-    'goals': exerciseGoals.map(
-      (k, g) => MapEntry(k, {'t': g.target, if (g.due != null) 'd': g.due!.millisecondsSinceEpoch}),
-    ),
-    if (muscleGoalAll != 12) 'muscleGoal': muscleGoalAll,
-    if (recoverySpeed != 1) 'recoverySpeed': recoverySpeed,
-    if (routeStyle != 0) 'routeStyle': routeStyle,
-    if (routeColor != null) 'routeColor': routeColor,
-    if (muscleGoals.isNotEmpty) 'muscleGoals': Map.of(muscleGoals),
-    'barKg': exerciseBar,
-    if (weightStacks.isNotEmpty) 'stacks': weightStacks,
-    if (plateBar != null) 'plateBar': plateBar,
-    'marks': videoMarks.map((k, v) => MapEntry(k, v.map((i, ms) => MapEntry('$i', ms)))),
-    'exMode': modeOverride,
-    'exSecondary': secondaryOverride,
-    'trainAt': trainReminderMin,
-    'trainSmart': smartReminder,
-    if (trainAgainMin > 0) 'trainAgain': trainAgainMin,
-    'alarmAskedAt': alarmAskedAt,
-    'onboarded': onboarded,
-    'favorites': favorites,
-    'notes': notes.map((n) => n.toJson()).toList(),
-    if (noteFolders.isNotEmpty) 'noteFolders': noteFolders.map((f) => f.toJson()).toList(),
-    'places': places.map((p) => p.toJson()).toList(),
-    'place': activePlaceId,
-    if (gymPasses.isNotEmpty) 'passes': gymPasses.map((p) => p.toJson()).toList(),
-    if (lastPassId.isNotEmpty) 'lastPass': lastPassId,
-    if (quickPassId.isNotEmpty) 'quickPass': quickPassId,
-    'checkins': checkins.toList(),
-    if (daysOff.isNotEmpty) 'daysOff': daysOff,
-    'routines': routines.map((r) => r.toJson()).toList(),
-    'weeklyPlan': weeklyPlan.map((k, v) => MapEntry(k.toString(), v)),
-    'planExtras': planExtras.map((k, v) => MapEntry(k.toString(), v)),
-    'multiPlan': multiPlan,
-    if (savedPlans.isNotEmpty) 'savedPlans': savedPlansLive.map((p) => p.toJson()).toList(),
-    if (currentPlanId.isNotEmpty) 'planId': currentPlanId,
-    if (rotation) 'rotation': rotation,
-    if (rotationIds.isNotEmpty) 'rotationIds': rotationIds,
-    if (rotationNextId.isNotEmpty) 'rotationNext': rotationNextId,
-    if (rotationRestDay != null) 'rotationRest': RoutinesState._moveKey(rotationRestDay!),
-    if (planMoves.isNotEmpty) 'planMoves': planMoves,
-    'custom': customExercises.map((e) => e.toJson()).toList(),
-    if (_detailedMuscles.isNotEmpty) detailedMusclesKey: _detailedMuscles.toJson(),
-    'media': exerciseMedia,
-    'exRest': exerciseRest,
-    if (exerciseUnits.isNotEmpty) 'exUnits': exerciseUnits,
-    if (exerciseDistance.isNotEmpty) 'exDist': exerciseDistance,
-    if (collapsedGroups.isNotEmpty) 'collapsedGroups': collapsedGroups.toList(),
-    if (groupNames.isNotEmpty) 'groupNames': groupNames,
-    'progress': progressStep,
-    if (holdStep.isNotEmpty) 'holdStep': holdStep,
-    if (repHold.isNotEmpty) 'repHold': repHold,
-    if (customRamp)
-      'warmupRamp': [
-        for (final r in warmupRamp) [r.$1, r.$2],
-      ],
-    if (progressRules.isNotEmpty) 'progressRules': progressRules.map((k, v) => MapEntry(k, v.toJson())),
-    'warmup': autoWarmup.toList(),
-    'repsOnly': repsOnly.toList(),
-    'repsOnlyOff': repsOnlyOff.toList(),
-    'eachSide': eachSide.toList(),
-    'eachSideOff': eachSideOff.toList(),
-    if (keepCounting.isNotEmpty) 'keepCounting': keepCounting.toList(),
-    if (pairOn.isNotEmpty) 'pairOn': pairOn.toList(),
-    if (assistedOn.isNotEmpty) 'assisted': assistedOn.toList(),
-    if (assistedOff.isNotEmpty) 'assistedOff': assistedOff.toList(),
-    if (bodyOn.isNotEmpty) 'bodyOn': bodyOn.toList(),
-    if (bodyOff.isNotEmpty) 'bodyOff': bodyOff.toList(),
-    if (bodyShare.isNotEmpty) 'bodyShare': Map.of(bodyShare),
-    'sessions': _stored('sessions', sessions, (s) => s.toJson(), parts: _sessionParts),
-    'bodyweight': bodyweight.map((b) => b.toJson()).toList(),
-    'measures': measures.map((m) => m.toJson()).toList(),
-    ...customMeasuresJson(),
-    'shots': shots.map((s) => s.toJson()).toList(),
-    'awards': awards.map((k, v) => MapEntry(k, v.toIso8601String())),
-    'awardsSeen': awardsSeen.toList(),
-    'moments': moments.map((m) => m.toJson()).toList(),
-    'photoEvery': photoIntervalDays,
-    'bodyTl': bodyTimeline,
-    'nutrition': nutritionJson(),
-    'steps': stepsJson(),
-    'recovery': recoveryJson(),
-    if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
-    'health': healthJson(),
-    if (circuits.isNotEmpty) 'circuits': circuitsJson(),
-    if (session != null && !session!.complete) ...{
-      'live': session!.toJson(),
-      'liveStart': _runningSince?.toIso8601String(),
-      'liveElapsed': _elapsedBefore,
-      'livePaused': sessionPaused,
-    },
-  };
+        'profile': profile.toJson(),
+        'dark': dark,
+        'theme': themePref,
+        'units': units,
+        if (lengthUnits.isNotEmpty) 'lengthUnits': lengthUnits,
+        'language': language,
+        'rest': restSeconds,
+        'miniRest': miniRestSeconds,
+        'changeRest': changeRestSeconds,
+        'warmupRest': warmupRestSeconds,
+        'sideRest': sideRestSeconds,
+        'alarmSound': alarmSound,
+        'alarmSoundName': alarmSoundName,
+        if (NotifSound.uris.isNotEmpty)
+          'notifSounds': {
+            for (final g in NotifSound.uris.keys) g.name: [NotifSound.uris[g], notifSoundNames[g] ?? ''],
+          },
+        'bg': bgPattern,
+        'heatTone': heatTone,
+        'exPins': exPins,
+        'bgDim': bgDim,
+        'showFocus': showFocus,
+        'showRecs': showRecommended,
+        'showWeek': showWeekStats,
+        'showRoutineRow': showRoutineRow,
+        if (homeOrder.isNotEmpty) 'homeOrder': homeOrder,
+        if (navShortcutsCustom) 'navShortcuts': navShortcuts,
+        if (customGear.isNotEmpty) 'customGear': customGear,
+        'levelHints': levelHints,
+        'toastSound': toastSound,
+        if (restGlow) 'restGlow': true,
+        if (!festiveOn) 'festiveOff': true,
+        if (librePodsHrm) 'librePodsHrm': true,
+        if (streakByGoal) 'streakGoal': true,
+        if (autoProgress != 'off') 'autoProgress': autoProgress,
+        'heatLabels': heatmapLabels,
+        if (hideShots) 'hideShots': true,
+        'weekStart': weekStartDay,
+        if (dayCutoffHour > 0) 'dayCutoff': dayCutoffHour,
+        'autoAdvance': autoAdvance,
+        if (autoHold) 'autoHold': true,
+        'keepAwake': keepScreenOn,
+        if (!wearHeart) 'wearHeart': false,
+        if (strapId.isNotEmpty) 'strapId': strapId,
+        if (strapName.isNotEmpty) 'strapName': strapName,
+        if (!blurOn) 'blur': false,
+        if (textSize != 'normal') 'textSize': textSize,
+        if (calmMotion) 'calm': true,
+        if (fineOn) 'fine': true,
+        'hz': highRefresh,
+        if (!showMiniBody) 'miniBody': false,
+        if (!askCheckIn) 'checkIn': false,
+        if (typeNumbers) 'typeNum': true,
+        if (!aiOn) 'ai': false,
+        if (!routesOn) 'routes': false,
+        if (widgetGlass) 'wGlass': true,
+        if (widgetOpacity != 35) 'wOpacity': widgetOpacity,
+        if (!muscleTune) 'mTune': false,
+        if (voiceCoach) 'voice': true,
+        if (voiceLang != null) 'voiceLang': voiceLang,
+        if (nfcTag) 'nfc': true,
+        if (deloadEvery > 0) 'deload': deloadEvery,
+        if (deloadFrom != null) 'deloadFrom': deloadFrom!.toIso8601String(),
+        if (lowEndAsked) 'lowEndAsked': true,
+        'countdown': startCountdown,
+        'gamify': gamification,
+        'pass': passOn,
+        'rpe': logRpe,
+        'effort': effortScale,
+        'stepKg': stepKg,
+        'stepLb': stepLb,
+        'demo': demoSize,
+        'demoLoop': demoLoop,
+        'layout': sessionLayout,
+        'heatRange': heatmapRange,
+        'alarmStyle': alarmStyle,
+        'noSuggest': noSuggest.toList(),
+        'archived': archived.toList(),
+        'levelStay': levelStay.toList(),
+        'levelSeen': Map.of(levelSeen),
+        'levelShown': Map.of(levelShown),
+        'goals': exerciseGoals.map((k, g) => MapEntry(k, {'t': g.target, if (g.due != null) 'd': g.due!.millisecondsSinceEpoch})),
+        if (muscleGoalAll != 12) 'muscleGoal': muscleGoalAll,
+        if (recoverySpeed != 1) 'recoverySpeed': recoverySpeed,
+        if (routeStyle != 0) 'routeStyle': routeStyle,
+        if (routeColor != null) 'routeColor': routeColor,
+        if (muscleGoals.isNotEmpty) 'muscleGoals': Map.of(muscleGoals),
+        'barKg': exerciseBar,
+        if (weightStacks.isNotEmpty) 'stacks': weightStacks,
+        if (plateBar != null) 'plateBar': plateBar,
+        'marks': videoMarks.map((k, v) => MapEntry(k, v.map((i, ms) => MapEntry('$i', ms)))),
+        'exMode': modeOverride,
+        'exSecondary': secondaryOverride,
+        'trainAt': trainReminderMin,
+        'trainSmart': smartReminder,
+        if (trainAgainMin > 0) 'trainAgain': trainAgainMin,
+        'alarmAskedAt': alarmAskedAt,
+        'onboarded': onboarded,
+        'favorites': favorites,
+        'notes': notes.map((n) => n.toJson()).toList(),
+        if (noteFolders.isNotEmpty) 'noteFolders': noteFolders.map((f) => f.toJson()).toList(),
+        'places': places.map((p) => p.toJson()).toList(),
+        'place': activePlaceId,
+        if (gymPasses.isNotEmpty) 'passes': gymPasses.map((p) => p.toJson()).toList(),
+        if (lastPassId.isNotEmpty) 'lastPass': lastPassId,
+        if (quickPassId.isNotEmpty) 'quickPass': quickPassId,
+        'checkins': checkins.toList(),
+        if (daysOff.isNotEmpty) 'daysOff': daysOff,
+        'routines': routines.map((r) => r.toJson()).toList(),
+        'weeklyPlan': weeklyPlan.map((k, v) => MapEntry(k.toString(), v)),
+        'planExtras': planExtras.map((k, v) => MapEntry(k.toString(), v)),
+        'multiPlan': multiPlan,
+        if (savedPlans.isNotEmpty) 'savedPlans': savedPlansLive.map((p) => p.toJson()).toList(),
+        if (currentPlanId.isNotEmpty) 'planId': currentPlanId,
+        if (rotation) 'rotation': rotation,
+        if (rotationIds.isNotEmpty) 'rotationIds': rotationIds,
+        if (rotationNextId.isNotEmpty) 'rotationNext': rotationNextId,
+        if (rotationRestDay != null) 'rotationRest': RoutinesState._moveKey(rotationRestDay!),
+        if (planMoves.isNotEmpty) 'planMoves': planMoves,
+        'custom': customExercises.map((e) => e.toJson()).toList(),
+        if (_detailedMuscles.isNotEmpty) detailedMusclesKey: _detailedMuscles.toJson(),
+        'media': exerciseMedia,
+        'exRest': exerciseRest,
+        if (exerciseUnits.isNotEmpty) 'exUnits': exerciseUnits,
+        if (exerciseDistance.isNotEmpty) 'exDist': exerciseDistance,
+        if (collapsedGroups.isNotEmpty) 'collapsedGroups': collapsedGroups.toList(),
+        if (groupNames.isNotEmpty) 'groupNames': groupNames,
+        'progress': progressStep,
+        if (holdStep.isNotEmpty) 'holdStep': holdStep,
+        if (repHold.isNotEmpty) 'repHold': repHold,
+        if (customRamp) 'warmupRamp': [for (final r in warmupRamp) [r.$1, r.$2]],
+        if (progressRules.isNotEmpty)
+          'progressRules': progressRules.map((k, v) => MapEntry(k, v.toJson())),
+        'warmup': autoWarmup.toList(),
+        'repsOnly': repsOnly.toList(),
+        'repsOnlyOff': repsOnlyOff.toList(),
+        'eachSide': eachSide.toList(),
+        'eachSideOff': eachSideOff.toList(),
+        if (keepCounting.isNotEmpty) 'keepCounting': keepCounting.toList(),
+        if (pairOn.isNotEmpty) 'pairOn': pairOn.toList(),
+        if (assistedOn.isNotEmpty) 'assisted': assistedOn.toList(),
+        if (assistedOff.isNotEmpty) 'assistedOff': assistedOff.toList(),
+        if (bodyOn.isNotEmpty) 'bodyOn': bodyOn.toList(),
+        if (bodyOff.isNotEmpty) 'bodyOff': bodyOff.toList(),
+        if (bodyShare.isNotEmpty) 'bodyShare': Map.of(bodyShare),
+        'sessions': _stored('sessions', sessions, (s) => s.toJson(), parts: _sessionParts),
+        'bodyweight': bodyweight.map((b) => b.toJson()).toList(),
+        'measures': measures.map((m) => m.toJson()).toList(),
+        ...customMeasuresJson(),
+        'shots': shots.map((s) => s.toJson()).toList(),
+        'awards': awards.map((k, v) => MapEntry(k, v.toIso8601String())),
+        'awardsSeen': awardsSeen.toList(),
+        'moments': moments.map((m) => m.toJson()).toList(),
+        'photoEvery': photoIntervalDays,
+        'bodyTl': bodyTimeline,
+        'nutrition': nutritionJson(),
+        'steps': stepsJson(),
+        'recovery': recoveryJson(),
+        if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
+        'health': healthJson(),
+        if (circuits.isNotEmpty) 'circuits': circuitsJson(),
+        if (session != null && !session!.complete) ...{
+          'live': session!.toJson(),
+          'liveStart': _runningSince?.toIso8601String(),
+          'liveElapsed': _elapsedBefore,
+          'livePaused': sessionPaused,
+        },
+      };
 
   static List<Object?> _sessionParts(LoggedSession s) => [
-    s.date,
-    s.durationSec,
-    s.routineId,
-    s.name,
-    s.hrAvg,
-    s.hrMax,
-    s.sleep,
-    s.energy,
-    s.deload,
-    for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
-  ];
+        s.date,
+        s.durationSec,
+        s.routineId,
+        s.name,
+        s.hrAvg,
+        s.hrMax,
+        s.sleep,
+        s.energy,
+        s.deload,
+        for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
+      ];
 
   void clearWorkouts() {
     sessions.clear();
@@ -1137,26 +1037,22 @@ class FitState extends FitCore
   static bool looksLikeBackup(Map<String, dynamic> map) =>
       !map.containsKey('gymmane') && (map['profile'] is Map || map['sessions'] is List);
 
-  bool tryApplyBackup(
-    Map<String, dynamic> backup, {
-    Map<String, String>? restoredMedia,
-    Map<String, String>? restoredNoteMedia,
-    Map<String, String>? restoredShots,
-    Map<String, String>? restoredMoments,
-    Map<String, String>? restoredFoods,
-    Map<String, String>? restoredPasses,
-  }) {
+  bool tryApplyBackup(Map<String, dynamic> backup,
+      {Map<String, String>? restoredMedia,
+      Map<String, String>? restoredNoteMedia,
+      Map<String, String>? restoredShots,
+      Map<String, String>? restoredMoments,
+      Map<String, String>? restoredFoods,
+      Map<String, String>? restoredPasses}) {
     final before = jsonDecode(jsonEncode(Store.finite(toJson()))) as Map<String, dynamic>;
     try {
-      applyBackup(
-        backup,
-        restoredMedia: restoredMedia,
-        restoredNoteMedia: restoredNoteMedia,
-        restoredShots: restoredShots,
-        restoredMoments: restoredMoments,
-        restoredFoods: restoredFoods,
-        restoredPasses: restoredPasses,
-      );
+      applyBackup(backup,
+          restoredMedia: restoredMedia,
+          restoredNoteMedia: restoredNoteMedia,
+          restoredShots: restoredShots,
+          restoredMoments: restoredMoments,
+          restoredFoods: restoredFoods,
+          restoredPasses: restoredPasses);
       return true;
     } catch (e) {
       debugPrint('applyBackup failed: $e');
@@ -1165,15 +1061,13 @@ class FitState extends FitCore
     }
   }
 
-  void applyBackup(
-    Map<String, dynamic> backup, {
-    Map<String, String>? restoredMedia,
-    Map<String, String>? restoredNoteMedia,
-    Map<String, String>? restoredShots,
-    Map<String, String>? restoredMoments,
-    Map<String, String>? restoredFoods,
-    Map<String, String>? restoredPasses,
-  }) {
+  void applyBackup(Map<String, dynamic> backup,
+      {Map<String, String>? restoredMedia,
+      Map<String, String>? restoredNoteMedia,
+      Map<String, String>? restoredShots,
+      Map<String, String>? restoredMoments,
+      Map<String, String>? restoredFoods,
+      Map<String, String>? restoredPasses}) {
     final map = withMergedExercises(backup);
     _detailedMuscles.load(map[detailedMusclesKey]);
     if (restoredMedia != null) restoredMedia = withMergedExercises(restoredMedia).cast<String, String>();
@@ -1208,38 +1102,29 @@ class FitState extends FitCore
       ..addAll(((map['daysOff'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, v as String)));
     routines
       ..clear()
-      ..addAll(
-        ((map['routines'] as List?) ?? []).map((e) => Routine.fromJson((e as Map).cast<String, dynamic>())),
-      );
+      ..addAll(((map['routines'] as List?) ?? [])
+          .map((e) => Routine.fromJson((e as Map).cast<String, dynamic>())));
     weeklyPlan
       ..clear()
-      ..addAll(
-        ((map['weeklyPlan'] as Map?) ?? {}).map((k, v) => MapEntry(int.parse(k as String), v as String)),
-      );
+      ..addAll(((map['weeklyPlan'] as Map?) ?? {})
+          .map((k, v) => MapEntry(int.parse(k as String), v as String)));
     _loadPlanExtras(map);
     customExercises
       ..clear()
-      ..addAll(
-        ((map['custom'] as List?) ?? []).map((e) => Exercise.fromJson((e as Map).cast<String, dynamic>())),
-      );
+      ..addAll(((map['custom'] as List?) ?? [])
+          .map((e) => Exercise.fromJson((e as Map).cast<String, dynamic>())));
     _loadMedia(map, restored: restoredMedia);
     _loadRepsOnly(map);
     _loadExerciseRest(map);
     _loadExerciseUnits(map);
     sessions
       ..clear()
-      ..addAll(
-        ((map['sessions'] as List?) ?? []).map(
-          (e) => LoggedSession.fromJson((e as Map).cast<String, dynamic>()),
-        ),
-      );
+      ..addAll(((map['sessions'] as List?) ?? [])
+          .map((e) => LoggedSession.fromJson((e as Map).cast<String, dynamic>())));
     bodyweight
       ..clear()
-      ..addAll(
-        ((map['bodyweight'] as List?) ?? []).map(
-          (e) => BodyweightEntry.fromJson((e as Map).cast<String, dynamic>()),
-        ),
-      );
+      ..addAll(((map['bodyweight'] as List?) ?? [])
+          .map((e) => BodyweightEntry.fromJson((e as Map).cast<String, dynamic>())));
     _loadMeasures(map);
     _loadShots(map, restored: restoredShots);
     _loadAwards(map);
@@ -1266,11 +1151,8 @@ class FitState extends FitCore
   void _loadAwards(Map<String, dynamic> map) {
     awards
       ..clear()
-      ..addAll(
-        ((map['awards'] as Map?) ?? const {}).map(
-          (k, v) => MapEntry(k as String, DateTime.tryParse(v as String? ?? '') ?? DateTime.now()),
-        ),
-      );
+      ..addAll(((map['awards'] as Map?) ?? const {}).map((k, v) =>
+          MapEntry(k as String, DateTime.tryParse(v as String? ?? '') ?? DateTime.now())));
     awardsSeen
       ..clear()
       ..addAll(((map['awardsSeen'] as List?) ?? const []).cast<String>());
@@ -1280,12 +1162,12 @@ class FitState extends FitCore
   void _loadMoments(Map<String, dynamic> map, {Map<String, String>? restored}) {
     moments
       ..clear()
-      ..addAll(
-        ((map['moments'] as List?) ?? const [])
-            .map((e) => Moment.fromJson((e as Map).cast<String, dynamic>()))
-            .map((m) => restored == null ? m : Moment(m.date, restored[m.file] ?? m.file, note: m.note))
-            .where((m) => m.file.isNotEmpty),
-      );
+      ..addAll(((map['moments'] as List?) ?? const [])
+          .map((e) => Moment.fromJson((e as Map).cast<String, dynamic>()))
+          .map((m) => restored == null
+              ? m
+              : Moment(m.date, restored[m.file] ?? m.file, note: m.note))
+          .where((m) => m.file.isNotEmpty));
   }
 
   void _remapNoteMedia(Map<String, String> restored) {
@@ -1300,7 +1182,8 @@ class FitState extends FitCore
     }
   }
 
-  static String _normName(String s) => s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim();
+  static String _normName(String s) =>
+      s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim();
 
   @override
   void syncTrainReminder() {
@@ -1317,7 +1200,8 @@ class FitState extends FitCore
     );
   }
 
-  int get reminderMinute => (smartReminder ? usualStartMinute : null) ?? trainReminderMin ?? 19 * 60;
+  int get reminderMinute =>
+      (smartReminder ? usualStartMinute : null) ?? trainReminderMin ?? 19 * 60;
 
   Set<int> get reminderWeekdays {
     if (smartReminder) {
@@ -1402,8 +1286,7 @@ class FitState extends FitCore
     return made;
   }
 
-  static const planTemplate =
-      '{\n'
+  static const planTemplate = '{\n'
       '  "program": "Upper Lower",\n'
       '  "unit": "kg",\n'
       '  "routines": [\n'
@@ -1430,8 +1313,7 @@ class FitState extends FitCore
       '  ]\n'
       '}';
 
-  static const planWeeksTemplate =
-      '{"program": "12 weeks", "weeks": [\n'
+  static const planWeeksTemplate = '{"program": "12 weeks", "weeks": [\n'
       '  {"name": "Week 1", "routines": [{"name": "Day A", "exercises": [{"name": "Barbell Full Squat", "sets": 3, "reps": 8}]}]},\n'
       '  {"name": "Week 2", "routines": [{"name": "Day A", "exercises": [{"name": "Barbell Full Squat", "sets": 4, "reps": 8}]}]}\n'
       ']}';
@@ -1447,8 +1329,7 @@ class FitState extends FitCore
       '- ${t.planBody(profile.sex == 'female' ? t.female : t.male, profile.age, heightLabel(profile.heightCm), weightLabel(profile.weightKg))}',
       '- ${t.planDays(weeklyTarget)}',
       if (sessions.isEmpty) '- ${t.planNoHistory}' else '- ${t.planHistory(recent)}',
-      if (records.isNotEmpty)
-        '- ${t.planBestLifts}: ${records.map((r) => '${r.name} ${recordLabel(r)}').join('; ')}',
+      if (records.isNotEmpty) '- ${t.planBestLifts}: ${records.map((r) => '${r.name} ${recordLabel(r)}').join('; ')}',
       t.planAskFirst,
       '',
       t.planIntro,
@@ -1462,9 +1343,7 @@ class FitState extends FitCore
       final local = exerciseName(ex);
       final label = local == ex.name ? ex.name : '${ex.name} ($local)';
       final mode = modeOf(ex.id);
-      lines.add(
-        '$label | ${ex.primary} | ${ex.equipment} | ${ex.difficulty}${mode.isEmpty ? '' : ' | $mode'}',
-      );
+      lines.add('$label | ${ex.primary} | ${ex.equipment} | ${ex.difficulty}${mode.isEmpty ? '' : ' | $mode'}');
     }
     return lines.join('\n');
   }
@@ -1486,14 +1365,13 @@ class FitState extends FitCore
     final gear = kEquipment.contains(item.equipment) ? item.equipment! : 'Other';
     final level = kDifficulties.contains(item.level) ? item.level! : 'Beginner';
     final id = addCustomExercise(
-      name: item.name,
-      primary: muscle,
-      equipment: gear,
-      difficulty: level,
-      steps: item.steps,
-      mode: item.mode,
-      secondary: item.secondary,
-    );
+        name: item.name,
+        primary: muscle,
+        equipment: gear,
+        difficulty: level,
+        steps: item.steps,
+        mode: item.mode,
+        secondary: item.secondary);
     return exerciseById(id);
   }
 
@@ -1519,10 +1397,7 @@ class FitState extends FitCore
       final existing = _matchingRoutine(plan);
       if (existing == null) continue;
       owned++;
-      final known = [
-        for (final item in plan.items)
-          if (_planExercise(item) != null) item,
-      ];
+      final known = [for (final item in plan.items) if (_planExercise(item) != null) item];
       for (var i = 0; i < known.length && i < existing.exerciseIds.length; i++) {
         if (known[i].loggingNote.isNotEmpty && !existing.exerciseNotes.containsKey(existing.exerciseIds[i])) {
           hasNewNotes = true;
@@ -1557,11 +1432,8 @@ class FitState extends FitCore
       r.exerciseIds.length == ids.length &&
       [for (var i = 0; i < ids.length; i++) slotExercise(r.exerciseIds[i]) == ids[i]].every((x) => x);
 
-  ({int routines, int added, List<String> missed, int notesAdded}) applyPlan(
-    List<PlanRoutine> plans, {
-    bool schedule = false,
-    bool copies = false,
-  }) {
+  ({int routines, int added, List<String> missed, int notesAdded}) applyPlan(List<PlanRoutine> plans,
+      {bool schedule = false, bool copies = false}) {
     var made = 0, added = 0, notesAdded = 0;
     final missed = <String>[];
     for (final plan in plans) {
@@ -1593,7 +1465,9 @@ class FitState extends FitCore
           if (item.superset && !identical(item, picked.last.$2)) toggleChain(id, slot);
           if (item.jump && !identical(item, picked.last.$2)) toggleJump(id, slot);
           if (item.ladder.isNotEmpty) {
-            final steps = [for (final name in item.ladder) ?_planExercise(PlanItem(name, null))?.id];
+            final steps = [
+              for (final name in item.ladder) ?_planExercise(PlanItem(name, null))?.id,
+            ];
             setLadder(id, ex.id, steps.contains(ex.id) ? steps : [ex.id, ...steps]);
           }
           final rest = item.restSec;
@@ -1666,10 +1540,7 @@ class FitState extends FitCore
             'name': routineTitle(r),
             if (r.group.isNotEmpty) 'group': r.group,
             if (withSchedule)
-              'days': [
-                for (var d = 1; d <= 7; d++)
-                  if (plannedOn(d, r.id)) d,
-              ],
+              'days': [for (var d = 1; d <= 7; d++) if (plannedOn(d, r.id)) d],
             'exercises': [
               for (final (:slot, :ex) in routineSlots(r))
                 if (ex.id case final id)
@@ -1714,10 +1585,7 @@ class FitState extends FitCore
   String planSummaryText(List<Routine> list) {
     final out = <String>[];
     for (final r in list) {
-      final days = [
-        for (var d = 1; d <= 7; d++)
-          if (plannedOn(d, r.id)) t.weekdayShort(d),
-      ];
+      final days = [for (var d = 1; d <= 7; d++) if (plannedOn(d, r.id)) t.weekdayShort(d)];
       out.add(days.isEmpty ? routineTitle(r) : '${routineTitle(r)} · ${days.join(', ')}');
       for (final (:slot, :ex) in routineSlots(r)) {
         final planned = plannedSets(r, slot).where((p) => p.kind != SetKind.warmup).toList();
@@ -1747,11 +1615,10 @@ class FitState extends FitCore
   static String _importKey(LoggedExercise e) => e.id.startsWith('imp:') ? _importedId(e.name) : e.id;
 
   static List<String> _workKeys(LoggedSession s) => [
-    for (final e in s.exercises)
-      for (final set in e.sets)
-        if (set.counts)
-          '${_importKey(e)}|${set.reps}|${set.weight.toStringAsFixed(2)}|${set.sec ?? 0}|${(set.km ?? 0).toStringAsFixed(2)}',
-  ];
+        for (final e in s.exercises)
+          for (final set in e.sets)
+            if (set.counts) '${_importKey(e)}|${set.reps}|${set.weight.toStringAsFixed(2)}|${set.sec ?? 0}|${(set.km ?? 0).toStringAsFixed(2)}',
+      ];
 
   static bool _dayAlreadyHas(Map<DateTime, List<LoggedSession>> days, LoggedSession s) {
     if (s.durationSec > 0 || s.date != dayOf(s.date)) return false;
@@ -1780,24 +1647,12 @@ class FitState extends FitCore
         final hint = (pe.muscle ?? '').toLowerCase();
         final primary =
             match?.primary ?? (kFilterMuscles.contains(hint) ? hint : guessMuscle(pe.name) ?? 'other');
-        exs.add(
-          LoggedExercise(id, match?.name ?? pe.name, primary, [
-            for (final s in pe.sets)
-              LoggedSet(s.reps, _importedLoad(match?.id, s), rpe: s.rpe, note: s.note, sec: s.sec, km: s.km),
-          ]),
-        );
+        exs.add(LoggedExercise(id, match?.name ?? pe.name, primary,
+            [for (final s in pe.sets) LoggedSet(s.reps, _importedLoad(match?.id, s), rpe: s.rpe, note: s.note, sec: s.sec, km: s.km)]));
       }
       if (exs.isEmpty) continue;
       final end = ps.atEnd ? ps.date : ps.date.add(Duration(seconds: ps.durationSec));
-      final ls = LoggedSession(
-        end,
-        ps.durationSec,
-        exs,
-        hrAvg: ps.hrAvg,
-        hrMax: ps.hrMax,
-        route: ps.route,
-        name: ps.name,
-      );
+      final ls = LoggedSession(end, ps.durationSec, exs, hrAvg: ps.hrAvg, hrMax: ps.hrMax, route: ps.route, name: ps.name);
       final key = _sessionKey(ls);
       if (seen.contains(key) || _dayAlreadyHas(days, ls)) continue;
       sessions.add(ls);
@@ -1816,9 +1671,7 @@ class FitState extends FitCore
 
   double _importedLoad(String? id, ParsedSet s) {
     final body = s.bodyKg ?? 0;
-    if (id == null || body <= 0 || s.weightKg < body / 2 || !canCarryBody(id) || isAssisted(id)) {
-      return s.weightKg;
-    }
+    if (id == null || body <= 0 || s.weightKg < body / 2 || !canCarryBody(id) || isAssisted(id)) return s.weightKg;
     if (!carriesBody(id)) return 0;
     final extra = s.weightKg - body * bodyShareOf(id) / 100;
     return extra < 0.5 ? 0 : extra;
@@ -1826,10 +1679,7 @@ class FitState extends FitCore
 
   int importParsedWeights(List<ParsedWeight> parsed) {
     final seen = bodyweight.map((e) => _dayKey(e.date)).toSet();
-    final fatSeen = {
-      for (final m in measures)
-        if (m.key == 'bodyfat') _dayKey(m.date),
-    };
+    final fatSeen = {for (final m in measures) if (m.key == 'bodyfat') _dayKey(m.date)};
     var added = 0;
     var fats = 0;
     for (final w in parsed) {
@@ -1912,18 +1762,18 @@ class FitState extends FitCore
   }
 
   bool navDestinationEnabled(String id) => switch (id) {
-    'nutrition' => nutritionBeta,
-    'recovery' => recoveryOn,
-    'routes' => routesOn,
-    'passes' => passOn,
-    'awards' => gamification,
-    _ => kNavDestinations.contains(id),
-  };
+        'nutrition' => nutritionBeta,
+        'recovery' => recoveryOn,
+        'routes' => routesOn,
+        'passes' => passOn,
+        'awards' => gamification,
+        _ => kNavDestinations.contains(id),
+      };
 
   List<String> get availableNavDestinations => [
-    for (final id in kNavDestinations)
-      if (navDestinationEnabled(id)) id,
-  ];
+        for (final id in kNavDestinations)
+          if (navDestinationEnabled(id)) id,
+      ];
 
   List<String> get navShortcutsShown {
     final out = <String>[];
