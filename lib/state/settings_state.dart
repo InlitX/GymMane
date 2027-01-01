@@ -2,7 +2,38 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery', 'routes'];
+const List<String> kHomeBlocks = [
+  'weekdays',
+  'steps',
+  'week',
+  'routines',
+  'activity',
+  'recommended',
+  'folders',
+  'nutrition',
+  'recovery',
+  'routes',
+];
+
+const List<String> kDefaultNavShortcuts = ['home', 'progress', 'exercises'];
+
+const List<String> kNavDestinations = [
+  'home',
+  'progress',
+  'exercises',
+  'history',
+  'routines',
+  'nutrition',
+  'tools',
+  'passes',
+  'measures',
+  'notes',
+  'recovery',
+  'routes',
+  'awards',
+  'moments',
+  'settings',
+];
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {
   String themePref = 'dark';
@@ -14,10 +45,10 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   set dark(bool on) => themePref = on ? 'dark' : 'light';
 
   ThemeMode get themeMode => switch (themePref) {
-        'system' => ThemeMode.system,
-        'light' => ThemeMode.light,
-        _ => ThemeMode.dark,
-      };
+    'system' => ThemeMode.system,
+    'light' => ThemeMode.light,
+    _ => ThemeMode.dark,
+  };
 
   String demoSize = 'large';
   String demoLoop = 'always';
@@ -41,6 +72,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool showWeekStats = true;
   bool showRoutineRow = true;
   List<String> homeOrder = List.of(kHomeBlocks);
+  List<String> navShortcuts = List.of(kDefaultNavShortcuts);
   List<String> customGear = [];
   bool levelHints = true;
   bool toastSound = true;
@@ -84,7 +116,8 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     return (daysBetween(start, today) / 7).floor();
   }
 
-  bool get deloadWeek => deloadEvery > 0 && deloadWeekIndex >= 0 && deloadWeekIndex % deloadEvery == deloadEvery - 1;
+  bool get deloadWeek =>
+      deloadEvery > 0 && deloadWeekIndex >= 0 && deloadWeekIndex % deloadEvery == deloadEvery - 1;
 
   int get weeksToDeload {
     final i = deloadWeekIndex;
@@ -177,6 +210,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     _persist();
     notifyListeners();
   }
+
   bool lowEndAsked = false;
   bool startCountdown = true;
   bool gamification = true;
@@ -193,8 +227,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   Locale get locale => localeOf(language);
 
-  void _adoptDeviceLanguage() =>
-      _applyLanguage(PlatformDispatcher.instance.locale.toLanguageTag());
+  void _adoptDeviceLanguage() => _applyLanguage(PlatformDispatcher.instance.locale.toLanguageTag());
 
   void _applyLanguage(String code) {
     setAppLanguage(code);
@@ -459,13 +492,13 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   }
 
   String setKindName(SetKind kind) => switch (kind) {
-        SetKind.warmup => t.setTypeWarmup,
-        SetKind.drop => t.setTypeDrop,
-        SetKind.failure => t.setTypeFailure,
-        SetKind.restPause => t.setTypeRestPause,
-        SetKind.cluster => t.setTypeCluster,
-        SetKind.normal => t.setTypeNormal,
-      };
+    SetKind.warmup => t.setTypeWarmup,
+    SetKind.drop => t.setTypeDrop,
+    SetKind.failure => t.setTypeFailure,
+    SetKind.restPause => t.setTypeRestPause,
+    SetKind.cluster => t.setTypeCluster,
+    SetKind.normal => t.setTypeNormal,
+  };
 
   bool warmsUp(String exerciseId) => autoWarmup.contains(exerciseId);
 
@@ -584,10 +617,10 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   static const textSizes = ['small', 'normal', 'large'];
 
   double get textFactor => switch (textSize) {
-        'small' => 0.9,
-        'large' => 1.12,
-        _ => 1.0,
-      };
+    'small' => 0.9,
+    'large' => 1.12,
+    _ => 1.0,
+  };
 
   void setTextSize(String size) {
     if (!textSizes.contains(size) || size == textSize) return;
@@ -672,8 +705,10 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   }
 
   void setWeightStack(String id, List<double> kg) {
-    final clean = <double>{for (final v in kg) if (v.isFinite && v > 0 && v < 1000) (v * 1000).round() / 1000}.toList()
-      ..sort();
+    final clean = <double>{
+      for (final v in kg)
+        if (v.isFinite && v > 0 && v < 1000) (v * 1000).round() / 1000,
+    }.toList()..sort();
     if (clean.isEmpty) {
       weightStacks.remove(id);
     } else {
@@ -795,6 +830,26 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
       for (final id in order)
         if (kHomeBlocks.contains(id)) id,
     ];
+    _persist();
+    notifyListeners();
+  }
+
+  bool get navShortcutsCustom => !listEquals(navShortcuts, kDefaultNavShortcuts);
+
+  void setNavShortcuts(List<String> next) {
+    final clean = <String>[];
+    for (final id in next) {
+      if (kNavDestinations.contains(id) && !clean.contains(id)) clean.add(id);
+      if (clean.length == kDefaultNavShortcuts.length) break;
+    }
+    navShortcuts = clean.isEmpty ? List.of(kDefaultNavShortcuts) : clean;
+    _persist();
+    notifyListeners();
+  }
+
+  void resetNavShortcuts() {
+    if (!navShortcutsCustom) return;
+    navShortcuts = List.of(kDefaultNavShortcuts);
     _persist();
     notifyListeners();
   }
@@ -957,6 +1012,5 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
-  Future<void> openNotificationSettings() =>
-      AppSettings.openAppSettings(type: AppSettingsType.notification);
+  Future<void> openNotificationSettings() => AppSettings.openAppSettings(type: AppSettingsType.notification);
 }

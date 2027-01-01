@@ -1,0 +1,144 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/state/fit_state.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.loadFromStore();
+    fit.resetAllData();
+    fit.goHome();
+  });
+
+  test('defaults to home, progress, and exercises', () {
+    expect(fit.navShortcuts, ['home', 'progress', 'exercises']);
+    expect(fit.navShortcutsShown, ['home', 'progress', 'exercises']);
+    expect(fit.navShortcutsCustom, isFalse);
+  });
+
+  Map<String, dynamic> backup() => Store.decodeState(fit.exportJson());
+
+  test('setNavShortcuts saves valid unique entries and omits default from backup', () {
+    expect(backup().containsKey('navShortcuts'), isFalse);
+
+    fit.setNavShortcuts(['routines', 'tools', 'routines', 'unknown', 'history']);
+    expect(fit.navShortcuts, ['routines', 'tools', 'history']);
+    expect(fit.navShortcutsCustom, isTrue);
+    expect(backup()['navShortcuts'], ['routines', 'tools', 'history']);
+
+    fit.resetNavShortcuts();
+    expect(fit.navShortcuts, kDefaultNavShortcuts);
+    expect(fit.navShortcutsCustom, isFalse);
+    expect(backup().containsKey('navShortcuts'), isFalse);
+  });
+
+  test('setNavShortcutAt swaps duplicates without losing entries', () {
+    fit.setNavShortcutAt(0, 'progress');
+    expect(fit.navShortcutsShown, ['progress', 'home', 'exercises']);
+
+    fit.setNavShortcutAt(2, 'tools');
+    expect(fit.navShortcutsShown, ['progress', 'home', 'tools']);
+  });
+
+  test('legacy and malformed backup values fall back safely', () {
+    final legacy = backup()..remove('navShortcuts');
+    fit.applyBackup(legacy);
+    expect(fit.navShortcutsShown, kDefaultNavShortcuts);
+
+    final invalid = backup()..['navShortcuts'] = ['nope', 42, null];
+    fit.applyBackup(invalid);
+    expect(fit.navShortcutsShown, kDefaultNavShortcuts);
+
+    final partial = backup()..['navShortcuts'] = ['history', 'history', 'bad'];
+    fit.applyBackup(partial);
+    expect(fit.navShortcuts, ['history']);
+    expect(fit.navShortcutsShown, ['history', 'home', 'progress']);
+  });
+
+  test('feature gating filters navShortcutsShown non-destructively', () {
+    fit.setNavShortcuts(['nutrition', 'passes', 'awards']);
+    expect(fit.navShortcutsShown, ['nutrition', 'passes', 'awards']);
+
+    fit.setNutritionBeta(false);
+    fit.togglePass();
+    fit.toggleGamification();
+    expect(fit.navShortcuts, ['nutrition', 'passes', 'awards']);
+    expect(fit.navShortcutsShown, ['home', 'progress', 'exercises']);
+    expect(fit.availableNavDestinations, isNot(contains('nutrition')));
+    expect(fit.availableNavDestinations, isNot(contains('passes')));
+    expect(fit.availableNavDestinations, isNot(contains('awards')));
+
+    fit.setNutritionBeta(true);
+    fit.togglePass();
+    fit.toggleGamification();
+    expect(fit.navShortcutsShown, ['nutrition', 'passes', 'awards']);
+  });
+
+  test('recovery and routes gating restores saved shortcuts', () {
+    fit.setNavShortcuts(['recovery', 'routes', 'tools']);
+    fit.setRecoveryOn(false);
+    fit.setRoutesOn(false);
+    expect(fit.navShortcuts, ['recovery', 'routes', 'tools']);
+    expect(fit.navShortcutsShown, ['tools', 'home', 'progress']);
+
+    fit.setRecoveryOn(true);
+    fit.setRoutesOn(true);
+    expect(fit.navShortcutsShown, ['recovery', 'routes', 'tools']);
+  });
+
+  test('pinned shortcuts switch cleanly without growing the route stack', () {
+    fit.setNavShortcuts(['history', 'tools', 'routines']);
+    fit.goNavShortcut('history');
+    expect(fit.route, 'history');
+    expect(fit.routeDepth, 0);
+    expect(fit.showNav, isTrue);
+
+    fit.goNavShortcut('tools');
+    expect(fit.route, 'tools');
+    expect(fit.routeDepth, 0);
+    expect(fit.showNav, isTrue);
+
+    fit.goNavShortcut('history');
+    expect(fit.route, 'history');
+    expect(fit.routeDepth, 0);
+
+    fit.goHome();
+    fit.goRoutines();
+    expect(fit.route, 'routines');
+    expect(fit.routeDepth, 1);
+    fit.backFromRoutines();
+    expect(fit.route, 'home');
+  });
+
+  test('unpinned secondary routes hide nav bar when pushed', () {
+    fit.goHome();
+    fit.goTools();
+    expect(fit.showNav, isFalse);
+    fit.goMoments();
+    expect(fit.showNav, isFalse);
+    fit.setNavShortcutAt(2, 'moments');
+    fit.goNavShortcut('moments');
+    expect(fit.showNav, isTrue);
+    fit.goHome();
+    expect(fit.showNav, isTrue);
+  });
+
+  test('resetAllData resets navShortcuts to default', () {
+    fit.setNavShortcuts(['measures', 'notes', 'settings']);
+    fit.resetAllData();
+    expect(fit.navShortcuts, kDefaultNavShortcuts);
+    expect(fit.navShortcutsCustom, isFalse);
+  });
+
+  test('persists navShortcuts across reload', () async {
+    fit.setNavShortcuts(['routines', 'nutrition', 'settings']);
+    fit.persistNow();
+    fit.navShortcuts = List.of(kDefaultNavShortcuts);
+    fit.loadFromStore();
+    expect(fit.navShortcuts, ['routines', 'nutrition', 'settings']);
+  });
+}
