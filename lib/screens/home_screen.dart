@@ -19,6 +19,7 @@ import '../widgets/entrance.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
 import '../widgets/home_folder.dart';
+import '../widgets/profile_avatar.dart';
 import '../widgets/recovery_art.dart';
 import 'routes_screen.dart';
 import '../widgets/routine_folder.dart';
@@ -358,49 +359,78 @@ class HomeScreen extends StatelessWidget {
       );
 
   Widget _topBar(GymColors gc) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(_todayLabel().toUpperCase(),
-                  style: AppTheme.f(10.5,
-                      weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-              const SizedBox(height: 3),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(t.longDate(todayDate()),
-                    maxLines: 1,
-                    style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+    return LayoutBuilder(
+      builder: (context, box) {
+        final year = yearPillYear();
+        final scale = MediaQuery.textScalerOf(context).scale(1);
+        final tight = box.maxWidth < 330 || scale > 1.15;
+        final gap = tight ? 6.0 : 8.0;
+        final pill = tight ? 34.0 : 38.0;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(_todayLabel().toUpperCase(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(10.5,
+                          weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                  const SizedBox(height: 3),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(t.longDate(todayDate()),
+                        maxLines: 1,
+                        style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 12),
-        if (yearPillYear() case final year?) ...[
-          YearPill(year: year),
-          const SizedBox(width: 12),
-        ],
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: fit.goProgress,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
-            child: Row(
-              children: [
-                SvgPathIcon(Ic.flame, size: 15, color: gc.accent),
-                const SizedBox(width: 6),
-                Text('${fit.currentStreak}',
-                    style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
-              ],
             ),
-          ),
-        ),
-      ],
+            SizedBox(width: tight ? 8 : 12),
+            if (year != null) ...[
+              YearPill(year: year, compact: tight),
+              SizedBox(width: gap),
+            ],
+            Semantics(
+              button: true,
+              label: t.progress,
+              excludeSemantics: true,
+              child: Pressable(
+                onTap: fit.goProgress,
+                scale: 0.94,
+                child: Container(
+                  constraints: BoxConstraints(minHeight: pill),
+                  padding: EdgeInsets.symmetric(horizontal: tight ? 10 : 13, vertical: tight ? 7 : 9),
+                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SvgPathIcon(Ic.flame, size: 15, color: gc.accent),
+                      SizedBox(width: tight ? 4 : 6),
+                      Text('${fit.currentStreak}',
+                          style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: gap),
+            Semantics(
+              button: true,
+              label: t.profile,
+              excludeSemantics: true,
+              child: Pressable(
+                onTap: fit.goSettings,
+                scale: 0.92,
+                child: ProfileAvatar(size: pill),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 

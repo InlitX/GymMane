@@ -19411,6 +19411,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.'**
   String get nfcIosTip;
+
+  /// No description provided for @navMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
+
+  /// No description provided for @navEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom bar'**
+  String get navEditTitle;
+
+  /// No description provided for @navEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a slot to swap, drag to reorder. Start and More stay put.'**
+  String get navEditHint;
+
+  /// No description provided for @navMoreSection.
+  ///
+  /// In en, this message translates to:
+  /// **'More menu'**
+  String get navMoreSection;
+
+  /// No description provided for @navHiddenSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get navHiddenSection;
+
+  /// No description provided for @navDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get navDone;
+
+  /// No description provided for @navTapToSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a tile below to swap'**
+  String get navTapToSwap;
+
+  /// No description provided for @navLockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Always shown'**
+  String get navLockHint;
+
+  /// No description provided for @navFixedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start and More stay fixed'**
+  String get navFixedHint;
+
+  /// No description provided for @navMoreOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays in More'**
+  String get navMoreOnlyHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

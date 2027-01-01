@@ -325,6 +325,27 @@ class FitState extends FitCore
     showWeekStats = data['showWeek'] as bool? ?? true;
     showRoutineRow = data['showRoutineRow'] as bool? ?? true;
     homeOrder = [...((data['homeOrder'] as List?) ?? const []).whereType<String>()];
+    final rawNav = <String>[];
+    for (final id in ((data['navShortcuts'] as List?) ?? const []).whereType<String>()) {
+      if (kNavDestinations.contains(id) && !rawNav.contains(id)) rawNav.add(id);
+      if (rawNav.length == kDefaultNavShortcuts.length) break;
+    }
+    navShortcuts = rawNav.isEmpty ? List.of(kDefaultNavShortcuts) : rawNav;
+    final rawMore = <String>[];
+    for (final id in ((data['navMoreOrder'] as List?) ?? const []).whereType<String>()) {
+      if (kDefaultNavMoreOrder.contains(id) && !rawMore.contains(id)) rawMore.add(id);
+    }
+    for (final id in kDefaultNavMoreOrder) {
+      if (!rawMore.contains(id)) rawMore.add(id);
+    }
+    navMoreOrder = rawMore;
+    final rawHidden = <String>[];
+    for (final id in ((data['navMoreHidden'] as List?) ?? const []).whereType<String>()) {
+      if (kDefaultNavMoreOrder.contains(id) && !kNavLockedIds.contains(id) && !rawHidden.contains(id)) {
+        rawHidden.add(id);
+      }
+    }
+    navMoreHidden = rawHidden;
     customGear = [...((data['customGear'] as List?) ?? const []).whereType<String>()];
     levelHints = data['levelHints'] as bool? ?? true;
     toastSound = data['toastSound'] as bool? ?? true;
@@ -658,6 +679,9 @@ class FitState extends FitCore
         'showWeek': showWeekStats,
         'showRoutineRow': showRoutineRow,
         if (homeOrder.isNotEmpty) 'homeOrder': homeOrder,
+        if (navShortcutsCustom) 'navShortcuts': navShortcuts,
+        if (navMoreOrderCustom) 'navMoreOrder': navMoreOrder,
+        if (navMoreHiddenCustom) 'navMoreHidden': navMoreHidden,
         if (customGear.isNotEmpty) 'customGear': customGear,
         'levelHints': levelHints,
         'toastSound': toastSound,
@@ -974,6 +998,9 @@ class FitState extends FitCore
     showWeekStats = true;
     showRoutineRow = true;
     homeOrder = List.of(kHomeBlocks);
+    navShortcuts = List.of(kDefaultNavShortcuts);
+    navMoreOrder = List.of(kDefaultNavMoreOrder);
+    navMoreHidden = [];
     customGear = [];
     levelHints = true;
     toastSound = true;
@@ -1752,6 +1779,92 @@ class FitState extends FitCore
     }
     return true;
   }
+
+  bool navDestinationEnabled(String id) => switch (id) {
+        'nutrition' => nutritionBeta,
+        'recovery' => recoveryOn,
+        'routes' => routesOn,
+        'passes' => passOn,
+        'awards' => gamification,
+        _ => kNavDestinations.contains(id),
+      };
+
+  bool navMoreItemEnabled(String id) => kNavActionIds.contains(id) || navDestinationEnabled(id);
+
+  List<String> get availableNavDestinations => [
+        for (final id in kNavDestinations)
+          if (navDestinationEnabled(id)) id,
+      ];
+
+  List<String> get navMoreShown {
+    final pinned = navShortcutsShown;
+    final hidden = navMoreHidden;
+    final out = <String>[];
+    for (final id in [...navMoreOrder, ...kDefaultNavMoreOrder]) {
+      if (out.contains(id) || !navMoreItemEnabled(id)) continue;
+      if (pinned.contains(id) && !kNavActionIds.contains(id)) continue;
+      if (hidden.contains(id) && !kNavLockedIds.contains(id)) continue;
+      out.add(id);
+    }
+    return out;
+  }
+
+  List<String> get navMoreHiddenShown {
+    final pinned = navShortcutsShown;
+    final out = <String>[];
+    for (final id in navMoreHidden) {
+      if (out.contains(id) || kNavLockedIds.contains(id)) continue;
+      if (!navMoreItemEnabled(id) || pinned.contains(id)) continue;
+      out.add(id);
+    }
+    return out;
+  }
+
+  List<String> get navShortcutsShown {
+    final out = <String>[];
+    for (final id in navShortcuts) {
+      if (navDestinationEnabled(id) && !out.contains(id)) out.add(id);
+      if (out.length == kDefaultNavShortcuts.length) return out;
+    }
+    for (final id in [...kDefaultNavShortcuts, ...availableNavDestinations]) {
+      if (navDestinationEnabled(id) && !out.contains(id)) out.add(id);
+      if (out.length == kDefaultNavShortcuts.length) break;
+    }
+    return out;
+  }
+
+  void setNavShortcutAt(int index, String id) {
+    if (index < 0 || index >= kDefaultNavShortcuts.length || !navDestinationEnabled(id)) return;
+    final next = List.of(navShortcutsShown);
+    final existing = next.indexOf(id);
+    if (existing == index) return;
+    if (existing >= 0) {
+      next[existing] = next[index];
+    }
+    next[index] = id;
+    setNavShortcuts(next);
+  }
+
+  void goNavShortcut(String id) {
+    if (!navDestinationEnabled(id)) return;
+    if (id == 'history') {
+      final now = todayDate();
+      historyMonth = DateTime(now.year, now.month);
+    } else if (id == 'notes') {
+      noteScope = '';
+      noteFolderScope = '';
+      noteFilter = null;
+      notesAllView = true;
+      noteDay = todayDate();
+      noteMonth = DateTime(noteDay.year, noteDay.month);
+    } else if (id == 'moments') {
+      momentPicks.clear();
+    }
+    _setRoute(id, reset: true);
+  }
+
+  @override
+  bool get showNav => super.showNav || navShortcutsShown.contains(route);
 
   void goAbout() => pushRoute('about');
 

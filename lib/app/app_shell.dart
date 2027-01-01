@@ -64,6 +64,7 @@ import '../widgets/steps_card.dart';
 import '../widgets/glass.dart';
 import '../widgets/health_cards.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/nav_sheet.dart';
 import '../widgets/start_countdown.dart';
 import '../widgets/ui_kit.dart';
 import 'desktop.dart';
@@ -474,6 +475,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         }
         final wide = DesktopScope.wideFor(MediaQuery.sizeOf(context).width);
         final parked = fit.sessionParked && fit.showNav && !wide;
+        final pinnedExtra = fit.showNav && !wide && !const ['home', 'progress', 'exercises', 'settings'].contains(fit.route);
         final footer = 128 + MediaQuery.viewPaddingOf(context).bottom + (parked ? _pillSpace : 0);
 
         return PopScope(
@@ -531,7 +533,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                               bottom: (MediaQuery.viewInsetsOf(context).bottom > 0 || _reachesEdge(fit.route)
                                       ? 0
                                       : MediaQuery.viewPaddingOf(context).bottom) +
-                                  (parked ? _pillSpace : 0)),
+                                  (parked ? _pillSpace : 0) +
+                                  (pinnedExtra ? _NavBarState.height + 18 : 0)),
                           child: DesktopScope(
                             wide: wide,
                             child: NotificationListener<ScrollNotification>(
@@ -678,8 +681,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     if (route != _lastRoute) {
       _collapsed = false;
       _collapse.value = 0;
-      final from = _NavBarState._routes.indexOf(_lastRoute);
-      final to = _NavBarState._routes.indexOf(route);
+      final shortcuts = fit.navShortcutsShown;
+      final from = shortcuts.indexOf(_lastRoute);
+      final to = shortcuts.indexOf(route);
       _sideways = from >= 0 && to >= 0;
       _forward = _sideways ? to > from : fit.routeDepth >= _lastDepth;
       _lastRoute = route;
@@ -1015,7 +1019,6 @@ class _NavBar extends StatefulWidget {
 class _NavBarState extends State<_NavBar> {
   static const height = 68.0;
   static const _fabW = 48.0;
-  static const _routes = ['home', 'progress', 'exercises', 'settings'];
 
   double? _dragX;
   int? _hover;
@@ -1026,18 +1029,32 @@ class _NavBarState extends State<_NavBar> {
 
   int get _selectedIndex {
     if (_hover != null) return _hover!;
-    final i = _routes.indexOf(fit.route);
-    return i < 0 ? 0 : i;
+    final i = fit.navShortcutsShown.indexOf(fit.route);
+    return i < 0 ? 3 : i;
   }
+
+  double get _space => ((_slotW - 4 * _iw - _fabW) / 4).clamp(0.0, double.infinity);
 
   double _slotX(int i) => switch (i) {
         0 => 0,
-        1 => _iw + _gap,
-        2 => 2 * _iw + 3 * _gap + _fabW,
-        _ => 3 * _iw + 4 * _gap + _fabW,
+        1 => _iw + _space,
+        2 => 2 * _iw + 3 * _space + _fabW,
+        _ => 3 * _iw + 4 * _space + _fabW,
       };
 
-  void _go(int i) => [fit.goHome, fit.goProgress, fit.goExercises, fit.goSettings][i]();
+  void _openMore() {
+    HapticFeedback.selectionClick();
+    unawaited(showMoreNavSheet(context));
+  }
+
+  void _go(int i) {
+    if (i == 3) {
+      _openMore();
+      return;
+    }
+    final shortcuts = fit.navShortcutsShown;
+    if (i >= 0 && i < shortcuts.length) fit.goNavShortcut(shortcuts[i]);
+  }
 
   int _nearest(double x) {
     var best = 0;
@@ -1062,7 +1079,12 @@ class _NavBarState extends State<_NavBar> {
       _dragX = null;
       _hover = null;
     });
-    if (target != null && target != _routes.indexOf(fit.route)) _go(target);
+    if (target == null) return;
+    if (target == 3) {
+      _openMore();
+    } else if (fit.navShortcutsShown[target] != fit.route) {
+      _go(target);
+    }
   }
 
   @override
@@ -1122,7 +1144,7 @@ class _NavBarState extends State<_NavBar> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onHorizontalDragStart: (d) {
-                    final fab = 2 * _iw + 2 * _gap + _fabW / 2;
+                    final fab = 2 * _iw + 2 * _space + _fabW / 2;
                     if ((d.localPosition.dx - fab).abs() < _fabW / 2 + 4) return;
                     HapticFeedback.selectionClick();
                     _dragTo(d.localPosition.dx);
@@ -1139,14 +1161,20 @@ class _NavBarState extends State<_NavBar> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _item(context, 0, PhosphorIconsRegular.house, PhosphorIconsFill.house, t.home, fit.goHome),
-                      _item(context, 1, PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp, t.progress,
-                          fit.goProgress),
+                      for (var i = 0; i < 2; i++)
+                        Builder(builder: (context) {
+                          final id = fit.navShortcutsShown[i];
+                          final (icon, fill, label) = navDestinationMeta(id);
+                          return _item(context, i, icon, fill, label, () => _go(i));
+                        }),
                       _fab(context),
-                      _item(context, 2, PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell, t.exercises,
-                          fit.goExercises),
-                      _item(context, 3, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),
-                          fit.goSettings),
+                      Builder(builder: (context) {
+                        final id = fit.navShortcutsShown[2];
+                        final (icon, fill, label) = navDestinationMeta(id);
+                        return _item(context, 2, icon, fill, label, () => _go(2));
+                      }),
+                      _item(context, 3, PhosphorIconsRegular.squaresFour, PhosphorIconsFill.squaresFour, t.navMore,
+                          () => _go(3)),
                     ],
                   ),
                 ),

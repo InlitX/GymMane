@@ -3850,5 +3850,15 @@
   "nfcIosStep3": "Add the GymMane action",
   "nfcIosStep3Body": "Look for GymMane and choose “Today's workout” or “Gym pass”.",
   "nfcIosOpen": "Open Shortcuts",
-  "nfcIosTip": "Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later."
+  "nfcIosTip": "Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.",
+  "navMore": "More",
+  "navEditTitle": "Bottom bar",
+  "navEditHint": "Tap a slot to swap, drag to reorder. Start and More stay put.",
+  "navMoreSection": "More menu",
+  "navHiddenSection": "Hidden",
+  "navDone": "Done",
+  "navTapToSwap": "Tap a tile below to swap",
+  "navLockHint": "Always shown",
+  "navFixedHint": "Start and More stay fixed",
+  "navMoreOnlyHint": "Stays in More"
 }

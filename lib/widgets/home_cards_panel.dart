@@ -7,6 +7,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'glass.dart';
+import 'nav_sheet.dart';
 import 'ui_kit.dart';
 
 class HomeCardsPanel extends StatelessWidget {
@@ -89,6 +90,29 @@ class HomeCardsPanel extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Icon(PhosphorIconsRegular.arrowsDownUp, size: 17, color: gc.textSecondary),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Pressable(
+            scale: 0.97,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              showMoreNavSheet(context, startEditing: true);
+            },
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 46),
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 12, 8),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+              child: Row(children: [
+                Expanded(
+                  child: Text(t.navEditTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+                ),
+                const SizedBox(width: 6),
+                Icon(PhosphorIconsRegular.arrowsLeftRight, size: 17, color: gc.textSecondary),
               ]),
             ),
           ),

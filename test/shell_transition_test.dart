@@ -8,6 +8,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/award_celebration.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -103,18 +104,37 @@ void main() {
     await tester.pumpWidget(const GymManeApp());
     await tester.pump();
 
-    final home = tester.getCenter(find.bySemanticsLabel(t.home));
-    final profile = tester.getCenter(find.bySemanticsLabel(t.profile.toUpperCase()));
+    final home = tester.getCenter(find.bySemanticsLabel(sentenceCase(t.home)));
+    final exercises = tester.getCenter(find.bySemanticsLabel(titleCase(t.exercises)));
     final gesture = await tester.startGesture(home);
     await tester.pump(const Duration(milliseconds: 700));
     for (var i = 1; i <= 10; i++) {
-      await gesture.moveTo(Offset.lerp(home, profile, i / 10)!);
+      await gesture.moveTo(Offset.lerp(home, exercises, i / 10)!);
       await tester.pump(const Duration(milliseconds: 16));
     }
     expect(fit.route, 'home');
     await gesture.up();
     await tester.pump();
-    expect(fit.route, 'settings');
+    expect(fit.route, 'exercises');
     await tester.pump(const Duration(seconds: 1));
+
+    final more = tester.getCenter(find.bySemanticsLabel(t.navMore));
+    final toMore = await tester.startGesture(exercises);
+    await tester.pump(const Duration(milliseconds: 700));
+    for (var i = 1; i <= 10; i++) {
+      await toMore.moveTo(Offset.lerp(exercises, more, i / 10)!);
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    await toMore.up();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text(t.navMore), findsOneWidget);
+
+    await tester.tapAt(const Offset(20, 40));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(fit.route, 'exercises');
+    expect(tester.widget<Semantics>(find.bySemanticsLabel(titleCase(t.exercises)).last).properties.selected, isTrue);
+    expect(tester.widget<Semantics>(find.bySemanticsLabel(t.navMore)).properties.selected, isFalse);
   });
 }
