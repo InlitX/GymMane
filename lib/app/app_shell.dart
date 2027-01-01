@@ -1033,11 +1033,13 @@ class _NavBarState extends State<_NavBar> {
     return i < 0 ? 3 : i;
   }
 
+  double get _space => ((_slotW - 4 * _iw - _fabW) / 4).clamp(0.0, double.infinity);
+
   double _slotX(int i) => switch (i) {
         0 => 0,
-        1 => _iw + _gap,
-        2 => 2 * _iw + 3 * _gap + _fabW,
-        _ => 3 * _iw + 4 * _gap + _fabW,
+        1 => _iw + _space,
+        2 => 2 * _iw + 3 * _space + _fabW,
+        _ => 3 * _iw + 4 * _space + _fabW,
       };
 
   void _openMore() {
@@ -1142,7 +1144,7 @@ class _NavBarState extends State<_NavBar> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onHorizontalDragStart: (d) {
-                    final fab = 2 * _iw + 2 * _gap + _fabW / 2;
+                    final fab = 2 * _iw + 2 * _space + _fabW / 2;
                     if ((d.localPosition.dx - fab).abs() < _fabW / 2 + 4) return;
                     HapticFeedback.selectionClick();
                     _dragTo(d.localPosition.dx);

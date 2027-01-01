@@ -111,24 +111,28 @@ Future<bool> showMoreNavSheet(BuildContext context) async {
     backgroundColor: Colors.transparent,
     builder: (sheet) => AppSheet(
       children: [
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 44), child: SheetTitle(t.navMore)),
-            PositionedDirectional(
-              end: 0,
-              child: RoundAction(
-                size: 36,
-                label: t.navEditTitle,
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  Navigator.of(sheet).pop(true);
-                  if (context.mounted) showNavCustomizeSheet(context);
-                },
-                child: Icon(PhosphorIconsRegular.pencilSimple, size: 16, color: gc.text),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 36),
+          child: Stack(
+            alignment: Alignment.center,
+            clipBehavior: Clip.none,
+            children: [
+              Padding(padding: const EdgeInsets.symmetric(horizontal: 44), child: SheetTitle(t.navMore)),
+              PositionedDirectional(
+                end: 0,
+                child: RoundAction(
+                  size: 36,
+                  label: t.navEditTitle,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    Navigator.of(sheet).pop(true);
+                    if (context.mounted) showNavCustomizeSheet(context);
+                  },
+                  child: Icon(PhosphorIconsRegular.pencilSimple, size: 16, color: gc.text),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: 16),
         for (var i = 0; i < items.length; i += 3) ...[
@@ -186,10 +190,10 @@ class _MoreTile extends StatelessWidget {
         scale: 0.96,
         onTap: onTap,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 74),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          constraints: const BoxConstraints(minHeight: 68),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
           decoration: BoxDecoration(
-            color: selected ? gc.bgRaised2 : gc.bgRaised,
+            color: selected ? gc.text.withValues(alpha: 0.12) : gc.bgRaised2,
             borderRadius: BorderRadius.circular(16),
             border: selected ? Border.all(color: gc.border) : null,
           ),
@@ -270,7 +274,7 @@ void showNavCustomizeSheet(BuildContext context) {
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 48),
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -373,8 +377,9 @@ Future<String?> _pickNavSlot(BuildContext context, String current) {
                   constraints: const BoxConstraints(minHeight: 48),
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
-                    color: selected ? gc.bgRaised2 : gc.bgRaised,
+                    color: selected ? gc.text.withValues(alpha: 0.12) : gc.bgRaised2,
                     borderRadius: BorderRadius.circular(14),
+                    border: selected ? Border.all(color: gc.border) : null,
                   ),
                   child: Row(
                     children: [

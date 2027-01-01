@@ -1816,8 +1816,9 @@ class FitState extends FitCore
 
   double _importedLoad(String? id, ParsedSet s) {
     final body = s.bodyKg ?? 0;
-    if (id == null || body <= 0 || s.weightKg < body / 2 || !canCarryBody(id) || isAssisted(id))
+    if (id == null || body <= 0 || s.weightKg < body / 2 || !canCarryBody(id) || isAssisted(id)) {
       return s.weightKg;
+    }
     if (!carriesBody(id)) return 0;
     final extra = s.weightKg - body * bodyShareOf(id) / 100;
     return extra < 0.5 ? 0 : extra;
