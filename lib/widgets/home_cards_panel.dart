@@ -98,7 +98,7 @@ class HomeCardsPanel extends StatelessWidget {
             scale: 0.97,
             onTap: () {
               HapticFeedback.selectionClick();
-              showNavCustomizeSheet(context);
+              showMoreNavSheet(context, startEditing: true);
             },
             child: Container(
               constraints: const BoxConstraints(minHeight: 46),

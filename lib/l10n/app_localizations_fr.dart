@@ -11056,8 +11056,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navEditTitle => 'Bottom bar';
 
   @override
-  String get navEditHint => 'Choose and reorder your three shortcuts. Start and More stay put.';
+  String get navEditHint => 'Tap a slot to swap, drag to reorder. Start and More stay put.';
 
   @override
-  String get navPickSlot => 'Choose shortcut';
+  String get navMoreSection => 'More menu';
+
+  @override
+  String get navHiddenSection => 'Hidden';
+
+  @override
+  String get navDone => 'Done';
+
+  @override
+  String get navTapToSwap => 'Tap a tile below to swap';
+
+  @override
+  String get navLockHint => 'Always shown';
 }

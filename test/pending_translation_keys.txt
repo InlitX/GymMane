@@ -564,4 +564,8 @@ recoveryCalm
 navMore
 navEditTitle
 navEditHint
-navPickSlot
+navMoreSection
+navHiddenSection
+navDone
+navTapToSwap
+navLockHint

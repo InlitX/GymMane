@@ -24,6 +24,30 @@ const List<String> kNavDestinations = [
   'settings',
 ];
 
+const List<String> kDefaultNavMoreOrder = [
+  'history',
+  'routines',
+  'weight',
+  'nutrition',
+  'tools',
+  'passes',
+  'measures',
+  'notes',
+  'recovery',
+  'routes',
+  'awards',
+  'moments',
+  'home',
+  'progress',
+  'exercises',
+  'settings',
+  'preferences',
+];
+
+const Set<String> kNavLockedIds = {'settings', 'preferences'};
+
+const Set<String> kNavActionIds = {'weight', 'preferences'};
+
 mixin SettingsState on FitCore, ToolsState, LibraryState {
   String themePref = 'dark';
 
@@ -62,6 +86,8 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool showRoutineRow = true;
   List<String> homeOrder = List.of(kHomeBlocks);
   List<String> navShortcuts = List.of(kDefaultNavShortcuts);
+  List<String> navMoreOrder = List.of(kDefaultNavMoreOrder);
+  List<String> navMoreHidden = [];
   List<String> customGear = [];
   bool levelHints = true;
   bool toastSound = true;
@@ -822,20 +848,59 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   bool get navShortcutsCustom => !listEquals(navShortcuts, kDefaultNavShortcuts);
 
-  void setNavShortcuts(List<String> next) {
-    final clean = <String>[];
-    for (final id in next) {
-      if (kNavDestinations.contains(id) && !clean.contains(id)) clean.add(id);
-      if (clean.length == kDefaultNavShortcuts.length) break;
+  bool get navMoreOrderCustom => !listEquals(navMoreOrder, kDefaultNavMoreOrder);
+
+  bool get navMoreHiddenCustom => navMoreHidden.isNotEmpty;
+
+  bool get navCustom => navShortcutsCustom || navMoreOrderCustom || navMoreHiddenCustom;
+
+  void setNavShortcuts(List<String> next) =>
+      setNavLayout(shortcuts: next, moreOrder: navMoreOrder, moreHidden: navMoreHidden);
+
+  void setNavMoreOrder(List<String> next) =>
+      setNavLayout(shortcuts: navShortcuts, moreOrder: next, moreHidden: navMoreHidden);
+
+  void setNavMoreHidden(List<String> next) =>
+      setNavLayout(shortcuts: navShortcuts, moreOrder: navMoreOrder, moreHidden: next);
+
+  void setNavLayout({
+    required List<String> shortcuts,
+    required List<String> moreOrder,
+    required List<String> moreHidden,
+  }) {
+    final cleanShortcuts = <String>[];
+    for (final id in shortcuts) {
+      if (kNavDestinations.contains(id) && !cleanShortcuts.contains(id)) cleanShortcuts.add(id);
+      if (cleanShortcuts.length == kDefaultNavShortcuts.length) break;
     }
-    navShortcuts = clean.isEmpty ? List.of(kDefaultNavShortcuts) : clean;
+    navShortcuts = cleanShortcuts.isEmpty ? List.of(kDefaultNavShortcuts) : cleanShortcuts;
+
+    final cleanOrder = <String>[];
+    for (final id in moreOrder) {
+      if (kDefaultNavMoreOrder.contains(id) && !cleanOrder.contains(id)) cleanOrder.add(id);
+    }
+    for (final id in kDefaultNavMoreOrder) {
+      if (!cleanOrder.contains(id)) cleanOrder.add(id);
+    }
+    navMoreOrder = cleanOrder;
+
+    final cleanHidden = <String>[];
+    for (final id in moreHidden) {
+      if (kDefaultNavMoreOrder.contains(id) && !kNavLockedIds.contains(id) && !cleanHidden.contains(id)) {
+        cleanHidden.add(id);
+      }
+    }
+    navMoreHidden = cleanHidden;
+
     _persist();
     notifyListeners();
   }
 
   void resetNavShortcuts() {
-    if (!navShortcutsCustom) return;
+    if (!navCustom) return;
     navShortcuts = List.of(kDefaultNavShortcuts);
+    navMoreOrder = List.of(kDefaultNavMoreOrder);
+    navMoreHidden = [];
     _persist();
     notifyListeners();
   }

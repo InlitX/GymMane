@@ -163,4 +163,99 @@ void main() {
     fit.goNavShortcut('moments');
     expect(fit.momentPicks, isEmpty);
   });
+
+  test('navMoreOrder and navMoreHidden default, persist, sanitize, and omit defaults on export', () {
+    expect(fit.navMoreOrder, kDefaultNavMoreOrder);
+    expect(fit.navMoreHidden, isEmpty);
+    expect(fit.navCustom, isFalse);
+    expect(backup().containsKey('navMoreOrder'), isFalse);
+    expect(backup().containsKey('navMoreHidden'), isFalse);
+
+    fit.setNavMoreOrder(['tools', 'history', 'tools', 'bogus']);
+    expect(fit.navMoreOrder.take(2), ['tools', 'history']);
+    expect(fit.navMoreOrder.length, kDefaultNavMoreOrder.length);
+    expect(fit.navMoreOrderCustom, isTrue);
+
+    fit.setNavMoreHidden(['notes', 'settings', 'preferences', 'bogus', 'notes']);
+    expect(fit.navMoreHidden, ['notes']);
+    expect(fit.navMoreHiddenCustom, isTrue);
+    expect(fit.navMoreShown, isNot(contains('notes')));
+    expect(fit.navMoreShown, contains('settings'));
+    expect(fit.navMoreShown, contains('preferences'));
+    expect(fit.navMoreHiddenShown, ['notes']);
+
+    expect(backup()['navMoreOrder'], fit.navMoreOrder);
+    expect(backup()['navMoreHidden'], ['notes']);
+
+    fit.persistNow();
+    fit.navMoreOrder = List.of(kDefaultNavMoreOrder);
+    fit.navMoreHidden = [];
+    fit.loadFromStore();
+    expect(fit.navMoreOrder.take(2), ['tools', 'history']);
+    expect(fit.navMoreHidden, ['notes']);
+
+    fit.resetNavShortcuts();
+    expect(fit.navMoreOrder, kDefaultNavMoreOrder);
+    expect(fit.navMoreHidden, isEmpty);
+    expect(fit.navCustom, isFalse);
+    expect(backup().containsKey('navMoreOrder'), isFalse);
+    expect(backup().containsKey('navMoreHidden'), isFalse);
+  });
+
+  test('legacy and malformed More backup values cannot hide Profile or Settings', () {
+    final legacy = backup()
+      ..remove('navMoreOrder')
+      ..remove('navMoreHidden');
+    fit.applyBackup(legacy);
+    expect(fit.navMoreOrder, kDefaultNavMoreOrder);
+    expect(fit.navMoreHidden, isEmpty);
+
+    final bad = backup()
+      ..['navMoreOrder'] = ['unknown', 7, null, 'routines']
+      ..['navMoreHidden'] = ['settings', 'preferences', 'awards', 'awards', 'invalid'];
+    fit.applyBackup(bad);
+    expect(fit.navMoreOrder.first, 'routines');
+    expect(fit.navMoreOrder.length, kDefaultNavMoreOrder.length);
+    expect(fit.navMoreHidden, ['awards']);
+    expect(fit.navMoreShown, contains('settings'));
+    expect(fit.navMoreShown, contains('preferences'));
+  });
+
+  test('feature gating filters navMoreShown and navMoreHiddenShown non-destructively', () {
+    fit.setNavMoreHidden(['nutrition', 'passes', 'recovery', 'routes', 'awards']);
+    fit.setNutritionBeta(false);
+    fit.togglePass();
+    fit.setRecoveryOn(false);
+    fit.setRoutesOn(false);
+    fit.toggleGamification();
+
+    expect(fit.navMoreHidden, ['nutrition', 'passes', 'recovery', 'routes', 'awards']);
+    expect(fit.navMoreHiddenShown, isEmpty);
+    expect(fit.navMoreShown, isNot(contains('nutrition')));
+
+    fit.setNutritionBeta(true);
+    fit.togglePass();
+    fit.setRecoveryOn(true);
+    fit.setRoutesOn(true);
+    fit.toggleGamification();
+
+    expect(fit.navMoreHiddenShown, ['nutrition', 'passes', 'recovery', 'routes', 'awards']);
+  });
+
+  test('resetAllData resets navMoreOrder and navMoreHidden', () {
+    fit.setNavMoreOrder(['awards', 'history']);
+    fit.setNavMoreHidden(['moments', 'tools']);
+    fit.resetAllData();
+    expect(fit.navMoreOrder, kDefaultNavMoreOrder);
+    expect(fit.navMoreHidden, isEmpty);
+    expect(fit.navCustom, isFalse);
+  });
+
+  test('goNavShortcut ignores non-pinnable action ids', () {
+    fit.goHome();
+    fit.goNavShortcut('weight');
+    expect(fit.route, 'home');
+    fit.goNavShortcut('preferences');
+    expect(fit.route, 'home');
+  });
 }

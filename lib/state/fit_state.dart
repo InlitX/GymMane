@@ -331,6 +331,21 @@ class FitState extends FitCore
       if (rawNav.length == kDefaultNavShortcuts.length) break;
     }
     navShortcuts = rawNav.isEmpty ? List.of(kDefaultNavShortcuts) : rawNav;
+    final rawMore = <String>[];
+    for (final id in ((data['navMoreOrder'] as List?) ?? const []).whereType<String>()) {
+      if (kDefaultNavMoreOrder.contains(id) && !rawMore.contains(id)) rawMore.add(id);
+    }
+    for (final id in kDefaultNavMoreOrder) {
+      if (!rawMore.contains(id)) rawMore.add(id);
+    }
+    navMoreOrder = rawMore;
+    final rawHidden = <String>[];
+    for (final id in ((data['navMoreHidden'] as List?) ?? const []).whereType<String>()) {
+      if (kDefaultNavMoreOrder.contains(id) && !kNavLockedIds.contains(id) && !rawHidden.contains(id)) {
+        rawHidden.add(id);
+      }
+    }
+    navMoreHidden = rawHidden;
     customGear = [...((data['customGear'] as List?) ?? const []).whereType<String>()];
     levelHints = data['levelHints'] as bool? ?? true;
     toastSound = data['toastSound'] as bool? ?? true;
@@ -665,6 +680,8 @@ class FitState extends FitCore
         'showRoutineRow': showRoutineRow,
         if (homeOrder.isNotEmpty) 'homeOrder': homeOrder,
         if (navShortcutsCustom) 'navShortcuts': navShortcuts,
+        if (navMoreOrderCustom) 'navMoreOrder': navMoreOrder,
+        if (navMoreHiddenCustom) 'navMoreHidden': navMoreHidden,
         if (customGear.isNotEmpty) 'customGear': customGear,
         'levelHints': levelHints,
         'toastSound': toastSound,
@@ -982,6 +999,8 @@ class FitState extends FitCore
     showRoutineRow = true;
     homeOrder = List.of(kHomeBlocks);
     navShortcuts = List.of(kDefaultNavShortcuts);
+    navMoreOrder = List.of(kDefaultNavMoreOrder);
+    navMoreHidden = [];
     customGear = [];
     levelHints = true;
     toastSound = true;
@@ -1770,10 +1789,36 @@ class FitState extends FitCore
         _ => kNavDestinations.contains(id),
       };
 
+  bool navMoreItemEnabled(String id) => kNavActionIds.contains(id) || navDestinationEnabled(id);
+
   List<String> get availableNavDestinations => [
         for (final id in kNavDestinations)
           if (navDestinationEnabled(id)) id,
       ];
+
+  List<String> get navMoreShown {
+    final pinned = navShortcutsShown;
+    final hidden = navMoreHidden;
+    final out = <String>[];
+    for (final id in [...navMoreOrder, ...kDefaultNavMoreOrder]) {
+      if (out.contains(id) || !navMoreItemEnabled(id)) continue;
+      if (pinned.contains(id) && !kNavActionIds.contains(id)) continue;
+      if (hidden.contains(id) && !kNavLockedIds.contains(id)) continue;
+      out.add(id);
+    }
+    return out;
+  }
+
+  List<String> get navMoreHiddenShown {
+    final pinned = navShortcutsShown;
+    final out = <String>[];
+    for (final id in navMoreHidden) {
+      if (out.contains(id) || kNavLockedIds.contains(id)) continue;
+      if (!navMoreItemEnabled(id) || pinned.contains(id)) continue;
+      out.add(id);
+    }
+    return out;
+  }
 
   List<String> get navShortcutsShown {
     final out = <String>[];

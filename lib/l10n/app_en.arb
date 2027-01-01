@@ -3853,6 +3853,10 @@
   "nfcIosTip": "Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.",
   "navMore": "More",
   "navEditTitle": "Bottom bar",
-  "navEditHint": "Choose and reorder your three shortcuts. Start and More stay put.",
-  "navPickSlot": "Choose shortcut"
+  "navEditHint": "Tap a slot to swap, drag to reorder. Start and More stay put.",
+  "navMoreSection": "More menu",
+  "navHiddenSection": "Hidden",
+  "navDone": "Done",
+  "navTapToSwap": "Tap a tile below to swap",
+  "navLockHint": "Always shown"
 }
