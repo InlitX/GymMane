@@ -15,9 +15,10 @@ int? yearPillYear() {
 }
 
 class YearPill extends StatelessWidget {
-  const YearPill({super.key, required this.year});
+  const YearPill({super.key, required this.year, this.compact = false});
 
   final int year;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -31,24 +32,27 @@ class YearPill extends StatelessWidget {
         scale: 0.94,
         child: Stack(clipBehavior: Clip.none, children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+            padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 13, vertical: compact ? 7 : 9),
             decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(PhosphorIconsRegular.snowflake, size: 15, color: gc.text),
-                const SizedBox(width: 6),
-                Text('$year', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
+                if (!compact) ...[
+                  const SizedBox(width: 6),
+                  Text('$year', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
+                ],
               ],
             ),
           ),
           PositionedDirectional(
-            end: -7,
-            top: -18,
+            end: compact ? -5 : -7,
+            top: compact ? -13 : -18,
             child: IgnorePointer(
               child: Transform.rotate(
                 angle: 0.58,
-                child: Image.asset('assets/seasonal/santa_hat.webp', width: 32, height: 32, filterQuality: FilterQuality.medium),
+                child: Image.asset('assets/seasonal/santa_hat.webp',
+                    width: compact ? 24 : 32, height: compact ? 24 : 32, filterQuality: FilterQuality.medium),
               ),
             ),
           ),

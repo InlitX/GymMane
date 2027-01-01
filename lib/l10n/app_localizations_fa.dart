@@ -10893,4 +10893,16 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get nfcIosTip =>
       'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get navEditTitle => 'Bottom bar';
+
+  @override
+  String get navEditHint => 'Choose and reorder your three shortcuts. Start and More stay put.';
+
+  @override
+  String get navPickSlot => 'Choose shortcut';
 }

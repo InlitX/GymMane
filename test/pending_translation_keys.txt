@@ -561,3 +561,7 @@ recoveryReadyMost
 recoveryReadyEasy
 recoveryGoalDone
 recoveryCalm
+navMore
+navEditTitle
+navEditHint
+navPickSlot

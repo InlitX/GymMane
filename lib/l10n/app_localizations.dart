@@ -19411,6 +19411,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.'**
   String get nfcIosTip;
+
+  /// No description provided for @navMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
+
+  /// No description provided for @navEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom bar'**
+  String get navEditTitle;
+
+  /// No description provided for @navEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose and reorder your three shortcuts. Start and More stay put.'**
+  String get navEditHint;
+
+  /// No description provided for @navPickSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose shortcut'**
+  String get navPickSlot;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

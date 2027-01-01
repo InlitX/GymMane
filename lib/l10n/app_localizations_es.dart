@@ -11011,4 +11011,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get nfcIosTip =>
       'Sirve cualquier pegatina NFC y no hay que grabarla. Necesitas un iPhone XS, XR o posterior.';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get navEditTitle => 'Bottom bar';
+
+  @override
+  String get navEditHint => 'Choose and reorder your three shortcuts. Start and More stay put.';
+
+  @override
+  String get navPickSlot => 'Choose shortcut';
 }
