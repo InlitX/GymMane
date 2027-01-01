@@ -1,4 +1,6 @@
-import 'package:flutter/foundation.dart' show listEquals;
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb, listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -10,6 +12,12 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
+
+typedef _NavDrag = ({int? slot, String? moreId});
+
+bool get _touchDrag =>
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
 (IconData, IconData, String) navDestinationMeta(String id) => switch (id) {
   'home' => (PhosphorIconsRegular.house, PhosphorIconsFill.house, sentenceCase(t.home)),
@@ -99,6 +107,8 @@ class _MoreNavSheet extends StatefulWidget {
 }
 
 class _MoreNavSheetState extends State<_MoreNavSheet> {
+  static const _hideGuard = Duration(milliseconds: 250);
+
   late bool _editing = widget.startEditing;
   late List<String> _shortcuts = List.of(fit.navShortcutsShown);
   late List<String> _moreOrder = List.of(fit.navMoreOrder);
@@ -108,6 +118,68 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
   late List<String> _snapShortcuts = List.of(_shortcuts);
   late List<String> _snapMoreOrder = List.of(_moreOrder);
   late List<String> _snapHidden = List.of(_hidden);
+
+  String? _flashHint;
+  bool _startPulse = false;
+  bool _morePulse = false;
+  Timer? _flashTimer;
+  Timer? _pulseTimer;
+  Timer? _armHideTimer;
+  bool _hideArmed = true;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_editing) _armHide();
+  }
+
+  @override
+  void dispose() {
+    _flashTimer?.cancel();
+    _pulseTimer?.cancel();
+    _armHideTimer?.cancel();
+    super.dispose();
+  }
+
+  void _armHide() {
+    _armHideTimer?.cancel();
+    _hideArmed = false;
+    _armHideTimer = Timer(_hideGuard, () {
+      if (mounted) _hideArmed = true;
+    });
+  }
+
+  void _clearFeedback() {
+    _flashTimer?.cancel();
+    _pulseTimer?.cancel();
+    _flashHint = null;
+    _startPulse = false;
+    _morePulse = false;
+  }
+
+  void _flash(String message, {bool start = false, bool more = false}) {
+    _flashTimer?.cancel();
+    _pulseTimer?.cancel();
+    HapticFeedback.lightImpact();
+    setState(() {
+      _flashHint = message;
+      _startPulse = start;
+      _morePulse = more;
+    });
+    if (start || more) {
+      _pulseTimer = Timer(const Duration(milliseconds: 160), () {
+        if (!mounted) return;
+        setState(() {
+          _startPulse = false;
+          _morePulse = false;
+        });
+      });
+    }
+    _flashTimer = Timer(const Duration(milliseconds: 1600), () {
+      if (!mounted) return;
+      setState(() => _flashHint = null);
+    });
+  }
 
   bool get _draftCustom =>
       !listEquals(_shortcuts, kDefaultNavShortcuts) ||
@@ -137,7 +209,9 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
 
   void _beginEdit() {
     HapticFeedback.selectionClick();
+    _armHide();
     setState(() {
+      _clearFeedback();
       _shortcuts = List.of(fit.navShortcutsShown);
       _moreOrder = List.of(fit.navMoreOrder);
       _hidden = List.of(fit.navMoreHidden);
@@ -151,11 +225,13 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
 
   void _cancelEdit() {
     HapticFeedback.selectionClick();
+    _armHideTimer?.cancel();
     if (widget.startEditing) {
       Navigator.of(context).pop(false);
       return;
     }
     setState(() {
+      _clearFeedback();
       _shortcuts = List.of(_snapShortcuts);
       _moreOrder = List.of(_snapMoreOrder);
       _hidden = List.of(_snapHidden);
@@ -166,12 +242,14 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
 
   void _commitEdit() {
     HapticFeedback.selectionClick();
+    _armHideTimer?.cancel();
     fit.setNavLayout(shortcuts: _shortcuts, moreOrder: _moreOrder, moreHidden: _hidden);
     if (widget.startEditing) {
       Navigator.of(context).pop(true);
       return;
     }
     setState(() {
+      _clearFeedback();
       _selectedSlot = null;
       _editing = false;
     });
@@ -180,6 +258,7 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
   void _resetDraft() {
     HapticFeedback.selectionClick();
     setState(() {
+      _clearFeedback();
       _shortcuts = List.of(kDefaultNavShortcuts);
       _moreOrder = List.of(kDefaultNavMoreOrder);
       _hidden = [];
@@ -191,6 +270,7 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
     if (from == to) return;
     HapticFeedback.selectionClick();
     setState(() {
+      _clearFeedback();
       final a = _shortcuts[from];
       _shortcuts[from] = _shortcuts[to];
       _shortcuts[to] = a;
@@ -199,13 +279,17 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
   }
 
   void _swapSlotWithMore(int slot, String id) {
-    if (kNavActionIds.contains(id) || !fit.navDestinationEnabled(id)) return;
+    if (kNavActionIds.contains(id) || !fit.navDestinationEnabled(id)) {
+      _flash(t.navMoreOnlyHint);
+      return;
+    }
     if (_shortcuts[slot] == id) {
       setState(() => _selectedSlot = null);
       return;
     }
     HapticFeedback.selectionClick();
     setState(() {
+      _clearFeedback();
       final displaced = _shortcuts[slot];
       final orderIdx = _moreOrder.indexOf(id);
       if (orderIdx >= 0) {
@@ -224,6 +308,7 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
     if (fromId == toId) return;
     HapticFeedback.selectionClick();
     setState(() {
+      _clearFeedback();
       final fromIdx = _moreOrder.indexOf(fromId);
       final toIdx = _moreOrder.indexOf(toId);
       if (fromIdx < 0 || toIdx < 0) return;
@@ -234,9 +319,10 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
   }
 
   void _hideItem(String id) {
-    if (kNavLockedIds.contains(id) || _hidden.contains(id)) return;
+    if (!_hideArmed || kNavLockedIds.contains(id) || _hidden.contains(id)) return;
     HapticFeedback.selectionClick();
     setState(() {
+      _clearFeedback();
       _hidden.add(id);
       _selectedSlot = null;
     });
@@ -245,8 +331,23 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
   void _unhideItem(String id) {
     HapticFeedback.selectionClick();
     setState(() {
+      _clearFeedback();
       _hidden.remove(id);
     });
+  }
+
+  bool _canAcceptSlotDrop(int index, _NavDrag? drag) {
+    if (drag == null) return false;
+    if (drag.slot != null) return drag.slot != index;
+    final id = drag.moreId;
+    return id != null && !kNavActionIds.contains(id) && fit.navDestinationEnabled(id);
+  }
+
+  bool _canAcceptMoreDrop(String id, _NavDrag? drag) {
+    if (drag == null) return false;
+    if (drag.moreId != null) return drag.moreId != id;
+    if (drag.slot != null) return !kNavActionIds.contains(id) && fit.navDestinationEnabled(id);
+    return false;
   }
 
   @override
@@ -254,100 +355,138 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
     final gc = context.gc;
     final items = _editing ? _visibleMore : fit.navMoreShown;
     final hidden = _editing ? _visibleHidden : const <String>[];
+    final hint = _flashHint ?? (_selectedSlot != null ? t.navTapToSwap : t.navEditHint);
+    final flashing = _flashHint != null;
 
     return AppSheet(
+      scroll: false,
+      bottom: 20,
       children: [
         _editing ? _editHeader(gc) : _viewHeader(gc),
         if (_editing) ...[
-          const SizedBox(height: 8),
-          Text(
-            _selectedSlot != null ? t.navTapToSwap : t.navEditHint,
-            textAlign: TextAlign.center,
-            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3),
-          ),
-          const SizedBox(height: 14),
-          _barTray(gc),
-          const SizedBox(height: 18),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
+          const SizedBox(height: 6),
+          AnimatedDefaultTextStyle(
+            duration: const Duration(milliseconds: 160),
+            style: AppTheme.f(
+              12,
+              weight: flashing ? FontWeight.w700 : FontWeight.w500,
+              color: flashing ? gc.text : gc.textTertiary,
+              height: 1.25,
+            ),
             child: Text(
-              t.navMoreSection.toUpperCase(),
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.3),
+              hint,
+              key: const ValueKey('nav-edit-hint'),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
+          const SizedBox(height: 10),
+          _barTray(gc),
+          const SizedBox(height: 10),
         ] else
-          const SizedBox(height: 16),
-        for (var i = 0; i < items.length; i += 3) ...[
-          if (i > 0) const SizedBox(height: 8),
-          IntrinsicHeight(
-            child: Row(
+          const SizedBox(height: 12),
+        Flexible(
+          child: SheetScroll(
+            fade: 24,
+            padding: const EdgeInsets.only(top: 4),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (var j = 0; j < 3; j++) ...[
-                  if (j > 0) const SizedBox(width: 8),
-                  Expanded(
-                    child: i + j < items.length
-                        ? (_editing
-                              ? _editTile(gc, items[i + j])
-                              : _MoreTile(
-                                  id: items[i + j],
-                                  selected: items[i + j] == 'preferences'
-                                      ? fit.route.startsWith('preferences')
-                                      : fit.route == items[i + j],
-                                  onTap: () {
-                                    final id = items[i + j];
-                                    HapticFeedback.selectionClick();
-                                    Navigator.of(context).pop(true);
-                                    _openFromMore(widget.parentContext, id);
-                                  },
-                                ))
-                        : const SizedBox.shrink(),
+                if (_editing)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+                    child: Text(
+                      t.navMoreSection.toUpperCase(),
+                      style: AppTheme.f(
+                        10.5,
+                        weight: FontWeight.w700,
+                        color: gc.textTertiary,
+                        letterSpacing: 1.3,
+                      ),
+                    ),
+                  ),
+                for (var i = 0; i < items.length; i += 3) ...[
+                  if (i > 0) const SizedBox(height: 8),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var j = 0; j < 3; j++) ...[
+                          if (j > 0) const SizedBox(width: 8),
+                          Expanded(
+                            child: i + j < items.length
+                                ? (_editing
+                                      ? _editTile(gc, items[i + j])
+                                      : _MoreTile(
+                                          id: items[i + j],
+                                          selected: items[i + j] == 'preferences'
+                                              ? fit.route.startsWith('preferences')
+                                              : fit.route == items[i + j],
+                                          onTap: () {
+                                            final id = items[i + j];
+                                            HapticFeedback.selectionClick();
+                                            Navigator.of(context).pop(true);
+                                            _openFromMore(widget.parentContext, id);
+                                          },
+                                        ))
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+                if (_editing && hidden.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+                    child: Text(
+                      t.navHiddenSection.toUpperCase(),
+                      style: AppTheme.f(
+                        10.5,
+                        weight: FontWeight.w700,
+                        color: gc.textTertiary,
+                        letterSpacing: 1.3,
+                      ),
+                    ),
+                  ),
+                  Wrap(spacing: 8, runSpacing: 8, children: [for (final id in hidden) _hiddenChip(gc, id)]),
+                ],
+                if (_editing && _draftCustom) ...[
+                  const SizedBox(height: 12),
+                  Pressable(
+                    scale: 0.97,
+                    onTap: _resetDraft,
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 44),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(PhosphorIconsRegular.arrowCounterClockwise, size: 16, color: gc.textSecondary),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                t.alarmReset,
+                                maxLines: 1,
+                                style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ],
               ],
             ),
           ),
-        ],
-        if (_editing && hidden.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
-            child: Text(
-              t.navHiddenSection.toUpperCase(),
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.3),
-            ),
-          ),
-          Wrap(spacing: 8, runSpacing: 8, children: [for (final id in hidden) _hiddenChip(gc, id)]),
-        ],
-        if (_editing && _draftCustom) ...[
-          const SizedBox(height: 16),
-          Pressable(
-            scale: 0.97,
-            onTap: _resetDraft,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 46),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(PhosphorIconsRegular.arrowCounterClockwise, size: 16, color: gc.textSecondary),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        t.alarmReset,
-                        maxLines: 1,
-                        style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
+        ),
       ],
     );
   }
@@ -429,7 +568,8 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
 
   Widget _barTray(GymColors gc) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      key: const ValueKey('nav-bar-tray'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       decoration: BoxDecoration(
         color: gc.bg,
         borderRadius: BorderRadius.circular(24),
@@ -445,7 +585,7 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
           const SizedBox(width: 4),
           Expanded(child: _editableSlot(gc, 2)),
           const SizedBox(width: 4),
-          _fixedMoreSlot(gc),
+          Expanded(child: _fixedMoreSlot(gc)),
         ],
       ),
     );
@@ -459,11 +599,11 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
       return Opacity(
         opacity: ghost ? 0.35 : 1,
         child: Container(
-          height: 54,
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          height: 50,
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
           decoration: BoxDecoration(
             color: selected || over ? gc.ember.withValues(alpha: 0.16) : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(15),
             border: Border.all(
               color: selected || over ? gc.ember : Colors.transparent,
               width: selected || over ? 1.5 : 1,
@@ -472,8 +612,8 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(selected ? iconFill : icon, size: 19, color: selected ? gc.text : gc.textSecondary),
-              const SizedBox(height: 3),
+              Icon(selected ? iconFill : icon, size: 18, color: selected ? gc.text : gc.textSecondary),
+              const SizedBox(height: 2),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -492,15 +632,25 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
       );
     }
 
-    return DragTarget<int>(
-      onWillAcceptWithDetails: (d) => d.data != index,
-      onAcceptWithDetails: (d) => _reorderSlots(d.data, index),
+    return DragTarget<_NavDrag>(
+      onWillAcceptWithDetails: (d) => _canAcceptSlotDrop(index, d.data),
+      onAcceptWithDetails: (d) {
+        final data = d.data;
+        if (data.slot != null) {
+          _reorderSlots(data.slot!, index);
+        } else if (data.moreId != null) {
+          _swapSlotWithMore(index, data.moreId!);
+        }
+      },
       builder: (context, candidates, _) {
         final over = candidates.isNotEmpty;
-        return Draggable<int>(
-          data: index,
+        return Draggable<_NavDrag>(
+          data: (slot: index, moreId: null),
           dragAnchorStrategy: pointerDragAnchorStrategy,
-          onDragStarted: () => setState(() => _selectedSlot = null),
+          onDragStarted: () => setState(() {
+            _clearFeedback();
+            _selectedSlot = null;
+          }),
           feedback: Material(
             color: Colors.transparent,
             child: SizedBox(width: 72, child: buildSlot()),
@@ -515,7 +665,10 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
               scale: 0.94,
               onTap: () {
                 HapticFeedback.selectionClick();
-                setState(() => _selectedSlot = selected ? null : index);
+                setState(() {
+                  _clearFeedback();
+                  _selectedSlot = selected ? null : index;
+                });
               },
               child: buildSlot(over: over),
             ),
@@ -526,37 +679,116 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
   }
 
   Widget _fixedStartSlot(GymColors gc) {
-    return Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(
-        color: gc.accent.withValues(alpha: 0.25),
-        shape: BoxShape.circle,
-        border: Border.all(color: gc.accent.withValues(alpha: 0.45)),
+    return Semantics(
+      key: const ValueKey('nav-fixed-start'),
+      button: true,
+      label: sentenceCase(t.startWorkout),
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _flash(t.navFixedHint, start: true),
+        child: AnimatedScale(
+          scale: _startPulse ? 0.88 : 1,
+          duration: const Duration(milliseconds: 140),
+          curve: Curves.easeOutBack,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 140),
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: gc.accent.withValues(alpha: _startPulse ? 0.42 : 0.25),
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: gc.accent.withValues(alpha: _startPulse ? 0.9 : 0.45),
+                width: _startPulse ? 1.5 : 1,
+              ),
+            ),
+            child: Icon(PhosphorIconsFill.play, size: 14, color: gc.accent),
+          ),
+        ),
       ),
-      child: Icon(PhosphorIconsFill.play, size: 15, color: gc.accent),
     );
   }
 
   Widget _fixedMoreSlot(GymColors gc) {
-    return SizedBox(
-      width: 44,
-      height: 54,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(PhosphorIconsRegular.squaresFour, size: 18, color: gc.textTertiary),
-          const SizedBox(height: 3),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              t.navMore,
-              maxLines: 1,
-              style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary),
+    return Semantics(
+      key: const ValueKey('nav-fixed-more'),
+      button: true,
+      label: t.navMore,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _flash(t.navFixedHint, more: true),
+        child: AnimatedScale(
+          scale: _morePulse ? 0.9 : 1,
+          duration: const Duration(milliseconds: 140),
+          curve: Curves.easeOutBack,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 140),
+            height: 50,
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
+            decoration: BoxDecoration(
+              color: _morePulse ? gc.bgRaised2 : Colors.transparent,
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: _morePulse ? gc.border : Colors.transparent, width: 1),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  PhosphorIconsRegular.squaresFour,
+                  size: 18,
+                  color: _morePulse ? gc.text : gc.textTertiary,
+                ),
+                const SizedBox(height: 2),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    t.navMore,
+                    maxLines: 1,
+                    style: AppTheme.f(
+                      10,
+                      weight: FontWeight.w600,
+                      color: _morePulse ? gc.text : gc.textTertiary,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
+    );
+  }
+
+  Widget _tileDraggable({
+    required _NavDrag data,
+    required Widget feedback,
+    required Widget childWhenDragging,
+    required Widget child,
+  }) {
+    void onStarted() => setState(() {
+      _clearFeedback();
+      _selectedSlot = null;
+    });
+    if (_touchDrag) {
+      return LongPressDraggable<_NavDrag>(
+        data: data,
+        delay: const Duration(milliseconds: 200),
+        dragAnchorStrategy: pointerDragAnchorStrategy,
+        onDragStarted: onStarted,
+        feedback: feedback,
+        childWhenDragging: childWhenDragging,
+        child: child,
+      );
+    }
+    return Draggable<_NavDrag>(
+      data: data,
+      dragAnchorStrategy: pointerDragAnchorStrategy,
+      onDragStarted: onStarted,
+      feedback: feedback,
+      childWhenDragging: childWhenDragging,
+      child: child,
     );
   }
 
@@ -574,8 +806,8 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
           children: [
             Container(
               width: double.infinity,
-              constraints: const BoxConstraints(minHeight: 72),
-              padding: const EdgeInsets.fromLTRB(6, 14, 6, 10),
+              constraints: const BoxConstraints(minHeight: 64),
+              padding: const EdgeInsets.fromLTRB(6, 12, 6, 8),
               decoration: BoxDecoration(
                 color: over ? gc.text.withValues(alpha: 0.14) : gc.bgRaised2,
                 borderRadius: BorderRadius.circular(16),
@@ -587,8 +819,8 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(icon, size: 22, color: gc.textSecondary),
-                  const SizedBox(height: 7),
+                  Icon(icon, size: 21, color: gc.textSecondary),
+                  const SizedBox(height: 6),
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
@@ -640,15 +872,20 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
       );
     }
 
-    return DragTarget<String>(
-      onWillAcceptWithDetails: (d) => d.data != id,
-      onAcceptWithDetails: (d) => _reorderMore(d.data, id),
+    return DragTarget<_NavDrag>(
+      onWillAcceptWithDetails: (d) => _canAcceptMoreDrop(id, d.data),
+      onAcceptWithDetails: (d) {
+        final data = d.data;
+        if (data.moreId != null) {
+          _reorderMore(data.moreId!, id);
+        } else if (data.slot != null) {
+          _swapSlotWithMore(data.slot!, id);
+        }
+      },
       builder: (context, candidates, _) {
         final over = candidates.isNotEmpty;
-        return Draggable<String>(
-          data: id,
-          dragAnchorStrategy: pointerDragAnchorStrategy,
-          onDragStarted: () => setState(() => _selectedSlot = null),
+        return _tileDraggable(
+          data: (slot: null, moreId: id),
           feedback: Material(
             color: Colors.transparent,
             child: SizedBox(width: 96, child: buildBody()),
@@ -656,11 +893,19 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
           childWhenDragging: buildBody(ghost: true),
           child: Semantics(
             key: ValueKey('nav-tile-$id'),
-            button: swapMode && pinnable,
+            button: swapMode,
             label: label,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: swapMode && pinnable ? () => _swapSlotWithMore(_selectedSlot!, id) : null,
+              onTap: swapMode
+                  ? () {
+                      if (pinnable) {
+                        _swapSlotWithMore(_selectedSlot!, id);
+                      } else {
+                        _flash(t.navMoreOnlyHint);
+                      }
+                    }
+                  : null,
               child: buildBody(over: over),
             ),
           ),
@@ -680,8 +925,8 @@ class _MoreNavSheetState extends State<_MoreNavSheet> {
         scale: 0.94,
         onTap: () => _unhideItem(id),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 36),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          constraints: const BoxConstraints(minHeight: 34),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -727,8 +972,8 @@ class _MoreTile extends StatelessWidget {
         scale: 0.96,
         onTap: onTap,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 68),
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+          constraints: const BoxConstraints(minHeight: 64),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
           decoration: BoxDecoration(
             color: selected ? gc.text.withValues(alpha: 0.12) : gc.bgRaised2,
             borderRadius: BorderRadius.circular(16),
@@ -738,7 +983,7 @@ class _MoreTile extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(selected ? iconFill : icon, size: 22, color: selected ? gc.text : gc.textSecondary),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(

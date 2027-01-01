@@ -11382,4 +11382,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get navLockHint => 'Always shown';
+
+  @override
+  String get navFixedHint => 'Start and More stay fixed';
+
+  @override
+  String get navMoreOnlyHint => 'Stays in More';
 }

@@ -3858,5 +3858,7 @@
   "navHiddenSection": "Hidden",
   "navDone": "Done",
   "navTapToSwap": "Tap a tile below to swap",
-  "navLockHint": "Always shown"
+  "navLockHint": "Always shown",
+  "navFixedHint": "Start and More stay fixed",
+  "navMoreOnlyHint": "Stays in More"
 }

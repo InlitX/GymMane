@@ -19459,6 +19459,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Always shown'**
   String get navLockHint;
+
+  /// No description provided for @navFixedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start and More stay fixed'**
+  String get navFixedHint;
+
+  /// No description provided for @navMoreOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays in More'**
+  String get navMoreOnlyHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

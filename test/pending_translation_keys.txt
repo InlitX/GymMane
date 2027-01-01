@@ -569,3 +569,5 @@ navHiddenSection
 navDone
 navTapToSwap
 navLockHint
+navFixedHint
+navMoreOnlyHint
